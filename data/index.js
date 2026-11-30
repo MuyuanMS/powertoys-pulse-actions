@@ -88,7 +88,7 @@ window.BOARD_INDEX = {
     "open_prs": 255,
     "open_issues": 11218,
     "community": 10355,
-    "artifacts": 2291
+    "artifacts": 2292
   },
   "impact": {
     "as_of": "2026-11-21T15:52:25.2381377+08:00",
@@ -2388,7 +2388,8 @@ window.BOARD_INDEX = {
     52397,
     52398,
     52412,
-    52415
+    52415,
+    52432
   ],
   "items": [
     {
@@ -387074,21 +387075,22 @@ window.BOARD_INDEX = {
       "ci_state": null,
       "merge_state": "BLOCKED",
       "track": "review",
-      "stage": "review_in_progress",
-      "owes": "us",
-      "pending_author": false,
-      "waiting_since": null,
+      "stage": "awaiting_author",
+      "owes": "author",
+      "pending_author": true,
+      "waiting_since": "2026-11-30T03:41:59Z",
       "has_artifact": true,
       "agent_status": "review",
       "title": "[Awake] Exit on past --expire-at dates and roll past times to tomorrow",
-      "updated_at": "2026-11-28T12:28:50Z",
+      "updated_at": "2026-11-30T03:41:59Z",
       "is_draft": false,
       "labels": [
         "Product-Awake",
         "Ready for review"
       ],
       "proposed_open": 0,
-      "primary_action": null
+      "primary_action": null,
+      "needs_revalidation": true
     },
     {
       "id": "pr-52315",
@@ -387604,35 +387606,35 @@ window.BOARD_INDEX = {
       "kind": "pr",
       "number": 52432,
       "url": "https://github.com/microsoft/PowerToys/pull/52432",
-      "title": "[PowerDisplay] Recover monitors missed after display events and keep list visible while rescanning",
       "author": "AMDphreak",
       "state": "open",
-      "is_draft": false,
       "is_community": true,
       "mine": false,
       "is_cmdpal": false,
-      "track": null,
-      "stage": null,
-      "owes": "us",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": false,
-      "agent_status": "none",
       "issue_type": null,
-      "proposed_open": 0,
-      "primary_action": null,
-      "labels": [
-        "Needs-Author-Feedback",
-        "Product-PowerDisplay"
-      ],
       "assignees": [],
       "created_at": "2026-11-30T03:23:30Z",
-      "updated_at": "2026-11-30T03:23:50Z",
       "comments": 2,
       "priority": null,
       "review_decision": null,
       "ci_state": null,
-      "merge_state": null
+      "merge_state": null,
+      "track": "review",
+      "stage": "review_in_progress",
+      "owes": "us",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": true,
+      "agent_status": "review",
+      "title": "[PowerDisplay] Recover monitors missed after display events and keep list visible while rescanning",
+      "updated_at": "2026-11-30T03:48:53Z",
+      "is_draft": false,
+      "labels": [
+        "Product-PowerDisplay",
+        "Ready for review"
+      ],
+      "proposed_open": 0,
+      "primary_action": null
     }
   ]
 };
