@@ -85,9 +85,9 @@ window.BOARD_INDEX = {
     ]
   },
   "counts": {
-    "open_prs": 255,
+    "open_prs": 256,
     "open_issues": 11218,
-    "community": 10355,
+    "community": 10356,
     "artifacts": 2292
   },
   "impact": {
@@ -387641,6 +387641,41 @@ window.BOARD_INDEX = {
         "label": "Post selected review findings"
       },
       "needs_revalidation": false
+    },
+    {
+      "id": "pr-52437",
+      "kind": "pr",
+      "number": 52437,
+      "url": "https://github.com/microsoft/PowerToys/pull/52437",
+      "title": "fix(mwb): stop status polling when leaving Settings page",
+      "author": "Monsteramonster",
+      "state": "open",
+      "is_draft": false,
+      "is_community": true,
+      "mine": false,
+      "is_cmdpal": false,
+      "track": null,
+      "stage": null,
+      "owes": "us",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": false,
+      "agent_status": "none",
+      "issue_type": null,
+      "proposed_open": 0,
+      "primary_action": null,
+      "labels": [
+        "Product-Settings",
+        "Ready for review"
+      ],
+      "assignees": [],
+      "created_at": "2026-11-30T10:05:24Z",
+      "updated_at": "2026-11-30T10:06:11Z",
+      "comments": 3,
+      "priority": null,
+      "review_decision": null,
+      "ci_state": null,
+      "merge_state": null
     }
   ]
 };
