@@ -85,9 +85,9 @@ window.BOARD_INDEX = {
     ]
   },
   "counts": {
-    "open_prs": 252,
+    "open_prs": 254,
     "open_issues": 11218,
-    "community": 10352,
+    "community": 10354,
     "artifacts": 2289
   },
   "impact": {
@@ -387519,6 +387519,76 @@ window.BOARD_INDEX = {
       "proposed_open": 0,
       "primary_action": null,
       "needs_revalidation": false
+    },
+    {
+      "id": "pr-52412",
+      "kind": "pr",
+      "number": 52412,
+      "url": "https://github.com/microsoft/PowerToys/pull/52412",
+      "title": "[FancyZones] Detect virtual desktop switches via the registry",
+      "author": "SuperTonySGV",
+      "state": "open",
+      "is_draft": false,
+      "is_community": true,
+      "mine": false,
+      "is_cmdpal": false,
+      "track": null,
+      "stage": null,
+      "owes": "us",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": false,
+      "agent_status": "none",
+      "issue_type": null,
+      "proposed_open": 0,
+      "primary_action": null,
+      "labels": [
+        "Product-FancyZones",
+        "Ready for review"
+      ],
+      "assignees": [],
+      "created_at": "2026-11-28T01:28:36Z",
+      "updated_at": "2026-11-28T01:29:07Z",
+      "comments": 3,
+      "priority": null,
+      "review_decision": null,
+      "ci_state": null,
+      "merge_state": null
+    },
+    {
+      "id": "pr-52415",
+      "kind": "pr",
+      "number": 52415,
+      "url": "https://github.com/microsoft/PowerToys/pull/52415",
+      "title": "rank uppercase Quick Accent candidates by their own usage",
+      "author": "mvanhorn",
+      "state": "open",
+      "is_draft": false,
+      "is_community": true,
+      "mine": false,
+      "is_cmdpal": false,
+      "track": null,
+      "stage": null,
+      "owes": "us",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": false,
+      "agent_status": "none",
+      "issue_type": null,
+      "proposed_open": 0,
+      "primary_action": null,
+      "labels": [
+        "Product-Quick Accent",
+        "Ready for review"
+      ],
+      "assignees": [],
+      "created_at": "2026-11-28T06:38:53Z",
+      "updated_at": "2026-11-29T07:59:28Z",
+      "comments": 7,
+      "priority": null,
+      "review_decision": null,
+      "ci_state": null,
+      "merge_state": null
     }
   ]
 };
