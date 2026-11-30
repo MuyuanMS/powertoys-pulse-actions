@@ -8834,8 +8834,8 @@ window.BOARD_INDEX = {
       "ci_state": null,
       "merge_state": "DIRTY",
       "track": "review",
-      "stage": "review_in_progress",
-      "owes": "us",
+      "stage": "awaiting_review_approval",
+      "owes": "maintainer",
       "pending_author": false,
       "waiting_since": null,
       "has_artifact": true,
@@ -8850,8 +8850,12 @@ window.BOARD_INDEX = {
         "Product-Advanced Paste",
         "Ready for review"
       ],
-      "proposed_open": 0,
-      "primary_action": null
+      "proposed_open": 2,
+      "primary_action": {
+        "type": "post_review",
+        "label": "Post two Robocopy UI review comments"
+      },
+      "needs_revalidation": false
     },
     {
       "id": "pr-50639",
