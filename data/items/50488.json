@@ -1,71 +1,20 @@
 {
-  "schemaVersion": 5,
   "number": 50488,
   "kind": "pr",
-  "repository": "microsoft/PowerToys",
   "title": "feat(mouseutils): add haptic feedback to Cursor Wrap",
   "url": "https://github.com/microsoft/PowerToys/pull/50488",
   "track": "review",
-  "stage": "awaiting_review_approval",
-  "owes": "maintainer",
+  "stage": "review_in_progress",
+  "owes": "us",
   "pending_author": false,
-  "generated_at": "2026-11-06T06:55:29Z",
-  "evaluated_at": "2026-11-06T06:55:29Z",
-  "source_updated_at": "2026-11-05T10:04:31Z",
-  "head_sha": "31212e026476a80d0158ac73cd1fcdfe5bd8417a",
-  "proposed_comments": [
-    {
-      "id": "haptic-edge-window-lifecycle",
-      "kind": "inline",
-      "in_diff": true,
-      "disposition": "proposed",
-      "severity": "medium",
-      "path": "src/modules/MouseUtils/CursorWrap/dllmain.cpp",
-      "line": 515,
-      "side": "RIGHT",
-      "title": "Avoid intercepting edge input when no wrap is pending",
-      "body": "### Avoid intercepting edge input when no wrap is pending\n\n**Severity:** `medium` - potential interference with ordinary edge input when a haptic device is present.\n\n`RegisterHapticEdgeWindows()` shows four topmost layered popup windows spanning the virtual-screen edges for the entire hook lifetime. Their alpha is 1 rather than zero, and they have no input-transparent style or hit-test handling. They can therefore become the input target instead of the application or shell below, including while modifier-gated wrapping is inactive.\n\nPlease ensure that the haptic input windows cannot intercept ordinary non-wrap input. A window shown only while completing an actual wrap is one option, but the behavioral requirement does not mandate that particular redesign. Any temporary input window should be hidden or removed when the wrap completes, is cancelled, or the hook stops.\n\nVerify ordinary movement and clicks along each edge reach the underlying application or shell while no wrap is requested, especially with Ctrl/Shift activation configured but not held. Then verify actual wrapping still produces haptic feedback on supported hardware."
-    },
-    {
-      "id": "haptic-monitor-device-routing",
-      "kind": "companion",
-      "in_diff": false,
-      "disposition": "proposed",
-      "severity": "medium",
-      "title": "Preserve deferred-wrap completion and refresh stale haptic routing",
-      "out_of_diff_reason": "This coordinates the deferred completion, display/device notification and hook-lifecycle paths in the same file; a single inline replacement would not express the complete behavioral correction.",
-      "body": "### Preserve deferred-wrap completion and refresh stale haptic routing\n\n**Severity:** `medium` - deferred completion risk; startup-only haptic availability is a lower-impact optional-feedback limitation.\n\n**Affected code:** `src/modules/MouseUtils/CursorWrap/dllmain.cpp`: `InitializeHaptics`, `OnDisplayChange`, `RegisterHapticEdgeWindows`, `TryDeferWrapToHapticEdgeWindow`, `CompletePendingHapticWrap` and hook shutdown.\n\n**Problem:** Haptic availability is sampled only when the listener starts, and `OnDisplayChange()` updates monitor information without refreshing the existing edge windows. Separately, once `TryDeferWrapToHapticEdgeWindow()` accepts a wrap, completion relies exclusively on a later `WM_MOUSEMOVE` reaching an edge window; there is no alternate completion path if that delivery does not occur.\n\n**Why it matters:** Device or topology changes can leave optional haptic feedback unavailable or windows positioned at old virtual-screen edges. If an accepted deferred message is not delivered, that particular cursor transition has no guaranteed completion. The latter is a code-path risk, not a reproduced permanent hang. A failed hit test or unavailable haptic route already falls back to direct `SetCursorPos`, so those cases do not by themselves establish that wrapping stops. `m_hasPendingWrap` also does not globally block later hook processing.\n\n**Suggested change:**\n1. Refresh or invalidate haptic availability and window geometry through the existing device/display lifecycle, preserving the direct-wrap fallback when haptics cannot be used.\n2. Give every accepted deferred wrap a bounded completion or safe cancellation path if its expected message never arrives; a timeout is one option rather than a required architecture.\n3. Clear stale pending destinations and temporary input-window state on topology changes and hook teardown. Keep this coordinated with the non-wrap input-interception correction.\n\n**Verification:** On supported hardware, change display topology and reconnect the haptic device while active; verify optional feedback recovers or safely falls back. Exercise staggered monitor layouts and window-creation failure to confirm direct wrapping still works. Suppress the expected deferred mouse message in a controlled check and verify a deferred transition cannot remain pending indefinitely."
-    }
-  ],
-  "actions": [
-    {
-      "id": "post-review-50488",
-      "type": "post_review",
-      "label": "Review 2 haptic-routing comments",
-      "requires_confirmation": true,
-      "note": "The PR is open and ready for review. These two supported haptic-routing comments are awaiting your confirmation.",
-      "review": {
-        "event": "COMMENT",
-        "head_sha": "31212e026476a80d0158ac73cd1fcdfe5bd8417a",
-        "comment_ids": [
-          "haptic-edge-window-lifecycle",
-          "haptic-monitor-device-routing"
-        ]
-      }
-    }
-  ],
-  "validation": {
-    "suggestion_patch": {
-      "head_sha": "31212e026476a80d0158ac73cd1fcdfe5bd8417a",
-      "result": "not_applicable",
-      "minimal_ranges_reviewed": true,
-      "applied_comment_ids": []
-    },
-    "line_ending_safety": {
-      "head_sha": "31212e026476a80d0158ac73cd1fcdfe5bd8417a",
-      "result": "not_applicable",
-      "checked_comment_ids": [],
-      "files": []
-    }
+  "generated_at": "2026-11-30T20:25:26.7744075Z",
+  "evaluated_at": "2026-11-30T20:25:26.7744075Z",
+  "source_updated_at": "2026-11-30T15:04:54Z",
+  "head_sha": "114b4a4048de54727e558de24f9446124b5562e8",
+  "proposed_comments": [],
+  "actions": [],
+  "freshness": {
+    "queued_at": "2026-11-30T20:25:26.7744075Z",
+    "checkpoint_at": "2026-11-30T20:25:26.7744075Z"
   }
 }
