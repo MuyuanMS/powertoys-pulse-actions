@@ -3105,14 +3105,14 @@ window.BOARD_INDEX = {
       "ci_state": null,
       "merge_state": "BLOCKED",
       "track": "review",
-      "stage": "awaiting_author",
-      "owes": "author",
-      "pending_author": true,
-      "waiting_since": "2026-11-27T09:16:41Z",
+      "stage": "review_in_progress",
+      "owes": "reviewer",
+      "pending_author": false,
+      "waiting_since": null,
       "has_artifact": true,
       "agent_status": "review",
       "title": "[Keyboard Manager] Remap a key to an ordered key sequence",
-      "updated_at": "2026-11-27T09:16:41Z",
+      "updated_at": "2026-11-28T12:16:09Z",
       "is_draft": false,
       "labels": [
         "Product-Keyboard Manager",
@@ -3120,7 +3120,7 @@ window.BOARD_INDEX = {
       ],
       "proposed_open": 0,
       "primary_action": null,
-      "needs_revalidation": false
+      "needs_revalidation": true
     },
     {
       "id": "pr-52129",
@@ -10065,14 +10065,14 @@ window.BOARD_INDEX = {
       "ci_state": null,
       "merge_state": "BLOCKED",
       "track": "review",
-      "stage": "awaiting_author",
-      "owes": "author",
-      "pending_author": true,
-      "waiting_since": "2026-11-27T08:29:24Z",
+      "stage": "review_in_progress",
+      "owes": "reviewer",
+      "pending_author": false,
+      "waiting_since": null,
       "has_artifact": true,
       "agent_status": "review",
       "title": "[Keyboard Manager] Per-keyboard remap profiles (auto-switch + cycle hotkey)",
-      "updated_at": "2026-11-27T09:00:08Z",
+      "updated_at": "2026-11-28T00:11:00Z",
       "is_draft": false,
       "labels": [
         "Product-Keyboard Manager",
@@ -10080,7 +10080,7 @@ window.BOARD_INDEX = {
       ],
       "proposed_open": 0,
       "primary_action": null,
-      "needs_revalidation": false
+      "needs_revalidation": true
     },
     {
       "id": "pr-49226",
