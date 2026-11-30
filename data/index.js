@@ -8004,7 +8004,7 @@ window.BOARD_INDEX = {
       "ci_state": null,
       "merge_state": "BLOCKED",
       "track": "review",
-      "stage": "review_in_progress",
+      "stage": "awaiting_review_approval",
       "owes": "us",
       "pending_author": false,
       "waiting_since": null,
@@ -8017,8 +8017,11 @@ window.BOARD_INDEX = {
         "Product-Settings",
         "Ready for review"
       ],
-      "proposed_open": 0,
-      "primary_action": null
+      "proposed_open": 4,
+      "primary_action": {
+        "type": "post_review",
+        "label": "Post 4 grounded inline literal corrections"
+      }
     },
     {
       "id": "pr-51051",
