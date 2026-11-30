@@ -1,20 +1,70 @@
 {
+  "schema_version": 2,
   "number": 52347,
   "kind": "pr",
+  "repository": "microsoft/PowerToys",
   "title": "fix(fancyzones): match layouts by monitor identity",
   "url": "https://github.com/microsoft/PowerToys/pull/52347",
   "track": "review",
-  "stage": "review_in_progress",
-  "owes": "us",
+  "stage": "awaiting_review_approval",
+  "owes": "maintainer",
   "pending_author": false,
-  "generated_at": "2026-11-30T20:25:27.2173344Z",
-  "evaluated_at": "2026-11-30T20:25:27.2173344Z",
+  "generated_at": "2026-11-30T20:34:49.5069584+00:00",
+  "evaluated_at": "2026-11-30T20:34:49.5069584+00:00",
   "source_updated_at": "2026-11-30T19:33:48Z",
   "head_sha": "830c0c1ab8d25be1da4c138336836dfb849fdcf3",
-  "proposed_comments": [],
-  "actions": [],
-  "freshness": {
-    "queued_at": "2026-11-30T20:25:27.2173344Z",
-    "checkpoint_at": "2026-11-30T20:25:27.2173344Z"
+  "proposed_comments": [
+    {
+      "id": "preserve-connected-instance-during-number-fallback",
+      "kind": "inline",
+      "path": "src/modules/fancyzones/FancyZonesCLI/CommandLine/Commands/SetLayoutCommand.cs",
+      "side": "RIGHT",
+      "line": 364,
+      "body": "### Preserve another connected monitor's layout during number fallback\n\n**Severity:** `high`\n\nWith stored layouts `instance-1/1 = focus` and `instance-2/2 = rows`, reconnecting them as `instance-1/2` and `instance-2/1` then updating only instance-2 removes both old records: the first matches its reused monitor number, and the second matches its exact instance. The merge writes only instance-2's new layout, deleting the saved layout for the untouched monitor. Before removing a number-only match, keep it when its instance still identifies another connected monitor; retain the reconnect fallback when the old instance is no longer connected.\n\n```suggestion\n                    if (matchStrength == AppliedLayoutsHelper.DeviceMatchStrength.MonitorNumber &&\n                        !string.IsNullOrEmpty(existingLayout.Device.MonitorInstance) &&\n                        connectedMonitors.Exists(monitor =>\n                            monitor.MonitorInstanceId == existingLayout.Device.MonitorInstance &&\n                            monitor.MonitorInstanceId != newLayout.Device.MonitorInstance &&\n                            AppliedLayoutsHelper.HasSameBaseIdentity(\n                                existingLayout.Device,\n                                monitor.Monitor,\n                                monitor.MonitorSerialNumber,\n                                monitor.VirtualDesktop)))\n                    {\n                        continue;\n                    }\n\n                    if (matchStrength == AppliedLayoutsHelper.DeviceMatchStrength.Legacy)\n```\n\nAdd a regression case for swapped monitor numbers that updates one monitor and asserts the other instance's layout remains, alongside the reconnect-replacement test.\n",
+      "confidence": {
+        "score": 94,
+        "rationale": "Exact merge path deterministically marks both known-instance records for removal after the new number fallback; the saved non-target record disappears."
+      },
+      "in_diff": true,
+      "title": "Preserve another connected monitor's layout during number fallback",
+      "severity": "high"
+    }
+  ],
+  "actions": [
+    {
+      "id": "post-review",
+      "review": {
+        "comment_ids": [
+          "preserve-connected-instance-during-number-fallback"
+        ],
+        "event": "COMMENT"
+      },
+      "type": "post_review",
+      "label": "Post monitor-layout preservation suggestion"
+    }
+  ],
+  "validation": {
+    "suggestion_patch": {
+      "head_sha": "830c0c1ab8d25be1da4c138336836dfb849fdcf3",
+      "result": "passed",
+      "minimal_ranges_reviewed": true,
+      "applied_comment_ids": [
+        "preserve-connected-instance-during-number-fallback"
+      ]
+    },
+    "line_ending_safety": {
+      "head_sha": "830c0c1ab8d25be1da4c138336836dfb849fdcf3",
+      "result": "passed",
+      "checked_comment_ids": [
+        "preserve-connected-instance-during-number-fallback"
+      ],
+      "files": [
+        {
+          "path": "src/modules/fancyzones/FancyZonesCLI/CommandLine/Commands/SetLayoutCommand.cs",
+          "result": "passed",
+          "line_endings": "lf"
+        }
+      ]
+    }
   }
 }
