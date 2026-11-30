@@ -88,7 +88,7 @@ window.BOARD_INDEX = {
     "open_prs": 256,
     "open_issues": 11218,
     "community": 10356,
-    "artifacts": 2292
+    "artifacts": 2294
   },
   "impact": {
     "as_of": "2026-11-21T15:52:25.2381377+08:00",
@@ -2389,7 +2389,9 @@ window.BOARD_INDEX = {
     52398,
     52412,
     52415,
-    52432
+    52432,
+    52252,
+    52437
   ],
   "items": [
     {
@@ -2475,35 +2477,37 @@ window.BOARD_INDEX = {
       "kind": "pr",
       "number": 52252,
       "url": "https://github.com/microsoft/PowerToys/pull/52252",
-      "title": "Advanced Paste: fix modifiers stuck after hotkey with auto-copy",
       "author": "crutkas",
       "state": "open",
-      "is_draft": false,
       "is_community": false,
       "mine": false,
       "is_cmdpal": false,
-      "track": null,
-      "stage": null,
-      "owes": "us",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": false,
-      "agent_status": "none",
       "issue_type": null,
-      "proposed_open": 0,
-      "primary_action": null,
-      "labels": [
-        "Product-Advanced Paste",
-        "Ready for review"
-      ],
       "assignees": [],
       "created_at": "2026-11-20T20:33:14Z",
-      "updated_at": "2026-11-21T03:56:15Z",
       "comments": 0,
       "priority": null,
       "review_decision": "REVIEW_REQUIRED",
       "ci_state": null,
-      "merge_state": "BLOCKED"
+      "merge_state": "BLOCKED",
+      "track": "review",
+      "stage": "review_in_progress",
+      "owes": "us",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": true,
+      "agent_status": "review",
+      "title": "Advanced Paste: fix modifiers stuck after hotkey with auto-copy",
+      "updated_at": "2026-11-30T12:00:39Z",
+      "is_draft": false,
+      "labels": [
+        "Product-Mouse Utilities",
+        "Product-Advanced Paste",
+        "Ready for review"
+      ],
+      "proposed_open": 0,
+      "primary_action": null,
+      "needs_revalidation": true
     },
     {
       "id": "pr-52250",
@@ -387648,35 +387652,35 @@ window.BOARD_INDEX = {
       "kind": "pr",
       "number": 52437,
       "url": "https://github.com/microsoft/PowerToys/pull/52437",
-      "title": "fix(mwb): stop status polling when leaving Settings page",
       "author": "Monsteramonster",
       "state": "open",
-      "is_draft": false,
       "is_community": true,
       "mine": false,
       "is_cmdpal": false,
-      "track": null,
-      "stage": null,
-      "owes": "us",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": false,
-      "agent_status": "none",
       "issue_type": null,
-      "proposed_open": 0,
-      "primary_action": null,
-      "labels": [
-        "Product-Settings",
-        "Ready for review"
-      ],
       "assignees": [],
       "created_at": "2026-11-30T10:05:24Z",
-      "updated_at": "2026-11-30T10:06:11Z",
       "comments": 3,
       "priority": null,
       "review_decision": null,
       "ci_state": null,
-      "merge_state": null
+      "merge_state": null,
+      "track": "review",
+      "stage": "review_in_progress",
+      "owes": "us",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": true,
+      "agent_status": "review",
+      "title": "fix(mwb): stop status polling when leaving Settings page",
+      "updated_at": "2026-11-30T10:06:11Z",
+      "is_draft": false,
+      "labels": [
+        "Product-Settings",
+        "Ready for review"
+      ],
+      "proposed_open": 0,
+      "primary_action": null
     }
   ]
 };
