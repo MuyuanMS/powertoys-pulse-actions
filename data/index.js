@@ -6113,7 +6113,7 @@ window.BOARD_INDEX = {
       "has_artifact": true,
       "agent_status": "review",
       "title": "Ready For Review - [Mouse Jump] - new border style, performance enhancements #50462, #50464",
-      "updated_at": "2026-11-25T02:25:21Z",
+      "updated_at": "2026-11-29T10:36:33Z",
       "is_draft": false,
       "labels": [
         "Product-Mouse Utilities",
