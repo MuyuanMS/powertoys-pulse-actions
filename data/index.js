@@ -3772,7 +3772,7 @@ window.BOARD_INDEX = {
       "has_artifact": true,
       "agent_status": "review",
       "title": "[Settings] Respect app language when formatting What's New release dates",
-      "updated_at": "2026-11-24T07:10:48Z",
+      "updated_at": "2026-11-30T05:40:08Z",
       "is_draft": false,
       "labels": [
         "Product-Settings",
@@ -3780,7 +3780,7 @@ window.BOARD_INDEX = {
       ],
       "proposed_open": 0,
       "primary_action": null,
-      "needs_revalidation": true
+      "needs_revalidation": false
     },
     {
       "id": "pr-52080",
