@@ -10064,7 +10064,7 @@ window.BOARD_INDEX = {
       "ci_state": null,
       "merge_state": "BLOCKED",
       "track": "review",
-      "stage": "review_in_progress",
+      "stage": "review_suggestions",
       "owes": "reviewer",
       "pending_author": false,
       "waiting_since": null,
@@ -10077,9 +10077,12 @@ window.BOARD_INDEX = {
         "Product-Keyboard Manager",
         "Ready for review"
       ],
-      "proposed_open": 0,
-      "primary_action": null,
-      "needs_revalidation": true
+      "proposed_open": 2,
+      "primary_action": {
+        "type": "post_review",
+        "label": "Post two startup-cancellation suggestions"
+      },
+      "needs_revalidation": false
     },
     {
       "id": "pr-49226",
