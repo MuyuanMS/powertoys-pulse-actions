@@ -4,17 +4,132 @@
   "title": "[Settings] Save settings files atomically, retry locked reads, keep unreadable files",
   "url": "https://github.com/microsoft/PowerToys/pull/51080",
   "track": "review",
-  "stage": "review_in_progress",
+  "stage": "awaiting_review_approval",
   "owes": "us",
   "pending_author": false,
-  "generated_at": "2026-11-30T02:35:58.7075182Z",
-  "evaluated_at": "2026-10-09T23:33:43.084Z",
+  "generated_at": "2026-11-30T03:05:10.3899380+00:00",
+  "evaluated_at": "2026-11-30T03:05:10.3899380+00:00",
   "source_updated_at": "2026-11-27T12:58:46Z",
   "head_sha": "b90472a8a7b7a97ddc5aca591ddc662513c082a9",
-  "proposed_comments": [],
-  "actions": [],
-  "freshness": {
-    "queued_at": "2026-11-30T02:35:58.7075182Z",
-    "checkpoint_at": "2026-11-30T02:35:58.7075182Z"
+  "proposed_comments": [
+    {
+      "id": "preserve-settings-metadata-call",
+      "kind": "inline",
+      "in_diff": true,
+      "title": "(1/2) Preserve destination metadata during replacement",
+      "severity": "medium",
+      "confidence": {
+        "score": 86,
+        "rationale": "The upstream code overwrites the destination by moving a newly created temp file over it; Windows replacement APIs preserve supported destination metadata and identity."
+      },
+      "body": "### (1/2) Preserve destination metadata during replacement\n\n**Severity:** `medium`\n\n`Move(..., overwrite: true)` replaces the destination with the temporary file's metadata, rather than retaining the existing settings file's security descriptor and attributes as the previous in-place write did. Route this through the metadata-preserving replacement helper in (2/2), with `Move` reserved for initial creation.\n\n```suggestion\n                RetryWhileFileIsInUse(() => ReplaceOrMoveFile(temporaryPath, path));\n```",
+      "disposition": "proposed",
+      "path": "src/settings-ui/Settings.UI.Library/SettingsUtils.cs",
+      "line": 354,
+      "side": "RIGHT",
+      "selection_group": {
+        "id": "preserve-settings-file-metadata",
+        "title": "Preserve existing settings metadata on atomic replacement",
+        "position": 1,
+        "total": 2,
+        "atomic": true
+      }
+    },
+    {
+      "id": "preserve-settings-metadata-helper",
+      "kind": "inline",
+      "in_diff": true,
+      "title": "(2/2) Preserve destination metadata during replacement",
+      "severity": "medium",
+      "confidence": {
+        "score": 86,
+        "rationale": "The helper uses the established IFile replacement/move APIs and handles create-versus-replace races; the exact literal candidate compiled successfully with unchanged upstream project-reference outputs."
+      },
+      "body": "### (2/2) Preserve destination metadata during replacement\n\n**Severity:** `medium`\n\nApply together with (1/2): use `IFile.Replace` for an existing target so replacement retains supported destination metadata, and fall back to `Move` only when the target is absent or disappears during the replacement race.\n\n```suggestion\n        private void ReplaceOrMoveFile(string sourcePath, string destinationPath)\n        {\n            if (_file.Exists(destinationPath))\n            {\n                try\n                {\n                    _file.Replace(sourcePath, destinationPath, null);\n                }\n                catch (FileNotFoundException) when (!_file.Exists(destinationPath))\n                {\n                    _file.Move(sourcePath, destinationPath);\n                }\n\n                return;\n            }\n\n            try\n            {\n                _file.Move(sourcePath, destinationPath);\n            }\n            catch (IOException) when (_file.Exists(destinationPath))\n            {\n                _file.Replace(sourcePath, destinationPath, null);\n            }\n        }\n\n        private static void RetryWhileFileIsInUse(Action action)\n```",
+      "disposition": "proposed",
+      "path": "src/settings-ui/Settings.UI.Library/SettingsUtils.cs",
+      "line": 375,
+      "side": "RIGHT",
+      "selection_group": {
+        "id": "preserve-settings-file-metadata",
+        "title": "Preserve existing settings metadata on atomic replacement",
+        "position": 2,
+        "total": 2,
+        "atomic": true
+      }
+    },
+    {
+      "id": "retry-unreadable-settings-recovery-read",
+      "kind": "inline",
+      "in_diff": true,
+      "title": "Retry the unreadable-settings recovery read",
+      "severity": "medium",
+      "confidence": {
+        "score": 80,
+        "rationale": "The upstream recovery helper catches read failures and returns to the default-save path; this direct second read bypasses the retry policy already used for the primary settings read."
+      },
+      "body": "### Retry the unreadable-settings recovery read\n\n**Severity:** `medium`\n\nThis second read happens after the initial settings read has already failed to parse. If a transient sharing violation blocks it, the helper catches and logs the error, then the caller writes defaults over the original without saving a `.corrupt` copy. Apply the existing bounded file-in-use retry to this read, and test a brief sharing violation between parse failure and backup.\n\n```suggestion\n                byte[] contents = Array.Empty<byte>();\n                RetryWhileFileIsInUse(() => contents = _file.ReadAllBytes(path));\n```",
+      "disposition": "proposed",
+      "path": "src/settings-ui/Settings.UI.Library/SettingsUtils.cs",
+      "line": 314,
+      "side": "RIGHT"
+    },
+    {
+      "id": "retry-corrupt-copy-on-transient-lock",
+      "kind": "inline",
+      "in_diff": true,
+      "title": "Retry the corrupt-copy write",
+      "severity": "medium",
+      "confidence": {
+        "score": 82,
+        "rationale": "The exact upstream caller proceeds to save defaults after the backup helper returns, and the helper suppresses write exceptions; retrying this one direct write addresses brief sharing violations."
+      },
+      "body": "### Retry the corrupt-copy write\n\n**Severity:** `medium`\n\nIf a brief sharing violation prevents this `.corrupt` write, `KeepUnreadableSettings` catches and logs the failure, then the caller continues to save defaults over the original settings. That loses the unreadable file without creating its backup. Use the same bounded transient-lock retry as the recovery reads and add a test that injects a brief lock on the backup path and verifies the backup is written before defaults replace the original.\n\n```suggestion\n                    RetryWhileFileIsInUse(() => _file.WriteAllBytes(path + UnreadableFileSuffix, contents));\n```",
+      "disposition": "proposed",
+      "path": "src/settings-ui/Settings.UI.Library/SettingsUtils.cs",
+      "line": 320,
+      "side": "RIGHT"
+    }
+  ],
+  "actions": [
+    {
+      "id": "post-review-51080",
+      "type": "post_review",
+      "review": {
+        "head_sha": "b90472a8a7b7a97ddc5aca591ddc662513c082a9",
+        "event": "COMMENT"
+      },
+      "label": "Post 4 grounded inline literal corrections"
+    }
+  ],
+  "validation": {
+    "suggestion_patch": {
+      "head_sha": "b90472a8a7b7a97ddc5aca591ddc662513c082a9",
+      "result": "passed",
+      "minimal_ranges_reviewed": true,
+      "applied_comment_ids": [
+        "preserve-settings-metadata-call",
+        "preserve-settings-metadata-helper",
+        "retry-unreadable-settings-recovery-read",
+        "retry-corrupt-copy-on-transient-lock"
+      ]
+    },
+    "line_ending_safety": {
+      "head_sha": "b90472a8a7b7a97ddc5aca591ddc662513c082a9",
+      "result": "passed",
+      "checked_comment_ids": [
+        "preserve-settings-metadata-call",
+        "preserve-settings-metadata-helper",
+        "retry-unreadable-settings-recovery-read",
+        "retry-corrupt-copy-on-transient-lock"
+      ],
+      "files": [
+        {
+          "path": "src/settings-ui/Settings.UI.Library/SettingsUtils.cs",
+          "result": "passed",
+          "line_endings": "lf"
+        }
+      ]
+    }
   }
 }
