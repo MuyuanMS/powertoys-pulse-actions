@@ -3108,8 +3108,8 @@ window.BOARD_INDEX = {
       "ci_state": null,
       "merge_state": "BLOCKED",
       "track": "review",
-      "stage": "review_in_progress",
-      "owes": "reviewer",
+      "stage": "review_assessed",
+      "owes": "none",
       "pending_author": false,
       "waiting_since": null,
       "has_artifact": true,
@@ -3123,7 +3123,7 @@ window.BOARD_INDEX = {
       ],
       "proposed_open": 0,
       "primary_action": null,
-      "needs_revalidation": true
+      "needs_revalidation": false
     },
     {
       "id": "pr-52129",
