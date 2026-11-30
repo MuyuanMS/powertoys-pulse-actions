@@ -386857,21 +386857,22 @@ window.BOARD_INDEX = {
       "ci_state": null,
       "merge_state": "BLOCKED",
       "track": "review",
-      "stage": "review_in_progress",
-      "owes": "us",
-      "pending_author": false,
-      "waiting_since": null,
+      "stage": "awaiting_author",
+      "owes": "author",
+      "pending_author": true,
+      "waiting_since": "2026-11-30T03:43:13Z",
       "has_artifact": true,
       "agent_status": "review",
       "title": "[Light Switch] Restore accent color on Start and taskbar when switching back to dark",
-      "updated_at": "2026-11-26T18:27:58Z",
+      "updated_at": "2026-11-30T03:43:13Z",
       "is_draft": false,
       "labels": [
         "Product-LightSwitch",
         "Ready for review"
       ],
       "proposed_open": 0,
-      "primary_action": null
+      "primary_action": null,
+      "needs_revalidation": false
     },
     {
       "id": "pr-52379",
