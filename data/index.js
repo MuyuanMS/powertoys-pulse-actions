@@ -3765,14 +3765,14 @@ window.BOARD_INDEX = {
       "ci_state": null,
       "merge_state": "BLOCKED",
       "track": "review",
-      "stage": "review_in_progress",
+      "stage": "review_ready",
       "owes": "maintainer",
       "pending_author": false,
       "waiting_since": null,
       "has_artifact": true,
       "agent_status": "review",
       "title": "[Settings] Respect app language when formatting What's New release dates",
-      "updated_at": "2026-11-30T05:40:08Z",
+      "updated_at": "2026-11-30T06:47:37Z",
       "is_draft": false,
       "labels": [
         "Product-Settings",
@@ -6299,7 +6299,7 @@ window.BOARD_INDEX = {
       "has_artifact": true,
       "agent_status": "review",
       "title": "Give Quick Access the same transition as the System Shell",
-      "updated_at": "2026-11-29T17:50:54Z",
+      "updated_at": "2026-11-30T06:32:51Z",
       "is_draft": false,
       "labels": [
         "Product-Settings",
@@ -6307,7 +6307,8 @@ window.BOARD_INDEX = {
         "Ready for review"
       ],
       "proposed_open": 0,
-      "primary_action": null
+      "primary_action": null,
+      "needs_revalidation": false
     },
     {
       "id": "pr-51671",
@@ -8850,7 +8851,7 @@ window.BOARD_INDEX = {
       "has_artifact": true,
       "agent_status": "review",
       "title": "Robocopy UI",
-      "updated_at": "2026-11-29T00:28:31Z",
+      "updated_at": "2026-11-30T10:40:14Z",
       "is_draft": false,
       "labels": [
         "Product-PowerToys Run",
