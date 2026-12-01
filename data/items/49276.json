@@ -6,12 +6,13 @@
   "title": "[Keyboard Manager] Per-keyboard remap profiles (auto-switch + cycle hotkey)",
   "url": "https://github.com/microsoft/PowerToys/pull/49276",
   "track": "review",
-  "stage": "review_suggestions",
-  "owes": "reviewer",
-  "pending_author": false,
-  "generated_at": "2026-12-01T10:14:48.085988+00:00",
-  "evaluated_at": "2026-12-01T10:14:48.085988+00:00",
-  "source_updated_at": "2026-12-01T03:22:30Z",
+  "stage": "awaiting_author",
+  "owes": "author",
+  "pending_author": true,
+  "waiting_since": "2026-12-01T03:22:30Z",
+  "generated_at": "2026-12-01T16:21:57.529952+00:00",
+  "evaluated_at": "2026-12-01T16:21:57.529952+00:00",
+  "source_updated_at": "2026-12-01T11:41:29Z",
   "head_sha": "0fd43b3b426a216c46ad6319b40c1e6453a647f7",
   "needs_revalidation": false,
   "proposed_comments": [
@@ -59,6 +60,32 @@
           "49276-cycle-hotkey-startup-cancel"
         ]
       }
+    }
+  ],
+  "author_wait_evidence": [
+    {
+      "reviewer": "moooyo",
+      "review_id": 6124595006,
+      "comment_id": 4748827197,
+      "request_url": "https://github.com/microsoft/PowerToys/pull/49276#discussion_r4748827197",
+      "requested_at": "2026-12-01T03:22:30Z",
+      "requested_change": "**Keep release handling active for shortcuts that have already started.**\n\n`shortcutsAllowed` can change after a shortcut starts. For example, after a profile switch, Right Shift can still be tracked as a held key from the old profile even after a key-to-text mapping sends a synthetic Shift-up. `Ctrl+A → Right Shift+B` can then start, but its synthetic Shift-down makes the gate false again. Releasing Ctrl and A skips both shortcut handlers, so the mapped output can remain pressed.\n\nPlease use the gate to block new shortcut matches, not release and cleanup for an already-invoked mapping. A regression test through `HandleRemapEvent` could cover the gate changing while a shortcut is active.",
+      "author_acknowledgment_url": "https://github.com/microsoft/PowerToys/pull/49276#issuecomment-7309993241",
+      "author_acknowledgment_at": "2026-12-01T11:41:29Z",
+      "author_acknowledgment": "@moooyo Thanks for the two new comments. I'm already working on both, and I'll be back as soon as they're ready.",
+      "status": "author_working_on_requested_changes"
+    },
+    {
+      "reviewer": "moooyo",
+      "review_id": 6124595006,
+      "comment_id": 4748827209,
+      "request_url": "https://github.com/microsoft/PowerToys/pull/49276#discussion_r4748827209",
+      "requested_at": "2026-12-01T03:22:30Z",
+      "requested_change": "**Deduplicate profile IDs before advancing the cycle.**\n\nRestoring a backup can leave `Work` and `work` in the same list because the settings merge uses case-sensitive array equality, even though the editor shows just one profile. With `[default, Work, Home, work, Travel]`, the hotkey advances from `Home` to `work`, then looks up the current profile at the first `Work` and returns to `Home`. `Travel` never gets reached.\n\nPlease deduplicate the list in first-seen order using the same comparison as the current-profile lookup, and test that a full cycle visits all distinct profiles.",
+      "author_acknowledgment_url": "https://github.com/microsoft/PowerToys/pull/49276#issuecomment-7309993241",
+      "author_acknowledgment_at": "2026-12-01T11:41:29Z",
+      "author_acknowledgment": "@moooyo Thanks for the two new comments. I'm already working on both, and I'll be back as soon as they're ready.",
+      "status": "author_working_on_requested_changes"
     }
   ],
   "validation": {
