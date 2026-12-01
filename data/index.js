@@ -6118,7 +6118,7 @@ window.BOARD_INDEX = {
       "has_artifact": true,
       "agent_status": "review",
       "title": "Ready For Review - [Mouse Jump] - new border style, performance enhancements #50462, #50464",
-      "updated_at": "2026-11-29T10:36:33Z",
+      "updated_at": "2026-12-01T00:18:54Z",
       "is_draft": false,
       "labels": [
         "Product-Mouse Utilities",
@@ -9211,8 +9211,8 @@ window.BOARD_INDEX = {
       "ci_state": null,
       "merge_state": "BLOCKED",
       "track": "review",
-      "stage": "review_in_progress",
-      "owes": "us",
+      "stage": "awaiting_review_approval",
+      "owes": "maintainer",
       "pending_author": false,
       "waiting_since": null,
       "has_artifact": true,
@@ -9224,8 +9224,11 @@ window.BOARD_INDEX = {
         "Needs-Author-Feedback",
         "Product-Cursor Wrap"
       ],
-      "proposed_open": 0,
-      "primary_action": null
+      "proposed_open": 1,
+      "primary_action": {
+        "type": "post_review",
+        "label": "Post the fallback-timer correction"
+      }
     },
     {
       "id": "pr-50432",
@@ -386963,24 +386966,22 @@ window.BOARD_INDEX = {
       "ci_state": null,
       "merge_state": "BLOCKED",
       "track": "review",
-      "stage": "awaiting_review_approval",
-      "owes": "maintainer",
-      "pending_author": false,
-      "waiting_since": null,
+      "stage": "awaiting_author",
+      "owes": "author",
+      "pending_author": true,
+      "waiting_since": "2026-11-30T23:27:18Z",
       "has_artifact": true,
       "agent_status": "review",
       "title": "fix(fancyzones): match layouts by monitor identity",
-      "updated_at": "2026-11-30T19:33:48Z",
+      "updated_at": "2026-11-30T23:27:18Z",
       "is_draft": false,
       "labels": [
         "Product-FancyZones",
         "Ready for review"
       ],
-      "proposed_open": 1,
-      "primary_action": {
-        "type": "post_review",
-        "label": "Post monitor-layout preservation suggestion"
-      }
+      "proposed_open": 0,
+      "primary_action": null,
+      "needs_revalidation": false
     },
     {
       "id": "pr-52343",
