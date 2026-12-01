@@ -85,9 +85,9 @@ window.BOARD_INDEX = {
     ]
   },
   "counts": {
-    "open_prs": 236,
+    "open_prs": 237,
     "open_issues": 11218,
-    "community": 10347,
+    "community": 10348,
     "artifacts": 2263
   },
   "impact": {
@@ -386852,6 +386852,20 @@ window.BOARD_INDEX = {
       "comments": 1
     },
     {
+      "track": null,
+      "stage": null,
+      "owes": "us",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": false,
+      "agent_status": "none",
+      "issue_type": null,
+      "proposed_open": 0,
+      "primary_action": null,
+      "priority": null,
+      "review_decision": null,
+      "ci_state": null,
+      "merge_state": null,
       "id": "pr-52464",
       "kind": "pr",
       "number": 52464,
@@ -386863,6 +386877,27 @@ window.BOARD_INDEX = {
       "is_community": true,
       "mine": false,
       "is_cmdpal": true,
+      "labels": [
+        "Product-Command Palette",
+        "Ready for review"
+      ],
+      "assignees": [],
+      "created_at": "2026-12-01T17:24:12Z",
+      "updated_at": "2026-12-01T17:24:36Z",
+      "comments": 2
+    },
+    {
+      "id": "pr-52466",
+      "kind": "pr",
+      "number": 52466,
+      "url": "https://github.com/microsoft/PowerToys/pull/52466",
+      "title": "Feature/peek sqlite ux enhancements",
+      "author": "thomastv",
+      "state": "open",
+      "is_draft": false,
+      "is_community": true,
+      "mine": false,
+      "is_cmdpal": false,
       "track": null,
       "stage": null,
       "owes": "us",
@@ -386874,18 +386909,18 @@ window.BOARD_INDEX = {
       "proposed_open": 0,
       "primary_action": null,
       "labels": [
-        "Product-Command Palette",
+        "Product-Peek",
         "Ready for review"
       ],
       "assignees": [],
-      "created_at": "2026-12-01T17:24:12Z",
-      "updated_at": "2026-12-01T17:24:36Z",
-      "comments": 2,
+      "created_at": "2026-12-01T18:33:39Z",
+      "updated_at": "2026-12-01T18:34:01Z",
+      "comments": 1,
       "priority": null,
       "review_decision": null,
       "ci_state": null,
       "merge_state": null
     }
   ],
-  "pr_inventory_updated_at": "2026-12-01T18:15:00.8590043+00:00"
+  "pr_inventory_updated_at": "2026-12-01T19:18:43.6165806+00:00"
 };
