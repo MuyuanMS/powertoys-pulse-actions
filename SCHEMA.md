@@ -30,6 +30,10 @@ of legacy data. Source matching cannot replace substantive defect validation.
    preserves existing per-number files. Fresh worker artifacts are recognized by
    `evaluated_at` plus `source_updated_at`; regenerating the backlog must not erase
    valid worker output.
+   `Sync-PrStatus.ps1` independently reconciles all open PR inventory rows and
+   the active artifact manifest, retaining closed PR artifact files as history.
+   Its `pr_inventory_updated_at` records PR metadata freshness only; it does not
+   update `generated_at`, issue freshness, review evidence, or impact statistics.
 2. **Live GitHub (member's token, in-browser)** — current status + staleness.
    The page fetches the upstream PR/issue (and the fork `MuyuanMS/PowerToys`)
    with the member's token when available to show up-to-the-minute state and to
