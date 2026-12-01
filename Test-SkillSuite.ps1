@@ -6,7 +6,8 @@ $requiredSkills = @(
   'powertoys-pr-review',
   'powertoys-issue-to-design',
   'powertoys-design-to-pr'
-  'powertoys-pr-auto-post'
+  'powertoys-pr-auto-post',
+  'powertoys-pulse-reader'
 )
 
 $errors = [System.Collections.Generic.List[string]]::new()

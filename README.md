@@ -53,6 +53,20 @@ Repository-level use is also supported: copy the skill directories from
 
 No token or account-specific local configuration is stored in this repository.
 
+## Read Pulse artifacts directly with an agent
+
+[`powertoys-pulse-reader`](./.github/skills/powertoys-pulse-reader/SKILL.md) is a
+small, standalone, read-only consumer skill. It fetches canonical artifacts
+directly from this repository's `main`, checks live `microsoft/PowerToys` PR
+status, and combines findings, lifecycle, head freshness, and next steps.
+It does not run reviews, builds, or upstream actions.
+
+The standard installer includes it. To share only this skill, copy the folder
+`.github\skills\powertoys-pulse-reader` into the recipient agent's skills
+directory; it has no companion scripts or producer-skill dependencies.
+Example request: **"Use powertoys-pulse-reader to get the artifact for PR #50488,
+check its current GitHub status, and explain which suggestions still apply."**
+
 ## Publish only selected, validated PR artifacts
 
 `Publish-ScopedActionData.ps1` is an offline alternative to full `emit.ps1` when

@@ -26,7 +26,8 @@ $skills = @(
   'powertoys-pr-review',
   'powertoys-issue-to-design',
   'powertoys-design-to-pr'
-  'powertoys-pr-auto-post'
+  'powertoys-pr-auto-post',
+  'powertoys-pulse-reader'
 )
 
 foreach ($skill in $skills) {
