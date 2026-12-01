@@ -386333,8 +386333,8 @@ window.BOARD_INDEX = {
       ],
       "assignees": [],
       "created_at": "2026-11-30T20:38:20Z",
-      "updated_at": "2026-12-01T11:59:26Z",
-      "comments": 0
+      "updated_at": "2026-12-01T17:03:16Z",
+      "comments": 1
     },
     {
       "track": null,
@@ -386818,6 +386818,20 @@ window.BOARD_INDEX = {
       "comments": 2
     },
     {
+      "track": null,
+      "stage": null,
+      "owes": "us",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": false,
+      "agent_status": "none",
+      "issue_type": null,
+      "proposed_open": 0,
+      "primary_action": null,
+      "priority": null,
+      "review_decision": null,
+      "ci_state": null,
+      "merge_state": null,
       "id": "pr-52463",
       "kind": "pr",
       "number": 52463,
@@ -386829,28 +386843,14 @@ window.BOARD_INDEX = {
       "is_community": false,
       "mine": false,
       "is_cmdpal": false,
-      "track": null,
-      "stage": null,
-      "owes": "us",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": false,
-      "agent_status": "none",
-      "issue_type": null,
-      "proposed_open": 0,
-      "primary_action": null,
       "labels": [
         "Ready for review"
       ],
       "assignees": [],
       "created_at": "2026-12-01T16:36:49Z",
       "updated_at": "2026-12-01T16:37:22Z",
-      "comments": 1,
-      "priority": null,
-      "review_decision": null,
-      "ci_state": null,
-      "merge_state": null
+      "comments": 1
     }
   ],
-  "pr_inventory_updated_at": "2026-12-01T16:59:29.4223130+00:00"
+  "pr_inventory_updated_at": "2026-12-01T17:11:21.0083377+00:00"
 };
