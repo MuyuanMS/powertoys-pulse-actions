@@ -85,9 +85,9 @@ window.BOARD_INDEX = {
     ]
   },
   "counts": {
-    "open_prs": 235,
+    "open_prs": 236,
     "open_issues": 11218,
-    "community": 10346,
+    "community": 10347,
     "artifacts": 2263
   },
   "impact": {
@@ -386850,7 +386850,42 @@ window.BOARD_INDEX = {
       "created_at": "2026-12-01T16:36:49Z",
       "updated_at": "2026-12-01T16:37:22Z",
       "comments": 1
+    },
+    {
+      "id": "pr-52464",
+      "kind": "pr",
+      "number": 52464,
+      "url": "https://github.com/microsoft/PowerToys/pull/52464",
+      "title": "CmdPal: fix fade in animation",
+      "author": "ttmx",
+      "state": "open",
+      "is_draft": false,
+      "is_community": true,
+      "mine": false,
+      "is_cmdpal": true,
+      "track": null,
+      "stage": null,
+      "owes": "us",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": false,
+      "agent_status": "none",
+      "issue_type": null,
+      "proposed_open": 0,
+      "primary_action": null,
+      "labels": [
+        "Product-Command Palette",
+        "Ready for review"
+      ],
+      "assignees": [],
+      "created_at": "2026-12-01T17:24:12Z",
+      "updated_at": "2026-12-01T17:24:36Z",
+      "comments": 2,
+      "priority": null,
+      "review_decision": null,
+      "ci_state": null,
+      "merge_state": null
     }
   ],
-  "pr_inventory_updated_at": "2026-12-01T17:11:21.0083377+00:00"
+  "pr_inventory_updated_at": "2026-12-01T18:15:00.8590043+00:00"
 };
