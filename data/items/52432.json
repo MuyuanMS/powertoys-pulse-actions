@@ -4,139 +4,29 @@
   "title": "[PowerDisplay] Recover monitors missed after display events and keep list visible while rescanning",
   "url": "https://github.com/microsoft/PowerToys/pull/52432",
   "track": "review",
-  "stage": "awaiting_review_approval",
-  "owes": "us",
-  "pending_author": false,
-  "generated_at": "2026-11-30T13:50:52.2580216+08:00",
-  "evaluated_at": "2026-11-30T13:50:52.2580216+08:00",
-  "source_updated_at": "2026-11-30T03:48:53Z",
+  "stage": "waiting_on_author",
+  "owes": "author",
+  "pending_author": true,
+  "waiting_since": "2026-12-01T02:58:31Z",
+  "generated_at": "2026-12-01T11:31:21.0766942+08:00",
+  "evaluated_at": "2026-12-01T11:31:21.0766942+08:00",
+  "source_updated_at": "2026-12-01T02:58:32Z",
   "head_sha": "2c9c3c16de89dc5d90767ee16d686c4089633330",
   "needs_revalidation": false,
-  "proposed_comments": [
-    {
-      "id": "pr52432-notification-filter",
-      "kind": "inline",
-      "severity": "medium",
-      "disposition": "proposed",
-      "title": "Complete the Unicode device-notification filter",
-      "body": "### Complete the Unicode device-notification filter\n\n**Severity:** `medium`\n\nThe filter passed to RegisterDeviceNotificationW omits the trailing WCHAR required by DEV_BROADCAST_DEVICEINTERFACE_W. Its current unmanaged size is 28 bytes rather than the native structure's 32 bytes, so it does not satisfy the documented filter layout. Please include the zero-initialized Unicode name placeholder; the other event sources do not correct this registration ABI mismatch.\n\n```suggestion\n        public ushort Name;\n    }\n```\n\nA headless check of the exact struct declaration reports size 28 before this change and size 32 with the trailing WCHAR at offset 28 afterward. The affected application compiled with the literal change. Device registration and monitor hardware behavior were not exercised.",
-      "confidence": {
-        "score": 90,
-        "rationale": "Exact Unicode SDK layout and caller contract; actual headless size/offset comparison and literal application compilation. No runtime registration failure asserted."
-      },
-      "in_diff": true,
-      "path": "src/modules/powerdisplay/PowerDisplay/Helpers/DisplayEventNative.cs",
-      "start_line": 86,
-      "line": 86,
-      "side": "RIGHT"
-    },
-    {
-      "id": "pr52432-discovery-snapshot",
-      "kind": "companion",
-      "severity": "medium",
-      "disposition": "proposed",
-      "title": "Avoid synchronously waiting for discovery from the dispatcher",
-      "body": "### Avoid synchronously waiting for discovery from the dispatcher\n\n**Severity:** `medium`\n\n**Affected code:** `MonitorManager.GetUnresolvedActiveDisplayIds`, `DiscoverMonitorsAsync`, and dispatcher callers `UpdateMonitorList` / `ApplySettingsFromUI`.\n\n**Problem:** UpdateMonitorList and ApplySettingsFromUI call GetUnresolvedActiveDisplayIds on the dispatcher. That method synchronously waits for the semaphore held across asynchronous discovery. If a settings update or queued list update runs while another dispatcher-originated discovery awaits completion, the dispatcher can block the continuation that would release the semaphore.\n\n**Why it matters:** A background rescan can freeze the otherwise usable monitor list.\n\n**Suggested change:** Apply these collection-publication changes together:\r\n1. Add a separate short snapshot lock, distinct from `_discoveryLock`.\r\n2. In `DiscoverMonitorsAsync`, hold it only while replacing the published `_monitors` contents and rebuilding `_monitorLookup`; leave discovery and hardware queries outside it.\r\n3. In `GetUnresolvedActiveDisplayIds`, copy `_monitors.ToArray()` under that lock, then query active inventory and calculate unresolved IDs after releasing it.\r\n4. Protect the collection and lookup clears in `Dispose` with the same lock. Never hold this snapshot lock across an await or hardware call; do not apply a partial locking change.\n\n**Verification:** An isolated contention check of the exact getter with mocked inventory showed the original getter waiting on discovery, while the snapshot version returned without that wait. The affected library compiled and 28 selected model/scheduler tests passed. The snapshot critical section contains no awaits or hardware calls; end-to-end UI responsiveness was not exercised.",
-      "confidence": {
-        "score": 90,
-        "rationale": "Dispatcher call-path and captured continuation trace, plus exact getter contention with mocked inventory; literal library compiled and 28 selected tests passed. No product UI deadlock reproduction asserted."
-      },
-      "in_diff": false,
-      "out_of_diff_reason": "Publication/getter/disposal locking is one coordinated multi-site correction; a partial apply-ready suggestion is unsafe."
-    },
-    {
-      "id": "pr52432-dispatcher-cancellation",
-      "kind": "inline",
-      "severity": "medium",
-      "disposition": "proposed",
-      "title": "Stop recovery when the UI update cannot be delivered",
-      "body": "### Stop recovery when the UI update cannot be delivered\n\n**Severity:** `medium`\n\nA rejected dispatcher enqueue currently completes the UI-update task successfully. Recovery can then continue rediscovering displays even though it cannot present the result. Please make rejection terminal for the retry series and make the wait cancellation-aware, so a canceled series does not remain suspended on an accepted callback that never runs.\n\n```suggestion\n            tcs.TrySetCanceled(new CancellationToken(canceled: true));\n        }\n\n        await tcs.Task.WaitAsync(cancellationToken).ConfigureAwait(false);\n```\n\nAn isolated check of this recovery method with a mocked dispatcher showed that rejection is now terminal and an accepted, unprocessed callback stops waiting when its token is canceled; the original method did neither. The affected application compiled with this literal change. These checks do not exercise a real dispatcher or display hardware.",
-      "confidence": {
-        "score": 90,
-        "rationale": "Actual rejected/pending branches exercised through exact method excerpts and mocked dispatcher; scheduler cancellation terminal path traced; literal application compiled."
-      },
-      "in_diff": true,
-      "path": "src/modules/powerdisplay/PowerDisplay/ViewModels/MainViewModel.Monitors.cs",
-      "start_line": 200,
-      "line": 203,
-      "side": "RIGHT"
-    },
-    {
-      "id": "pr52432-scanning-accessibility",
-      "kind": "inline",
-      "severity": "medium",
-      "disposition": "proposed",
-      "title": "Give the background scanning indicator a localized name",
-      "body": "### Give the background scanning indicator a localized name\n\n**Severity:** `medium`\n\nThe new status-bar ProgressRing has no accessible name or adjacent scanning text. During a populated-list rescan, the separate scanning placeholder is collapsed, so its text does not label this indicator. Please reuse the existing localized scanning text as the ring's AutomationProperties.Name.\n\n```suggestion\n                            AutomationProperties.Name=\"{x:Bind ScanningMonitorsTextBlock.Text, Mode=OneWay}\"\n                            Width=\"16\"\n```\n\nThe affected XAML compiled with this literal binding, and the existing ScanningMonitorsText.Text resource supplies the localized string. Compilation and source checks do not establish runtime UI Automation exposure or live screen-reader announcements.",
-      "confidence": {
-        "score": 86,
-        "rationale": "Missing name and collapsed sibling label verified at pinned source; exact localized x:Bind compiled. Runtime announcements and UI Automation exposure remain untested."
-      },
-      "in_diff": true,
-      "path": "src/modules/powerdisplay/PowerDisplay/PowerDisplayXAML/MainWindow.xaml",
-      "start_line": 734,
-      "line": 734,
-      "side": "RIGHT"
-    }
-  ],
-  "actions": [
-    {
-      "id": "post-review-52432",
-      "type": "post_review",
-      "label": "Post selected review findings",
-      "note": "Posts selected inline suggestions as a COMMENT review and the coordinated snapshot-lock guidance as a separate general PR comment.",
-      "primary": true,
-      "confirm": true,
-      "review": {
-        "pr": 52432,
-        "event": "COMMENT"
-      }
-    }
-  ],
+  "proposed_comments": [],
+  "actions": [],
+  "author_wait_evidence": {
+    "actor": "moooyo",
+    "url": "https://github.com/microsoft/PowerToys/pull/52432#discussion_r4748636355",
+    "requested_at": "2026-12-01T02:58:31Z",
+    "request": "Build scan results without mutating live state, then publish the manager snapshot and cards on the dispatcher only if the request is still current.",
+    "related_urls": [
+      "https://github.com/microsoft/PowerToys/pull/52432#discussion_r4748636332",
+      "https://github.com/microsoft/PowerToys/pull/52432#discussion_r4748636347"
+    ]
+  },
   "freshness": {
     "queued_at": "2026-11-30T03:56:22.2748353Z",
-    "checkpoint_at": "2026-11-30T13:50:52.2580216+08:00"
-  },
-  "validation": {
-    "upstream_head": {
-      "head_sha": "2c9c3c16de89dc5d90767ee16d686c4089633330",
-      "result": "passed"
-    },
-    "suggestion_patch": {
-      "head_sha": "2c9c3c16de89dc5d90767ee16d686c4089633330",
-      "result": "passed",
-      "minimal_ranges_reviewed": true,
-      "applied_comment_ids": [
-        "pr52432-notification-filter",
-        "pr52432-dispatcher-cancellation",
-        "pr52432-scanning-accessibility"
-      ]
-    },
-    "line_ending_safety": {
-      "head_sha": "2c9c3c16de89dc5d90767ee16d686c4089633330",
-      "result": "passed",
-      "checked_comment_ids": [
-        "pr52432-notification-filter",
-        "pr52432-dispatcher-cancellation",
-        "pr52432-scanning-accessibility"
-      ],
-      "files": [
-        {
-          "path": "src/modules/powerdisplay/PowerDisplay/Helpers/DisplayEventNative.cs",
-          "result": "passed",
-          "line_endings": "lf"
-        },
-        {
-          "path": "src/modules/powerdisplay/PowerDisplay/PowerDisplayXAML/MainWindow.xaml",
-          "result": "passed",
-          "line_endings": "lf"
-        },
-        {
-          "path": "src/modules/powerdisplay/PowerDisplay/ViewModels/MainViewModel.Monitors.cs",
-          "result": "passed",
-          "line_endings": "lf"
-        }
-      ]
-    }
+    "checkpoint_at": "2026-12-01T11:31:21.0766942+08:00"
   }
 }
