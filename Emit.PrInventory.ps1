@@ -3,10 +3,10 @@
 . (Join-Path $PSScriptRoot '.github\skills\powertoys-dashboard-update\scripts\ArtifactValidationReceipt.ps1')
 
 function Convert-PinnedPrInventoryItem {
-  param($Snapshot, [string]$Maintainer)
+  param($Snapshot, [string]$Maintainer, [switch]$AllowDraftAndCmdPal)
   $number = 0
   if (-not [int]::TryParse([string]$Snapshot.number, [ref]$number) -or $number -le 0 -or
-      $Snapshot.state -ine 'OPEN' -or $Snapshot.isDraft -isnot [bool] -or $Snapshot.isDraft -or
+      $Snapshot.state -ine 'OPEN' -or $Snapshot.isDraft -isnot [bool] -or ($Snapshot.isDraft -and -not $AllowDraftAndCmdPal) -or
       [string]$Snapshot.headRefOid -notmatch '^[0-9a-fA-F]{40}$' -or
       $Snapshot.url -cne "https://github.com/microsoft/PowerToys/pull/$number" -or
       $Snapshot.title -isnot [string] -or [string]::IsNullOrWhiteSpace($Snapshot.title) -or
@@ -36,7 +36,7 @@ function Convert-PinnedPrInventoryItem {
       }
     }
   }
-  if (@($Snapshot.labels.nodes | Where-Object { $_.name -match '(?i)Command Palette|CmdPal' }).Count -gt 0) {
+  if (-not $AllowDraftAndCmdPal -and @($Snapshot.labels.nodes | Where-Object { $_.name -match '(?i)Command Palette|CmdPal' }).Count -gt 0) {
     throw "PR $number is CmdPal and is outside this inventory scope."
   }
   $commentCount = 0

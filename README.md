@@ -86,6 +86,30 @@ inserts only missing selected PR metadata, without fetching the backlog, touchin
 item files, or claiming review completion. Then use the scoped publisher above.
 Focused tests: `pwsh -NoProfile -File .\tests\Test-PrInventory.ps1`.
 
+## Refresh PR status without running reviews
+
+From a clean canonical `main` checkout, run:
+
+```powershell
+.\Sync-PrStatus.ps1
+```
+
+This reconciles the complete open-PR inventory, including drafts and CmdPal,
+using paginated GitHub metadata. It removes closed/merged PRs from the active
+index and adds new/reopened PRs without touching any per-number artifact or
+issue row. Existing review fields and evidence timestamps remain unchanged.
+Incomplete, duplicate, stale, or inconsistent snapshots fail without writing.
+`-ValidateOnly` performs a read-only preflight; unchanged snapshots are no-ops.
+Only `data/index.json` and `data/index.js` can change. Commit/push and remote
+verification remain separate; never rebase stale generated indexes over another
+publisher's changes.
+
+Use [`UPDATE_PR_STATUS_PROMPT.md`](./UPDATE_PR_STATUS_PROMPT.md) in a separate
+15-minute session/schedule. No review work, upstream writes, or Pulse deployment
+is needed: the PR page reads the canonical feed directly. Already-open browser
+tabs must reload the feed to see a new snapshot. Focused offline regressions:
+`pwsh -NoProfile -File .\tests\Test-PrStatus.ps1`.
+
 ## Download a PR CI installer only
 
 The public Azure build service supports individual-file downloads. This helper
