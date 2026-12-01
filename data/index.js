@@ -88,7 +88,7 @@ window.BOARD_INDEX = {
     "open_prs": 235,
     "open_issues": 11218,
     "community": 10348,
-    "artifacts": 2263
+    "artifacts": 2264
   },
   "impact": {
     "as_of": "2026-11-21T15:52:25.2381377+08:00",
@@ -2360,7 +2360,8 @@ window.BOARD_INDEX = {
     52437,
     52441,
     52443,
-    52466
+    52466,
+    52456
   ],
   "items": [
     {
@@ -386749,16 +386750,7 @@ window.BOARD_INDEX = {
       "comments": 0
     },
     {
-      "track": null,
-      "stage": null,
-      "owes": "us",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": false,
-      "agent_status": "none",
       "issue_type": null,
-      "proposed_open": 0,
-      "primary_action": null,
       "priority": null,
       "review_decision": null,
       "ci_state": null,
@@ -386767,20 +386759,30 @@ window.BOARD_INDEX = {
       "kind": "pr",
       "number": 52456,
       "url": "https://github.com/microsoft/PowerToys/pull/52456",
-      "title": "docs: add Ask AI to third-party PowerToys Run plugins list",
       "author": "k1m0206",
       "state": "open",
-      "is_draft": false,
       "is_community": true,
       "mine": false,
       "is_cmdpal": false,
+      "assignees": [],
+      "created_at": "2026-12-01T11:33:09Z",
+      "comments": 2,
+      "track": "review",
+      "stage": "review_ready",
+      "owes": "maintainer",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": true,
+      "agent_status": "review",
+      "title": "docs: add Ask AI to third-party PowerToys Run plugins list",
+      "updated_at": "2026-12-01T11:33:33Z",
+      "is_draft": false,
       "labels": [
         "Ready for review"
       ],
-      "assignees": [],
-      "created_at": "2026-12-01T11:33:09Z",
-      "updated_at": "2026-12-01T11:33:33Z",
-      "comments": 2
+      "proposed_open": 0,
+      "primary_action": null,
+      "needs_revalidation": false
     },
     {
       "track": null,
