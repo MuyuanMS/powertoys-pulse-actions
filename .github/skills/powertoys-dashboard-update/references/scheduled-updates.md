@@ -9,6 +9,17 @@ Follow entry-point startup once. If a drain is active, service that same run
 and return; do not start a parallel normal update. Normal scope includes CmdPal.
 Otherwise recover prior private states and obtain exhaustive inventories:
 
+Before publishing the initial PR inventory, run the canonical
+`Sync-PrStatus.ps1` under publication ownership. It reconciles **all** open PRs,
+including drafts and CmdPal, without running reviews or touching issue/artifact
+files. Inventory membership is independent of the review selection: an
+area-excluded PR may still belong in the dashboard's open-PR list.
+Publish changed indexes using the status-only contract in `publication.md`.
+Do not treat bounded insertion or selected artifact updates as lifecycle
+reconciliation; neither removes merged PRs. A separately scheduled status-only
+session may run more frequently; preserve its updates by fast-forwarding before
+publication and regenerating after a remote race, never rebasing old indexes.
+
 ```powershell
 $skill = Join-Path $Dashboard '.github\skills\powertoys-dashboard-update'
 & "$skill\scripts\Get-DashboardUpdateCandidates.ps1" -Dashboard $Dashboard -AsJson

@@ -157,6 +157,30 @@ scope: those enumerate unrelated files. The scoped command already runs both
 public gates for the selected artifacts. Continue the canonical commit and Pulse
 delivery steps below, staging only the returned `changed_files`.
 
+#### PR lifecycle reconciliation
+
+From clean canonical `main`, run `Sync-PrStatus.ps1` before the initial inventory
+publication. This status-only command exhaustively paginates all open PRs,
+including drafts and CmdPal, checks completeness and duplicate identities, then
+reconciles `data/index.json` and `data/index.js`. It removes closed/merged PRs
+from the active index/manifest, inserts new/reopened PRs with neutral metadata,
+and refreshes existing display fields. Every issue row, historical artifact file,
+review draft, and review-evidence timestamp is preserved.
+
+This is not a review, author-wait reassessment, issue refresh, full sanitizer run,
+or Pulse deployment. `pr_inventory_updated_at` describes PR inventory only;
+`generated_at` and impact are not advanced. Unchanged metadata produces no write.
+Use `-ValidateOnly` for a read-only preflight. Failed/incomplete snapshots must
+never be published as an empty inventory.
+
+Stage only the returned two index files, check the diff, commit and push
+`main:main` without force, then verify the remote commit and default public raw
+feed against a fresh complete open-PR set. A fast-forward push guards concurrent
+publication. If remote main advanced, preserve the failed attempt and regenerate
+from fresh metadata on clean latest main; never rebase stale generated indexes.
+The same operation can run independently every 15 minutes using the repository's
+`UPDATE_PR_STATUS_PROMPT.md`, without changing the review updater schedule.
+
 #### Bounded PR inventory insertion
 
 `emit.ps1 -PrInventoryOnly` is a separate, offline metadata-only generator. It
