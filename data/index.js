@@ -85,10 +85,10 @@ window.BOARD_INDEX = {
     ]
   },
   "counts": {
-    "open_prs": 232,
+    "open_prs": 231,
     "open_issues": 11218,
-    "community": 10346,
-    "artifacts": 2264
+    "community": 10345,
+    "artifacts": 2263
   },
   "impact": {
     "as_of": "2026-11-21T15:52:25.2381377+08:00",
@@ -2351,7 +2351,6 @@ window.BOARD_INDEX = {
     52382,
     52338,
     52080,
-    52369,
     52315,
     52381,
     52397,
@@ -385613,40 +385612,6 @@ window.BOARD_INDEX = {
       "merge_state": "BLOCKED",
       "track": "review",
       "stage": "review_in_progress",
-      "owes": "us",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": true,
-      "agent_status": "review",
-      "proposed_open": 0,
-      "primary_action": null,
-      "id": "pr-52369",
-      "kind": "pr",
-      "number": 52369,
-      "url": "https://github.com/microsoft/PowerToys/pull/52369",
-      "title": "fix: recompile issue-triage agent workflow, resolve GH_AN_INFO_WORKFL…",
-      "author": "ChrisSomnus",
-      "state": "open",
-      "is_draft": false,
-      "is_community": true,
-      "mine": false,
-      "is_cmdpal": false,
-      "labels": [
-        "Ready for review"
-      ],
-      "assignees": [],
-      "created_at": "2026-11-26T03:00:44Z",
-      "updated_at": "2026-11-26T10:03:19Z",
-      "comments": 3
-    },
-    {
-      "issue_type": null,
-      "priority": null,
-      "review_decision": "REVIEW_REQUIRED",
-      "ci_state": null,
-      "merge_state": "BLOCKED",
-      "track": "review",
-      "stage": "review_in_progress",
       "owes": "reviewer",
       "pending_author": false,
       "waiting_since": null,
@@ -386746,5 +386711,5 @@ window.BOARD_INDEX = {
       "comments": 0
     }
   ],
-  "pr_inventory_updated_at": "2026-12-01T08:44:38.7674368+00:00"
+  "pr_inventory_updated_at": "2026-12-01T09:48:23.3342233+00:00"
 };
