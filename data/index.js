@@ -5865,7 +5865,7 @@ window.BOARD_INDEX = {
         "Copilot"
       ],
       "created_at": "2026-10-21T23:33:34Z",
-      "updated_at": "2026-11-30T23:52:08Z",
+      "updated_at": "2026-12-01T08:30:40Z",
       "comments": 25
     },
     {
@@ -386746,5 +386746,5 @@ window.BOARD_INDEX = {
       "comments": 0
     }
   ],
-  "pr_inventory_updated_at": "2026-12-01T07:41:04.2611837+00:00"
+  "pr_inventory_updated_at": "2026-12-01T08:44:38.7674368+00:00"
 };
