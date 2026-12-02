@@ -85,10 +85,10 @@ window.BOARD_INDEX = {
     ]
   },
   "counts": {
-    "open_prs": 220,
+    "open_prs": 218,
     "open_issues": 11218,
     "community": 10342,
-    "artifacts": 2249
+    "artifacts": 2246
   },
   "impact": {
     "as_of": "2026-11-21T15:52:25.2381377+08:00",
@@ -101,7 +101,6 @@ window.BOARD_INDEX = {
     52195,
     52183,
     52165,
-    52147,
     52146,
     52138,
     52130,
@@ -132,7 +131,6 @@ window.BOARD_INDEX = {
     51762,
     51761,
     51760,
-    51756,
     51713,
     51687,
     51672,
@@ -2337,7 +2335,6 @@ window.BOARD_INDEX = {
     52315,
     52381,
     52397,
-    52398,
     52412,
     52432,
     52252,
@@ -2575,42 +2572,6 @@ window.BOARD_INDEX = {
       "created_at": "2026-11-16T07:57:02Z",
       "updated_at": "2026-11-27T12:58:47Z",
       "comments": 2
-    },
-    {
-      "issue_type": null,
-      "priority": null,
-      "review_decision": "REVIEW_REQUIRED",
-      "ci_state": null,
-      "merge_state": "DIRTY",
-      "track": "review",
-      "stage": "review_in_progress",
-      "owes": "us",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": true,
-      "agent_status": "review",
-      "proposed_open": 0,
-      "primary_action": null,
-      "needs_revalidation": true,
-      "id": "pr-52147",
-      "kind": "pr",
-      "number": 52147,
-      "url": "https://github.com/microsoft/PowerToys/pull/52147",
-      "title": "Hosts File Editor: make it into a control",
-      "author": "crutkas",
-      "state": "open",
-      "is_draft": false,
-      "is_community": false,
-      "mine": false,
-      "is_cmdpal": false,
-      "labels": [
-        "Product-Hosts File Editor",
-        "Ready for review"
-      ],
-      "assignees": [],
-      "created_at": "2026-11-14T22:41:12Z",
-      "updated_at": "2026-12-02T14:56:48Z",
-      "comments": 5
     },
     {
       "issue_type": null,
@@ -4751,40 +4712,6 @@ window.BOARD_INDEX = {
       "comments": 1
     },
     {
-      "issue_type": null,
-      "priority": null,
-      "review_decision": "REVIEW_REQUIRED",
-      "ci_state": null,
-      "merge_state": "DIRTY",
-      "track": "review",
-      "stage": "review_in_progress",
-      "owes": "us",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": true,
-      "agent_status": "review",
-      "proposed_open": 0,
-      "primary_action": null,
-      "id": "pr-51756",
-      "kind": "pr",
-      "number": 51756,
-      "url": "https://github.com/microsoft/PowerToys/pull/51756",
-      "title": "Fix AI issue triage accounting and typed publication",
-      "author": "niels9001",
-      "state": "open",
-      "is_draft": false,
-      "is_community": false,
-      "mine": false,
-      "is_cmdpal": false,
-      "labels": [
-        "Ready for review"
-      ],
-      "assignees": [],
-      "created_at": "2026-10-30T10:46:04Z",
-      "updated_at": "2026-12-02T15:37:46Z",
-      "comments": 5
-    },
-    {
       "track": null,
       "stage": null,
       "owes": "us",
@@ -6905,7 +6832,7 @@ window.BOARD_INDEX = {
       ],
       "assignees": [],
       "created_at": "2026-10-02T12:15:25Z",
-      "updated_at": "2026-12-02T15:07:21Z",
+      "updated_at": "2026-12-02T16:59:00Z",
       "comments": 4
     },
     {
@@ -385207,45 +385134,8 @@ window.BOARD_INDEX = {
       ],
       "assignees": [],
       "created_at": "2026-11-27T08:52:33Z",
-      "updated_at": "2026-11-27T08:52:52Z",
-      "comments": 2
-    },
-    {
-      "issue_type": null,
-      "priority": null,
-      "review_decision": "REVIEW_REQUIRED",
-      "ci_state": null,
-      "merge_state": "BLOCKED",
-      "track": "review",
-      "stage": "review_ready",
-      "owes": "us",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": true,
-      "agent_status": "review",
-      "proposed_open": 0,
-      "primary_action": null,
-      "needs_revalidation": false,
-      "id": "pr-52398",
-      "kind": "pr",
-      "number": 52398,
-      "url": "https://github.com/microsoft/PowerToys/pull/52398",
-      "title": "Build(deps): Bump github/gh-aw-actions/setup from 1.2.3 to 1.3.1",
-      "author": "dependabot",
-      "state": "open",
-      "is_draft": false,
-      "is_community": true,
-      "mine": false,
-      "is_cmdpal": false,
-      "labels": [
-        "dependencies",
-        "github_actions",
-        "Ready for review"
-      ],
-      "assignees": [],
-      "created_at": "2026-11-27T08:52:49Z",
-      "updated_at": "2026-11-27T08:53:09Z",
-      "comments": 2
+      "updated_at": "2026-12-02T16:53:44Z",
+      "comments": 4
     },
     {
       "issue_type": null,
@@ -386193,7 +386083,7 @@ window.BOARD_INDEX = {
       ],
       "assignees": [],
       "created_at": "2026-12-02T12:45:31Z",
-      "updated_at": "2026-12-02T12:45:55Z",
+      "updated_at": "2026-12-02T16:56:24Z",
       "comments": 0
     },
     {
@@ -386302,7 +386192,43 @@ window.BOARD_INDEX = {
       "created_at": "2026-12-02T12:18:04Z",
       "updated_at": "2026-12-02T12:18:26Z",
       "comments": 0
+    },
+    {
+      "id": "pr-52491",
+      "kind": "pr",
+      "number": 52491,
+      "url": "https://github.com/microsoft/PowerToys/pull/52491",
+      "title": "Build(deps): Bump actions/setup-python from 7.0.0 to 7.1.0",
+      "author": "dependabot",
+      "state": "open",
+      "is_draft": false,
+      "is_community": true,
+      "mine": false,
+      "is_cmdpal": false,
+      "track": null,
+      "stage": null,
+      "owes": "us",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": false,
+      "agent_status": "none",
+      "issue_type": null,
+      "proposed_open": 0,
+      "primary_action": null,
+      "labels": [
+        "dependencies",
+        "github_actions",
+        "Ready for review"
+      ],
+      "assignees": [],
+      "created_at": "2026-12-02T16:27:41Z",
+      "updated_at": "2026-12-02T16:34:00Z",
+      "comments": 2,
+      "priority": null,
+      "review_decision": null,
+      "ci_state": null,
+      "merge_state": null
     }
   ],
-  "pr_inventory_updated_at": "2026-12-02T16:10:51.3627001+00:00"
+  "pr_inventory_updated_at": "2026-12-02T17:14:36.3762585+00:00"
 };
