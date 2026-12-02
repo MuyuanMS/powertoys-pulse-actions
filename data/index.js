@@ -88,7 +88,7 @@ window.BOARD_INDEX = {
     "open_prs": 237,
     "open_issues": 11218,
     "community": 10349,
-    "artifacts": 2263
+    "artifacts": 2264
   },
   "impact": {
     "as_of": "2026-11-21T15:52:25.2381377+08:00",
@@ -2360,7 +2360,8 @@ window.BOARD_INDEX = {
     52437,
     52443,
     52466,
-    52456
+    52456,
+    52467
   ],
   "items": [
     {
@@ -386751,16 +386752,7 @@ window.BOARD_INDEX = {
       "comments": 1
     },
     {
-      "track": null,
-      "stage": null,
-      "owes": "us",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": false,
-      "agent_status": "none",
       "issue_type": null,
-      "proposed_open": 0,
-      "primary_action": null,
       "priority": null,
       "review_decision": null,
       "ci_state": null,
@@ -386769,20 +386761,30 @@ window.BOARD_INDEX = {
       "kind": "pr",
       "number": 52467,
       "url": "https://github.com/microsoft/PowerToys/pull/52467",
-      "title": "[UI Tests] Add weekly main health monitoring and stabilization skill",
       "author": "khmyznikov",
       "state": "open",
-      "is_draft": false,
       "is_community": false,
       "mine": false,
       "is_cmdpal": false,
+      "assignees": [],
+      "created_at": "2026-12-01T23:41:19Z",
+      "comments": 1,
+      "track": "review",
+      "stage": "review_in_progress",
+      "owes": "us",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": true,
+      "agent_status": "review",
+      "title": "[UI Tests] Add weekly main health monitoring and stabilization skill",
+      "updated_at": "2026-12-02T03:40:30Z",
+      "is_draft": false,
       "labels": [
         "Ready for review"
       ],
-      "assignees": [],
-      "created_at": "2026-12-01T23:41:19Z",
-      "updated_at": "2026-12-02T03:40:30Z",
-      "comments": 1
+      "proposed_open": 0,
+      "primary_action": null,
+      "needs_revalidation": true
     },
     {
       "track": null,
