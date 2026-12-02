@@ -386666,17 +386666,18 @@ window.BOARD_INDEX = {
       "title": "Settings: Detect process elevation on launch and respect backup directory parameter",
       "author": "moooyo",
       "state": "open",
-      "is_draft": true,
+      "is_draft": false,
       "is_community": false,
       "mine": false,
       "is_cmdpal": false,
       "labels": [
-        "Product-Settings"
+        "Product-Settings",
+        "Ready for review"
       ],
       "assignees": [],
       "created_at": "2026-12-01T11:40:35Z",
-      "updated_at": "2026-12-01T11:40:54Z",
-      "comments": 0
+      "updated_at": "2026-12-02T03:32:38Z",
+      "comments": 1
     },
     {
       "track": null,
@@ -386700,17 +386701,18 @@ window.BOARD_INDEX = {
       "title": "CmdPal: Refresh command bar when empty content changes",
       "author": "moooyo",
       "state": "open",
-      "is_draft": true,
+      "is_draft": false,
       "is_community": false,
       "mine": false,
       "is_cmdpal": true,
       "labels": [
-        "Product-Command Palette"
+        "Product-Command Palette",
+        "Ready for review"
       ],
       "assignees": [],
       "created_at": "2026-12-01T11:40:29Z",
-      "updated_at": "2026-12-01T20:22:27Z",
-      "comments": 0
+      "updated_at": "2026-12-02T03:45:01Z",
+      "comments": 2
     },
     {
       "issue_type": null,
@@ -386840,16 +386842,18 @@ window.BOARD_INDEX = {
       "title": "[UI Tests] Add weekly main health monitoring and stabilization skill",
       "author": "khmyznikov",
       "state": "open",
-      "is_draft": true,
+      "is_draft": false,
       "is_community": false,
       "mine": false,
       "is_cmdpal": false,
-      "labels": [],
+      "labels": [
+        "Ready for review"
+      ],
       "assignees": [],
       "created_at": "2026-12-01T23:41:19Z",
-      "updated_at": "2026-12-02T00:16:58Z",
-      "comments": 0
+      "updated_at": "2026-12-02T03:40:30Z",
+      "comments": 1
     }
   ],
-  "pr_inventory_updated_at": "2026-12-02T02:43:21.2001933+00:00"
+  "pr_inventory_updated_at": "2026-12-02T03:47:06.1604456+00:00"
 };
