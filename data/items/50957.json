@@ -6,60 +6,15 @@
   "title": "ZoomIt: Fix LiveZoom taskbar duplication on Windows 11",
   "url": "https://github.com/microsoft/PowerToys/pull/50957",
   "track": "review",
-  "stage": "awaiting_review_approval",
+  "stage": "review_in_progress",
   "owes": "us",
   "pending_author": false,
-  "generated_at": "2026-10-30T18:31:51.7615521+08:00",
-  "evaluated_at": "2026-10-30T18:31:51.7615757+08:00",
-  "source_updated_at": "2026-11-29T11:32:59Z",
-  "head_sha": "927a9ed7ac00ef5a1b923173cc2c1b55bdfd5780",
-  "needs_revalidation": false,
-  "proposed_comments": [
-    {
-      "disposition": "proposed",
-      "severity": "medium",
-      "title": "Keep target-integrity decisions fail-closed without an HWND cache",
-      "id": "50957-current-integrity-target",
-      "body": "**Severity:** Medium\r\n\r\n**Affected code:** `src/modules/ZoomIt/ZoomIt/Utility.cpp`, `IsForegroundAboveOurIntegrity` and its DemoType key-down caller.\r\n\r\n**Problem:** The target-integrity helper now lives in `Utility.cpp`, but its HWND-only cache still starts with `lastHwnd=nullptr` and `lastResult=false`. An initial null foreground skips the target query and returns allow rather than the helper's documented unknown-target rejection. The same HWND also retains its earlier decision without re-resolving process identity.\r\n\r\n**Why it matters:** If left unchanged, the guard can reuse an obsolete allow decision or allow its initial unknown target, contradicting the explicit fail-closed policy. Controlled API checks demonstrate these helper decisions; actual HWND recycling or input reaching another process was not reproduced.\r\n\r\n**Suggested change:**\r\n1. Remove the target HWND/result cache from `IsForegroundAboveOurIntegrity`; call `IsWindowAboveOurIntegrity(GetForegroundWindow())` for each decision.\r\n2. Retain the process-wide input-integrity limit and its conservative unknown-target handling. Do not change the separate key-up policy as part of this fix.\r\n3. If optimization is later justified by measurement, key it to validated process identity and preserve unknown-target denial rather than silently returning a cached HWND result.\r\n\r\n**Verification:** Cover the first null foreground, same-handle target-identity change, failed target queries and ordinary same/lower-integrity targets. Seven current-source native controlled checks cover this helper and injection bookkeeping, not actual UIAccess/Explorer behavior. Build the affected native module and verify signed UIAccess input separately before claiming end-to-end sign-off.",
-      "in_diff": false,
-      "out_of_diff_reason": "Coordinated helper/caller policy and current relocation are clearer as a general implementation-ready comment.",
-      "confidence": {
-        "rationale": "Current unmodified helper reproduces initial-null and same-HWND cache decisions in controlled native checks.",
-        "score": 90
-      },
-      "kind": "companion"
-    },
-    {
-      "disposition": "proposed",
-      "severity": "medium",
-      "title": "Queue only events that pass the integrity gate",
-      "id": "50957-current-unsent-marker",
-      "body": "**Severity:** Medium\r\n\r\n**Affected code:** `src/modules/ZoomIt/ZoomIt/DemoType.cpp`, `SendKeyInput`, `SendUnicodeKeyDown`, `SendUnicodeKeyUp`, `SendVirtualKeyDown`, `SendVirtualKeyUp`, and the `IsInjected` queue consumer.\r\n\r\n**Problem:** All four wrappers enqueue `PushInjection` before the new integrity guard runs. A rejected virtual or Unicode key-down therefore leaves an injection marker although no `SendInput` occurs. Current-source controlled checks reproduce one queued marker and zero dispatches for both rejected down paths.\r\n\r\n**Why it matters:** If left unchanged, the hook's classification queue can contain an event that was never sent, so a later matching physical event can be misclassified. This establishes bookkeeping inconsistency, not a reproduced physical-key pass-through. Focus/session cleanup and allowed key-ups do not remove this mismatch at the point of rejection; an independent pre-existing `SendInput` failure is outside this change.\r\n\r\n**Suggested change:**\r\n1. Remove `PushInjection` from all four wrappers together.\r\n2. Add exactly one `PushInjection(vK, ch)` inside `SendKeyInput`, after the integrity guard and before dispatch. Preserve marker-before-dispatch ordering.\r\n3. Preserve existing wrapper arguments, including `true` for key-ups. Do not add a central marker while leaving wrapper markers, and do not pop an arbitrary queue entry on rejection.\r\n\r\n**Verification:** Rejected virtual/Unicode downs must enqueue nothing and dispatch nothing; allowed downs and key-ups must enqueue exactly once before dispatch. Cover queue-consumer matching and focus/session cleanup, then build ZoomIt and its native references. The current controlled checks prove the original inconsistency, not execution of a repaired product or physical hook behavior.",
-      "in_diff": false,
-      "out_of_diff_reason": "The five coordinated function edits must be applied together, not as an isolated inline change.",
-      "confidence": {
-        "rationale": "Current unmodified wrappers reproduce marker creation with no dispatch for rejected virtual and Unicode downs.",
-        "score": 90
-      },
-      "kind": "companion"
-    }
-  ],
-  "actions": [
-    {
-      "id": "50957-post-current-assessment",
-      "type": "post_review",
-      "review": {
-        "event": "COMMENT",
-        "commit_id": "927a9ed7ac00ef5a1b923173cc2c1b55bdfd5780",
-        "comment_ids": [
-          "50957-current-integrity-target",
-          "50957-current-unsent-marker"
-        ],
-        "head_sha": "927a9ed7ac00ef5a1b923173cc2c1b55bdfd5780"
-      },
-      "label": "Post two implementation-ready general PR comments",
-      "head_sha": "927a9ed7ac00ef5a1b923173cc2c1b55bdfd5780"
-    }
-  ],
+  "generated_at": "2026-12-02T19:48:20.4909948+00:00",
+  "evaluated_at": "2026-12-02T19:48:20.4909948+00:00",
+  "source_updated_at": "2026-12-02T16:59:00Z",
+  "head_sha": "ba65d4cace6bd92cb05d14087a75c983ba8bec68",
+  "needs_revalidation": true,
+  "proposed_comments": [],
+  "actions": [],
   "validation": {}
 }
