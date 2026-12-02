@@ -6,12 +6,13 @@
   "title": "Mouse Utils: Add Scroll Acceleration",
   "url": "https://github.com/microsoft/PowerToys/pull/52283",
   "track": "review",
-  "stage": "awaiting_review_approval",
-  "owes": "us",
-  "pending_author": false,
-  "generated_at": "2026-11-27T04:15:55.102795+00:00",
-  "evaluated_at": "2026-11-27T04:15:55.102795+00:00",
-  "source_updated_at": "2026-11-22T20:04:01Z",
+  "stage": "awaiting_author",
+  "owes": "author",
+  "pending_author": true,
+  "waiting_since": "2026-12-02T08:44:25Z",
+  "generated_at": "2026-12-02T09:20:33.506399+00:00",
+  "evaluated_at": "2026-12-02T09:20:33.506399+00:00",
+  "source_updated_at": "2026-12-02T08:44:51Z",
   "head_sha": "21a9b7c36b4adafb47063e630a01164717c19b2c",
   "confidence": "high",
   "proposed_comments": [
@@ -36,7 +37,9 @@
         "atomic": true
       },
       "body": "### Cancel pending glide and inertia when Ctrl is held\n\n**Severity:** `medium`\n\nWith Smooth scroll enabled, Ctrl held after the last wheel tick does not stop queued glide or inertia: the existing Ctrl check runs only on another non-injected wheel event. Check the key before stepping the timer's state and cancel both axes, so pending deltas are not emitted while Ctrl bypass is active.\n\n```suggestion\n                    std::scoped_lock lock(g_momentumMutex);\n                    if (g_injectorIgnoreWithCtrl && (GetAsyncKeyState(VK_CONTROL) & 0x8000))\n                    {\n                        g_verticalMomentum.Cancel();\n                        g_horizontalMomentum.Cancel();\n                        g_verticalSmoothing.Reset();\n                        g_horizontalSmoothing.Reset();\n                    }\n```\n\nApply all three suggestions in this group as one batch; they form one Ctrl-cancellation correction.",
-      "disposition": "proposed"
+      "disposition": "posted",
+      "posted_url": "https://github.com/microsoft/PowerToys/pull/52283#discussion_r4766840675",
+      "posted_at": "2026-12-02T08:44:24Z"
     },
     {
       "id": "52283-ctrl-cancel-233",
@@ -59,7 +62,9 @@
         "atomic": true
       },
       "body": "### Publish the Ctrl-bypass setting to the injector safely\n\n**Severity:** `medium`\n\nThe timer-side cancellation must honor `ignore_with_ctrl=false` as well. Copy the option while holding `g_momentumMutex`, rather than reading the hook thread's `g_settings` directly from the injector; the companion timer change reads this copy under the same mutex.\n\n```suggestion\n        std::scoped_lock lock(g_momentumMutex);\n        g_injectorIgnoreWithCtrl = settings.ignoreWithCtrl;\n```\n\nApply all three suggestions in this group as one batch; they form one Ctrl-cancellation correction.",
-      "disposition": "proposed"
+      "disposition": "posted",
+      "posted_url": "https://github.com/microsoft/PowerToys/pull/52283#discussion_r4766840721",
+      "posted_at": "2026-12-02T08:44:24Z"
     },
     {
       "id": "52283-ctrl-cancel-56",
@@ -82,19 +87,12 @@
         "atomic": true
       },
       "body": "### Keep the injector's Ctrl-bypass policy under its state mutex\n\n**Severity:** `medium`\n\nThe Ctrl cancellation change needs a policy copy shared by `ApplySettings` and the injector timer. Place it with the state guarded by `g_momentumMutex`; the companion suggestions update and read it under that mutex, preserving the configured Ctrl-bypass behavior without introducing a cross-thread settings read.\n\n```suggestion\n    std::mutex g_momentumMutex;\n    bool g_injectorIgnoreWithCtrl = true;\n```\n\nApply all three suggestions in this group as one batch; they form one Ctrl-cancellation correction.",
-      "disposition": "proposed"
+      "disposition": "posted",
+      "posted_url": "https://github.com/microsoft/PowerToys/pull/52283#discussion_r4766840736",
+      "posted_at": "2026-12-02T08:44:24Z"
     }
   ],
-  "actions": [
-    {
-      "id": "52283-post-ctrl-cancellation",
-      "type": "post_review",
-      "label": "Post atomic Ctrl-cancellation suggestions",
-      "review": {
-        "event": "COMMENT"
-      }
-    }
-  ],
+  "actions": [],
   "validation": {
     "upstream_head": {
       "head_sha": "21a9b7c36b4adafb47063e630a01164717c19b2c",
