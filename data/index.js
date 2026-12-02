@@ -3055,7 +3055,7 @@ window.BOARD_INDEX = {
       "created_at": "2026-11-12T12:09:23Z",
       "comments": 3,
       "track": "review",
-      "stage": "review_in_progress",
+      "stage": "review_ready",
       "owes": "maintainer",
       "pending_author": false,
       "waiting_since": null,
