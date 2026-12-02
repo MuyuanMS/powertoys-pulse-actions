@@ -85,10 +85,10 @@ window.BOARD_INDEX = {
     ]
   },
   "counts": {
-    "open_prs": 237,
+    "open_prs": 236,
     "open_issues": 11218,
     "community": 10349,
-    "artifacts": 2264
+    "artifacts": 2263
   },
   "impact": {
     "as_of": "2026-11-21T15:52:25.2381377+08:00",
@@ -101,7 +101,6 @@ window.BOARD_INDEX = {
     52195,
     52183,
     52165,
-    52148,
     52147,
     52146,
     52138,
@@ -2600,44 +2599,6 @@ window.BOARD_INDEX = {
       "has_artifact": true,
       "agent_status": "review",
       "issue_type": null,
-      "proposed_open": 2,
-      "primary_action": {
-        "type": "post_review",
-        "label": "Post the two grouped inline policy-contract suggestions"
-      },
-      "priority": null,
-      "review_decision": "REVIEW_REQUIRED",
-      "ci_state": null,
-      "merge_state": "BLOCKED",
-      "id": "pr-52148",
-      "kind": "pr",
-      "number": 52148,
-      "url": "https://github.com/microsoft/PowerToys/pull/52148",
-      "title": "Environment Variables: make the UI library a control",
-      "author": "crutkas",
-      "state": "open",
-      "is_draft": false,
-      "is_community": false,
-      "mine": false,
-      "is_cmdpal": false,
-      "labels": [
-        "Product-Environment Variables",
-        "Ready for review"
-      ],
-      "assignees": [],
-      "created_at": "2026-11-14T22:42:49Z",
-      "updated_at": "2026-11-16T05:46:19Z",
-      "comments": 1
-    },
-    {
-      "track": "review",
-      "stage": "awaiting_review_approval",
-      "owes": "us",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": true,
-      "agent_status": "review",
-      "issue_type": null,
       "proposed_open": 1,
       "primary_action": {
         "type": "post_review",
@@ -2664,7 +2625,7 @@ window.BOARD_INDEX = {
       ],
       "assignees": [],
       "created_at": "2026-11-14T22:41:12Z",
-      "updated_at": "2026-11-17T05:28:46Z",
+      "updated_at": "2026-12-02T06:54:00Z",
       "comments": 5
     },
     {
@@ -7603,7 +7564,7 @@ window.BOARD_INDEX = {
         "MuyuanMS"
       ],
       "created_at": "2026-09-23T04:38:38Z",
-      "updated_at": "2026-11-24T01:25:31Z",
+      "updated_at": "2026-12-02T07:06:23Z",
       "comments": 9
     },
     {
@@ -385498,9 +385459,11 @@ window.BOARD_INDEX = {
         "Product-File Explorer",
         "Ready for review"
       ],
-      "assignees": [],
+      "assignees": [
+        "MuyuanMS"
+      ],
       "created_at": "2026-11-26T13:30:05Z",
-      "updated_at": "2026-11-26T18:28:03Z",
+      "updated_at": "2026-12-02T06:58:41Z",
       "comments": 2
     },
     {
@@ -385755,9 +385718,11 @@ window.BOARD_INDEX = {
         "Product-Grab And Move",
         "Ready for review"
       ],
-      "assignees": [],
+      "assignees": [
+        "MuyuanMS"
+      ],
       "created_at": "2026-11-23T22:59:44Z",
-      "updated_at": "2026-11-26T12:29:44Z",
+      "updated_at": "2026-12-02T07:02:04Z",
       "comments": 2
     },
     {
@@ -386757,18 +386722,6 @@ window.BOARD_INDEX = {
       "review_decision": null,
       "ci_state": null,
       "merge_state": null,
-      "id": "pr-52467",
-      "kind": "pr",
-      "number": 52467,
-      "url": "https://github.com/microsoft/PowerToys/pull/52467",
-      "author": "khmyznikov",
-      "state": "open",
-      "is_community": false,
-      "mine": false,
-      "is_cmdpal": false,
-      "assignees": [],
-      "created_at": "2026-12-01T23:41:19Z",
-      "comments": 1,
       "track": "review",
       "stage": "review_in_progress",
       "owes": "us",
@@ -386776,15 +386729,27 @@ window.BOARD_INDEX = {
       "waiting_since": null,
       "has_artifact": true,
       "agent_status": "review",
+      "proposed_open": 0,
+      "primary_action": null,
+      "needs_revalidation": true,
+      "id": "pr-52467",
+      "kind": "pr",
+      "number": 52467,
+      "url": "https://github.com/microsoft/PowerToys/pull/52467",
       "title": "[UI Tests] Add weekly main health monitoring and stabilization skill",
-      "updated_at": "2026-12-02T03:40:30Z",
+      "author": "khmyznikov",
+      "state": "open",
       "is_draft": false,
+      "is_community": false,
+      "mine": false,
+      "is_cmdpal": false,
       "labels": [
         "Ready for review"
       ],
-      "proposed_open": 0,
-      "primary_action": null,
-      "needs_revalidation": true
+      "assignees": [],
+      "created_at": "2026-12-01T23:41:19Z",
+      "updated_at": "2026-12-02T03:40:30Z",
+      "comments": 1
     },
     {
       "track": null,
@@ -386822,6 +386787,20 @@ window.BOARD_INDEX = {
       "comments": 2
     },
     {
+      "track": null,
+      "stage": null,
+      "owes": "us",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": false,
+      "agent_status": "none",
+      "issue_type": null,
+      "proposed_open": 0,
+      "primary_action": null,
+      "priority": null,
+      "review_decision": null,
+      "ci_state": null,
+      "merge_state": null,
       "id": "pr-52473",
       "kind": "pr",
       "number": 52473,
@@ -386833,6 +386812,13 @@ window.BOARD_INDEX = {
       "is_community": false,
       "mine": false,
       "is_cmdpal": false,
+      "labels": [],
+      "assignees": [],
+      "created_at": "2026-12-02T05:36:14Z",
+      "updated_at": "2026-12-02T05:36:14Z",
+      "comments": 0
+    },
+    {
       "track": null,
       "stage": null,
       "owes": "us",
@@ -386843,17 +386829,10 @@ window.BOARD_INDEX = {
       "issue_type": null,
       "proposed_open": 0,
       "primary_action": null,
-      "labels": [],
-      "assignees": [],
-      "created_at": "2026-12-02T05:36:14Z",
-      "updated_at": "2026-12-02T05:36:14Z",
-      "comments": 0,
       "priority": null,
       "review_decision": null,
       "ci_state": null,
-      "merge_state": null
-    },
-    {
+      "merge_state": null,
       "id": "pr-52472",
       "kind": "pr",
       "number": 52472,
@@ -386865,6 +386844,13 @@ window.BOARD_INDEX = {
       "is_community": false,
       "mine": false,
       "is_cmdpal": false,
+      "labels": [],
+      "assignees": [],
+      "created_at": "2026-12-02T05:17:07Z",
+      "updated_at": "2026-12-02T05:17:07Z",
+      "comments": 0
+    },
+    {
       "track": null,
       "stage": null,
       "owes": "us",
@@ -386875,17 +386861,10 @@ window.BOARD_INDEX = {
       "issue_type": null,
       "proposed_open": 0,
       "primary_action": null,
-      "labels": [],
-      "assignees": [],
-      "created_at": "2026-12-02T05:17:07Z",
-      "updated_at": "2026-12-02T05:17:07Z",
-      "comments": 0,
       "priority": null,
       "review_decision": null,
       "ci_state": null,
-      "merge_state": null
-    },
-    {
+      "merge_state": null,
       "id": "pr-52471",
       "kind": "pr",
       "number": 52471,
@@ -386897,28 +386876,14 @@ window.BOARD_INDEX = {
       "is_community": false,
       "mine": false,
       "is_cmdpal": true,
-      "track": null,
-      "stage": null,
-      "owes": "us",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": false,
-      "agent_status": "none",
-      "issue_type": null,
-      "proposed_open": 0,
-      "primary_action": null,
       "labels": [
         "Product-Command Palette"
       ],
       "assignees": [],
       "created_at": "2026-12-02T05:17:02Z",
       "updated_at": "2026-12-02T05:23:18Z",
-      "comments": 0,
-      "priority": null,
-      "review_decision": null,
-      "ci_state": null,
-      "merge_state": null
+      "comments": 0
     }
   ],
-  "pr_inventory_updated_at": "2026-12-02T05:57:46.5960786+00:00"
+  "pr_inventory_updated_at": "2026-12-02T07:08:35.9292121+00:00"
 };
