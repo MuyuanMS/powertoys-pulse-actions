@@ -85,7 +85,7 @@ window.BOARD_INDEX = {
     ]
   },
   "counts": {
-    "open_prs": 217,
+    "open_prs": 218,
     "open_issues": 11218,
     "community": 10342,
     "artifacts": 2250
@@ -2684,8 +2684,8 @@ window.BOARD_INDEX = {
       ],
       "assignees": [],
       "created_at": "2026-11-13T21:33:51Z",
-      "updated_at": "2026-12-01T11:39:57Z",
-      "comments": 13
+      "updated_at": "2026-12-03T11:02:45Z",
+      "comments": 14
     },
     {
       "track": "review",
@@ -385898,7 +385898,7 @@ window.BOARD_INDEX = {
       ],
       "assignees": [],
       "created_at": "2026-12-02T12:45:40Z",
-      "updated_at": "2026-12-03T09:52:01Z",
+      "updated_at": "2026-12-03T11:06:48Z",
       "comments": 0
     },
     {
@@ -386147,6 +386147,20 @@ window.BOARD_INDEX = {
       "comments": 0
     },
     {
+      "track": null,
+      "stage": null,
+      "owes": "us",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": false,
+      "agent_status": "none",
+      "issue_type": null,
+      "proposed_open": 0,
+      "primary_action": null,
+      "priority": null,
+      "review_decision": null,
+      "ci_state": null,
+      "merge_state": null,
       "id": "pr-52509",
       "kind": "pr",
       "number": 52509,
@@ -386158,16 +386172,6 @@ window.BOARD_INDEX = {
       "is_community": false,
       "mine": false,
       "is_cmdpal": true,
-      "track": null,
-      "stage": null,
-      "owes": "us",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": false,
-      "agent_status": "none",
-      "issue_type": null,
-      "proposed_open": 0,
-      "primary_action": null,
       "labels": [
         "Product-Shortcut Guide",
         "Product-FancyZones",
@@ -386191,7 +386195,37 @@ window.BOARD_INDEX = {
       ],
       "assignees": [],
       "created_at": "2026-12-03T09:50:59Z",
-      "updated_at": "2026-12-03T09:51:34Z",
+      "updated_at": "2026-12-03T11:05:14Z",
+      "comments": 1
+    },
+    {
+      "id": "pr-52510",
+      "kind": "pr",
+      "number": 52510,
+      "url": "https://github.com/microsoft/PowerToys/pull/52510",
+      "title": "[Text Expander] Harden engine, editor, and settings; extract neutral InputEngine",
+      "author": "moooyo",
+      "state": "open",
+      "is_draft": true,
+      "is_community": false,
+      "mine": false,
+      "is_cmdpal": false,
+      "track": null,
+      "stage": null,
+      "owes": "us",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": false,
+      "agent_status": "none",
+      "issue_type": null,
+      "proposed_open": 0,
+      "primary_action": null,
+      "labels": [
+        "Product-General"
+      ],
+      "assignees": [],
+      "created_at": "2026-12-03T11:22:12Z",
+      "updated_at": "2026-12-03T11:22:36Z",
       "comments": 0,
       "priority": null,
       "review_decision": null,
@@ -386199,5 +386233,5 @@ window.BOARD_INDEX = {
       "merge_state": null
     }
   ],
-  "pr_inventory_updated_at": "2026-12-03T10:31:34.3101125+00:00"
+  "pr_inventory_updated_at": "2026-12-03T11:35:11.1661991+00:00"
 };
