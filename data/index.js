@@ -385832,6 +385832,18 @@ window.BOARD_INDEX = {
       "review_decision": null,
       "ci_state": null,
       "merge_state": null,
+      "id": "pr-52486",
+      "kind": "pr",
+      "number": 52486,
+      "url": "https://github.com/microsoft/PowerToys/pull/52486",
+      "author": "moooyo",
+      "state": "open",
+      "is_community": false,
+      "mine": false,
+      "is_cmdpal": true,
+      "assignees": [],
+      "created_at": "2026-12-02T12:45:40Z",
+      "comments": 5,
       "track": "review",
       "stage": "review_in_progress",
       "owes": "us",
@@ -385839,19 +385851,9 @@ window.BOARD_INDEX = {
       "waiting_since": null,
       "has_artifact": true,
       "agent_status": "review",
-      "proposed_open": 0,
-      "primary_action": null,
-      "id": "pr-52486",
-      "kind": "pr",
-      "number": 52486,
-      "url": "https://github.com/microsoft/PowerToys/pull/52486",
       "title": "Common.UI: remove WinForms, ControlzEx, and non-WPF utilities from Common.UI",
-      "author": "moooyo",
-      "state": "open",
+      "updated_at": "2026-12-03T15:30:54Z",
       "is_draft": false,
-      "is_community": false,
-      "mine": false,
-      "is_cmdpal": true,
       "labels": [
         "Product-Shortcut Guide",
         "Product-PowerToys Run",
@@ -385869,10 +385871,8 @@ window.BOARD_INDEX = {
         "Product-Command Palette",
         "Product-PowerDisplay"
       ],
-      "assignees": [],
-      "created_at": "2026-12-02T12:45:40Z",
-      "updated_at": "2026-12-03T15:30:54Z",
-      "comments": 5
+      "proposed_open": 0,
+      "primary_action": null
     },
     {
       "issue_type": null,
@@ -386351,7 +386351,7 @@ window.BOARD_INDEX = {
       ],
       "proposed_open": 0,
       "primary_action": null,
-      "needs_revalidation": false
+      "needs_revalidation": true
     }
   ],
   "pr_inventory_updated_at": "2026-12-03T22:10:08.9432872+00:00"
