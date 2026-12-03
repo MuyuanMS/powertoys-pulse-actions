@@ -386105,7 +386105,7 @@ window.BOARD_INDEX = {
       "kind": "pr",
       "number": 52500,
       "url": "https://github.com/microsoft/PowerToys/pull/52500",
-      "title": "Add shared plumbing to ship modules as self-contained MSIX packages",
+      "title": "Shared sparse-identity plumbing for module apps",
       "author": "crutkas",
       "state": "open",
       "is_draft": true,
@@ -386117,7 +386117,7 @@ window.BOARD_INDEX = {
       ],
       "assignees": [],
       "created_at": "2026-12-03T01:48:26Z",
-      "updated_at": "2026-12-03T18:50:27Z",
+      "updated_at": "2026-12-03T22:09:44Z",
       "comments": 0
     },
     {
@@ -386346,5 +386346,5 @@ window.BOARD_INDEX = {
       "comments": 1
     }
   ],
-  "pr_inventory_updated_at": "2026-12-03T22:06:55.0066070+00:00"
+  "pr_inventory_updated_at": "2026-12-03T22:10:08.9432872+00:00"
 };
