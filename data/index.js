@@ -85,7 +85,7 @@ window.BOARD_INDEX = {
     ]
   },
   "counts": {
-    "open_prs": 220,
+    "open_prs": 219,
     "open_issues": 11218,
     "community": 10342,
     "artifacts": 2250
@@ -2684,7 +2684,7 @@ window.BOARD_INDEX = {
       ],
       "assignees": [],
       "created_at": "2026-11-13T21:33:51Z",
-      "updated_at": "2026-12-03T11:02:45Z",
+      "updated_at": "2026-12-03T17:48:01Z",
       "comments": 14
     },
     {
@@ -5342,7 +5342,7 @@ window.BOARD_INDEX = {
         "Copilot"
       ],
       "created_at": "2026-10-21T23:33:34Z",
-      "updated_at": "2026-12-02T05:38:15Z",
+      "updated_at": "2026-12-03T17:21:18Z",
       "comments": 27
     },
     {
@@ -385901,7 +385901,7 @@ window.BOARD_INDEX = {
       ],
       "assignees": [],
       "created_at": "2026-12-02T12:30:11Z",
-      "updated_at": "2026-12-02T22:40:34Z",
+      "updated_at": "2026-12-03T17:01:41Z",
       "comments": 1
     },
     {
@@ -385937,7 +385937,7 @@ window.BOARD_INDEX = {
       ],
       "assignees": [],
       "created_at": "2026-12-02T12:18:04Z",
-      "updated_at": "2026-12-02T12:18:26Z",
+      "updated_at": "2026-12-03T17:01:37Z",
       "comments": 0
     },
     {
@@ -386183,26 +386183,6 @@ window.BOARD_INDEX = {
       "review_decision": null,
       "ci_state": null,
       "merge_state": null,
-      "id": "pr-52513",
-      "kind": "pr",
-      "number": 52513,
-      "url": "https://github.com/microsoft/PowerToys/pull/52513",
-      "title": "[Text Expander] Finalize persisted config contracts and fold storage into Settings.UI.Library",
-      "author": "moooyo",
-      "state": "open",
-      "is_draft": true,
-      "is_community": false,
-      "mine": false,
-      "is_cmdpal": false,
-      "labels": [
-        "Product-General"
-      ],
-      "assignees": [],
-      "created_at": "2026-12-03T13:26:19Z",
-      "updated_at": "2026-12-03T13:26:39Z",
-      "comments": 0
-    },
-    {
       "id": "pr-52518",
       "kind": "pr",
       "number": 52518,
@@ -386214,6 +386194,16 @@ window.BOARD_INDEX = {
       "is_community": false,
       "mine": false,
       "is_cmdpal": false,
+      "labels": [
+        "Product-Hosts File Editor",
+        "Product-Environment Variables"
+      ],
+      "assignees": [],
+      "created_at": "2026-12-03T16:08:15Z",
+      "updated_at": "2026-12-03T16:08:37Z",
+      "comments": 0
+    },
+    {
       "track": null,
       "stage": null,
       "owes": "us",
@@ -386224,20 +386214,10 @@ window.BOARD_INDEX = {
       "issue_type": null,
       "proposed_open": 0,
       "primary_action": null,
-      "labels": [
-        "Product-Hosts File Editor",
-        "Product-Environment Variables"
-      ],
-      "assignees": [],
-      "created_at": "2026-12-03T16:08:15Z",
-      "updated_at": "2026-12-03T16:08:37Z",
-      "comments": 0,
       "priority": null,
       "review_decision": null,
       "ci_state": null,
-      "merge_state": null
-    },
-    {
+      "merge_state": null,
       "id": "pr-52517",
       "kind": "pr",
       "number": 52517,
@@ -386249,6 +386229,16 @@ window.BOARD_INDEX = {
       "is_community": false,
       "mine": false,
       "is_cmdpal": true,
+      "labels": [
+        "Product-Command Palette",
+        "Ready for review"
+      ],
+      "assignees": [],
+      "created_at": "2026-12-03T15:59:33Z",
+      "updated_at": "2026-12-03T16:00:58Z",
+      "comments": 2
+    },
+    {
       "track": null,
       "stage": null,
       "owes": "us",
@@ -386259,20 +386249,10 @@ window.BOARD_INDEX = {
       "issue_type": null,
       "proposed_open": 0,
       "primary_action": null,
-      "labels": [
-        "Product-Command Palette",
-        "Ready for review"
-      ],
-      "assignees": [],
-      "created_at": "2026-12-03T15:59:33Z",
-      "updated_at": "2026-12-03T16:00:58Z",
-      "comments": 2,
       "priority": null,
       "review_decision": null,
       "ci_state": null,
-      "merge_state": null
-    },
-    {
+      "merge_state": null,
       "id": "pr-52516",
       "kind": "pr",
       "number": 52516,
@@ -386284,26 +386264,12 @@ window.BOARD_INDEX = {
       "is_community": false,
       "mine": false,
       "is_cmdpal": false,
-      "track": null,
-      "stage": null,
-      "owes": "us",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": false,
-      "agent_status": "none",
-      "issue_type": null,
-      "proposed_open": 0,
-      "primary_action": null,
       "labels": [],
       "assignees": [],
       "created_at": "2026-12-03T15:51:49Z",
       "updated_at": "2026-12-03T15:51:49Z",
-      "comments": 0,
-      "priority": null,
-      "review_decision": null,
-      "ci_state": null,
-      "merge_state": null
+      "comments": 0
     }
   ],
-  "pr_inventory_updated_at": "2026-12-03T16:52:35.7744542+00:00"
+  "pr_inventory_updated_at": "2026-12-03T17:56:05.2503298+00:00"
 };
