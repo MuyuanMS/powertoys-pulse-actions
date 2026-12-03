@@ -85,10 +85,10 @@ window.BOARD_INDEX = {
     ]
   },
   "counts": {
-    "open_prs": 218,
+    "open_prs": 220,
     "open_issues": 11218,
     "community": 10342,
-    "artifacts": 2251
+    "artifacts": 2250
   },
   "impact": {
     "as_of": "2026-11-21T15:52:25.2381377+08:00",
@@ -119,7 +119,6 @@ window.BOARD_INDEX = {
     51972,
     51954,
     51946,
-    51941,
     51939,
     51920,
     51918,
@@ -3533,42 +3532,6 @@ window.BOARD_INDEX = {
       "comments": 2
     },
     {
-      "issue_type": null,
-      "priority": null,
-      "review_decision": "REVIEW_REQUIRED",
-      "ci_state": null,
-      "merge_state": "BLOCKED",
-      "track": "review",
-      "stage": "review_in_progress",
-      "owes": "us",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": true,
-      "agent_status": "review",
-      "proposed_open": 0,
-      "primary_action": null,
-      "id": "pr-51941",
-      "kind": "pr",
-      "number": 51941,
-      "url": "https://github.com/microsoft/PowerToys/pull/51941",
-      "title": "[Release tooling] Prevent duplicate release-note headings",
-      "author": "niels9001",
-      "state": "open",
-      "is_draft": false,
-      "is_community": false,
-      "mine": false,
-      "is_cmdpal": false,
-      "labels": [
-        "Ready for review"
-      ],
-      "assignees": [
-        "LegendaryBlair"
-      ],
-      "created_at": "2026-11-05T13:42:47Z",
-      "updated_at": "2026-11-30T14:40:13Z",
-      "comments": 1
-    },
-    {
       "track": "review",
       "stage": "awaiting_review_approval",
       "owes": "us",
@@ -4995,17 +4958,18 @@ window.BOARD_INDEX = {
       "title": "Keyboard Manager editor: screen reader fixes and a11y test tooling",
       "author": "niels9001",
       "state": "open",
-      "is_draft": true,
+      "is_draft": false,
       "is_community": false,
       "mine": false,
       "is_cmdpal": false,
       "labels": [
-        "Product-Keyboard Manager"
+        "Product-Keyboard Manager",
+        "Ready for review"
       ],
       "assignees": [],
       "created_at": "2026-10-28T11:07:36Z",
-      "updated_at": "2026-10-30T10:09:29Z",
-      "comments": 0
+      "updated_at": "2026-12-03T16:08:07Z",
+      "comments": 1
     },
     {
       "track": "review",
@@ -5082,7 +5046,7 @@ window.BOARD_INDEX = {
         "MuyuanMS"
       ],
       "created_at": "2026-10-27T02:29:11Z",
-      "updated_at": "2026-12-01T11:26:12Z",
+      "updated_at": "2026-12-03T16:33:39Z",
       "comments": 2
     },
     {
@@ -5805,19 +5769,20 @@ window.BOARD_INDEX = {
       "title": "Improve disabled states across Settings pages",
       "author": "niels9001",
       "state": "open",
-      "is_draft": true,
+      "is_draft": false,
       "is_community": false,
       "mine": false,
       "is_cmdpal": false,
       "labels": [
+        "Needs-Author-Feedback",
         "Product-Settings"
       ],
       "assignees": [
         "Copilot"
       ],
       "created_at": "2026-10-16T14:03:14Z",
-      "updated_at": "2026-10-16T14:50:38Z",
-      "comments": 0
+      "updated_at": "2026-12-03T16:35:43Z",
+      "comments": 1
     },
     {
       "track": null,
@@ -6204,7 +6169,7 @@ window.BOARD_INDEX = {
       ],
       "assignees": [],
       "created_at": "2026-10-09T13:55:43Z",
-      "updated_at": "2026-12-02T15:43:20Z",
+      "updated_at": "2026-12-03T16:35:04Z",
       "comments": 2
     },
     {
@@ -8091,7 +8056,7 @@ window.BOARD_INDEX = {
       ],
       "assignees": [],
       "created_at": "2026-07-11T21:23:17Z",
-      "updated_at": "2026-12-02T21:43:57Z",
+      "updated_at": "2026-12-03T16:38:21Z",
       "comments": 53
     },
     {
@@ -384578,7 +384543,7 @@ window.BOARD_INDEX = {
         "Copilot"
       ],
       "created_at": "2026-11-26T13:29:50Z",
-      "updated_at": "2026-12-02T15:21:11Z",
+      "updated_at": "2026-12-03T16:34:16Z",
       "comments": 2
     },
     {
@@ -385366,7 +385331,7 @@ window.BOARD_INDEX = {
         "Copilot"
       ],
       "created_at": "2026-11-23T09:38:50Z",
-      "updated_at": "2026-12-02T15:31:03Z",
+      "updated_at": "2026-12-03T16:18:49Z",
       "comments": 1
     },
     {
@@ -386236,7 +386201,109 @@ window.BOARD_INDEX = {
       "created_at": "2026-12-03T13:26:19Z",
       "updated_at": "2026-12-03T13:26:39Z",
       "comments": 0
+    },
+    {
+      "id": "pr-52518",
+      "kind": "pr",
+      "number": 52518,
+      "url": "https://github.com/microsoft/PowerToys/pull/52518",
+      "title": "Hosts and Environment Variables: Start menu entries that open as administrator",
+      "author": "crutkas",
+      "state": "open",
+      "is_draft": true,
+      "is_community": false,
+      "mine": false,
+      "is_cmdpal": false,
+      "track": null,
+      "stage": null,
+      "owes": "us",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": false,
+      "agent_status": "none",
+      "issue_type": null,
+      "proposed_open": 0,
+      "primary_action": null,
+      "labels": [
+        "Product-Hosts File Editor",
+        "Product-Environment Variables"
+      ],
+      "assignees": [],
+      "created_at": "2026-12-03T16:08:15Z",
+      "updated_at": "2026-12-03T16:08:37Z",
+      "comments": 0,
+      "priority": null,
+      "review_decision": null,
+      "ci_state": null,
+      "merge_state": null
+    },
+    {
+      "id": "pr-52517",
+      "kind": "pr",
+      "number": 52517,
+      "url": "https://github.com/microsoft/PowerToys/pull/52517",
+      "title": "CmdPal: Fix flickering on palettes items",
+      "author": "zadjii-msft",
+      "state": "open",
+      "is_draft": false,
+      "is_community": false,
+      "mine": false,
+      "is_cmdpal": true,
+      "track": null,
+      "stage": null,
+      "owes": "us",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": false,
+      "agent_status": "none",
+      "issue_type": null,
+      "proposed_open": 0,
+      "primary_action": null,
+      "labels": [
+        "Product-Command Palette",
+        "Ready for review"
+      ],
+      "assignees": [],
+      "created_at": "2026-12-03T15:59:33Z",
+      "updated_at": "2026-12-03T16:00:58Z",
+      "comments": 2,
+      "priority": null,
+      "review_decision": null,
+      "ci_state": null,
+      "merge_state": null
+    },
+    {
+      "id": "pr-52516",
+      "kind": "pr",
+      "number": 52516,
+      "url": "https://github.com/microsoft/PowerToys/pull/52516",
+      "title": "Revert \"[CI] Use a fixed train version for automatic signed main builds (#52401)\"",
+      "author": "moooyo",
+      "state": "open",
+      "is_draft": true,
+      "is_community": false,
+      "mine": false,
+      "is_cmdpal": false,
+      "track": null,
+      "stage": null,
+      "owes": "us",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": false,
+      "agent_status": "none",
+      "issue_type": null,
+      "proposed_open": 0,
+      "primary_action": null,
+      "labels": [],
+      "assignees": [],
+      "created_at": "2026-12-03T15:51:49Z",
+      "updated_at": "2026-12-03T15:51:49Z",
+      "comments": 0,
+      "priority": null,
+      "review_decision": null,
+      "ci_state": null,
+      "merge_state": null
     }
   ],
-  "pr_inventory_updated_at": "2026-12-03T15:45:28.7185256+00:00"
+  "pr_inventory_updated_at": "2026-12-03T16:52:35.7744542+00:00"
 };
