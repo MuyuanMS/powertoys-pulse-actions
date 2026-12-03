@@ -88,7 +88,7 @@ window.BOARD_INDEX = {
     "open_prs": 216,
     "open_issues": 11218,
     "community": 10342,
-    "artifacts": 2247
+    "artifacts": 2250
   },
   "impact": {
     "as_of": "2026-11-21T15:52:25.2381377+08:00",
@@ -2344,7 +2344,10 @@ window.BOARD_INDEX = {
     52474,
     52298,
     52496,
-    52495
+    52495,
+    52470,
+    52481,
+    52482
   ],
   "items": [
     {
@@ -385684,16 +385687,7 @@ window.BOARD_INDEX = {
       "comments": 1
     },
     {
-      "track": null,
-      "stage": null,
-      "owes": "us",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": false,
-      "agent_status": "none",
       "issue_type": null,
-      "proposed_open": 0,
-      "primary_action": null,
       "priority": null,
       "review_decision": null,
       "ci_state": null,
@@ -385702,21 +385696,30 @@ window.BOARD_INDEX = {
       "kind": "pr",
       "number": 52470,
       "url": "https://github.com/microsoft/PowerToys/pull/52470",
-      "title": "[CmdPal] Fix PlaceholderParser skipping valid placeholders after unmatched '{'",
       "author": "ShakilUrRehman21",
       "state": "open",
-      "is_draft": false,
       "is_community": true,
       "mine": false,
       "is_cmdpal": true,
+      "assignees": [],
+      "created_at": "2026-12-02T03:58:37Z",
+      "comments": 2,
+      "track": "review",
+      "stage": "review_in_progress",
+      "owes": "us",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": true,
+      "agent_status": "review",
+      "title": "[CmdPal] Fix PlaceholderParser skipping valid placeholders after unmatched '{'",
+      "updated_at": "2026-12-02T03:59:04Z",
+      "is_draft": false,
       "labels": [
         "Product-Command Palette",
         "Ready for review"
       ],
-      "assignees": [],
-      "created_at": "2026-12-02T03:58:37Z",
-      "updated_at": "2026-12-02T03:59:04Z",
-      "comments": 2
+      "proposed_open": 0,
+      "primary_action": null
     },
     {
       "track": null,
@@ -385899,16 +385902,7 @@ window.BOARD_INDEX = {
       "comments": 0
     },
     {
-      "track": null,
-      "stage": null,
-      "owes": "us",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": false,
-      "agent_status": "none",
       "issue_type": null,
-      "proposed_open": 0,
-      "primary_action": null,
       "priority": null,
       "review_decision": null,
       "ci_state": null,
@@ -385917,32 +385911,32 @@ window.BOARD_INDEX = {
       "kind": "pr",
       "number": 52482,
       "url": "https://github.com/microsoft/PowerToys/pull/52482",
-      "title": "CmdPal: show status messages again",
       "author": "zadjii-msft",
       "state": "open",
-      "is_draft": false,
       "is_community": false,
       "mine": false,
       "is_cmdpal": true,
-      "labels": [
-        "Product-Command Palette"
-      ],
       "assignees": [],
       "created_at": "2026-12-02T12:30:11Z",
-      "updated_at": "2026-12-02T22:40:34Z",
-      "comments": 1
-    },
-    {
-      "track": null,
-      "stage": null,
+      "comments": 1,
+      "track": "review",
+      "stage": "review_in_progress",
       "owes": "us",
       "pending_author": false,
       "waiting_since": null,
-      "has_artifact": false,
-      "agent_status": "none",
-      "issue_type": null,
+      "has_artifact": true,
+      "agent_status": "review",
+      "title": "CmdPal: show status messages again",
+      "updated_at": "2026-12-02T22:40:34Z",
+      "is_draft": false,
+      "labels": [
+        "Product-Command Palette"
+      ],
       "proposed_open": 0,
-      "primary_action": null,
+      "primary_action": null
+    },
+    {
+      "issue_type": null,
       "priority": null,
       "review_decision": null,
       "ci_state": null,
@@ -385951,21 +385945,30 @@ window.BOARD_INDEX = {
       "kind": "pr",
       "number": 52481,
       "url": "https://github.com/microsoft/PowerToys/pull/52481",
-      "title": "CmdPal: fix dock auto hide",
       "author": "zadjii-msft",
       "state": "open",
-      "is_draft": false,
       "is_community": false,
       "mine": false,
       "is_cmdpal": true,
+      "assignees": [],
+      "created_at": "2026-12-02T12:18:04Z",
+      "comments": 0,
+      "track": "review",
+      "stage": "review_in_progress",
+      "owes": "us",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": true,
+      "agent_status": "review",
+      "title": "CmdPal: fix dock auto hide",
+      "updated_at": "2026-12-02T12:18:26Z",
+      "is_draft": false,
       "labels": [
         "Product-Command Palette",
         "Ready for review"
       ],
-      "assignees": [],
-      "created_at": "2026-12-02T12:18:04Z",
-      "updated_at": "2026-12-02T12:18:26Z",
-      "comments": 0
+      "proposed_open": 0,
+      "primary_action": null
     },
     {
       "issue_type": null,
