@@ -73,7 +73,11 @@ validated PR results must publish without enumerating unrelated item files or
 fetching upstream metadata. This is a supported generator, not permission to
 hand-edit the generated index. It requires PowerShell 7.5+ (JSON timestamps must
 remain strings to preserve unrelated row content) and the same canonical `main`
-guard. It supports existing non-CmdPal PR index rows only; new inventory rows and
+guard. It supports existing PR index rows and excludes CmdPal by default. For
+explicitly selected CmdPal work in an authorized normal run, pass
+`-IncludeCmdPal` alongside the exact processed `-Numbers`. This opt-in does not
+expand the selection or relax lifecycle, head, receipt, grounding, sanitization,
+or unrelated-data preservation gates. New inventory rows and
 issue generation are not artifact publication. If a validated PR lacks an index
 row, use the bounded PR inventory insertion below first; never weaken the scoped
 gate or run a whole-feed refresh merely to insert one PR.
@@ -89,7 +93,8 @@ Inputs:
 - `-LiveMetadataPath`: a coordinator-supplied JSON array containing selected
   `number`, `headRefOid`, `title`, `updatedAt`, `isDraft`, and `labels` (objects
   with `name`). Export it from the eligible open-PR discovery. If supplied,
-  `state` must be open. Drafts, CmdPal labels and non-matching heads fail closed.
+  `  state` must be open. Drafts and non-matching heads fail closed; CmdPal labels
+  also fail closed unless explicitly opted in with `-IncludeCmdPal`.
   Selected display metadata is pinned to this snapshot; no upstream calls occur.
 - `-ValidationReceiptPath`: a private integrity envelope for previously successful
   strict validation. For new validations, generate it with

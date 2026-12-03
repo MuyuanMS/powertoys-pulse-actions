@@ -20,9 +20,10 @@ function Assert-Fails([scriptblock]$Action, [string]$Pattern) {
     try { & $Action | Out-Null } catch { $message = $_.Exception.Message }
     Assert-True ($message -match $Pattern) "Expected failure '$Pattern', got '$message'"
 }
-function Invoke-Generation([int[]]$Selected = @(100)) {
+function Invoke-Generation([int[]]$Selected = @(100), [switch]$IncludeCmdPal) {
     Invoke-ScopedActionDataGeneration -Dashboard $dashboard -Numbers $Selected `
-        -CandidateDataPath $candidateData -ValidationReceiptPath $receiptPath -LiveMetadataPath $metadataPath
+        -CandidateDataPath $candidateData -ValidationReceiptPath $receiptPath -LiveMetadataPath $metadataPath `
+        -IncludeCmdPal:$IncludeCmdPal
 }
 try {
     New-Item -ItemType Directory -Path (Join-Path $dashboard 'data\items'), (Join-Path $candidateData 'items') -Force | Out-Null
@@ -89,6 +90,32 @@ try {
     $live[0].labels = @(@{name='Product-CmdPal'})
     Write-Json $live $metadataPath
     Assert-Fails { Invoke-Generation } 'pinned eligible'
+    $cmdPalIndex = Get-Content $indexPath -Raw | ConvertFrom-Json -DateKind String
+    $cmdPalIndex.items[0].is_cmdpal = $true
+    Write-Json $cmdPalIndex $indexPath
+    [IO.File]::WriteAllText($jsPath, ('window.BOARD_INDEX = ' + (Get-Content $indexPath -Raw) + ';'))
+    Assert-Fails { Invoke-Generation } 'existing non-CmdPal'
+    $cmdPal = Invoke-Generation -IncludeCmdPal
+    $afterCmdPal = Get-Content $indexPath -Raw | ConvertFrom-Json -DateKind String
+    Assert-True ($afterCmdPal.items[0].is_cmdpal -and $afterCmdPal.items[0].labels[0] -eq 'Product-CmdPal' -and
+        $afterCmdPal.items[0].stage -eq 'review_ready') 'explicit CmdPal scope projects a strictly validated selected artifact'
+    Assert-True ((Get-ArtifactContentDigest $afterCmdPal.items[1]) -ceq $beforeRow -and
+        [Convert]::ToBase64String([IO.File]::ReadAllBytes($opaquePath)) -ceq [Convert]::ToBase64String($opaque)) 'CmdPal opt-in preserves unrelated rows and never reads unrelated artifacts'
+    Assert-True ((Invoke-Generation -IncludeCmdPal).changed_files.Count -eq 0) 'CmdPal publication is idempotent'
+    $live[0].isDraft = $true
+    Write-Json $live $metadataPath
+    Assert-Fails { Invoke-Generation -IncludeCmdPal } 'pinned eligible'
+    $live[0].isDraft = $false
+    $live[0].headRefOid = 'b' * 40
+    Write-Json $live $metadataPath
+    Assert-Fails { Invoke-Generation -IncludeCmdPal } 'validation receipt'
+    $live[0].headRefOid = $head
+    $live[0].labels = @()
+    Write-Json $live $metadataPath
+    Assert-Fails { Invoke-Generation -Selected @(100,999) -IncludeCmdPal } 'existing PR'
+    $afterCmdPal.items[0].is_cmdpal = $false
+    Write-Json $afterCmdPal $indexPath
+    [IO.File]::WriteAllText($jsPath, ('window.BOARD_INDEX = ' + (Get-Content $indexPath -Raw) + ';'))
     $live[0].labels = @()
     Write-Json $live $metadataPath
     Assert-Fails { Invoke-Generation @(999) } 'existing non-CmdPal'
