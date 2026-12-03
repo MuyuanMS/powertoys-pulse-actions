@@ -85,9 +85,9 @@ window.BOARD_INDEX = {
     ]
   },
   "counts": {
-    "open_prs": 220,
+    "open_prs": 221,
     "open_issues": 11218,
-    "community": 10342,
+    "community": 10343,
     "artifacts": 2250
   },
   "impact": {
@@ -5342,7 +5342,7 @@ window.BOARD_INDEX = {
         "Copilot"
       ],
       "created_at": "2026-10-21T23:33:34Z",
-      "updated_at": "2026-12-03T18:54:24Z",
+      "updated_at": "2026-12-03T19:35:58Z",
       "comments": 27
     },
     {
@@ -386276,6 +386276,20 @@ window.BOARD_INDEX = {
       "comments": 0
     },
     {
+      "track": null,
+      "stage": null,
+      "owes": "us",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": false,
+      "agent_status": "none",
+      "issue_type": null,
+      "proposed_open": 0,
+      "primary_action": null,
+      "priority": null,
+      "review_decision": null,
+      "ci_state": null,
+      "merge_state": null,
       "id": "pr-52519",
       "kind": "pr",
       "number": 52519,
@@ -386285,6 +386299,27 @@ window.BOARD_INDEX = {
       "state": "open",
       "is_draft": false,
       "is_community": false,
+      "mine": false,
+      "is_cmdpal": false,
+      "labels": [
+        "Product-PowerDisplay",
+        "Ready for review"
+      ],
+      "assignees": [],
+      "created_at": "2026-12-03T18:15:18Z",
+      "updated_at": "2026-12-03T19:46:54Z",
+      "comments": 3
+    },
+    {
+      "id": "pr-52520",
+      "kind": "pr",
+      "number": 52520,
+      "url": "https://github.com/microsoft/PowerToys/pull/52520",
+      "title": "[KBM] Give VK_CLEAR its own name so it isn't confused with VK_OEM_CLEAR",
+      "author": "KevinWiblin",
+      "state": "open",
+      "is_draft": false,
+      "is_community": true,
       "mine": false,
       "is_cmdpal": false,
       "track": null,
@@ -386298,18 +386333,18 @@ window.BOARD_INDEX = {
       "proposed_open": 0,
       "primary_action": null,
       "labels": [
-        "Product-PowerDisplay",
+        "Product-Keyboard Manager",
         "Ready for review"
       ],
       "assignees": [],
-      "created_at": "2026-12-03T18:15:18Z",
-      "updated_at": "2026-12-03T18:20:13Z",
-      "comments": 2,
+      "created_at": "2026-12-03T19:53:26Z",
+      "updated_at": "2026-12-03T19:53:49Z",
+      "comments": 1,
       "priority": null,
       "review_decision": null,
       "ci_state": null,
       "merge_state": null
     }
   ],
-  "pr_inventory_updated_at": "2026-12-03T18:59:39.3276643+00:00"
+  "pr_inventory_updated_at": "2026-12-03T20:03:10.1629767+00:00"
 };
