@@ -6,14 +6,93 @@
   "title": "[Keyboard Manager] Per-keyboard remap profiles (auto-switch + cycle hotkey)",
   "url": "https://github.com/microsoft/PowerToys/pull/49276",
   "track": "review",
-  "stage": "review_in_progress",
+  "stage": "review_with_findings",
   "owes": "reviewer",
   "pending_author": false,
-  "generated_at": "2026-12-03T01:56:33.8188355+00:00",
-  "evaluated_at": "2026-12-03T01:56:33.8188355+00:00",
+  "generated_at": "2026-12-03T02:23:57.527654+00:00",
+  "evaluated_at": "2026-12-03T02:23:57.527654+00:00",
   "source_updated_at": "2026-12-02T21:43:57Z",
   "head_sha": "e1c4b0796cf5cbc6622e9eb5bb4250dfcb16b809",
-  "needs_revalidation": true,
-  "proposed_comments": [],
-  "actions": []
+  "needs_revalidation": false,
+  "proposed_comments": [
+    {
+      "id": "49276-raw-input-startup-cancel",
+      "kind": "inline",
+      "in_diff": true,
+      "title": "Honor cancelled startup in the raw-input worker",
+      "severity": "medium",
+      "path": "src/modules/keyboardmanager/KeyboardManagerEngineLibrary/RawInputKeyboardTracker.cpp",
+      "line": 222,
+      "side": "RIGHT",
+      "body": "### Honor cancelled startup in the raw-input worker\n\n**Severity:** `medium`\n\nThe readiness event covers normal startup, but `Stop()` still proceeds after its five-second wait times out. If the worker is stalled before its first USER call, the quit post fails because no message queue exists; when startup resumes, this unconditional `GetMessageW` blocks and teardown remains stuck in `join()`. Please also check the existing stop flag before entering the message pump, so cancelled startup reaches the existing cleanup instead of waiting for a lost `WM_QUIT`.\n\n```suggestion\n    while (m_started.load() && GetMessageW(&msg, nullptr, 0, 0) > 0)\n```",
+      "confidence": {
+        "score": 92,
+        "rationale": "Exact literal lifecycle bodies show lost-post/blocking behavior with real five-second kernel waits under documented USER boundary doubles; each one-line remedy independently removes its blocked teardown. Actual full original/literal translation units compile. Natural stall frequency and real USER/UI/HID behavior were not tested."
+      }
+    },
+    {
+      "id": "49276-cycle-hotkey-startup-cancel",
+      "kind": "inline",
+      "in_diff": true,
+      "title": "Honor cancelled startup in the cycle-hotkey worker",
+      "severity": "medium",
+      "path": "src/modules/keyboardmanager/KeyboardManagerEngineLibrary/ProfileCycleHotkey.cpp",
+      "line": 178,
+      "side": "RIGHT",
+      "body": "### Honor cancelled startup in the cycle-hotkey worker\n\n**Severity:** `medium`\n\nThe readiness event covers normal startup, but `Stop()` still proceeds after its five-second wait times out. If the worker is stalled before its first USER call, the quit post fails because no message queue exists; when startup resumes, this unconditional `GetMessageW` blocks and teardown remains stuck in `join()`. Please also check the existing stop flag before entering the message pump, so cancelled startup reaches the existing cleanup instead of waiting for a lost `WM_QUIT`.\n\n```suggestion\n    while (m_started.load() && GetMessageW(&msg, nullptr, 0, 0) > 0)\n```",
+      "confidence": {
+        "score": 92,
+        "rationale": "Exact literal lifecycle bodies show lost-post/blocking behavior with real five-second kernel waits under documented USER boundary doubles; each one-line remedy independently removes its blocked teardown. Actual full original/literal translation units compile. Natural stall frequency and real USER/UI/HID behavior were not tested."
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "review-49276-timeout-cancellation",
+      "type": "post_review",
+      "label": "Post two startup-cancellation suggestions",
+      "review": {
+        "event": "COMMENT",
+        "comment_ids": [
+          "49276-raw-input-startup-cancel",
+          "49276-cycle-hotkey-startup-cancel"
+        ]
+      }
+    }
+  ],
+  "validation": {
+    "upstream_head": {
+      "head_sha": "e1c4b0796cf5cbc6622e9eb5bb4250dfcb16b809",
+      "result": "passed"
+    },
+    "suggestion_patch": {
+      "head_sha": "e1c4b0796cf5cbc6622e9eb5bb4250dfcb16b809",
+      "result": "passed",
+      "minimal_ranges_reviewed": true,
+      "applied_comment_ids": [
+        "49276-raw-input-startup-cancel",
+        "49276-cycle-hotkey-startup-cancel"
+      ]
+    },
+    "line_ending_safety": {
+      "head_sha": "e1c4b0796cf5cbc6622e9eb5bb4250dfcb16b809",
+      "result": "passed",
+      "checked_comment_ids": [
+        "49276-raw-input-startup-cancel",
+        "49276-cycle-hotkey-startup-cancel"
+      ],
+      "files": [
+        {
+          "path": "src/modules/keyboardmanager/KeyboardManagerEngineLibrary/RawInputKeyboardTracker.cpp",
+          "result": "passed",
+          "line_endings": "lf"
+        },
+        {
+          "path": "src/modules/keyboardmanager/KeyboardManagerEngineLibrary/ProfileCycleHotkey.cpp",
+          "result": "passed",
+          "line_endings": "lf"
+        }
+      ]
+    }
+  }
 }
