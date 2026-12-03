@@ -88,7 +88,7 @@ window.BOARD_INDEX = {
     "open_prs": 220,
     "open_issues": 11218,
     "community": 10342,
-    "artifacts": 2247
+    "artifacts": 2248
   },
   "impact": {
     "as_of": "2026-11-21T15:52:25.2381377+08:00",
@@ -2344,7 +2344,8 @@ window.BOARD_INDEX = {
     52474,
     52298,
     52483,
-    52496
+    52496,
+    52495
   ],
   "items": [
     {
@@ -386114,16 +386115,7 @@ window.BOARD_INDEX = {
       "comments": 0
     },
     {
-      "track": null,
-      "stage": null,
-      "owes": "us",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": false,
-      "agent_status": "none",
       "issue_type": null,
-      "proposed_open": 0,
-      "primary_action": null,
       "priority": null,
       "review_decision": null,
       "ci_state": null,
@@ -386132,21 +386124,34 @@ window.BOARD_INDEX = {
       "kind": "pr",
       "number": 52495,
       "url": "https://github.com/microsoft/PowerToys/pull/52495",
-      "title": "[PowerDisplay] Verify and retry continuous VCP writes in Maximum Compatibility Mode",
       "author": "AyamiAlince",
       "state": "open",
-      "is_draft": false,
       "is_community": true,
       "mine": false,
       "is_cmdpal": false,
+      "assignees": [],
+      "created_at": "2026-12-02T19:58:22Z",
+      "comments": 3,
+      "track": "review",
+      "stage": "awaiting_review_approval",
+      "owes": "reviewer",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": true,
+      "agent_status": "review",
+      "title": "[PowerDisplay] Verify and retry continuous VCP writes in Maximum Compatibility Mode",
+      "updated_at": "2026-12-02T20:32:36Z",
+      "is_draft": false,
       "labels": [
         "Product-PowerDisplay",
         "Ready for review"
       ],
-      "assignees": [],
-      "created_at": "2026-12-02T19:58:22Z",
-      "updated_at": "2026-12-02T20:32:36Z",
-      "comments": 3
+      "proposed_open": 1,
+      "primary_action": {
+        "type": "post_review",
+        "label": "Post review (1 inline suggestion)"
+      },
+      "needs_revalidation": false
     },
     {
       "issue_type": null,
