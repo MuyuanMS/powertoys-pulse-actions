@@ -88,7 +88,7 @@ window.BOARD_INDEX = {
     "open_prs": 221,
     "open_issues": 11218,
     "community": 10342,
-    "artifacts": 2245
+    "artifacts": 2246
   },
   "impact": {
     "as_of": "2026-11-21T15:52:25.2381377+08:00",
@@ -2342,7 +2342,8 @@ window.BOARD_INDEX = {
     52466,
     52456,
     52467,
-    52474
+    52474,
+    52298
   ],
   "items": [
     {
@@ -7467,19 +7468,7 @@ window.BOARD_INDEX = {
       "comments": 1
     },
     {
-      "track": "review",
-      "stage": "awaiting_review_approval",
-      "owes": "maintainer",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": true,
-      "agent_status": "review",
       "issue_type": null,
-      "proposed_open": 1,
-      "primary_action": {
-        "type": "post_review",
-        "label": "Post one test-isolation review comment"
-      },
       "priority": null,
       "review_decision": "REVIEW_REQUIRED",
       "ci_state": null,
@@ -7488,21 +7477,31 @@ window.BOARD_INDEX = {
       "kind": "pr",
       "number": 50532,
       "url": "https://github.com/microsoft/PowerToys/pull/50532",
-      "title": "[Settings] Defer shortcut editor construction until first open",
       "author": "niels9001",
       "state": "open",
-      "is_draft": false,
       "is_community": false,
       "mine": false,
       "is_cmdpal": false,
+      "assignees": [],
+      "created_at": "2026-09-11T20:34:55Z",
+      "comments": 1,
+      "track": "review",
+      "stage": "review_in_progress",
+      "owes": "maintainer",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": true,
+      "agent_status": "review",
+      "title": "[Settings] Defer shortcut editor construction until first open",
+      "updated_at": "2026-12-02T15:46:17Z",
+      "is_draft": false,
       "labels": [
         "Product-Settings",
         "Ready for review"
       ],
-      "assignees": [],
-      "created_at": "2026-09-11T20:34:55Z",
-      "updated_at": "2026-12-02T15:46:17Z",
-      "comments": 1
+      "proposed_open": 0,
+      "primary_action": null,
+      "needs_revalidation": true
     },
     {
       "issue_type": null,
@@ -385403,16 +385402,7 @@ window.BOARD_INDEX = {
       "comments": 0
     },
     {
-      "track": null,
-      "stage": null,
-      "owes": "us",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": false,
-      "agent_status": "none",
       "issue_type": null,
-      "proposed_open": 0,
-      "primary_action": null,
       "priority": null,
       "review_decision": null,
       "ci_state": null,
@@ -385421,23 +385411,33 @@ window.BOARD_INDEX = {
       "kind": "pr",
       "number": 52298,
       "url": "https://github.com/microsoft/PowerToys/pull/52298",
-      "title": "[Color Picker] Allow minimizing the editor and make always-on-top optional",
       "author": "niels9001",
       "state": "open",
-      "is_draft": false,
       "is_community": false,
       "mine": false,
       "is_cmdpal": false,
-      "labels": [
-        "Product-Color Picker",
-        "Ready for review"
-      ],
       "assignees": [
         "Copilot"
       ],
       "created_at": "2026-11-23T09:38:50Z",
+      "comments": 1,
+      "track": "review",
+      "stage": "review_in_progress",
+      "owes": "us",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": true,
+      "agent_status": "review",
+      "title": "[Color Picker] Allow minimizing the editor and make always-on-top optional",
       "updated_at": "2026-12-02T15:31:03Z",
-      "comments": 1
+      "is_draft": false,
+      "labels": [
+        "Product-Color Picker",
+        "Ready for review"
+      ],
+      "proposed_open": 0,
+      "primary_action": null,
+      "needs_revalidation": false
     },
     {
       "track": null,
