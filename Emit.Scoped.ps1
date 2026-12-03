@@ -10,6 +10,7 @@ function Invoke-ScopedActionDataGeneration {
         [Parameter(Mandatory)][string]$CandidateDataPath,
         [Parameter(Mandatory)][string]$ValidationReceiptPath,
         [Parameter(Mandatory)][string]$LiveMetadataPath,
+        [switch]$IncludeCmdPal,
         [switch]$ValidateOnly
     )
 
@@ -54,14 +55,16 @@ function Invoke-ScopedActionDataGeneration {
         New-Item -ItemType Directory -Path $items -Force | Out-Null
         foreach ($number in $Numbers) {
             $rows = @($index.items | Where-Object { [int]$_.number -eq $number })
-            if ($rows.Count -ne 1 -or $rows[0].kind -cne 'pr' -or $rows[0].is_cmdpal -eq $true) {
-                throw "PR $number requires one existing non-CmdPal index row."
+            if ($rows.Count -ne 1 -or $rows[0].kind -cne 'pr' -or
+                ($rows[0].is_cmdpal -eq $true -and -not $IncludeCmdPal)) {
+                $scope = if ($IncludeCmdPal) { 'PR' } else { 'non-CmdPal' }
+                throw "PR $number requires one existing $scope index row."
             }
             $live = @($liveMetadata | Where-Object { [int]$_.number -eq $number })
             if ($live.Count -ne 1 -or $live[0].isDraft -ne $false -or
                 [string]$live[0].headRefOid -notmatch '^[0-9a-fA-F]{40}$' -or
                 [string]::IsNullOrWhiteSpace([string]$live[0].title) -or
-                @($live[0].labels | Where-Object { $_.name -match '(?i)Command Palette|CmdPal' }).Count -gt 0 -or
+                (@($live[0].labels | Where-Object { $_.name -match '(?i)Command Palette|CmdPal' }).Count -gt 0 -and -not $IncludeCmdPal) -or
                 ($live[0].state -and $live[0].state -ine 'open')) {
                 throw "PR $number requires pinned eligible live metadata."
             }

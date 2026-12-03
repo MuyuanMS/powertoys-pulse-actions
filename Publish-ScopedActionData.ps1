@@ -4,6 +4,7 @@ param(
     [Parameter(Mandatory)][string]$CandidateDataPath,
     [Parameter(Mandatory)][string]$ValidationReceiptPath,
     [Parameter(Mandatory)][string]$LiveMetadataPath,
+    [switch]$IncludeCmdPal,
     [switch]$ValidateOnly
 )
 
@@ -13,4 +14,4 @@ $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot 'Emit.Scoped.ps1')
 Invoke-ScopedActionDataGeneration -Dashboard $PSScriptRoot -Numbers $Numbers `
     -CandidateDataPath $CandidateDataPath -ValidationReceiptPath $ValidationReceiptPath `
-    -LiveMetadataPath $LiveMetadataPath -ValidateOnly:$ValidateOnly
+    -LiveMetadataPath $LiveMetadataPath -IncludeCmdPal:$IncludeCmdPal -ValidateOnly:$ValidateOnly
