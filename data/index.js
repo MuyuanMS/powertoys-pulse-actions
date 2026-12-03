@@ -385877,7 +385877,7 @@ window.BOARD_INDEX = {
       "title": "Common.UI: remove WinForms, ControlzEx, and non-WPF utilities from Common.UI",
       "author": "moooyo",
       "state": "open",
-      "is_draft": true,
+      "is_draft": false,
       "is_community": false,
       "mine": false,
       "is_cmdpal": true,
@@ -385887,7 +385887,9 @@ window.BOARD_INDEX = {
         "Product-FancyZones",
         "Product-Image Resizer",
         "Product-File Explorer",
+        "Needs-Triage",
         "Product-Color Picker",
+        "Needs-Team-Response",
         "Product-Awake",
         "Product-Text Extractor",
         "Product-Hosts File Editor",
@@ -385898,8 +385900,8 @@ window.BOARD_INDEX = {
       ],
       "assignees": [],
       "created_at": "2026-12-02T12:45:40Z",
-      "updated_at": "2026-12-03T11:06:48Z",
-      "comments": 0
+      "updated_at": "2026-12-03T12:18:18Z",
+      "comments": 2
     },
     {
       "issue_type": null,
@@ -386199,6 +386201,20 @@ window.BOARD_INDEX = {
       "comments": 1
     },
     {
+      "track": null,
+      "stage": null,
+      "owes": "us",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": false,
+      "agent_status": "none",
+      "issue_type": null,
+      "proposed_open": 0,
+      "primary_action": null,
+      "priority": null,
+      "review_decision": null,
+      "ci_state": null,
+      "merge_state": null,
       "id": "pr-52510",
       "kind": "pr",
       "number": 52510,
@@ -386210,28 +386226,14 @@ window.BOARD_INDEX = {
       "is_community": false,
       "mine": false,
       "is_cmdpal": false,
-      "track": null,
-      "stage": null,
-      "owes": "us",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": false,
-      "agent_status": "none",
-      "issue_type": null,
-      "proposed_open": 0,
-      "primary_action": null,
       "labels": [
         "Product-General"
       ],
       "assignees": [],
       "created_at": "2026-12-03T11:22:12Z",
       "updated_at": "2026-12-03T11:22:36Z",
-      "comments": 0,
-      "priority": null,
-      "review_decision": null,
-      "ci_state": null,
-      "merge_state": null
+      "comments": 0
     }
   ],
-  "pr_inventory_updated_at": "2026-12-03T11:35:11.1661991+00:00"
+  "pr_inventory_updated_at": "2026-12-03T12:38:42.1379901+00:00"
 };
