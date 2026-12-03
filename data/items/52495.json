@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 5,
+  "number": 52495,
+  "kind": "pr",
+  "repository": "microsoft/PowerToys",
+  "title": "[PowerDisplay] Verify and retry continuous VCP writes in Maximum Compatibility Mode",
+  "url": "https://github.com/microsoft/PowerToys/pull/52495",
+  "track": "review",
+  "stage": "awaiting_review_approval",
+  "owes": "reviewer",
+  "pending_author": false,
+  "generated_at": "2026-12-03T03:47:19.820151+00:00",
+  "evaluated_at": "2026-12-03T03:47:19.820151+00:00",
+  "source_updated_at": "2026-12-02T20:32:36Z",
+  "head_sha": "a86207b3d4e8125f01e95d77633f122c088ca0c1",
+  "confidence": 99,
+  "needs_revalidation": false,
+  "proposed_comments": [
+    {
+      "id": "52495-unconfirmed-write-false-success",
+      "path": "src/modules/powerdisplay/PowerDisplay.Lib/Drivers/DDC/DdcCiController.cs",
+      "line": 1069,
+      "side": "RIGHT",
+      "body": "### Preserve failure after exhausted write verification\n\n**Severity:** `medium`\n\nIf all three readbacks still report the old value, this branch nevertheless caches the requested value and returns success. For example, a request for 60 with every readback still at 80 stores 60 as known-good; the success result also lets `MonitorManager` publish 60 as the current value. Return failure without refreshing the cache when verification is exhausted; the explicit write-only/read-not-supported success path above can stay unchanged.\n\n```suggestion\n                        return MonitorOperationResult.Failure(\n                            $\"Could not confirm VCP 0x{vcpCode:X2} after {MaxVerifiedWriteAttempts} write attempts\",\n                            verification.ErrorCode);\n```\n\nPlease also cover persistent mismatches with a regression test asserting failure after three attempts and an unchanged known-good value.",
+      "severity": "medium",
+      "confidence": {
+        "score": 99,
+        "rationale": "Complete actual upstream controller reproduced success/cache60 after three readbacks of 80; the exact literal-equivalent remedy returned failure/cache80 with no upsert. Existing nine tests passed in both variants; candidate regression passed; zero native calls."
+      },
+      "kind": "inline",
+      "title": "Preserve failure after exhausted write verification",
+      "in_diff": true,
+      "start_line": 1068,
+      "disposition": "proposed"
+    }
+  ],
+  "actions": [
+    {
+      "id": "post-review-52495",
+      "type": "post_review",
+      "label": "Post review (1 inline suggestion)",
+      "review": {
+        "event": "COMMENT"
+      }
+    }
+  ],
+  "validation": {
+    "suggestion_patch": {
+      "head_sha": "a86207b3d4e8125f01e95d77633f122c088ca0c1",
+      "result": "passed",
+      "minimal_ranges_reviewed": true,
+      "applied_comment_ids": [
+        "52495-unconfirmed-write-false-success"
+      ]
+    },
+    "line_ending_safety": {
+      "head_sha": "a86207b3d4e8125f01e95d77633f122c088ca0c1",
+      "result": "passed",
+      "checked_comment_ids": [
+        "52495-unconfirmed-write-false-success"
+      ],
+      "files": [
+        {
+          "path": "src/modules/powerdisplay/PowerDisplay.Lib/Drivers/DDC/DdcCiController.cs",
+          "result": "passed",
+          "line_endings": "lf"
+        }
+      ]
+    }
+  }
+}
