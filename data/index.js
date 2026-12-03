@@ -85,10 +85,10 @@ window.BOARD_INDEX = {
     ]
   },
   "counts": {
-    "open_prs": 219,
+    "open_prs": 218,
     "open_issues": 11218,
-    "community": 10343,
-    "artifacts": 2246
+    "community": 10342,
+    "artifacts": 2245
   },
   "impact": {
     "as_of": "2026-11-21T15:52:25.2381377+08:00",
@@ -2334,7 +2334,6 @@ window.BOARD_INDEX = {
     52080,
     52315,
     52381,
-    52397,
     52412,
     52432,
     52252,
@@ -2458,8 +2457,8 @@ window.BOARD_INDEX = {
       ],
       "assignees": [],
       "created_at": "2026-11-20T20:33:14Z",
-      "updated_at": "2026-12-02T22:41:20Z",
-      "comments": 2
+      "updated_at": "2026-12-03T00:15:52Z",
+      "comments": 3
     },
     {
       "track": "review",
@@ -4856,8 +4855,8 @@ window.BOARD_INDEX = {
         "MuyuanMS"
       ],
       "created_at": "2026-10-29T12:30:04Z",
-      "updated_at": "2026-12-02T07:43:43Z",
-      "comments": 7
+      "updated_at": "2026-12-03T00:43:21Z",
+      "comments": 8
     },
     {
       "track": null,
@@ -385095,43 +385094,6 @@ window.BOARD_INDEX = {
     {
       "issue_type": null,
       "priority": null,
-      "review_decision": "REVIEW_REQUIRED",
-      "ci_state": null,
-      "merge_state": "BLOCKED",
-      "track": "review",
-      "stage": "review_ready",
-      "owes": "us",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": true,
-      "agent_status": "review",
-      "proposed_open": 0,
-      "primary_action": null,
-      "needs_revalidation": false,
-      "id": "pr-52397",
-      "kind": "pr",
-      "number": 52397,
-      "url": "https://github.com/microsoft/PowerToys/pull/52397",
-      "title": "Build(deps): Bump actions/dependency-review-action from 5.0.0 to 5.0.1",
-      "author": "dependabot",
-      "state": "open",
-      "is_draft": false,
-      "is_community": true,
-      "mine": false,
-      "is_cmdpal": false,
-      "labels": [
-        "dependencies",
-        "github_actions",
-        "Ready for review"
-      ],
-      "assignees": [],
-      "created_at": "2026-11-27T08:52:33Z",
-      "updated_at": "2026-12-02T16:53:44Z",
-      "comments": 4
-    },
-    {
-      "issue_type": null,
-      "priority": null,
       "review_decision": null,
       "ci_state": null,
       "merge_state": null,
@@ -386251,9 +386213,9 @@ window.BOARD_INDEX = {
       ],
       "assignees": [],
       "created_at": "2026-12-02T21:38:01Z",
-      "updated_at": "2026-12-02T22:58:19Z",
-      "comments": 2
+      "updated_at": "2026-12-03T00:17:13Z",
+      "comments": 3
     }
   ],
-  "pr_inventory_updated_at": "2026-12-02T23:40:51.2861073+00:00"
+  "pr_inventory_updated_at": "2026-12-03T00:44:35.3159115+00:00"
 };
