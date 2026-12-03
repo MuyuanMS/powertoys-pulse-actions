@@ -93,7 +93,7 @@ Inputs:
 - `-LiveMetadataPath`: a coordinator-supplied JSON array containing selected
   `number`, `headRefOid`, `title`, `updatedAt`, `isDraft`, and `labels` (objects
   with `name`). Export it from the eligible open-PR discovery. If supplied,
-  `  state` must be open. Drafts and non-matching heads fail closed; CmdPal labels
+  `state` must be open. Drafts and non-matching heads fail closed; CmdPal labels
   also fail closed unless explicitly opted in with `-IncludeCmdPal`.
   Selected display metadata is pinned to this snapshot; no upstream calls occur.
 - `-ValidationReceiptPath`: a private integrity envelope for previously successful
