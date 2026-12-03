@@ -4824,7 +4824,7 @@ window.BOARD_INDEX = {
         "MuyuanMS"
       ],
       "created_at": "2026-10-29T12:30:04Z",
-      "updated_at": "2026-12-03T21:02:04Z",
+      "updated_at": "2026-12-03T21:50:14Z",
       "comments": 11
     },
     {
@@ -386346,5 +386346,5 @@ window.BOARD_INDEX = {
       "comments": 1
     }
   ],
-  "pr_inventory_updated_at": "2026-12-03T21:06:38.6619488+00:00"
+  "pr_inventory_updated_at": "2026-12-03T22:06:55.0066070+00:00"
 };
