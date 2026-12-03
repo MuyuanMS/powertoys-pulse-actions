@@ -85,7 +85,7 @@ window.BOARD_INDEX = {
     ]
   },
   "counts": {
-    "open_prs": 216,
+    "open_prs": 217,
     "open_issues": 11218,
     "community": 10342,
     "artifacts": 2250
@@ -385898,7 +385898,7 @@ window.BOARD_INDEX = {
       ],
       "assignees": [],
       "created_at": "2026-12-02T12:45:40Z",
-      "updated_at": "2026-12-03T09:02:54Z",
+      "updated_at": "2026-12-03T09:52:01Z",
       "comments": 0
     },
     {
@@ -386145,7 +386145,59 @@ window.BOARD_INDEX = {
       "created_at": "2026-12-03T01:48:26Z",
       "updated_at": "2026-12-03T05:14:14Z",
       "comments": 0
+    },
+    {
+      "id": "pr-52509",
+      "kind": "pr",
+      "number": 52509,
+      "url": "https://github.com/microsoft/PowerToys/pull/52509",
+      "title": "Common.UI: make framework-neutral and remove WindowsDesktop from WinUI3Apps",
+      "author": "moooyo",
+      "state": "open",
+      "is_draft": true,
+      "is_community": false,
+      "mine": false,
+      "is_cmdpal": true,
+      "track": null,
+      "stage": null,
+      "owes": "us",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": false,
+      "agent_status": "none",
+      "issue_type": null,
+      "proposed_open": 0,
+      "primary_action": null,
+      "labels": [
+        "Product-Shortcut Guide",
+        "Product-FancyZones",
+        "Product-Image Resizer",
+        "Product-File Explorer",
+        "Product-Color Picker",
+        "Product-Awake",
+        "Product-Screen Ruler",
+        "Product-Quick Accent",
+        "Product-File Locksmith",
+        "Product-Peek",
+        "Product-Advanced Paste",
+        "Product-Registry Preview",
+        "Product-Mouse Without Borders",
+        "Product-Environment Variables",
+        "Product-Workspaces",
+        "Product-Command Palette",
+        "Product-Mouse Jump",
+        "Product-PowerDisplay",
+        "Product-Keyboard Manager"
+      ],
+      "assignees": [],
+      "created_at": "2026-12-03T09:50:59Z",
+      "updated_at": "2026-12-03T09:51:34Z",
+      "comments": 0,
+      "priority": null,
+      "review_decision": null,
+      "ci_state": null,
+      "merge_state": null
     }
   ],
-  "pr_inventory_updated_at": "2026-12-03T09:28:03.5476693+00:00"
+  "pr_inventory_updated_at": "2026-12-03T10:31:34.3101125+00:00"
 };
