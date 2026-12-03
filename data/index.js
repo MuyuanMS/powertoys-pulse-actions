@@ -88,7 +88,7 @@ window.BOARD_INDEX = {
     "open_prs": 221,
     "open_issues": 11218,
     "community": 10343,
-    "artifacts": 2254
+    "artifacts": 2255
   },
   "impact": {
     "as_of": "2026-11-21T15:52:25.2381377+08:00",
@@ -2351,7 +2351,8 @@ window.BOARD_INDEX = {
     51365,
     51671,
     52519,
-    52520
+    52520,
+    52517
   ],
   "items": [
     {
@@ -385952,38 +385953,38 @@ window.BOARD_INDEX = {
       "review_decision": null,
       "ci_state": null,
       "merge_state": null,
+      "id": "pr-52495",
+      "kind": "pr",
+      "number": 52495,
+      "url": "https://github.com/microsoft/PowerToys/pull/52495",
+      "author": "AyamiAlince",
+      "state": "open",
+      "is_community": true,
+      "mine": false,
+      "is_cmdpal": false,
+      "assignees": [],
+      "created_at": "2026-12-02T19:58:22Z",
+      "comments": 4,
       "track": "review",
       "stage": "awaiting_review_approval",
-      "owes": "reviewer",
-      "pending_author": false,
-      "waiting_since": null,
+      "owes": "author",
+      "pending_author": true,
+      "waiting_since": "2026-12-03T18:13:19Z",
       "has_artifact": true,
       "agent_status": "review",
+      "title": "[PowerDisplay] Verify and retry continuous VCP writes in Maximum Compatibility Mode",
+      "updated_at": "2026-12-03T18:13:19Z",
+      "is_draft": false,
+      "labels": [
+        "Product-PowerDisplay",
+        "Ready for review"
+      ],
       "proposed_open": 1,
       "primary_action": {
         "type": "post_review",
         "label": "Post review (1 inline suggestion)"
       },
-      "needs_revalidation": false,
-      "id": "pr-52495",
-      "kind": "pr",
-      "number": 52495,
-      "url": "https://github.com/microsoft/PowerToys/pull/52495",
-      "title": "[PowerDisplay] Verify and retry continuous VCP writes in Maximum Compatibility Mode",
-      "author": "AyamiAlince",
-      "state": "open",
-      "is_draft": false,
-      "is_community": true,
-      "mine": false,
-      "is_cmdpal": false,
-      "labels": [
-        "Product-PowerDisplay",
-        "Ready for review"
-      ],
-      "assignees": [],
-      "created_at": "2026-12-02T19:58:22Z",
-      "updated_at": "2026-12-03T18:13:19Z",
-      "comments": 4
+      "needs_revalidation": false
     },
     {
       "issue_type": null,
@@ -386212,16 +386213,7 @@ window.BOARD_INDEX = {
       "comments": 0
     },
     {
-      "track": null,
-      "stage": null,
-      "owes": "us",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": false,
-      "agent_status": "none",
       "issue_type": null,
-      "proposed_open": 0,
-      "primary_action": null,
       "priority": null,
       "review_decision": null,
       "ci_state": null,
@@ -386230,22 +386222,32 @@ window.BOARD_INDEX = {
       "kind": "pr",
       "number": 52517,
       "url": "https://github.com/microsoft/PowerToys/pull/52517",
-      "title": "CmdPal: Fix flickering on palettes items",
       "author": "zadjii-msft",
       "state": "open",
-      "is_draft": false,
       "is_community": false,
       "mine": false,
       "is_cmdpal": true,
+      "assignees": [],
+      "created_at": "2026-12-03T15:59:33Z",
+      "comments": 2,
+      "track": "review",
+      "stage": "review_in_progress",
+      "owes": "reviewer",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": true,
+      "agent_status": "review",
+      "title": "CmdPal: Fix flickering on palettes items",
+      "updated_at": "2026-12-03T18:42:44Z",
+      "is_draft": false,
       "labels": [
         "Product-Command Palette",
         "Ready for review",
         "0.103"
       ],
-      "assignees": [],
-      "created_at": "2026-12-03T15:59:33Z",
-      "updated_at": "2026-12-03T18:42:44Z",
-      "comments": 2
+      "proposed_open": 0,
+      "primary_action": null,
+      "needs_revalidation": false
     },
     {
       "track": null,
