@@ -6,59 +6,14 @@
   "title": "[Settings] Defer shortcut editor construction until first open",
   "url": "https://github.com/microsoft/PowerToys/pull/50532",
   "track": "review",
-  "stage": "awaiting_review_approval",
+  "stage": "review_in_progress",
   "owes": "maintainer",
   "pending_author": false,
-  "generated_at": "2026-10-27T02:49:46.117Z",
-  "evaluated_at": "2026-10-27T02:49:46.117Z",
-  "source_updated_at": "2026-09-14T15:40:17Z",
-  "head_sha": "efb4ef5d6c636f3709df8ea96d7bfe48a78a136f",
-  "proposed_comments": [
-    {
-      "id": "shortcut-tests-shared-repository-isolation",
-      "kind": "inline",
-      "in_diff": true,
-      "disposition": "proposed",
-      "severity": "medium",
-      "title": "Preserve the shared repository identity and restore fixture state",
-      "path": "src/settings-ui/Settings.UI.UnitTests/Controls/ShortcutControlTests.cs",
-      "line": 43,
-      "side": "RIGHT",
-      "body": "### Preserve the shared repository identity and restore fixture state\n\n**Severity:** `medium` - test isolation and order dependence, not a demonstrated production shortcut-editor failure.\n\n**Affected code:** `ShortcutControlTests.Initialize` and `Cleanup`, together with the static repository captured by `HotkeyConflictIgnoreHelper`.\n\n**Problem:** This fixture replaces `SettingsRepository<GeneralSettings>.settingsRepository`, but `HotkeyConflictIgnoreHelper` retains its own readonly reference to the instance obtained during type initialization. If the helper was initialized earlier, it does not observe the fixture's replacement. If it initializes during this fixture, restoring the static field afterward does not restore the helper's captured reference. Cleanup also restores global state only after shutdown assertions succeed.\n\n**Why it matters:** Test behavior can depend on initialization order, and later tests can observe a different repository through the helper than through `GetInstance()`. A failed cleanup assertion can leave fixture state installed. This undermines test isolation even if the shortcut-editor implementation itself is correct.\n\n**Suggested change:**\n1. Keep the singleton identity consistent with the instance held by `HotkeyConflictIgnoreHelper`; explicitly account for both already-initialized and first-initialization cases.\n2. Capture and temporarily replace only that shared instance's configuration, or use an equivalent isolated test seam. Preserve the existing in-memory/no-settings-file intent rather than accidentally initializing a real settings watcher or reading user configuration.\n3. Restore the exact previous configuration in `finally`, including when UI-thread shutdown assertions fail. Keep the initializer's method structure and existing UI setup intact.\n\n**Verification:** Exercise initialization with the helper already initialized and with it first initialized by this fixture. Verify both access paths observe the test configuration, the original configuration is restored afterward, and restoration still occurs when shutdown fails. Run the fixture with other settings tests in both orders."
-    }
-  ],
-  "actions": [
-    {
-      "id": "post-review-50532",
-      "type": "post_review",
-      "label": "Post one test-isolation review comment",
-      "requires_confirmation": true,
-      "note": "One coordinated plain comment replaces the incomplete fixture patch. Unsupported unload-order and constructor-readiness claims are omitted. No upstream review has been posted.",
-      "review": {
-        "event": "COMMENT",
-        "head_sha": "efb4ef5d6c636f3709df8ea96d7bfe48a78a136f",
-        "comment_ids": [
-          "shortcut-tests-shared-repository-isolation"
-        ]
-      }
-    }
-  ],
-  "validation": {
-    "upstream_head": {
-      "head_sha": "efb4ef5d6c636f3709df8ea96d7bfe48a78a136f",
-      "result": "passed"
-    },
-    "suggestion_patch": {
-      "head_sha": "efb4ef5d6c636f3709df8ea96d7bfe48a78a136f",
-      "result": "not_applicable",
-      "minimal_ranges_reviewed": true,
-      "applied_comment_ids": []
-    },
-    "line_ending_safety": {
-      "head_sha": "efb4ef5d6c636f3709df8ea96d7bfe48a78a136f",
-      "result": "not_applicable",
-      "checked_comment_ids": [],
-      "files": []
-    }
-  }
+  "generated_at": "2026-12-02T20:22:47.9028754+00:00",
+  "evaluated_at": "2026-12-02T20:22:47.9028754+00:00",
+  "source_updated_at": "2026-12-02T15:46:17Z",
+  "head_sha": "2052b631945c5e9d194e9f6672332524a71ecac1",
+  "needs_revalidation": true,
+  "proposed_comments": [],
+  "actions": []
 }
