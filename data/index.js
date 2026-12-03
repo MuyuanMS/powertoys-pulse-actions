@@ -88,7 +88,7 @@ window.BOARD_INDEX = {
     "open_prs": 220,
     "open_issues": 11218,
     "community": 10342,
-    "artifacts": 2246
+    "artifacts": 2247
   },
   "impact": {
     "as_of": "2026-11-21T15:52:25.2381377+08:00",
@@ -2343,7 +2343,8 @@ window.BOARD_INDEX = {
     52467,
     52474,
     52298,
-    52483
+    52483,
+    52496
   ],
   "items": [
     {
@@ -386148,16 +386149,7 @@ window.BOARD_INDEX = {
       "comments": 3
     },
     {
-      "track": null,
-      "stage": null,
-      "owes": "us",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": false,
-      "agent_status": "none",
       "issue_type": null,
-      "proposed_open": 0,
-      "primary_action": null,
       "priority": null,
       "review_decision": null,
       "ci_state": null,
@@ -386166,22 +386158,32 @@ window.BOARD_INDEX = {
       "kind": "pr",
       "number": 52496,
       "url": "https://github.com/microsoft/PowerToys/pull/52496",
-      "title": "[AlwaysOnTop] Fix black corners behind the border",
       "author": "dirtjeans",
       "state": "open",
-      "is_draft": false,
       "is_community": true,
       "mine": false,
       "is_cmdpal": false,
+      "assignees": [],
+      "created_at": "2026-12-02T21:38:01Z",
+      "comments": 4,
+      "track": "review",
+      "stage": "review_in_progress",
+      "owes": "us",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": true,
+      "agent_status": "review",
+      "title": "[AlwaysOnTop] Fix black corners behind the border",
+      "updated_at": "2026-12-03T01:17:27Z",
+      "is_draft": false,
       "labels": [
         "Needs-Author-Feedback",
         "Product-Always On Top",
         "Ready for review"
       ],
-      "assignees": [],
-      "created_at": "2026-12-02T21:38:01Z",
-      "updated_at": "2026-12-03T01:17:27Z",
-      "comments": 4
+      "proposed_open": 0,
+      "primary_action": null,
+      "needs_revalidation": false
     },
     {
       "track": null,
