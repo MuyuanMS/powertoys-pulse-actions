@@ -7,10 +7,10 @@
   "stage": "awaiting_review_approval",
   "owes": "maintainer",
   "pending_author": false,
-  "generated_at": "2026-09-28T09:22:40.9445603Z",
-  "evaluated_at": "2026-09-28T09:22:40.9445603Z",
-  "source_updated_at": "2026-09-01T07:00:13Z",
-  "head_sha": "a1ee77a7c8a4c174baf5bcb131fe82afbc6fec80",
+  "generated_at": "2026-12-03T02:48:39.1528076+00:00",
+  "evaluated_at": "2026-12-03T02:48:39.1528076+00:00",
+  "source_updated_at": "2026-12-02T15:29:53Z",
+  "head_sha": "d313fabdbe309ea6e4dec26aa6dccb94a7c7f946",
   "proposed_comments": [
     {
       "id": "settings-content-callback",
@@ -59,22 +59,6 @@
       "disposition": "withdrawn"
     },
     {
-      "id": "benchmark-runner-restoration",
-      "kind": "inline",
-      "in_diff": true,
-      "path": "tools/performance/settings/Measure-SettingsPerformance.ps1",
-      "line": 382,
-      "start_line": 381,
-      "end_line": 382,
-      "side": "RIGHT",
-      "body": "### Mark runner cleanup before attempting benchmark launch\n\n**Severity:** `medium`\n\nWhen the target runner is absent, this path stops every existing PowerToys runner before calling `Start-Process`. Because `$startedTargetRunner` is set only after that call returns, a launch exception sends `finally` through its other branch and skips restoration of `$priorRunnerPaths`, leaving the previous runners stopped. Set the cleanup flag before `Start-Process` so a failed launch still restores those saved paths.\n\n```suggestion\n        $startedTargetRunner = $true\n        $targetRunner = Start-Process $runnerPath -PassThru\n```",
-      "confidence": {
-        "score": 90,
-        "rationale": "A mocked launch-failure harness reproduced the lost prior runner on the upstream script and confirmed that the exact reordered literal block restores it."
-      },
-      "disposition": "proposed"
-    },
-    {
       "id": "benchmark-hidden-settings",
       "kind": "inline",
       "in_diff": true,
@@ -89,6 +73,24 @@
         "rationale": "The process-count snapshot, unconditional Dashboard reopen, and intentionally unactivated OOBE/SCOOBE construction are all present in the pinned source. A full benchmark/OOBE interaction was not run."
       },
       "disposition": "withdrawn"
+    },
+    {
+      "id": "benchmark-runner-restoration",
+      "kind": "inline",
+      "path": "tools/performance/settings/Measure-SettingsPerformance.ps1",
+      "line": 597,
+      "side": "RIGHT",
+      "body": "### Restore existing runners when the benchmark runner fails to start\n\n**Severity:** `medium`\n\nThe benchmark stops the existing runners before calling `Start-Process`, but sets `$startedTargetRunner` only after that launch succeeds. If the launch throws, the `finally` block skips restarting every saved runner, leaving the previously running PowerToys instances stopped. Keep target cleanup conditional on a successful launch, but restore the saved runner paths independently.\n\n```suggestion\n    }\n\n    if ($priorRunnerPaths.Count -gt 0)\n    {\n```",
+      "suggestion": "    }\n\n    if ($priorRunnerPaths.Count -gt 0)\n    {",
+      "confidence": {
+        "score": 96,
+        "rationale": "Exact pinned literal try/finally reproduces zero restored old runners on launch failure; the exact candidate restores both with the original error preserved. External process boundaries are mocked."
+      },
+      "in_diff": true,
+      "start_line": 597,
+      "end_line": 597,
+      "disposition": "proposed",
+      "title": "Restore prior runners independently of target-launch success"
     }
   ],
   "actions": [
@@ -103,7 +105,7 @@
         "repository": "microsoft/PowerToys",
         "pullRequest": 49891,
         "event": "COMMENT",
-        "head_sha": "a1ee77a7c8a4c174baf5bcb131fe82afbc6fec80"
+        "head_sha": "d313fabdbe309ea6e4dec26aa6dccb94a7c7f946"
       },
       "include_dispositions": [
         "proposed"
@@ -112,11 +114,11 @@
   ],
   "freshness": {
     "queued_at": "09/28/2026 07:41:52",
-    "checkpoint_at": "2026-09-28T09:22:40.9445603Z"
+    "checkpoint_at": "2026-12-03T02:48:39.1528076+00:00"
   },
   "validation": {
     "suggestion_patch": {
-      "head_sha": "a1ee77a7c8a4c174baf5bcb131fe82afbc6fec80",
+      "head_sha": "d313fabdbe309ea6e4dec26aa6dccb94a7c7f946",
       "result": "passed",
       "minimal_ranges_reviewed": true,
       "applied_comment_ids": [
@@ -124,7 +126,7 @@
       ]
     },
     "line_ending_safety": {
-      "head_sha": "a1ee77a7c8a4c174baf5bcb131fe82afbc6fec80",
+      "head_sha": "d313fabdbe309ea6e4dec26aa6dccb94a7c7f946",
       "result": "passed",
       "checked_comment_ids": [
         "benchmark-runner-restoration"
