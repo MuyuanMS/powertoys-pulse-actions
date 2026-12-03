@@ -85,7 +85,7 @@ window.BOARD_INDEX = {
     ]
   },
   "counts": {
-    "open_prs": 219,
+    "open_prs": 220,
     "open_issues": 11218,
     "community": 10342,
     "artifacts": 2250
@@ -5342,7 +5342,7 @@ window.BOARD_INDEX = {
         "Copilot"
       ],
       "created_at": "2026-10-21T23:33:34Z",
-      "updated_at": "2026-12-03T17:21:18Z",
+      "updated_at": "2026-12-03T18:54:24Z",
       "comments": 27
     },
     {
@@ -7841,7 +7841,7 @@ window.BOARD_INDEX = {
         "moooyo"
       ],
       "created_at": "2026-08-17T02:07:28Z",
-      "updated_at": "2026-11-23T16:33:34Z",
+      "updated_at": "2026-12-03T17:58:58Z",
       "comments": 16
     },
     {
@@ -385897,11 +385897,12 @@ window.BOARD_INDEX = {
       "mine": false,
       "is_cmdpal": true,
       "labels": [
-        "Product-Command Palette"
+        "Product-Command Palette",
+        "0.103"
       ],
       "assignees": [],
       "created_at": "2026-12-02T12:30:11Z",
-      "updated_at": "2026-12-03T17:01:41Z",
+      "updated_at": "2026-12-03T18:42:41Z",
       "comments": 1
     },
     {
@@ -385933,11 +385934,12 @@ window.BOARD_INDEX = {
       "is_cmdpal": true,
       "labels": [
         "Product-Command Palette",
-        "Ready for review"
+        "Ready for review",
+        "0.103"
       ],
       "assignees": [],
       "created_at": "2026-12-02T12:18:04Z",
-      "updated_at": "2026-12-03T17:01:37Z",
+      "updated_at": "2026-12-03T18:42:37Z",
       "comments": 0
     },
     {
@@ -385976,8 +385978,8 @@ window.BOARD_INDEX = {
       ],
       "assignees": [],
       "created_at": "2026-12-02T19:58:22Z",
-      "updated_at": "2026-12-02T20:32:36Z",
-      "comments": 3
+      "updated_at": "2026-12-03T18:13:19Z",
+      "comments": 4
     },
     {
       "issue_type": null,
@@ -386047,7 +386049,7 @@ window.BOARD_INDEX = {
       ],
       "assignees": [],
       "created_at": "2026-12-03T01:49:41Z",
-      "updated_at": "2026-12-03T05:16:00Z",
+      "updated_at": "2026-12-03T18:50:05Z",
       "comments": 0
     },
     {
@@ -386110,10 +386112,12 @@ window.BOARD_INDEX = {
       "is_community": false,
       "mine": false,
       "is_cmdpal": false,
-      "labels": [],
+      "labels": [
+        "Product-General"
+      ],
       "assignees": [],
       "created_at": "2026-12-03T01:48:26Z",
-      "updated_at": "2026-12-03T05:14:14Z",
+      "updated_at": "2026-12-03T18:50:27Z",
       "comments": 0
     },
     {
@@ -386231,11 +386235,12 @@ window.BOARD_INDEX = {
       "is_cmdpal": true,
       "labels": [
         "Product-Command Palette",
-        "Ready for review"
+        "Ready for review",
+        "0.103"
       ],
       "assignees": [],
       "created_at": "2026-12-03T15:59:33Z",
-      "updated_at": "2026-12-03T16:00:58Z",
+      "updated_at": "2026-12-03T18:42:44Z",
       "comments": 2
     },
     {
@@ -386269,7 +386274,42 @@ window.BOARD_INDEX = {
       "created_at": "2026-12-03T15:51:49Z",
       "updated_at": "2026-12-03T15:51:49Z",
       "comments": 0
+    },
+    {
+      "id": "pr-52519",
+      "kind": "pr",
+      "number": 52519,
+      "url": "https://github.com/microsoft/PowerToys/pull/52519",
+      "title": "[UI Tests] Preserve settings-placement.json and maximize Settings in PowerDisplay tests",
+      "author": "moooyo",
+      "state": "open",
+      "is_draft": false,
+      "is_community": false,
+      "mine": false,
+      "is_cmdpal": false,
+      "track": null,
+      "stage": null,
+      "owes": "us",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": false,
+      "agent_status": "none",
+      "issue_type": null,
+      "proposed_open": 0,
+      "primary_action": null,
+      "labels": [
+        "Product-PowerDisplay",
+        "Ready for review"
+      ],
+      "assignees": [],
+      "created_at": "2026-12-03T18:15:18Z",
+      "updated_at": "2026-12-03T18:20:13Z",
+      "comments": 2,
+      "priority": null,
+      "review_decision": null,
+      "ci_state": null,
+      "merge_state": null
     }
   ],
-  "pr_inventory_updated_at": "2026-12-03T17:56:05.2503298+00:00"
+  "pr_inventory_updated_at": "2026-12-03T18:59:39.3276643+00:00"
 };
