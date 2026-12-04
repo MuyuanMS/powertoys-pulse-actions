@@ -88,7 +88,7 @@ window.BOARD_INDEX = {
     "open_prs": 224,
     "open_issues": 11218,
     "community": 10341,
-    "artifacts": 2250
+    "artifacts": 2251
   },
   "impact": {
     "as_of": "2026-11-21T15:52:25.2381377+08:00",
@@ -2347,7 +2347,8 @@ window.BOARD_INDEX = {
     52486,
     51365,
     51671,
-    52517
+    52517,
+    52541
   ],
   "items": [
     {
@@ -386291,16 +386292,7 @@ window.BOARD_INDEX = {
       "comments": 0
     },
     {
-      "track": null,
-      "stage": null,
-      "owes": "us",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": false,
-      "agent_status": "none",
       "issue_type": null,
-      "proposed_open": 0,
-      "primary_action": null,
       "priority": null,
       "review_decision": null,
       "ci_state": null,
@@ -386309,21 +386301,31 @@ window.BOARD_INDEX = {
       "kind": "pr",
       "number": 52541,
       "url": "https://github.com/microsoft/PowerToys/pull/52541",
-      "title": "PowerScripts: Make Advanced Paste scriptable with a reusable host (Part 1)",
       "author": "MuyuanMS",
       "state": "open",
-      "is_draft": false,
       "is_community": false,
       "mine": true,
       "is_cmdpal": false,
+      "assignees": [],
+      "created_at": "2026-12-04T08:59:12Z",
+      "comments": 1,
+      "track": "review",
+      "stage": "waiting_on_author",
+      "owes": "author",
+      "pending_author": true,
+      "waiting_since": "2026-12-04T16:53:31Z",
+      "has_artifact": true,
+      "agent_status": "review",
+      "title": "PowerScripts: Make Advanced Paste scriptable with a reusable host (Part 1)",
+      "updated_at": "2026-12-04T16:53:31Z",
+      "is_draft": false,
       "labels": [
         "Product-Advanced Paste",
         "Ready for review"
       ],
-      "assignees": [],
-      "created_at": "2026-12-04T08:59:12Z",
-      "updated_at": "2026-12-04T16:53:31Z",
-      "comments": 1
+      "proposed_open": 0,
+      "primary_action": null,
+      "needs_revalidation": true
     },
     {
       "track": null,
