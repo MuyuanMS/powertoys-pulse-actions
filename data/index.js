@@ -85,7 +85,7 @@ window.BOARD_INDEX = {
     ]
   },
   "counts": {
-    "open_prs": 219,
+    "open_prs": 220,
     "open_issues": 11218,
     "community": 10340,
     "artifacts": 2250
@@ -5303,7 +5303,7 @@ window.BOARD_INDEX = {
         "Copilot"
       ],
       "created_at": "2026-10-21T23:33:34Z",
-      "updated_at": "2026-12-04T04:32:19Z",
+      "updated_at": "2026-12-04T08:54:21Z",
       "comments": 28
     },
     {
@@ -385885,8 +385885,8 @@ window.BOARD_INDEX = {
       ],
       "assignees": [],
       "created_at": "2026-12-02T19:58:22Z",
-      "updated_at": "2026-12-04T04:57:12Z",
-      "comments": 4
+      "updated_at": "2026-12-04T08:29:39Z",
+      "comments": 5
     },
     {
       "issue_type": null,
@@ -386254,6 +386254,20 @@ window.BOARD_INDEX = {
       "comments": 2
     },
     {
+      "track": null,
+      "stage": null,
+      "owes": "us",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": false,
+      "agent_status": "none",
+      "issue_type": null,
+      "proposed_open": 0,
+      "primary_action": null,
+      "priority": null,
+      "review_decision": null,
+      "ci_state": null,
+      "merge_state": null,
       "id": "pr-52539",
       "kind": "pr",
       "number": 52539,
@@ -386264,6 +386278,26 @@ window.BOARD_INDEX = {
       "is_draft": true,
       "is_community": false,
       "mine": false,
+      "is_cmdpal": false,
+      "labels": [
+        "Product-Keyboard Manager"
+      ],
+      "assignees": [],
+      "created_at": "2026-12-04T07:22:53Z",
+      "updated_at": "2026-12-04T07:23:13Z",
+      "comments": 0
+    },
+    {
+      "id": "pr-52541",
+      "kind": "pr",
+      "number": 52541,
+      "url": "https://github.com/microsoft/PowerToys/pull/52541",
+      "title": "PowerScripts - Allow running custom scripts from powertoys modules (Part 1)",
+      "author": "MuyuanMS",
+      "state": "open",
+      "is_draft": false,
+      "is_community": false,
+      "mine": true,
       "is_cmdpal": false,
       "track": null,
       "stage": null,
@@ -386276,17 +386310,19 @@ window.BOARD_INDEX = {
       "proposed_open": 0,
       "primary_action": null,
       "labels": [
-        "Product-Keyboard Manager"
+        "Product-Image Resizer",
+        "Product-Advanced Paste",
+        "Ready for review"
       ],
       "assignees": [],
-      "created_at": "2026-12-04T07:22:53Z",
-      "updated_at": "2026-12-04T07:23:13Z",
-      "comments": 0,
+      "created_at": "2026-12-04T08:59:12Z",
+      "updated_at": "2026-12-04T08:59:36Z",
+      "comments": 1,
       "priority": null,
       "review_decision": null,
       "ci_state": null,
       "merge_state": null
     }
   ],
-  "pr_inventory_updated_at": "2026-12-04T08:01:00.0623729+00:00"
+  "pr_inventory_updated_at": "2026-12-04T09:04:29.9026147+00:00"
 };
