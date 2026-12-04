@@ -235,8 +235,12 @@ Store author-facing text only in `publicPayload`. Store fork links, worktrees, b
 
 Do not create a standalone `post_review` action for a qualified assessment,
 validation-scope report, or no-change summary. With no actionable finding and
-incomplete clean-review evidence, retain the assessment privately and return
-neutral pending metadata, not an approval or an author wait. A standalone
+incomplete approval-readiness evidence, retain the assessment privately and
+return neutral pending metadata, not an approval or an author wait. When all
+cloud findings are conclusively disposed and exact-upstream validation, thread
+resolution and context are complete, recommend human `approve` using
+`stage: review_ready`; a zero-comment rerun is not required. Keep the actual
+nonzero cloud result and its counterevidence in private receipts. A standalone
 code finding must use the five companion sections above with concrete change
 steps; `review.body_prefix` is not an escape hatch for operational prose.
 

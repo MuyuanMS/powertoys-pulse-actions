@@ -53,17 +53,19 @@ all existing exact-patch checks still apply if literal suggestions are drafted.
 - **Resource file missing** (e.g., a `.scr`): build the dependency project first (check the vcxproj for `ProjectReference` items).
 - **LIB path errors** (`cannot open file 'libcpmtd.lib'`): the build scripts should handle this via env var; if not, apply the LIB fix (see the known-issues table).
 
-## Step 7: Final build (after Copilot convergence)
+## Step 7: Final build (after cloud assessment)
 
 The three-request cap and a grounded architectural early exit also permit
 focused validation of supported author corrections before convergence.
 Run the required exact-upstream and literal-suggestion checks for those drafts;
 do not wait for an unavailable fourth round. This does not qualify the PR
-for a clean zero-finding result or bypass the cloud-review requirement.
+for an approval recommendation or bypass the cloud-review requirement by itself.
 
-After the latest fresh Copilot round has zero published inline comments and
+After a substantive cloud review has either zero published inline comments or
+all concerns conclusively adjudicated as nonblocking with counterevidence, and
 all Copilot threads are resolved, run the saved validation plan against the
-converged fork tree. Acquire the batch-wide build lock only for this build;
+reviewed tree. Do not require another round solely for a zero-comment response.
+Acquire the batch-wide build lock only for this build;
 never hold it while waiting for Copilot or processing findings. Run the
 focused affected-project checks once for this tree. Use the full launch chain
 below only when the validation plan requires application E2E.
@@ -111,7 +113,7 @@ The fork build and this gate prove different things:
 - this gate proves what the upstream author actually has or will get by
   clicking the proposed suggestions.
 
-For a clean zero-finding review, create a clean detached worktree at the exact
+For an approval-ready zero-supported-finding review, create a clean detached worktree at the exact
 upstream `headSha` and run the smallest affected-project build there. For a
 review with apply-ready suggestions, create a second clean worktree at that
 same head, apply every suggestion block verbatim using its exact line range,

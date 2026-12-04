@@ -54,6 +54,7 @@ If a fork PR exists, use [scripts/Get-UnresolvedCopilotThreads.ps1](../scripts/G
 | **Review request pending or loop unfinished** | A saved Copilot request is pending, there are unresolved threads, or newest commit post-dates newest Copilot review | Step 4 (resume/check the saved request) or Step 5/6 (continue the loop); do not build while waiting |
 | **Loop clean, not yet built** | Fresh zero-comment review, zero unresolved threads, no passing build for the converged head | Step 7 (run the saved plan under the build lock) |
 | **Loop clean and built** | Fresh zero-comment review, zero unresolved threads, passing build for the exact converged head | Step 8–9 (summarize + draft the review) |
+| **Cloud findings conclusively disposed** | Substantive matching-head review, per-finding counterevidence, zero unresolved threads, no remaining author correction or unreviewed required fix | Step 7 if exact-upstream validation is missing; otherwise Step 8–9 with a human approval next action. No zero-comment rerun required. |
 
 Across sessions, verify exact-tree validation receipts and retained logs before
 drafting; reuse unchanged passing inputs per `build-and-test.md`, otherwise
