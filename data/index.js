@@ -386357,6 +386357,20 @@ window.BOARD_INDEX = {
       "comments": 1
     },
     {
+      "track": null,
+      "stage": null,
+      "owes": "us",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": false,
+      "agent_status": "none",
+      "issue_type": null,
+      "proposed_open": 0,
+      "primary_action": null,
+      "priority": null,
+      "review_decision": null,
+      "ci_state": null,
+      "merge_state": null,
       "id": "pr-52549",
       "kind": "pr",
       "number": 52549,
@@ -386368,6 +386382,15 @@ window.BOARD_INDEX = {
       "is_community": false,
       "mine": false,
       "is_cmdpal": false,
+      "labels": [
+        "Product-Quick Accent"
+      ],
+      "assignees": [],
+      "created_at": "2026-12-04T13:28:26Z",
+      "updated_at": "2026-12-04T13:29:11Z",
+      "comments": 0
+    },
+    {
       "track": null,
       "stage": null,
       "owes": "us",
@@ -386378,17 +386401,10 @@ window.BOARD_INDEX = {
       "issue_type": null,
       "proposed_open": 0,
       "primary_action": null,
-      "labels": [],
-      "assignees": [],
-      "created_at": "2026-12-04T13:28:26Z",
-      "updated_at": "2026-12-04T13:28:26Z",
-      "comments": 0,
       "priority": null,
       "review_decision": null,
       "ci_state": null,
-      "merge_state": null
-    },
-    {
+      "merge_state": null,
       "id": "pr-52548",
       "kind": "pr",
       "number": 52548,
@@ -386400,28 +386416,14 @@ window.BOARD_INDEX = {
       "is_community": true,
       "mine": false,
       "is_cmdpal": false,
-      "track": null,
-      "stage": null,
-      "owes": "us",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": false,
-      "agent_status": "none",
-      "issue_type": null,
-      "proposed_open": 0,
-      "primary_action": null,
       "labels": [
         "Ready for review"
       ],
       "assignees": [],
       "created_at": "2026-12-04T12:59:37Z",
       "updated_at": "2026-12-04T13:00:04Z",
-      "comments": 2,
-      "priority": null,
-      "review_decision": null,
-      "ci_state": null,
-      "merge_state": null
+      "comments": 2
     }
   ],
-  "pr_inventory_updated_at": "2026-12-04T13:29:21.7897201+00:00"
+  "pr_inventory_updated_at": "2026-12-04T14:32:55.5276769+00:00"
 };
