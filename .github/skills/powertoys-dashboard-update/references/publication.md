@@ -56,7 +56,13 @@ artifact is included in `artifact_numbers`. Preserve unrelated valid items.
 Check generated content for secrets/private fields with existing validators
 and sanitizer, not a claim based only on a file count.
 
-Only a clean zero-finding PR uses `review_ready`. Findings use a pinned
+A zero-supported-finding PR uses `review_ready` only after a substantive cloud
+review, zero unresolved threads, complete context and passing exact-upstream
+validation. All cloud findings may instead be conclusively disposed with
+counterevidence; a zero-comment rerun is not required. Publish human `approve`
+as the next action, not an automatic upstream approval, and retain actual cloud
+comment counts/dispositions privately. Missing validation or unresolved defects
+still require neutral pending metadata. Findings use a pinned
 `post_review`/deliberate `request_changes` and a draft approval stage.
 `post_review` is event `COMMENT`; inline-only output has no overall review
 body. Allow PR controls only from the existing schema:

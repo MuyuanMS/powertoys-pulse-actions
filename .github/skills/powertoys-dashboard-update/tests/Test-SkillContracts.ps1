@@ -39,6 +39,13 @@ foreach ($pattern in @('Three total requests', 'Cloud remains required', 'Never 
     Assert-True ($loop.Contains($pattern)) "worker loop preserves review evidence/cap contract: $pattern"
 }
 Assert-True ($worker -match 'prepare focused validation commands; do not compile before the first request') 'validation planning precedes cloud requests without pre-review compilation'
+Assert-True ($loop -match 'Do not request another round solely to obtain a zero-comment response' -and
+    $worker -match 'human `approve` next action') 'conclusive cloud finding adjudication can recommend human approval without a zero-comment rerun'
+Assert-True ($loop -match 'passing exact-upstream validation' -and
+    $loop -match 'failed/missing required validation\s+prevent approval' -and
+    $loop -match 'never relabel a nonzero review as cloud-clean') 'adjudicated approval preserves validation and truthful cloud evidence'
+Assert-True ($publication -match 'a zero-comment rerun is not required' -and
+    $publication -match 'not an automatic upstream approval') 'publication carries the human approval recommendation without posting it'
 Assert-True ($build -match 'literal|verbatim') 'literal suggestion validation remains required'
 Assert-True ($batch -match 'Validation after\s+cap/architecture exits is allowed') 'batch validation does not require impossible post-cap convergence'
 Assert-True ($batch -match 'Do not hold the\s+lock while waiting') 'cloud waits do not reserve compilation'

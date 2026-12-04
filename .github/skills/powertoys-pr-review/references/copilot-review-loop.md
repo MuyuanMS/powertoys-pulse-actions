@@ -96,6 +96,7 @@ They do not count as published comments or independently force another round.
 | --- | --- |
 | Grounded architectural flaw | Validate the supported concern, then draft; no more cloud requests for this head. |
 | Fresh substantive zero published inline comments, zero unresolved threads, no later unreviewed fixes | `building`, then final drafting. |
+| Every published concern conclusively disposed with counterevidence, zero unresolved threads, no supported upstream defect or later unreviewed required code change | `building`, then human approval recommendation if exact-upstream validation and context pass. Do not request another round solely to obtain a zero-comment response. |
 | Fewer than three requests used, no clean result and localized iteration remains appropriate | Push fixes, recheck upstream, request the next round. |
 | Three or more used | Assess ALL saved findings, then validate/draft supported output. Never wait for a fourth/zero-comment pass. |
 | Actual external/API/build failure | Preserve work and exact error/remediation; coordinator repairs or independently adjudicates an exception. |
@@ -104,15 +105,22 @@ A review with supported findings is useful output even without clean
 convergence. The cap ends new requests, not the review's finalization work.
 Do not drop accepted earlier-round findings because the last round is empty.
 
-For a clean zero-finding result, require the fresh zero-comment/thread gates,
-context completion and passing exact-upstream validation. A divergent fixed
-fork is not a clean original PR. Changes after a clean result invalidate that
-clean claim; re-request only within allowance, otherwise finalize supported
-drafts without claiming fresh convergence.
+An approval recommendation requires a substantive matching-head cloud review,
+all review bodies/comments assessed, zero unresolved threads, no supported
+author correction, context completion and passing exact-upstream validation.
+It may follow either a fresh zero-comment result or conclusive per-finding
+adjudication: false positives, already-addressed concerns and explicitly
+nonblocking optional suggestions must have specific source/test counterevidence.
+The absence of a zero-comment rerun alone is not missing approval evidence.
+Record the actual review IDs, original comment counts, dispositions and
+validation receipts privately; never relabel a nonzero review as cloud-clean.
 
-When no supported finding survives and clean evidence is absent, return the
-honest private exception. Never invent a defect or silently use local-only
-completion. Finish unaffected PRs.
+A divergent fixed fork is not an approval-ready original PR. Required fixes
+that exist only in the fork remain author findings. New unreviewed code changes,
+unassessed comments, unresolved defects or failed/missing required validation
+prevent approval; preserve those gaps privately with neutral pending metadata.
+Never invent a defect or silently substitute local-only review. Re-request only
+when useful and within the preserved allowance, not to manufacture a clean count.
 
 ## Finalize the net result
 
