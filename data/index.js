@@ -85,10 +85,10 @@ window.BOARD_INDEX = {
     ]
   },
   "counts": {
-    "open_prs": 225,
+    "open_prs": 223,
     "open_issues": 11218,
-    "community": 10343,
-    "artifacts": 2254
+    "community": 10342,
+    "artifacts": 2252
   },
   "impact": {
     "as_of": "2026-11-21T15:52:25.2381377+08:00",
@@ -169,7 +169,6 @@ window.BOARD_INDEX = {
     50776,
     50772,
     50730,
-    50683,
     50663,
     50597,
     50545,
@@ -2349,7 +2348,6 @@ window.BOARD_INDEX = {
     52486,
     51365,
     51671,
-    52519,
     52520,
     52517
   ],
@@ -5570,18 +5568,6 @@ window.BOARD_INDEX = {
       "review_decision": "REVIEW_REQUIRED",
       "ci_state": null,
       "merge_state": "BLOCKED",
-      "id": "pr-51383",
-      "kind": "pr",
-      "number": 51383,
-      "url": "https://github.com/microsoft/PowerToys/pull/51383",
-      "author": "dark13b",
-      "state": "open",
-      "is_community": true,
-      "mine": false,
-      "is_cmdpal": false,
-      "assignees": [],
-      "created_at": "2026-10-18T05:22:19Z",
-      "comments": 7,
       "track": "review",
       "stage": "review_ready",
       "owes": "us",
@@ -5589,19 +5575,31 @@ window.BOARD_INDEX = {
       "waiting_since": null,
       "has_artifact": true,
       "agent_status": "review",
-      "title": "[ZoomIt] Don't register Ctrl+Alt hotkeys that swallow AltGr characters",
-      "updated_at": "2026-12-02T09:20:56Z",
-      "is_draft": false,
-      "labels": [
-        "Product-ZoomIt",
-        "Ready for review"
-      ],
       "proposed_open": 0,
       "primary_action": {
         "type": "approve",
         "label": "Approve reviewed PR"
       },
-      "needs_revalidation": false
+      "needs_revalidation": false,
+      "id": "pr-51383",
+      "kind": "pr",
+      "number": 51383,
+      "url": "https://github.com/microsoft/PowerToys/pull/51383",
+      "title": "[ZoomIt] Don't register Ctrl+Alt hotkeys that swallow AltGr characters",
+      "author": "dark13b",
+      "state": "open",
+      "is_draft": false,
+      "is_community": true,
+      "mine": false,
+      "is_cmdpal": false,
+      "labels": [
+        "Product-ZoomIt",
+        "Ready for review"
+      ],
+      "assignees": [],
+      "created_at": "2026-10-18T05:22:19Z",
+      "updated_at": "2026-12-02T09:20:56Z",
+      "comments": 7
     },
     {
       "track": "review",
@@ -6212,8 +6210,8 @@ window.BOARD_INDEX = {
       ],
       "assignees": [],
       "created_at": "2026-10-08T20:57:26Z",
-      "updated_at": "2026-11-23T16:02:02Z",
-      "comments": 7
+      "updated_at": "2026-12-04T03:34:46Z",
+      "comments": 9
     },
     {
       "track": "review",
@@ -7073,44 +7071,6 @@ window.BOARD_INDEX = {
       "created_at": "2026-09-21T19:19:58Z",
       "updated_at": "2026-12-02T15:07:52Z",
       "comments": 1
-    },
-    {
-      "issue_type": null,
-      "priority": null,
-      "review_decision": "REVIEW_REQUIRED",
-      "ci_state": null,
-      "merge_state": "BLOCKED",
-      "track": "review",
-      "stage": "review_in_progress",
-      "owes": "us",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": true,
-      "agent_status": "review",
-      "proposed_open": 0,
-      "primary_action": null,
-      "needs_revalidation": true,
-      "id": "pr-50683",
-      "kind": "pr",
-      "number": 50683,
-      "url": "https://github.com/microsoft/PowerToys/pull/50683",
-      "title": "[CropAndLock] Keep client area when reparenting",
-      "author": "CM-idea",
-      "state": "open",
-      "is_draft": false,
-      "is_community": true,
-      "mine": false,
-      "is_cmdpal": false,
-      "labels": [
-        "Product-CropAndLock",
-        "Ready for review"
-      ],
-      "assignees": [
-        "MuyuanMS"
-      ],
-      "created_at": "2026-09-20T21:13:33Z",
-      "updated_at": "2026-11-26T13:15:23Z",
-      "comments": 6
     },
     {
       "issue_type": null,
@@ -8313,7 +8273,7 @@ window.BOARD_INDEX = {
       ],
       "assignees": [],
       "created_at": "2026-05-14T00:48:30Z",
-      "updated_at": "2026-08-10T14:40:03Z",
+      "updated_at": "2026-12-04T03:04:24Z",
       "comments": 1
     },
     {
@@ -385030,18 +384990,6 @@ window.BOARD_INDEX = {
       "review_decision": null,
       "ci_state": null,
       "merge_state": null,
-      "id": "pr-52437",
-      "kind": "pr",
-      "number": 52437,
-      "url": "https://github.com/microsoft/PowerToys/pull/52437",
-      "author": "Monsteramonster",
-      "state": "open",
-      "is_community": true,
-      "mine": false,
-      "is_cmdpal": false,
-      "assignees": [],
-      "created_at": "2026-11-30T10:05:24Z",
-      "comments": 3,
       "track": "review",
       "stage": "review_ready",
       "owes": "us",
@@ -385049,19 +384997,31 @@ window.BOARD_INDEX = {
       "waiting_since": null,
       "has_artifact": true,
       "agent_status": "review",
-      "title": "fix(mwb): stop status polling when leaving Settings page",
-      "updated_at": "2026-12-04T02:43:50Z",
-      "is_draft": false,
-      "labels": [
-        "Product-Settings",
-        "Ready for review"
-      ],
       "proposed_open": 0,
       "primary_action": {
         "type": "approve",
         "label": "Approve reviewed PR"
       },
-      "needs_revalidation": false
+      "needs_revalidation": false,
+      "id": "pr-52437",
+      "kind": "pr",
+      "number": 52437,
+      "url": "https://github.com/microsoft/PowerToys/pull/52437",
+      "title": "fix(mwb): stop status polling when leaving Settings page",
+      "author": "Monsteramonster",
+      "state": "open",
+      "is_draft": false,
+      "is_community": true,
+      "mine": false,
+      "is_cmdpal": false,
+      "labels": [
+        "Product-Settings",
+        "Ready for review"
+      ],
+      "assignees": [],
+      "created_at": "2026-11-30T10:05:24Z",
+      "updated_at": "2026-12-04T03:25:54Z",
+      "comments": 6
     },
     {
       "issue_type": null,
@@ -385069,18 +385029,6 @@ window.BOARD_INDEX = {
       "review_decision": null,
       "ci_state": null,
       "merge_state": null,
-      "id": "pr-52443",
-      "kind": "pr",
-      "number": 52443,
-      "url": "https://github.com/microsoft/PowerToys/pull/52443",
-      "author": "khmyznikov",
-      "state": "open",
-      "is_community": false,
-      "mine": false,
-      "is_cmdpal": false,
-      "assignees": [],
-      "created_at": "2026-11-30T18:57:34Z",
-      "comments": 2,
       "track": "review",
       "stage": "review_ready",
       "owes": "us",
@@ -385088,18 +385036,30 @@ window.BOARD_INDEX = {
       "waiting_since": null,
       "has_artifact": true,
       "agent_status": "review",
-      "title": "[CI] Skip builds for docs and repository metadata",
-      "updated_at": "2026-12-01T01:43:51Z",
-      "is_draft": false,
-      "labels": [
-        "Ready for review"
-      ],
       "proposed_open": 0,
       "primary_action": {
         "type": "approve",
         "label": "Approve reviewed PR"
       },
-      "needs_revalidation": false
+      "needs_revalidation": false,
+      "id": "pr-52443",
+      "kind": "pr",
+      "number": 52443,
+      "url": "https://github.com/microsoft/PowerToys/pull/52443",
+      "title": "[CI] Skip builds for docs and repository metadata",
+      "author": "khmyznikov",
+      "state": "open",
+      "is_draft": false,
+      "is_community": false,
+      "mine": false,
+      "is_cmdpal": false,
+      "labels": [
+        "Ready for review"
+      ],
+      "assignees": [],
+      "created_at": "2026-11-30T18:57:34Z",
+      "updated_at": "2026-12-01T01:43:51Z",
+      "comments": 2
     },
     {
       "track": null,
@@ -385516,8 +385476,8 @@ window.BOARD_INDEX = {
       ],
       "assignees": [],
       "created_at": "2026-12-01T11:33:09Z",
-      "updated_at": "2026-12-01T11:33:33Z",
-      "comments": 2
+      "updated_at": "2026-12-04T03:30:41Z",
+      "comments": 4
     },
     {
       "track": null,
@@ -386267,42 +386227,6 @@ window.BOARD_INDEX = {
       "agent_status": "review",
       "proposed_open": 0,
       "primary_action": null,
-      "needs_revalidation": false,
-      "id": "pr-52519",
-      "kind": "pr",
-      "number": 52519,
-      "url": "https://github.com/microsoft/PowerToys/pull/52519",
-      "title": "[UI Tests] Preserve settings-placement.json and maximize Settings in PowerDisplay tests",
-      "author": "moooyo",
-      "state": "open",
-      "is_draft": false,
-      "is_community": false,
-      "mine": false,
-      "is_cmdpal": false,
-      "labels": [
-        "Product-PowerDisplay",
-        "Ready for review"
-      ],
-      "assignees": [],
-      "created_at": "2026-12-03T18:15:18Z",
-      "updated_at": "2026-12-04T01:42:54Z",
-      "comments": 4
-    },
-    {
-      "issue_type": null,
-      "priority": null,
-      "review_decision": null,
-      "ci_state": null,
-      "merge_state": null,
-      "track": "review",
-      "stage": "review_in_progress",
-      "owes": "reviewer",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": true,
-      "agent_status": "review",
-      "proposed_open": 0,
-      "primary_action": null,
       "needs_revalidation": true,
       "id": "pr-52520",
       "kind": "pr",
@@ -386461,6 +386385,20 @@ window.BOARD_INDEX = {
       "comments": 0
     },
     {
+      "track": null,
+      "stage": null,
+      "owes": "us",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": false,
+      "agent_status": "none",
+      "issue_type": null,
+      "proposed_open": 0,
+      "primary_action": null,
+      "priority": null,
+      "review_decision": null,
+      "ci_state": null,
+      "merge_state": null,
       "id": "pr-52533",
       "kind": "pr",
       "number": 52533,
@@ -386472,16 +386410,6 @@ window.BOARD_INDEX = {
       "is_community": true,
       "mine": false,
       "is_cmdpal": false,
-      "track": null,
-      "stage": null,
-      "owes": "us",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": false,
-      "agent_status": "none",
-      "issue_type": null,
-      "proposed_open": 0,
-      "primary_action": null,
       "labels": [
         "dependencies",
         "Ready for review",
@@ -386490,12 +386418,8 @@ window.BOARD_INDEX = {
       "assignees": [],
       "created_at": "2026-12-04T02:16:09Z",
       "updated_at": "2026-12-04T02:16:30Z",
-      "comments": 2,
-      "priority": null,
-      "review_decision": null,
-      "ci_state": null,
-      "merge_state": null
+      "comments": 2
     }
   ],
-  "pr_inventory_updated_at": "2026-12-04T02:32:11.1823648+00:00"
+  "pr_inventory_updated_at": "2026-12-04T03:39:59.5426830+00:00"
 };
