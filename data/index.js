@@ -385988,7 +385988,7 @@ window.BOARD_INDEX = {
       "kind": "pr",
       "number": 52501,
       "url": "https://github.com/microsoft/PowerToys/pull/52501",
-      "title": "Hosts File Editor: sparse package identity",
+      "title": "Hosts File Editor: per-module sparse package",
       "author": "crutkas",
       "state": "open",
       "is_draft": true,
@@ -386000,7 +386000,7 @@ window.BOARD_INDEX = {
       ],
       "assignees": [],
       "created_at": "2026-12-03T01:48:55Z",
-      "updated_at": "2026-12-04T10:48:01Z",
+      "updated_at": "2026-12-04T18:19:03Z",
       "comments": 0
     },
     {
@@ -386121,7 +386121,7 @@ window.BOARD_INDEX = {
       ],
       "assignees": [],
       "created_at": "2026-12-03T16:08:15Z",
-      "updated_at": "2026-12-04T10:48:01Z",
+      "updated_at": "2026-12-04T18:28:36Z",
       "comments": 0
     },
     {
@@ -386475,5 +386475,5 @@ window.BOARD_INDEX = {
       "comments": 1
     }
   ],
-  "pr_inventory_updated_at": "2026-12-04T18:19:06.7140386+00:00"
+  "pr_inventory_updated_at": "2026-12-04T18:47:04.6174355+00:00"
 };
