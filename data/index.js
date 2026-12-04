@@ -88,7 +88,7 @@ window.BOARD_INDEX = {
     "open_prs": 224,
     "open_issues": 11218,
     "community": 10341,
-    "artifacts": 2251
+    "artifacts": 2252
   },
   "impact": {
     "as_of": "2026-11-21T15:52:25.2381377+08:00",
@@ -2348,7 +2348,8 @@ window.BOARD_INDEX = {
     51365,
     51671,
     52517,
-    52541
+    52541,
+    52548
   ],
   "items": [
     {
@@ -386401,16 +386402,7 @@ window.BOARD_INDEX = {
       "comments": 0
     },
     {
-      "track": null,
-      "stage": null,
-      "owes": "us",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": false,
-      "agent_status": "none",
       "issue_type": null,
-      "proposed_open": 0,
-      "primary_action": null,
       "priority": null,
       "review_decision": null,
       "ci_state": null,
@@ -386419,20 +386411,32 @@ window.BOARD_INDEX = {
       "kind": "pr",
       "number": 52548,
       "url": "https://github.com/microsoft/PowerToys/pull/52548",
-      "title": "docs: update CanIUse third-party plugin link",
       "author": "netsvetoch",
       "state": "open",
-      "is_draft": false,
       "is_community": true,
       "mine": false,
       "is_cmdpal": false,
+      "assignees": [],
+      "created_at": "2026-12-04T12:59:37Z",
+      "comments": 2,
+      "track": "review",
+      "stage": "review_ready",
+      "owes": "maintainer",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": true,
+      "agent_status": "review",
+      "title": "docs: update CanIUse third-party plugin link",
+      "updated_at": "2026-12-04T13:00:04Z",
+      "is_draft": false,
       "labels": [
         "Ready for review"
       ],
-      "assignees": [],
-      "created_at": "2026-12-04T12:59:37Z",
-      "updated_at": "2026-12-04T13:00:04Z",
-      "comments": 2
+      "proposed_open": 0,
+      "primary_action": {
+        "type": "approve",
+        "label": "Approve"
+      }
     },
     {
       "id": "pr-52554",
