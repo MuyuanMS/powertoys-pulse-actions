@@ -384797,8 +384797,8 @@ window.BOARD_INDEX = {
       ],
       "assignees": [],
       "created_at": "2026-11-22T16:50:10Z",
-      "updated_at": "2026-11-30T06:54:33Z",
-      "comments": 1
+      "updated_at": "2026-12-04T09:56:06Z",
+      "comments": 2
     },
     {
       "issue_type": null,
@@ -385754,7 +385754,6 @@ window.BOARD_INDEX = {
       "mine": false,
       "is_cmdpal": true,
       "labels": [
-        "Needs-Author-Feedback",
         "Product-Shortcut Guide",
         "Product-PowerToys Run",
         "Product-FancyZones",
@@ -385773,8 +385772,8 @@ window.BOARD_INDEX = {
       ],
       "assignees": [],
       "created_at": "2026-12-02T12:45:40Z",
-      "updated_at": "2026-12-04T03:49:11Z",
-      "comments": 5
+      "updated_at": "2026-12-04T09:09:30Z",
+      "comments": 6
     },
     {
       "issue_type": null,
@@ -385885,7 +385884,7 @@ window.BOARD_INDEX = {
       ],
       "assignees": [],
       "created_at": "2026-12-02T19:58:22Z",
-      "updated_at": "2026-12-04T08:29:39Z",
+      "updated_at": "2026-12-04T09:15:00Z",
       "comments": 5
     },
     {
@@ -386012,7 +386011,7 @@ window.BOARD_INDEX = {
       "kind": "pr",
       "number": 52500,
       "url": "https://github.com/microsoft/PowerToys/pull/52500",
-      "title": "Shared sparse-identity plumbing for module apps",
+      "title": "Per-module sparse identity packages: shared plumbing",
       "author": "crutkas",
       "state": "open",
       "is_draft": true,
@@ -386024,7 +386023,7 @@ window.BOARD_INDEX = {
       ],
       "assignees": [],
       "created_at": "2026-12-03T01:48:26Z",
-      "updated_at": "2026-12-04T07:40:36Z",
+      "updated_at": "2026-12-04T09:58:36Z",
       "comments": 0
     },
     {
@@ -386214,8 +386213,8 @@ window.BOARD_INDEX = {
       ],
       "assignees": [],
       "created_at": "2026-12-04T00:38:46Z",
-      "updated_at": "2026-12-04T00:40:01Z",
-      "comments": 0
+      "updated_at": "2026-12-04T09:18:43Z",
+      "comments": 1
     },
     {
       "track": null,
@@ -386284,21 +386283,10 @@ window.BOARD_INDEX = {
       ],
       "assignees": [],
       "created_at": "2026-12-04T07:22:53Z",
-      "updated_at": "2026-12-04T07:23:13Z",
+      "updated_at": "2026-12-04T09:29:20Z",
       "comments": 0
     },
     {
-      "id": "pr-52541",
-      "kind": "pr",
-      "number": 52541,
-      "url": "https://github.com/microsoft/PowerToys/pull/52541",
-      "title": "PowerScripts - Allow running custom scripts from powertoys modules (Part 1)",
-      "author": "MuyuanMS",
-      "state": "open",
-      "is_draft": false,
-      "is_community": false,
-      "mine": true,
-      "is_cmdpal": false,
       "track": null,
       "stage": null,
       "owes": "us",
@@ -386309,20 +386297,30 @@ window.BOARD_INDEX = {
       "issue_type": null,
       "proposed_open": 0,
       "primary_action": null,
+      "priority": null,
+      "review_decision": null,
+      "ci_state": null,
+      "merge_state": null,
+      "id": "pr-52541",
+      "kind": "pr",
+      "number": 52541,
+      "url": "https://github.com/microsoft/PowerToys/pull/52541",
+      "title": "PowerScripts: Make Advanced Paste scriptable with a reusable host (Part 1)",
+      "author": "MuyuanMS",
+      "state": "open",
+      "is_draft": false,
+      "is_community": false,
+      "mine": true,
+      "is_cmdpal": false,
       "labels": [
-        "Product-Image Resizer",
         "Product-Advanced Paste",
         "Ready for review"
       ],
       "assignees": [],
       "created_at": "2026-12-04T08:59:12Z",
-      "updated_at": "2026-12-04T08:59:36Z",
-      "comments": 1,
-      "priority": null,
-      "review_decision": null,
-      "ci_state": null,
-      "merge_state": null
+      "updated_at": "2026-12-04T09:58:48Z",
+      "comments": 1
     }
   ],
-  "pr_inventory_updated_at": "2026-12-04T09:04:29.9026147+00:00"
+  "pr_inventory_updated_at": "2026-12-04T10:08:03.4593873+00:00"
 };
