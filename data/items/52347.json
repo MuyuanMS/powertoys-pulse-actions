@@ -6,14 +6,25 @@
   "title": "fix(fancyzones): match layouts by monitor identity",
   "url": "https://github.com/microsoft/PowerToys/pull/52347",
   "track": "review",
-  "stage": "review_in_progress",
-  "owes": "reviewer",
+  "stage": "awaiting_review_approval",
+  "owes": "maintainer",
   "pending_author": false,
-  "generated_at": "2026-12-02T07:19:07.9668775+00:00",
-  "evaluated_at": "2026-12-02T07:19:07.9668775+00:00",
+  "generated_at": "2026-12-04T05:36:39.9246399+00:00",
+  "evaluated_at": "2026-12-04T05:36:39.9246399+00:00",
   "source_updated_at": "2026-11-30T23:27:18Z",
   "head_sha": "830c0c1ab8d25be1da4c138336836dfb849fdcf3",
   "needs_revalidation": false,
   "proposed_comments": [],
-  "actions": []
+  "actions": [
+    {
+      "review": {
+        "event": "REQUEST_CHANGES",
+        "comment_ids": [],
+        "body_prefix": "### Prevent selective updates from deleting another monitor's layout\r\n\r\n**Affected code:** `src/modules/fancyzones/FancyZonesCLI/CommandLine/Commands/SetLayoutCommand.cs`, `MergeWithHistoricalLayouts` and its call before `FancyZonesDataIO.WriteAppliedLayouts`; `src/modules/fancyzones/FancyZonesCLI/Utils/AppliedLayoutsHelper.cs`, `GetDeviceMatchStrength`.\r\n\r\n**Problem:** Please address the unresolved data-loss case in [the existing thread](https://github.com/microsoft/PowerToys/pull/52347#discussion_r4746967718) before merging. With saved layouts `A/1` and `B/2`, reconnecting the monitors as `A/2` and `B/1` and updating only B removes both old records: A matches B's reused monitor number, while B matches its exact instance. The merge returns only B's new record. The targeted selective-update regression reproduces this loss: expected two records, actual one.\r\n\r\n**Why it matters:** Changing B's layout deletes the saved layout for connected monitor A even though A was not selected. The ambiguity guard applies only to legacy matches, so it does not protect this number-only match. Simply retaining A's stale record is also unsafe: native layout loading treats differing instances with equal monitor numbers as duplicates.\r\n\r\n**Suggested change:**\r\n1. Before accepting a number-only replacement, check whether the saved record's instance belongs to another currently connected monitor with the same base identity that is outside the update set.\r\n2. Reject that unsafe partial update before writing `applied-layouts.json`, leaving the existing layouts unchanged. Do not solve this by retaining a stale, number-colliding record.\r\n3. Keep exact-instance preference and the monitor-number reconnect fallback when the old instance no longer belongs to another connected monitor.\r\n\r\n**Verification:** Add a regression for saved `A/1`, `B/2`, connected `A/2`, `B/1`, and an update selecting only B. Require rejection before persistence and verify that both original layouts remain unchanged. Exercise the native read path to ensure no duplicate-identity loss, and retain coverage for a genuine reconnect, a stronger instance match after a tie, and updating all affected monitors. The current targeted regression's expected-two/actual-one result must no longer be possible."
+      },
+      "label": "Request changes: protect the unselected monitor layout (general review, no inline comments)",
+      "id": "request-changes-preserve-unselected-monitor-layout",
+      "type": "request_changes"
+    }
+  ]
 }
