@@ -85,7 +85,7 @@ window.BOARD_INDEX = {
     ]
   },
   "counts": {
-    "open_prs": 223,
+    "open_prs": 224,
     "open_issues": 11218,
     "community": 10341,
     "artifacts": 2251
@@ -4904,18 +4904,6 @@ window.BOARD_INDEX = {
       "review_decision": "REVIEW_REQUIRED",
       "ci_state": null,
       "merge_state": "BLOCKED",
-      "id": "pr-51671",
-      "kind": "pr",
-      "number": 51671,
-      "url": "https://github.com/microsoft/PowerToys/pull/51671",
-      "author": "niels9001",
-      "state": "open",
-      "is_community": false,
-      "mine": false,
-      "is_cmdpal": false,
-      "assignees": [],
-      "created_at": "2026-10-28T11:07:36Z",
-      "comments": 1,
       "track": "review",
       "stage": "waiting_on_author",
       "owes": "author",
@@ -4923,15 +4911,27 @@ window.BOARD_INDEX = {
       "waiting_since": "2026-12-04T04:56:55Z",
       "has_artifact": true,
       "agent_status": "review",
+      "proposed_open": 0,
+      "primary_action": null,
+      "id": "pr-51671",
+      "kind": "pr",
+      "number": 51671,
+      "url": "https://github.com/microsoft/PowerToys/pull/51671",
       "title": "Keyboard Manager editor: screen reader fixes and a11y test tooling",
-      "updated_at": "2026-12-04T04:56:55Z",
+      "author": "niels9001",
+      "state": "open",
       "is_draft": false,
+      "is_community": false,
+      "mine": false,
+      "is_cmdpal": false,
       "labels": [
         "Product-Keyboard Manager",
         "Ready for review"
       ],
-      "proposed_open": 0,
-      "primary_action": null
+      "assignees": [],
+      "created_at": "2026-10-28T11:07:36Z",
+      "updated_at": "2026-12-04T04:56:55Z",
+      "comments": 1
     },
     {
       "track": "review",
@@ -384847,18 +384847,6 @@ window.BOARD_INDEX = {
       "review_decision": "REVIEW_REQUIRED",
       "ci_state": null,
       "merge_state": "BLOCKED",
-      "id": "pr-52269",
-      "kind": "pr",
-      "number": 52269,
-      "url": "https://github.com/microsoft/PowerToys/pull/52269",
-      "author": "crutkas",
-      "state": "open",
-      "is_community": false,
-      "mine": false,
-      "is_cmdpal": false,
-      "assignees": [],
-      "created_at": "2026-11-21T17:07:36Z",
-      "comments": 1,
       "track": "review",
       "stage": "review_ready",
       "owes": "us",
@@ -384866,19 +384854,31 @@ window.BOARD_INDEX = {
       "waiting_since": null,
       "has_artifact": true,
       "agent_status": "review",
-      "title": "ZoomIt DemoType: keep the low-level keyboard hook fast and never strand keys",
-      "updated_at": "2026-11-24T06:26:49Z",
-      "is_draft": false,
-      "labels": [
-        "Product-ZoomIt",
-        "Ready for review"
-      ],
       "proposed_open": 0,
       "primary_action": {
         "type": "approve",
         "label": "Approve reviewed PR"
       },
-      "needs_revalidation": false
+      "needs_revalidation": false,
+      "id": "pr-52269",
+      "kind": "pr",
+      "number": 52269,
+      "url": "https://github.com/microsoft/PowerToys/pull/52269",
+      "title": "ZoomIt DemoType: keep the low-level keyboard hook fast and never strand keys",
+      "author": "crutkas",
+      "state": "open",
+      "is_draft": false,
+      "is_community": false,
+      "mine": false,
+      "is_cmdpal": false,
+      "labels": [
+        "Product-ZoomIt",
+        "Ready for review"
+      ],
+      "assignees": [],
+      "created_at": "2026-11-21T17:07:36Z",
+      "updated_at": "2026-11-24T06:26:49Z",
+      "comments": 1
     },
     {
       "issue_type": null,
@@ -386219,8 +386219,8 @@ window.BOARD_INDEX = {
       ],
       "assignees": [],
       "created_at": "2026-12-03T19:53:26Z",
-      "updated_at": "2026-12-04T00:11:57Z",
-      "comments": 1
+      "updated_at": "2026-12-04T06:30:21Z",
+      "comments": 3
     },
     {
       "track": null,
@@ -386395,6 +386395,20 @@ window.BOARD_INDEX = {
       "comments": 2
     },
     {
+      "track": null,
+      "stage": null,
+      "owes": "us",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": false,
+      "agent_status": "none",
+      "issue_type": null,
+      "proposed_open": 0,
+      "primary_action": null,
+      "priority": null,
+      "review_decision": null,
+      "ci_state": null,
+      "merge_state": null,
       "id": "pr-52536",
       "kind": "pr",
       "number": 52536,
@@ -386403,6 +386417,29 @@ window.BOARD_INDEX = {
       "author": "yeelam-gordon",
       "state": "open",
       "is_draft": false,
+      "is_community": false,
+      "mine": false,
+      "is_cmdpal": false,
+      "labels": [
+        "Area-Tests",
+        "Product-Hosts File Editor",
+        "Product-Advanced Paste",
+        "Ready for review"
+      ],
+      "assignees": [],
+      "created_at": "2026-12-04T05:26:32Z",
+      "updated_at": "2026-12-04T05:42:45Z",
+      "comments": 1
+    },
+    {
+      "id": "pr-52538",
+      "kind": "pr",
+      "number": 52538,
+      "url": "https://github.com/microsoft/PowerToys/pull/52538",
+      "title": "[Settings] Replace WinUIEx WindowEx with Window",
+      "author": "crutkas",
+      "state": "open",
+      "is_draft": true,
       "is_community": false,
       "mine": false,
       "is_cmdpal": false,
@@ -386417,14 +386454,11 @@ window.BOARD_INDEX = {
       "proposed_open": 0,
       "primary_action": null,
       "labels": [
-        "Area-Tests",
-        "Product-Hosts File Editor",
-        "Product-Advanced Paste",
-        "Ready for review"
+        "Product-Settings"
       ],
       "assignees": [],
-      "created_at": "2026-12-04T05:26:32Z",
-      "updated_at": "2026-12-04T05:42:45Z",
+      "created_at": "2026-12-04T06:11:39Z",
+      "updated_at": "2026-12-04T06:22:48Z",
       "comments": 1,
       "priority": null,
       "review_decision": null,
@@ -386432,5 +386466,5 @@ window.BOARD_INDEX = {
       "merge_state": null
     }
   ],
-  "pr_inventory_updated_at": "2026-12-04T05:47:08.7883934+00:00"
+  "pr_inventory_updated_at": "2026-12-04T06:57:28.4256861+00:00"
 };
