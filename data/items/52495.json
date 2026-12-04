@@ -6,75 +6,16 @@
   "title": "[PowerDisplay] Verify and retry continuous VCP writes in Maximum Compatibility Mode",
   "url": "https://github.com/microsoft/PowerToys/pull/52495",
   "track": "review",
-  "stage": "awaiting_review_approval",
-  "owes": "author",
-  "pending_author": true,
-  "waiting_since": "2026-12-03T18:13:19Z",
-  "generated_at": "2026-12-03T22:40:58.634111+00:00",
-  "evaluated_at": "2026-12-03T22:40:58.634111+00:00",
-  "source_updated_at": "2026-12-03T18:13:19Z",
-  "head_sha": "a86207b3d4e8125f01e95d77633f122c088ca0c1",
-  "confidence": 99,
-  "needs_revalidation": false,
-  "proposed_comments": [
-    {
-      "id": "52495-unconfirmed-write-false-success",
-      "path": "src/modules/powerdisplay/PowerDisplay.Lib/Drivers/DDC/DdcCiController.cs",
-      "line": 1069,
-      "side": "RIGHT",
-      "body": "### Preserve failure after exhausted write verification\n\n**Severity:** `medium`\n\nIf all three readbacks still report the old value, this branch nevertheless caches the requested value and returns success. For example, a request for 60 with every readback still at 80 stores 60 as known-good; the success result also lets `MonitorManager` publish 60 as the current value. Return failure without refreshing the cache when verification is exhausted; the explicit write-only/read-not-supported success path above can stay unchanged.\n\n```suggestion\n                        return MonitorOperationResult.Failure(\n                            $\"Could not confirm VCP 0x{vcpCode:X2} after {MaxVerifiedWriteAttempts} write attempts\",\n                            verification.ErrorCode);\n```\n\nPlease also cover persistent mismatches with a regression test asserting failure after three attempts and an unchanged known-good value.",
-      "severity": "medium",
-      "confidence": {
-        "score": 99,
-        "rationale": "Complete actual upstream controller reproduced success/cache60 after three readbacks of 80; the exact literal-equivalent remedy returned failure/cache80 with no upsert. Existing nine tests passed in both variants; candidate regression passed; zero native calls."
-      },
-      "kind": "inline",
-      "title": "Preserve failure after exhausted write verification",
-      "in_diff": true,
-      "start_line": 1068,
-      "disposition": "proposed"
-    }
-  ],
-  "actions": [
-    {
-      "id": "post-review-52495",
-      "type": "post_review",
-      "label": "Post review (1 inline suggestion)",
-      "review": {
-        "event": "COMMENT"
-      }
-    }
-  ],
-  "author_wait_evidence": {
-    "type": "maintainer_comment",
-    "actor": "moooyo",
-    "author_association": "MEMBER",
-    "url": "https://github.com/microsoft/PowerToys/pull/52495#issuecomment-7387802516",
-    "created_at": "2026-12-03T18:13:19Z",
-    "requested_changes": "Serialize/coalesce writes per handle, distinguish superseded results, preserve smooth UI and account for clamped/slow monitor values."
-  },
-  "validation": {
-    "suggestion_patch": {
-      "head_sha": "a86207b3d4e8125f01e95d77633f122c088ca0c1",
-      "result": "passed",
-      "minimal_ranges_reviewed": true,
-      "applied_comment_ids": [
-        "52495-unconfirmed-write-false-success"
-      ]
-    },
-    "line_ending_safety": {
-      "head_sha": "a86207b3d4e8125f01e95d77633f122c088ca0c1",
-      "result": "passed",
-      "checked_comment_ids": [
-        "52495-unconfirmed-write-false-success"
-      ],
-      "files": [
-        {
-          "path": "src/modules/powerdisplay/PowerDisplay.Lib/Drivers/DDC/DdcCiController.cs",
-          "result": "passed",
-          "line_endings": "lf"
-        }
-      ]
-    }
-  }
+  "stage": "review_in_progress",
+  "owes": "reviewer",
+  "pending_author": false,
+  "waiting_since": null,
+  "generated_at": "2026-12-04T11:44:59.6218952+00:00",
+  "evaluated_at": "2026-12-04T11:44:59.6218952+00:00",
+  "source_updated_at": "2026-12-04T11:00:23Z",
+  "head_sha": "db3cd1c9a6ac58d50a6e0dd296606ad03b0b8c44",
+  "confidence": 95,
+  "needs_revalidation": true,
+  "proposed_comments": [],
+  "actions": []
 }
