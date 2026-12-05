@@ -88,7 +88,7 @@ window.BOARD_INDEX = {
     "open_prs": 224,
     "open_issues": 11218,
     "community": 10341,
-    "artifacts": 2252
+    "artifacts": 2253
   },
   "impact": {
     "as_of": "2026-11-21T15:52:25.2381377+08:00",
@@ -2349,7 +2349,8 @@ window.BOARD_INDEX = {
     51671,
     52517,
     52541,
-    52548
+    52548,
+    52544
   ],
   "items": [
     {
@@ -386334,16 +386335,7 @@ window.BOARD_INDEX = {
       "comments": 1
     },
     {
-      "track": null,
-      "stage": null,
-      "owes": "us",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": false,
-      "agent_status": "none",
       "issue_type": null,
-      "proposed_open": 0,
-      "primary_action": null,
       "priority": null,
       "review_decision": null,
       "ci_state": null,
@@ -386352,21 +386344,34 @@ window.BOARD_INDEX = {
       "kind": "pr",
       "number": 52544,
       "url": "https://github.com/microsoft/PowerToys/pull/52544",
-      "title": "[Settings CLI] Apply module enable and disable changes immediately",
       "author": "MuyuanMS",
       "state": "open",
-      "is_draft": false,
       "is_community": false,
       "mine": true,
       "is_cmdpal": false,
+      "assignees": [],
+      "created_at": "2026-12-04T10:17:43Z",
+      "comments": 1,
+      "track": "review",
+      "stage": "review_ready",
+      "owes": "us",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": true,
+      "agent_status": "review",
+      "title": "[Settings CLI] Apply module enable and disable changes immediately",
+      "updated_at": "2026-12-04T10:18:10Z",
+      "is_draft": false,
       "labels": [
         "Product-General",
         "Ready for review"
       ],
-      "assignees": [],
-      "created_at": "2026-12-04T10:17:43Z",
-      "updated_at": "2026-12-04T10:18:10Z",
-      "comments": 1
+      "proposed_open": 0,
+      "primary_action": {
+        "type": "approve",
+        "label": "Approve"
+      },
+      "needs_revalidation": false
     },
     {
       "track": null,
