@@ -2613,8 +2613,8 @@ window.BOARD_INDEX = {
       ],
       "assignees": [],
       "created_at": "2026-11-14T18:56:42Z",
-      "updated_at": "2026-12-05T06:23:57Z",
-      "comments": 7
+      "updated_at": "2026-12-05T06:56:19Z",
+      "comments": 8
     },
     {
       "track": "review",
@@ -7957,18 +7957,6 @@ window.BOARD_INDEX = {
       "review_decision": "CHANGES_REQUESTED",
       "ci_state": null,
       "merge_state": "BLOCKED",
-      "id": "pr-49276",
-      "kind": "pr",
-      "number": 49276,
-      "url": "https://github.com/microsoft/PowerToys/pull/49276",
-      "author": "MasaYan24",
-      "state": "open",
-      "is_community": true,
-      "mine": false,
-      "is_cmdpal": false,
-      "assignees": [],
-      "created_at": "2026-07-11T21:23:17Z",
-      "comments": 54,
       "track": "review",
       "stage": "review_with_findings",
       "owes": "reviewer",
@@ -7976,19 +7964,31 @@ window.BOARD_INDEX = {
       "waiting_since": null,
       "has_artifact": true,
       "agent_status": "review",
-      "title": "[Keyboard Manager] Per-keyboard remap profiles (auto-switch + cycle hotkey)",
-      "updated_at": "2026-12-05T00:49:54Z",
-      "is_draft": false,
-      "labels": [
-        "Product-Keyboard Manager",
-        "Ready for review"
-      ],
       "proposed_open": 3,
       "primary_action": {
         "type": "post_review",
         "label": "Post startup-cancellation suggestions and accurate auto-switch guidance"
       },
-      "needs_revalidation": false
+      "needs_revalidation": false,
+      "id": "pr-49276",
+      "kind": "pr",
+      "number": 49276,
+      "url": "https://github.com/microsoft/PowerToys/pull/49276",
+      "title": "[Keyboard Manager] Per-keyboard remap profiles (auto-switch + cycle hotkey)",
+      "author": "MasaYan24",
+      "state": "open",
+      "is_draft": false,
+      "is_community": true,
+      "mine": false,
+      "is_cmdpal": false,
+      "labels": [
+        "Product-Keyboard Manager",
+        "Ready for review"
+      ],
+      "assignees": [],
+      "created_at": "2026-07-11T21:23:17Z",
+      "updated_at": "2026-12-05T00:49:54Z",
+      "comments": 54
     },
     {
       "issue_type": null,
@@ -384487,18 +384487,6 @@ window.BOARD_INDEX = {
       "review_decision": "REVIEW_REQUIRED",
       "ci_state": null,
       "merge_state": "BLOCKED",
-      "id": "pr-52379",
-      "kind": "pr",
-      "number": 52379,
-      "url": "https://github.com/microsoft/PowerToys/pull/52379",
-      "author": "niels9001",
-      "state": "open",
-      "is_community": false,
-      "mine": false,
-      "is_cmdpal": false,
-      "assignees": [],
-      "created_at": "2026-11-26T13:26:52Z",
-      "comments": 1,
       "track": "review",
       "stage": "review_ready",
       "owes": "us",
@@ -384506,19 +384494,31 @@ window.BOARD_INDEX = {
       "waiting_since": null,
       "has_artifact": true,
       "agent_status": "review",
-      "title": "[PT Run][VS Code Workspaces] Cache workspaces instead of re-reading VS Code storage on every keystroke",
-      "updated_at": "2026-11-26T18:27:59Z",
-      "is_draft": false,
-      "labels": [
-        "Product-PowerToys Run",
-        "Ready for review"
-      ],
       "proposed_open": 0,
       "primary_action": {
         "type": "approve",
         "label": "Approve"
       },
-      "needs_revalidation": false
+      "needs_revalidation": false,
+      "id": "pr-52379",
+      "kind": "pr",
+      "number": 52379,
+      "url": "https://github.com/microsoft/PowerToys/pull/52379",
+      "title": "[PT Run][VS Code Workspaces] Cache workspaces instead of re-reading VS Code storage on every keystroke",
+      "author": "niels9001",
+      "state": "open",
+      "is_draft": false,
+      "is_community": false,
+      "mine": false,
+      "is_cmdpal": false,
+      "labels": [
+        "Product-PowerToys Run",
+        "Ready for review"
+      ],
+      "assignees": [],
+      "created_at": "2026-11-26T13:26:52Z",
+      "updated_at": "2026-11-26T18:27:59Z",
+      "comments": 1
     },
     {
       "issue_type": null,
@@ -386515,5 +386515,5 @@ window.BOARD_INDEX = {
       "comments": 2
     }
   ],
-  "pr_inventory_updated_at": "2026-12-05T06:28:07.4767255+00:00"
+  "pr_inventory_updated_at": "2026-12-05T07:09:19.7983462+00:00"
 };
