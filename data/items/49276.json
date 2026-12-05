@@ -9,8 +9,8 @@
   "stage": "review_with_findings",
   "owes": "reviewer",
   "pending_author": false,
-  "generated_at": "2026-12-04T23:57:35.722307+00:00",
-  "evaluated_at": "2026-12-04T23:57:35.722307+00:00",
+  "generated_at": "2026-12-05T00:22:35.532644+00:00",
+  "evaluated_at": "2026-12-05T00:22:35.532644+00:00",
   "source_updated_at": "2026-12-04T23:27:13Z",
   "head_sha": "f544e12c9271ddc588049be225e2ae3c636d205f",
   "needs_revalidation": false,
@@ -44,18 +44,158 @@
         "score": 92,
         "rationale": "Exact literal lifecycle bodies show lost-post/blocking behavior with real five-second kernel waits under documented USER boundary doubles; each one-line remedy independently removes its blocked teardown. Actual full original/literal translation units compile. Natural stall frequency and real USER/UI/HID behavior were not tested."
       }
+    },
+    {
+      "id": "49276-cooldown-policy",
+      "kind": "inline",
+      "in_diff": true,
+      "title": "Keep an unrelated request from cancelling the failed profile's cooldown",
+      "severity": "medium",
+      "path": "src/modules/keyboardmanager/KeyboardManagerEngineLibrary/AutoSwitchPolicy.h",
+      "line": 73,
+      "side": "RIGHT",
+      "body": "### Keep an unrelated request from cancelling the failed profile's cooldown\n\n**Severity:** `medium`\n\nA successful request for another profile clears the failed profile's retry deadline here. After `Work` fails, requesting `Play` can therefore let the next two `Work` key-downs request it again before its five-second cooldown expires, repeating the failed switch work. Please retain that deadline for unrelated requests while preserving the existing same-profile reset and escalation behavior.\n\n```suggestion\n    // The switch OnKeyDown asked for was saved and its reload was asked for. That ends the pause only\n    // if it is the failed profile, but not the failure memory: loading is only known later.\n    void OnSwitchRequested(const std::wstring& profile) noexcept\n    {\n        if (KeyboardManagerSettingsFile::IsSameProfile(profile, m_failedTarget))\n        {\n            m_retryNotBeforeMs = 0;\n        }\n```\n\n> Apply all six cooldown suggestions together using \"Add suggestion to batch\", then \"Commit suggestions\"; the policy signature, engine caller and existing test calls must change atomically.",
+      "confidence": {
+        "score": 94,
+        "rationale": "Actual caller trace and faithful entire-policy native regression demonstrate unrelated-request cooldown bypass and its removal; exact original/literal production and existing fixture TUs compile. Same-target behavior retained; no full-engine or MSTest execution claim."
+      },
+      "selection_group": {
+        "id": "49276-profile-aware-cooldown",
+        "title": "Preserve failed-profile cooldown across unrelated requests",
+        "atomic": true,
+        "position": 1,
+        "total": 6
+      },
+      "start_line": 69,
+      "start_side": "RIGHT"
+    },
+    {
+      "id": "49276-cooldown-caller",
+      "kind": "inline",
+      "in_diff": true,
+      "title": "Identify which profile was successfully requested",
+      "severity": "medium",
+      "path": "src/modules/keyboardmanager/KeyboardManagerEngineLibrary/KeyboardManager.cpp",
+      "line": 236,
+      "side": "RIGHT",
+      "body": "### Identify which profile was successfully requested\n\n**Severity:** `medium`\n\nThe cooldown reset needs the identity of the profile whose save succeeded. Pass the already-selected `target` so requesting another profile cannot release the failed profile's backoff; this is the engine-call-site part of the same atomic correction.\n\n```suggestion\n        autoSwitchPolicy.OnSwitchRequested(target);\n```\n\n> Apply all six cooldown suggestions together using \"Add suggestion to batch\", then \"Commit suggestions\"; the policy signature, engine caller and existing test calls must change atomically.",
+      "confidence": {
+        "score": 94,
+        "rationale": "Actual caller trace and faithful entire-policy native regression demonstrate unrelated-request cooldown bypass and its removal; exact original/literal production and existing fixture TUs compile. Same-target behavior retained; no full-engine or MSTest execution claim."
+      },
+      "selection_group": {
+        "id": "49276-profile-aware-cooldown",
+        "title": "Preserve failed-profile cooldown across unrelated requests",
+        "atomic": true,
+        "position": 2,
+        "total": 6
+      }
+    },
+    {
+      "id": "49276-cooldown-fixture-169",
+      "kind": "inline",
+      "in_diff": true,
+      "title": "Pass the requested profile in the existing policy fixture at line 169",
+      "severity": "medium",
+      "path": "src/modules/keyboardmanager/KeyboardManagerEngineTest/AutoSwitchPolicyTests.cpp",
+      "line": 169,
+      "side": "RIGHT",
+      "body": "### Pass the requested profile in the existing policy fixture at line 169\n\n**Severity:** `medium`\n\nThis existing fixture requested `Work`. Pass that identity to the profile-aware notification so it continues testing the same behavior and remains source-compatible with the cooldown correction; its existing assertions stay unchanged.\n\n```suggestion\n                policy.OnSwitchRequested(L\"Work\");\n```\n\n> Apply all six cooldown suggestions together using \"Add suggestion to batch\", then \"Commit suggestions\"; the policy signature, engine caller and existing test calls must change atomically.",
+      "confidence": {
+        "score": 94,
+        "rationale": "Actual caller trace and faithful entire-policy native regression demonstrate unrelated-request cooldown bypass and its removal; exact original/literal production and existing fixture TUs compile. Same-target behavior retained; no full-engine or MSTest execution claim."
+      },
+      "selection_group": {
+        "id": "49276-profile-aware-cooldown",
+        "title": "Preserve failed-profile cooldown across unrelated requests",
+        "atomic": true,
+        "position": 3,
+        "total": 6
+      }
+    },
+    {
+      "id": "49276-cooldown-fixture-143",
+      "kind": "inline",
+      "in_diff": true,
+      "title": "Pass the requested profile in the existing policy fixture at line 143",
+      "severity": "medium",
+      "path": "src/modules/keyboardmanager/KeyboardManagerEngineTest/AutoSwitchPolicyTests.cpp",
+      "line": 143,
+      "side": "RIGHT",
+      "body": "### Pass the requested profile in the existing policy fixture at line 143\n\n**Severity:** `medium`\n\nThis existing fixture requested `Work`. Pass that identity to the profile-aware notification so it continues testing the same behavior and remains source-compatible with the cooldown correction; its existing assertions stay unchanged.\n\n```suggestion\n            policy.OnSwitchRequested(L\"Work\");\n```\n\n> Apply all six cooldown suggestions together using \"Add suggestion to batch\", then \"Commit suggestions\"; the policy signature, engine caller and existing test calls must change atomically.",
+      "confidence": {
+        "score": 94,
+        "rationale": "Actual caller trace and faithful entire-policy native regression demonstrate unrelated-request cooldown bypass and its removal; exact original/literal production and existing fixture TUs compile. Same-target behavior retained; no full-engine or MSTest execution claim."
+      },
+      "selection_group": {
+        "id": "49276-profile-aware-cooldown",
+        "title": "Preserve failed-profile cooldown across unrelated requests",
+        "atomic": true,
+        "position": 4,
+        "total": 6
+      }
+    },
+    {
+      "id": "49276-cooldown-fixture-105",
+      "kind": "inline",
+      "in_diff": true,
+      "title": "Pass the requested profile in the existing policy fixture at line 105",
+      "severity": "medium",
+      "path": "src/modules/keyboardmanager/KeyboardManagerEngineTest/AutoSwitchPolicyTests.cpp",
+      "line": 105,
+      "side": "RIGHT",
+      "body": "### Pass the requested profile in the existing policy fixture at line 105\n\n**Severity:** `medium`\n\nThis existing fixture requested `Work`. Pass that identity to the profile-aware notification so it continues testing the same behavior and remains source-compatible with the cooldown correction; its existing assertions stay unchanged.\n\n```suggestion\n            policy.OnSwitchRequested(L\"Work\");\n```\n\n> Apply all six cooldown suggestions together using \"Add suggestion to batch\", then \"Commit suggestions\"; the policy signature, engine caller and existing test calls must change atomically.",
+      "confidence": {
+        "score": 94,
+        "rationale": "Actual caller trace and faithful entire-policy native regression demonstrate unrelated-request cooldown bypass and its removal; exact original/literal production and existing fixture TUs compile. Same-target behavior retained; no full-engine or MSTest execution claim."
+      },
+      "selection_group": {
+        "id": "49276-profile-aware-cooldown",
+        "title": "Preserve failed-profile cooldown across unrelated requests",
+        "atomic": true,
+        "position": 5,
+        "total": 6
+      }
+    },
+    {
+      "id": "49276-cooldown-fixture-69",
+      "kind": "inline",
+      "in_diff": true,
+      "title": "Pass the requested profile in the existing policy fixture at line 69",
+      "severity": "medium",
+      "path": "src/modules/keyboardmanager/KeyboardManagerEngineTest/AutoSwitchPolicyTests.cpp",
+      "line": 69,
+      "side": "RIGHT",
+      "body": "### Pass the requested profile in the existing policy fixture at line 69\n\n**Severity:** `medium`\n\nThis existing fixture requested `Work`. Pass that identity to the profile-aware notification so it continues testing the same behavior and remains source-compatible with the cooldown correction; its existing assertions stay unchanged.\n\n```suggestion\n            policy.OnSwitchRequested(L\"Work\");\n```\n\n> Apply all six cooldown suggestions together using \"Add suggestion to batch\", then \"Commit suggestions\"; the policy signature, engine caller and existing test calls must change atomically.",
+      "confidence": {
+        "score": 94,
+        "rationale": "Actual caller trace and faithful entire-policy native regression demonstrate unrelated-request cooldown bypass and its removal; exact original/literal production and existing fixture TUs compile. Same-target behavior retained; no full-engine or MSTest execution claim."
+      },
+      "selection_group": {
+        "id": "49276-profile-aware-cooldown",
+        "title": "Preserve failed-profile cooldown across unrelated requests",
+        "atomic": true,
+        "position": 6,
+        "total": 6
+      }
     }
   ],
   "actions": [
     {
       "id": "review-49276-timeout-cancellation",
       "type": "post_review",
-      "label": "Post two startup-cancellation suggestions",
+      "label": "Post startup-cancellation suggestions and the atomic cooldown correction",
       "review": {
         "event": "COMMENT",
         "comment_ids": [
           "49276-raw-input-startup-cancel",
-          "49276-cycle-hotkey-startup-cancel"
+          "49276-cycle-hotkey-startup-cancel",
+          "49276-cooldown-policy",
+          "49276-cooldown-caller",
+          "49276-cooldown-fixture-169",
+          "49276-cooldown-fixture-143",
+          "49276-cooldown-fixture-105",
+          "49276-cooldown-fixture-69"
         ]
       }
     }
@@ -71,7 +211,13 @@
       "minimal_ranges_reviewed": true,
       "applied_comment_ids": [
         "49276-raw-input-startup-cancel",
-        "49276-cycle-hotkey-startup-cancel"
+        "49276-cycle-hotkey-startup-cancel",
+        "49276-cooldown-policy",
+        "49276-cooldown-caller",
+        "49276-cooldown-fixture-169",
+        "49276-cooldown-fixture-143",
+        "49276-cooldown-fixture-105",
+        "49276-cooldown-fixture-69"
       ]
     },
     "line_ending_safety": {
@@ -79,16 +225,37 @@
       "result": "passed",
       "checked_comment_ids": [
         "49276-raw-input-startup-cancel",
-        "49276-cycle-hotkey-startup-cancel"
+        "49276-cycle-hotkey-startup-cancel",
+        "49276-cooldown-policy",
+        "49276-cooldown-caller",
+        "49276-cooldown-fixture-169",
+        "49276-cooldown-fixture-143",
+        "49276-cooldown-fixture-105",
+        "49276-cooldown-fixture-69"
       ],
       "files": [
+        {
+          "path": "src/modules/keyboardmanager/KeyboardManagerEngineLibrary/AutoSwitchPolicy.h",
+          "result": "passed",
+          "line_endings": "lf"
+        },
+        {
+          "path": "src/modules/keyboardmanager/KeyboardManagerEngineLibrary/KeyboardManager.cpp",
+          "result": "passed",
+          "line_endings": "lf"
+        },
+        {
+          "path": "src/modules/keyboardmanager/KeyboardManagerEngineLibrary/ProfileCycleHotkey.cpp",
+          "result": "passed",
+          "line_endings": "lf"
+        },
         {
           "path": "src/modules/keyboardmanager/KeyboardManagerEngineLibrary/RawInputKeyboardTracker.cpp",
           "result": "passed",
           "line_endings": "lf"
         },
         {
-          "path": "src/modules/keyboardmanager/KeyboardManagerEngineLibrary/ProfileCycleHotkey.cpp",
+          "path": "src/modules/keyboardmanager/KeyboardManagerEngineTest/AutoSwitchPolicyTests.cpp",
           "result": "passed",
           "line_endings": "lf"
         }
