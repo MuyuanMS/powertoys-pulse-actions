@@ -85,9 +85,9 @@ window.BOARD_INDEX = {
     ]
   },
   "counts": {
-    "open_prs": 225,
+    "open_prs": 224,
     "open_issues": 11218,
-    "community": 10342,
+    "community": 10341,
     "artifacts": 2254
   },
   "impact": {
@@ -5820,40 +5820,6 @@ window.BOARD_INDEX = {
       "created_at": "2026-10-16T06:42:05Z",
       "updated_at": "2026-10-16T06:49:15Z",
       "comments": 0
-    },
-    {
-      "track": null,
-      "stage": null,
-      "owes": "us",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": false,
-      "agent_status": "none",
-      "issue_type": null,
-      "proposed_open": 0,
-      "primary_action": null,
-      "priority": null,
-      "review_decision": "REVIEW_REQUIRED",
-      "ci_state": null,
-      "merge_state": "DIRTY",
-      "id": "pr-51350",
-      "kind": "pr",
-      "number": 51350,
-      "url": "https://github.com/microsoft/PowerToys/pull/51350",
-      "title": "[Shortcut Guide] Match manifests by window AppUserModelID for browser web apps",
-      "author": "BylieDaikoku",
-      "state": "open",
-      "is_draft": true,
-      "is_community": true,
-      "mine": false,
-      "is_cmdpal": false,
-      "labels": [
-        "Product-Shortcut Guide"
-      ],
-      "assignees": [],
-      "created_at": "2026-10-15T19:33:15Z",
-      "updated_at": "2026-10-24T00:45:27Z",
-      "comments": 2
     },
     {
       "track": "review",
@@ -386518,5 +386484,5 @@ window.BOARD_INDEX = {
       "comments": 2
     }
   ],
-  "pr_inventory_updated_at": "2026-12-05T14:52:27.6338313+00:00"
+  "pr_inventory_updated_at": "2026-12-05T18:01:00.1314192+00:00"
 };
