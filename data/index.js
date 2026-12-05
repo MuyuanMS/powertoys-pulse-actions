@@ -5006,15 +5006,16 @@ window.BOARD_INDEX = {
       "mine": false,
       "is_cmdpal": false,
       "labels": [
-        "Needs-Author-Feedback",
+        "Needs-Triage",
+        "Needs-Team-Response",
         "Product-Keyboard Manager"
       ],
       "assignees": [
         "MuyuanMS"
       ],
       "created_at": "2026-10-27T02:29:11Z",
-      "updated_at": "2026-12-03T16:33:39Z",
-      "comments": 2
+      "updated_at": "2026-12-05T13:59:00Z",
+      "comments": 3
     },
     {
       "track": "review",
@@ -386517,5 +386518,5 @@ window.BOARD_INDEX = {
       "comments": 2
     }
   ],
-  "pr_inventory_updated_at": "2026-12-05T13:48:49.8046948+00:00"
+  "pr_inventory_updated_at": "2026-12-05T14:52:27.6338313+00:00"
 };
