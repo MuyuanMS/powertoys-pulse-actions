@@ -85,10 +85,10 @@ window.BOARD_INDEX = {
     ]
   },
   "counts": {
-    "open_prs": 225,
+    "open_prs": 224,
     "open_issues": 11218,
     "community": 10342,
-    "artifacts": 2254
+    "artifacts": 2253
   },
   "impact": {
     "as_of": "2026-11-21T15:52:25.2381377+08:00",
@@ -99,7 +99,6 @@ window.BOARD_INDEX = {
   },
   "artifact_numbers": [
     52195,
-    52183,
     52165,
     52146,
     52138,
@@ -2506,44 +2505,6 @@ window.BOARD_INDEX = {
       "created_at": "2026-11-17T15:14:52Z",
       "updated_at": "2026-11-30T14:14:53Z",
       "comments": 7
-    },
-    {
-      "track": "review",
-      "stage": "awaiting_review_approval",
-      "owes": "us",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": true,
-      "agent_status": "review",
-      "issue_type": null,
-      "proposed_open": 2,
-      "primary_action": {
-        "type": "post_review",
-        "label": "Post Calculator review comments"
-      },
-      "priority": null,
-      "review_decision": "REVIEW_REQUIRED",
-      "ci_state": null,
-      "merge_state": "BLOCKED",
-      "id": "pr-52183",
-      "kind": "pr",
-      "number": 52183,
-      "url": "https://github.com/microsoft/PowerToys/pull/52183",
-      "title": "[Run] Allow Calculator results which are outside `decimal` limits to be displayed",
-      "author": "daverayment",
-      "state": "open",
-      "is_draft": false,
-      "is_community": false,
-      "mine": false,
-      "is_cmdpal": false,
-      "labels": [
-        "Product-PowerToys Run",
-        "Ready for review"
-      ],
-      "assignees": [],
-      "created_at": "2026-11-17T02:23:53Z",
-      "updated_at": "2026-11-18T05:50:31Z",
-      "comments": 0
     },
     {
       "issue_type": null,
@@ -7925,18 +7886,6 @@ window.BOARD_INDEX = {
       "review_decision": "CHANGES_REQUESTED",
       "ci_state": null,
       "merge_state": "BLOCKED",
-      "id": "pr-49276",
-      "kind": "pr",
-      "number": 49276,
-      "url": "https://github.com/microsoft/PowerToys/pull/49276",
-      "author": "MasaYan24",
-      "state": "open",
-      "is_community": true,
-      "mine": false,
-      "is_cmdpal": false,
-      "assignees": [],
-      "created_at": "2026-07-11T21:23:17Z",
-      "comments": 54,
       "track": "review",
       "stage": "review_in_progress",
       "owes": "reviewer",
@@ -7944,16 +7893,28 @@ window.BOARD_INDEX = {
       "waiting_since": null,
       "has_artifact": true,
       "agent_status": "review",
+      "proposed_open": 0,
+      "primary_action": null,
+      "needs_revalidation": true,
+      "id": "pr-49276",
+      "kind": "pr",
+      "number": 49276,
+      "url": "https://github.com/microsoft/PowerToys/pull/49276",
       "title": "[Keyboard Manager] Per-keyboard remap profiles (auto-switch + cycle hotkey)",
-      "updated_at": "2026-12-06T10:41:56Z",
+      "author": "MasaYan24",
+      "state": "open",
       "is_draft": false,
+      "is_community": true,
+      "mine": false,
+      "is_cmdpal": false,
       "labels": [
         "Product-Keyboard Manager",
         "Ready for review"
       ],
-      "proposed_open": 0,
-      "primary_action": null,
-      "needs_revalidation": true
+      "assignees": [],
+      "created_at": "2026-07-11T21:23:17Z",
+      "updated_at": "2026-12-06T10:41:56Z",
+      "comments": 54
     },
     {
       "issue_type": null,
@@ -386513,5 +386474,5 @@ window.BOARD_INDEX = {
       "comments": 1
     }
   ],
-  "pr_inventory_updated_at": "2026-12-06T10:48:41.7543314+00:00"
+  "pr_inventory_updated_at": "2026-12-06T13:46:00.5963771+00:00"
 };
