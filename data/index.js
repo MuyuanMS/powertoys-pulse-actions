@@ -88,7 +88,7 @@ window.BOARD_INDEX = {
     "open_prs": 233,
     "open_issues": 11218,
     "community": 10343,
-    "artifacts": 2255
+    "artifacts": 2256
   },
   "impact": {
     "as_of": "2026-11-21T15:52:25.2381377+08:00",
@@ -2352,7 +2352,8 @@ window.BOARD_INDEX = {
     52544,
     52560,
     52583,
-    52584
+    52584,
+    52581
   ],
   "items": [
     {
@@ -386735,16 +386736,7 @@ window.BOARD_INDEX = {
       "comments": 2
     },
     {
-      "track": null,
-      "stage": null,
-      "owes": "us",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": false,
-      "agent_status": "none",
       "issue_type": null,
-      "proposed_open": 0,
-      "primary_action": null,
       "priority": null,
       "review_decision": null,
       "ci_state": null,
@@ -386753,21 +386745,34 @@ window.BOARD_INDEX = {
       "kind": "pr",
       "number": 52581,
       "url": "https://github.com/microsoft/PowerToys/pull/52581",
-      "title": "[Common] Lazily initialize ETWTrace inside Start()",
       "author": "crutkas",
       "state": "open",
-      "is_draft": false,
       "is_community": false,
       "mine": false,
       "is_cmdpal": false,
+      "assignees": [],
+      "created_at": "2026-12-06T18:45:29Z",
+      "comments": 3,
+      "track": "review",
+      "stage": "review_ready",
+      "owes": "maintainer",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": true,
+      "agent_status": "review",
+      "title": "[Common] Lazily initialize ETWTrace inside Start()",
+      "updated_at": "2026-12-06T19:58:49Z",
+      "is_draft": false,
       "labels": [
         "Product-General",
         "Ready for review"
       ],
-      "assignees": [],
-      "created_at": "2026-12-06T18:45:29Z",
-      "updated_at": "2026-12-06T19:58:49Z",
-      "comments": 3
+      "proposed_open": 0,
+      "primary_action": {
+        "type": "approve",
+        "label": "Approve PR"
+      },
+      "needs_revalidation": false
     },
     {
       "id": "pr-52588",
