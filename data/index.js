@@ -85,7 +85,7 @@ window.BOARD_INDEX = {
     ]
   },
   "counts": {
-    "open_prs": 232,
+    "open_prs": 233,
     "open_issues": 11218,
     "community": 10343,
     "artifacts": 2254
@@ -2549,18 +2549,6 @@ window.BOARD_INDEX = {
       "review_decision": "REVIEW_REQUIRED",
       "ci_state": null,
       "merge_state": "BLOCKED",
-      "id": "pr-52146",
-      "kind": "pr",
-      "number": 52146,
-      "url": "https://github.com/microsoft/PowerToys/pull/52146",
-      "author": "Dubey404aasutosh",
-      "state": "open",
-      "is_community": true,
-      "mine": false,
-      "is_cmdpal": false,
-      "assignees": [],
-      "created_at": "2026-11-14T18:56:42Z",
-      "comments": 8,
       "track": "review",
       "stage": "waiting_on_author",
       "owes": "author",
@@ -2568,16 +2556,28 @@ window.BOARD_INDEX = {
       "waiting_since": "2026-12-06T16:13:01Z",
       "has_artifact": true,
       "agent_status": "review",
+      "proposed_open": 0,
+      "primary_action": null,
+      "needs_revalidation": false,
+      "id": "pr-52146",
+      "kind": "pr",
+      "number": 52146,
+      "url": "https://github.com/microsoft/PowerToys/pull/52146",
       "title": "[File Locksmith] Ask for confirmation before ending a process",
-      "updated_at": "2026-12-06T16:13:01Z",
+      "author": "Dubey404aasutosh",
+      "state": "open",
       "is_draft": false,
+      "is_community": true,
+      "mine": false,
+      "is_cmdpal": false,
       "labels": [
         "Product-File Locksmith",
         "Ready for review"
       ],
-      "proposed_open": 0,
-      "primary_action": null,
-      "needs_revalidation": false
+      "assignees": [],
+      "created_at": "2026-11-14T18:56:42Z",
+      "updated_at": "2026-12-06T16:13:01Z",
+      "comments": 8
     },
     {
       "track": "review",
@@ -2650,7 +2650,7 @@ window.BOARD_INDEX = {
       ],
       "assignees": [],
       "created_at": "2026-11-13T21:33:51Z",
-      "updated_at": "2026-12-05T01:16:15Z",
+      "updated_at": "2026-12-06T20:10:32Z",
       "comments": 15
     },
     {
@@ -7914,7 +7914,7 @@ window.BOARD_INDEX = {
       ],
       "assignees": [],
       "created_at": "2026-07-11T21:23:17Z",
-      "updated_at": "2026-12-06T10:41:56Z",
+      "updated_at": "2026-12-06T20:15:27Z",
       "comments": 54
     },
     {
@@ -385750,7 +385750,7 @@ window.BOARD_INDEX = {
       ],
       "assignees": [],
       "created_at": "2026-12-02T12:30:11Z",
-      "updated_at": "2026-12-03T18:42:41Z",
+      "updated_at": "2026-12-06T19:53:21Z",
       "comments": 1
     },
     {
@@ -385787,7 +385787,7 @@ window.BOARD_INDEX = {
       ],
       "assignees": [],
       "created_at": "2026-12-02T12:18:04Z",
-      "updated_at": "2026-12-03T18:42:37Z",
+      "updated_at": "2026-12-06T19:52:37Z",
       "comments": 0
     },
     {
@@ -386513,6 +386513,20 @@ window.BOARD_INDEX = {
       "comments": 13
     },
     {
+      "track": null,
+      "stage": null,
+      "owes": "us",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": false,
+      "agent_status": "none",
+      "issue_type": null,
+      "proposed_open": 0,
+      "primary_action": null,
+      "priority": null,
+      "review_decision": null,
+      "ci_state": null,
+      "merge_state": null,
       "id": "pr-52587",
       "kind": "pr",
       "number": 52587,
@@ -386524,6 +386538,16 @@ window.BOARD_INDEX = {
       "is_community": false,
       "mine": false,
       "is_cmdpal": false,
+      "labels": [
+        "Product-File Locksmith",
+        "Ready for review"
+      ],
+      "assignees": [],
+      "created_at": "2026-12-06T18:46:55Z",
+      "updated_at": "2026-12-06T19:59:19Z",
+      "comments": 2
+    },
+    {
       "track": null,
       "stage": null,
       "owes": "us",
@@ -386534,20 +386558,10 @@ window.BOARD_INDEX = {
       "issue_type": null,
       "proposed_open": 0,
       "primary_action": null,
-      "labels": [
-        "Product-File Locksmith",
-        "Ready for review"
-      ],
-      "assignees": [],
-      "created_at": "2026-12-06T18:46:55Z",
-      "updated_at": "2026-12-06T18:47:15Z",
-      "comments": 1,
       "priority": null,
       "review_decision": null,
       "ci_state": null,
-      "merge_state": null
-    },
-    {
+      "merge_state": null,
       "id": "pr-52586",
       "kind": "pr",
       "number": 52586,
@@ -386559,6 +386573,16 @@ window.BOARD_INDEX = {
       "is_community": false,
       "mine": false,
       "is_cmdpal": false,
+      "labels": [
+        "Product-PowerRename",
+        "Ready for review"
+      ],
+      "assignees": [],
+      "created_at": "2026-12-06T18:46:55Z",
+      "updated_at": "2026-12-06T19:59:14Z",
+      "comments": 2
+    },
+    {
       "track": null,
       "stage": null,
       "owes": "us",
@@ -386569,20 +386593,10 @@ window.BOARD_INDEX = {
       "issue_type": null,
       "proposed_open": 0,
       "primary_action": null,
-      "labels": [
-        "Product-PowerRename",
-        "Ready for review"
-      ],
-      "assignees": [],
-      "created_at": "2026-12-06T18:46:55Z",
-      "updated_at": "2026-12-06T18:47:13Z",
-      "comments": 1,
       "priority": null,
       "review_decision": null,
       "ci_state": null,
-      "merge_state": null
-    },
-    {
+      "merge_state": null,
       "id": "pr-52585",
       "kind": "pr",
       "number": 52585,
@@ -386594,6 +386608,16 @@ window.BOARD_INDEX = {
       "is_community": false,
       "mine": false,
       "is_cmdpal": false,
+      "labels": [
+        "Product-New+",
+        "Ready for review"
+      ],
+      "assignees": [],
+      "created_at": "2026-12-06T18:46:49Z",
+      "updated_at": "2026-12-06T19:59:04Z",
+      "comments": 2
+    },
+    {
       "track": null,
       "stage": null,
       "owes": "us",
@@ -386604,20 +386628,10 @@ window.BOARD_INDEX = {
       "issue_type": null,
       "proposed_open": 0,
       "primary_action": null,
-      "labels": [
-        "Product-New+",
-        "Ready for review"
-      ],
-      "assignees": [],
-      "created_at": "2026-12-06T18:46:49Z",
-      "updated_at": "2026-12-06T18:47:05Z",
-      "comments": 1,
       "priority": null,
       "review_decision": null,
       "ci_state": null,
-      "merge_state": null
-    },
-    {
+      "merge_state": null,
       "id": "pr-52584",
       "kind": "pr",
       "number": 52584,
@@ -386629,43 +386643,17 @@ window.BOARD_INDEX = {
       "is_community": false,
       "mine": false,
       "is_cmdpal": false,
-      "track": null,
-      "stage": null,
-      "owes": "us",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": false,
-      "agent_status": "none",
-      "issue_type": null,
-      "proposed_open": 0,
-      "primary_action": null,
       "labels": [
         "Product-Image Resizer",
         "Ready for review"
       ],
       "assignees": [],
       "created_at": "2026-12-06T18:46:43Z",
-      "updated_at": "2026-12-06T18:47:02Z",
-      "comments": 1,
-      "priority": null,
-      "review_decision": null,
-      "ci_state": null,
-      "merge_state": null
+      "updated_at": "2026-12-06T19:58:58Z",
+      "comments": 2
     },
     {
-      "id": "pr-52583",
-      "kind": "pr",
-      "number": 52583,
-      "url": "https://github.com/microsoft/PowerToys/pull/52583",
-      "author": "crutkas",
-      "state": "open",
-      "is_community": false,
-      "mine": false,
-      "is_cmdpal": false,
       "issue_type": null,
-      "assignees": [],
-      "created_at": "2026-12-06T18:46:34Z",
-      "comments": 1,
       "priority": null,
       "review_decision": null,
       "ci_state": null,
@@ -386677,27 +386665,112 @@ window.BOARD_INDEX = {
       "waiting_since": null,
       "has_artifact": true,
       "agent_status": "review",
-      "title": "perf(common): make context_menu_lifecycle::ensure_servicing_window non-blocking",
-      "updated_at": "2026-12-06T19:58:53Z",
-      "is_draft": false,
-      "labels": [
-        "Product-General",
-        "Ready for review"
-      ],
       "proposed_open": 0,
       "primary_action": {
         "type": "approve",
         "label": "Approve PR"
       },
-      "needs_revalidation": false
+      "needs_revalidation": false,
+      "id": "pr-52583",
+      "kind": "pr",
+      "number": 52583,
+      "url": "https://github.com/microsoft/PowerToys/pull/52583",
+      "title": "perf(common): make context_menu_lifecycle::ensure_servicing_window non-blocking",
+      "author": "crutkas",
+      "state": "open",
+      "is_draft": false,
+      "is_community": false,
+      "mine": false,
+      "is_cmdpal": false,
+      "labels": [
+        "Product-General",
+        "Ready for review"
+      ],
+      "assignees": [],
+      "created_at": "2026-12-06T18:46:34Z",
+      "updated_at": "2026-12-06T19:58:53Z",
+      "comments": 2
     },
     {
+      "track": null,
+      "stage": null,
+      "owes": "us",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": false,
+      "agent_status": "none",
+      "issue_type": null,
+      "proposed_open": 0,
+      "primary_action": null,
+      "priority": null,
+      "review_decision": null,
+      "ci_state": null,
+      "merge_state": null,
       "id": "pr-52582",
       "kind": "pr",
       "number": 52582,
       "url": "https://github.com/microsoft/PowerToys/pull/52582",
       "title": "[Context Menu] Unregister Win11 sparse MSIX packages when modules are disabled or extended-only",
       "author": "crutkas",
+      "state": "open",
+      "is_draft": false,
+      "is_community": false,
+      "mine": false,
+      "is_cmdpal": false,
+      "labels": [
+        "Product-PowerRename",
+        "Product-Image Resizer",
+        "Product-File Locksmith",
+        "Product-New+",
+        "Ready for review"
+      ],
+      "assignees": [],
+      "created_at": "2026-12-06T18:46:32Z",
+      "updated_at": "2026-12-06T19:59:09Z",
+      "comments": 2
+    },
+    {
+      "track": null,
+      "stage": null,
+      "owes": "us",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": false,
+      "agent_status": "none",
+      "issue_type": null,
+      "proposed_open": 0,
+      "primary_action": null,
+      "priority": null,
+      "review_decision": null,
+      "ci_state": null,
+      "merge_state": null,
+      "id": "pr-52581",
+      "kind": "pr",
+      "number": 52581,
+      "url": "https://github.com/microsoft/PowerToys/pull/52581",
+      "title": "[Common] Lazily initialize ETWTrace inside Start()",
+      "author": "crutkas",
+      "state": "open",
+      "is_draft": false,
+      "is_community": false,
+      "mine": false,
+      "is_cmdpal": false,
+      "labels": [
+        "Product-General",
+        "Ready for review"
+      ],
+      "assignees": [],
+      "created_at": "2026-12-06T18:45:29Z",
+      "updated_at": "2026-12-06T19:58:49Z",
+      "comments": 3
+    },
+    {
+      "id": "pr-52588",
+      "kind": "pr",
+      "number": 52588,
+      "url": "https://github.com/microsoft/PowerToys/pull/52588",
+      "title": "[PowerRename] Fix invalid regex handling causing stale results",
+      "author": "daverayment",
       "state": "open",
       "is_draft": false,
       "is_community": false,
@@ -386715,55 +386788,17 @@ window.BOARD_INDEX = {
       "primary_action": null,
       "labels": [
         "Product-PowerRename",
-        "Product-Image Resizer",
-        "Product-File Locksmith",
-        "Product-New+",
         "Ready for review"
       ],
       "assignees": [],
-      "created_at": "2026-12-06T18:46:32Z",
-      "updated_at": "2026-12-06T18:46:50Z",
-      "comments": 1,
-      "priority": null,
-      "review_decision": null,
-      "ci_state": null,
-      "merge_state": null
-    },
-    {
-      "id": "pr-52581",
-      "kind": "pr",
-      "number": 52581,
-      "url": "https://github.com/microsoft/PowerToys/pull/52581",
-      "title": "[Common] Lazily initialize ETWTrace inside Start()",
-      "author": "crutkas",
-      "state": "open",
-      "is_draft": false,
-      "is_community": false,
-      "mine": false,
-      "is_cmdpal": false,
-      "track": null,
-      "stage": null,
-      "owes": "us",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": false,
-      "agent_status": "none",
-      "issue_type": null,
-      "proposed_open": 0,
-      "primary_action": null,
-      "labels": [
-        "Product-General",
-        "Ready for review"
-      ],
-      "assignees": [],
-      "created_at": "2026-12-06T18:45:29Z",
-      "updated_at": "2026-12-06T18:45:48Z",
-      "comments": 2,
+      "created_at": "2026-12-06T19:33:16Z",
+      "updated_at": "2026-12-06T19:33:35Z",
+      "comments": 0,
       "priority": null,
       "review_decision": null,
       "ci_state": null,
       "merge_state": null
     }
   ],
-  "pr_inventory_updated_at": "2026-12-06T19:12:53.4946786+00:00"
+  "pr_inventory_updated_at": "2026-12-06T20:16:22.4123204+00:00"
 };
