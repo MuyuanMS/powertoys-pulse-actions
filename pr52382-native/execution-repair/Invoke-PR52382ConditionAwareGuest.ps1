@@ -11,6 +11,7 @@ if ($env:PR52382_OWNED_GUEST -ne 'github-windows-2025-vs2026-20261129.326.1' -or
 }
 $conditionAuditRoot = $PSScriptRoot
 . (Join-Path $conditionAuditRoot 'Test-ExpandedExecution.ps1')
+. (Join-Path $conditionAuditRoot 'Assert-QualifiedXmlReference.ps1')
 $originalPath = Join-Path $InputRoot 'Invoke-PR52382Guest.ps1'
 $policy = Get-Content -LiteralPath (Join-Path $conditionAuditRoot 'execution-audit-policy.private.json') -Raw | ConvertFrom-Json
 if ((Get-FileHash -LiteralPath $originalPath -Algorithm SHA256).Hash.ToLowerInvariant() -ne $policy.original_entrypoint_sha256) {
@@ -33,6 +34,13 @@ $newGuard = @'
         $engine = "$VS\MSBuild\Current\Bin\amd64\Microsoft.Build.dll"
         $ActualInputs.Add((Seal $engine))
         if ((Get-AuthenticodeSignature -LiteralPath $engine).Status -ne 'Valid') { throw "Original evaluation engine signature failed: $engine" }
+        $runtimeReceipt = Join-Path $ReceiptRoot 'qualified-full-runtime.txt'
+        if (-not (Test-Path -LiteralPath $runtimeReceipt)) {
+            Run $MSBuild @((Join-Path $conditionAuditRoot 'Measure-MSBuildRuntime.proj'), '/nologo', '/nr:false', '/t:Measure',
+                "/p:MeasurementReceipt=$runtimeReceipt") 'qualified-full-runtime-assertion' | Out-Null
+        }
+        Assert-QualifiedXmlReference -ProofPath (Join-Path $conditionAuditRoot 'qualified-xml-reference.private.json') `
+            -RuntimeReceipt $runtimeReceipt -OutputReceipt (Join-Path $ReceiptRoot 'actual-qualified-xml-reference.private.json')
         # Capture the entire six-project native graph before adjudicating the
         # first declaration, so an unknown route still returns all actual metadata.
         foreach ($nativeProject in @($projects | Where-Object relative_path -Like '*.vcxproj')) {
