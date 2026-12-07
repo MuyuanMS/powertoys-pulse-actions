@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{B4575A82-5C8C-4887-903E-01204A719012}</ProjectGuid>
+    <Keyword>Win32Proj</Keyword>
+    <RootNamespace>PR52582LifecycleObserver</RootNamespace>
+    <ProjectName>PR52582LifecycleObserver</ProjectName>
+    <RestoreProjectStyle>PackageReference</RestoreProjectStyle>
+    <DirectoryBuildPropsPath>$(PowerToysRoot)Directory.Build.props</DirectoryBuildPropsPath>
+    <DirectoryBuildTargetsPath>$(PowerToysRoot)Directory.Build.targets</DirectoryBuildTargetsPath>
+    <DirectoryPackagesPropsPath>$(PowerToysRoot)Directory.Packages.props</DirectoryPackagesPropsPath>
+    <RestoreConfigFile>$(PowerToysRoot)nuget.config</RestoreConfigFile>
+    <BaseIntermediateOutputPath>$(HarnessWriterRoot)obj\</BaseIntermediateOutputPath>
+    <MSBuildProjectExtensionsPath>$(HarnessWriterRoot)nuget\</MSBuildProjectExtensionsPath>
+    <RestorePackagesPath>$(HarnessWriterRoot)packages\</RestorePackagesPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Windows.CppWinRT" GeneratePathProperty="true" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <TargetName>PR52582LifecycleObserver</TargetName>
+    <UseOfMfc>false</UseOfMfc>
+    <UsePrecompiledHeaders>false</UsePrecompiledHeaders>
+    <SolutionDir>$(PowerToysRoot)</SolutionDir>
+    <OutDir>$(HarnessWriterRoot)bin\$(Platform)\$(Configuration)\</OutDir>
+    <IntDir>$(HarnessWriterRoot)obj\$(Platform)\$(Configuration)\</IntDir>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <AdditionalIncludeDirectories>$(PowerToysRoot)src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <UACExecutionLevel>AsInvoker</UACExecutionLevel>
+      <AdditionalDependencies>RuntimeObject.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="LifecycleObserver.cpp" />
+    <Manifest Include="$(PowerToysRoot)src\runner\PowerToys.exe.manifest" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <Target Name="RequireFrozenRoots" BeforeTargets="PrepareForBuild">
+    <Error Condition="'$(PowerToysRoot)' == '' Or '$(HarnessWriterRoot)' == ''"
+           Text="Explicit frozen original source and exclusive writer roots are required." />
+  </Target>
+  <Target Name="RequireFrozenRestoredPackages" BeforeTargets="PrepareForBuild;VcpkgInstallManifestDependencies;ClCompile">
+    <Exec Command="pwsh -NoLogo -NoProfile -File &quot;$(MSBuildThisFileDirectory)Verify-RestoredInputs.ps1&quot; -WriterRoot &quot;$(HarnessWriterRoot).&quot;" />
+  </Target>
+</Project>
