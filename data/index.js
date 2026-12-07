@@ -85,10 +85,10 @@ window.BOARD_INDEX = {
     ]
   },
   "counts": {
-    "open_prs": 229,
+    "open_prs": 227,
     "open_issues": 11218,
     "community": 10344,
-    "artifacts": 2260
+    "artifacts": 2258
   },
   "impact": {
     "as_of": "2026-11-21T15:52:25.2381377+08:00",
@@ -2348,7 +2348,6 @@ window.BOARD_INDEX = {
     52548,
     52544,
     52560,
-    52583,
     52588,
     49412,
     52533,
@@ -2356,8 +2355,7 @@ window.BOARD_INDEX = {
     52585,
     52582,
     52587,
-    52599,
-    52605
+    52599
   ],
   "items": [
     {
@@ -384606,20 +384604,6 @@ window.BOARD_INDEX = {
       "review_decision": "REVIEW_REQUIRED",
       "ci_state": null,
       "merge_state": "BLOCKED",
-      "id": "pr-52315",
-      "kind": "pr",
-      "number": 52315,
-      "url": "https://github.com/microsoft/PowerToys/pull/52315",
-      "author": "Scottj1s",
-      "state": "open",
-      "is_community": false,
-      "mine": false,
-      "is_cmdpal": false,
-      "assignees": [
-        "MuyuanMS"
-      ],
-      "created_at": "2026-11-23T22:59:44Z",
-      "comments": 2,
       "track": "review",
       "stage": "review_in_progress",
       "owes": "us",
@@ -384627,16 +384611,30 @@ window.BOARD_INDEX = {
       "waiting_since": null,
       "has_artifact": true,
       "agent_status": "review",
+      "proposed_open": 0,
+      "primary_action": null,
+      "needs_revalidation": true,
+      "id": "pr-52315",
+      "kind": "pr",
+      "number": 52315,
+      "url": "https://github.com/microsoft/PowerToys/pull/52315",
       "title": "Add Shift-assisted opposite-edge resizing to Grab And Move",
-      "updated_at": "2026-12-07T16:03:45Z",
+      "author": "Scottj1s",
+      "state": "open",
       "is_draft": false,
+      "is_community": false,
+      "mine": false,
+      "is_cmdpal": false,
       "labels": [
         "Product-Grab And Move",
         "Ready for review"
       ],
-      "proposed_open": 0,
-      "primary_action": null,
-      "needs_revalidation": true
+      "assignees": [
+        "MuyuanMS"
+      ],
+      "created_at": "2026-11-23T22:59:44Z",
+      "updated_at": "2026-12-07T16:03:45Z",
+      "comments": 2
     },
     {
       "issue_type": null,
@@ -384670,7 +384668,7 @@ window.BOARD_INDEX = {
       ],
       "assignees": [],
       "created_at": "2026-11-23T18:04:27Z",
-      "updated_at": "2026-11-24T06:15:56Z",
+      "updated_at": "2026-12-07T17:28:18Z",
       "comments": 1
     },
     {
@@ -384783,7 +384781,7 @@ window.BOARD_INDEX = {
       ],
       "assignees": [],
       "created_at": "2026-11-21T17:34:42Z",
-      "updated_at": "2026-11-24T06:16:45Z",
+      "updated_at": "2026-12-07T17:37:19Z",
       "comments": 1
     },
     {
@@ -384860,7 +384858,7 @@ window.BOARD_INDEX = {
         "MuyuanMS"
       ],
       "created_at": "2026-11-21T17:03:03Z",
-      "updated_at": "2026-12-02T08:43:11Z",
+      "updated_at": "2026-12-07T17:28:12Z",
       "comments": 1
     },
     {
@@ -385323,7 +385321,7 @@ window.BOARD_INDEX = {
       ],
       "assignees": [],
       "created_at": "2026-11-21T17:20:35Z",
-      "updated_at": "2026-11-24T06:15:22Z",
+      "updated_at": "2026-12-07T17:28:14Z",
       "comments": 2
     },
     {
@@ -386345,7 +386343,7 @@ window.BOARD_INDEX = {
       ],
       "assignees": [],
       "created_at": "2026-12-06T18:46:55Z",
-      "updated_at": "2026-12-07T13:15:13Z",
+      "updated_at": "2026-12-07T17:26:39Z",
       "comments": 2
     },
     {
@@ -386381,7 +386379,7 @@ window.BOARD_INDEX = {
       ],
       "assignees": [],
       "created_at": "2026-12-06T18:46:55Z",
-      "updated_at": "2026-12-07T13:15:45Z",
+      "updated_at": "2026-12-07T17:25:26Z",
       "comments": 2
     },
     {
@@ -386417,46 +386415,7 @@ window.BOARD_INDEX = {
       ],
       "assignees": [],
       "created_at": "2026-12-06T18:46:49Z",
-      "updated_at": "2026-12-07T13:09:47Z",
-      "comments": 2
-    },
-    {
-      "issue_type": null,
-      "priority": null,
-      "review_decision": null,
-      "ci_state": null,
-      "merge_state": null,
-      "track": "review",
-      "stage": "review_ready",
-      "owes": "maintainer",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": true,
-      "agent_status": "review",
-      "proposed_open": 0,
-      "primary_action": {
-        "type": "approve",
-        "label": "Approve PR"
-      },
-      "needs_revalidation": false,
-      "id": "pr-52583",
-      "kind": "pr",
-      "number": 52583,
-      "url": "https://github.com/microsoft/PowerToys/pull/52583",
-      "title": "perf(common): make context_menu_lifecycle::ensure_servicing_window non-blocking",
-      "author": "crutkas",
-      "state": "open",
-      "is_draft": false,
-      "is_community": false,
-      "mine": false,
-      "is_cmdpal": false,
-      "labels": [
-        "Product-General",
-        "Ready for review"
-      ],
-      "assignees": [],
-      "created_at": "2026-12-06T18:46:34Z",
-      "updated_at": "2026-12-07T12:54:23Z",
+      "updated_at": "2026-12-07T17:28:53Z",
       "comments": 2
     },
     {
@@ -386495,7 +386454,7 @@ window.BOARD_INDEX = {
       ],
       "assignees": [],
       "created_at": "2026-12-06T18:46:32Z",
-      "updated_at": "2026-12-07T13:15:59Z",
+      "updated_at": "2026-12-07T17:30:23Z",
       "comments": 2
     },
     {
@@ -386531,7 +386490,7 @@ window.BOARD_INDEX = {
       ],
       "assignees": [],
       "created_at": "2026-12-06T19:33:16Z",
-      "updated_at": "2026-12-07T16:12:17Z",
+      "updated_at": "2026-12-07T17:29:29Z",
       "comments": 0
     },
     {
@@ -386540,18 +386499,6 @@ window.BOARD_INDEX = {
       "review_decision": null,
       "ci_state": null,
       "merge_state": null,
-      "id": "pr-52599",
-      "kind": "pr",
-      "number": 52599,
-      "url": "https://github.com/microsoft/PowerToys/pull/52599",
-      "author": "seifheakal",
-      "state": "open",
-      "is_community": true,
-      "mine": false,
-      "is_cmdpal": false,
-      "assignees": [],
-      "created_at": "2026-12-07T12:38:33Z",
-      "comments": 3,
       "track": "review",
       "stage": "review_ready",
       "owes": "maintainer",
@@ -386559,19 +386506,31 @@ window.BOARD_INDEX = {
       "waiting_since": null,
       "has_artifact": true,
       "agent_status": "review",
-      "title": "[Advanced Paste] Keep dots in transcoded file names",
-      "updated_at": "2026-12-07T12:39:01Z",
-      "is_draft": false,
-      "labels": [
-        "Product-Advanced Paste",
-        "Ready for review"
-      ],
       "proposed_open": 0,
       "primary_action": {
         "type": "approve",
         "label": "Approve"
       },
-      "needs_revalidation": false
+      "needs_revalidation": false,
+      "id": "pr-52599",
+      "kind": "pr",
+      "number": 52599,
+      "url": "https://github.com/microsoft/PowerToys/pull/52599",
+      "title": "[Advanced Paste] Keep dots in transcoded file names",
+      "author": "seifheakal",
+      "state": "open",
+      "is_draft": false,
+      "is_community": true,
+      "mine": false,
+      "is_cmdpal": false,
+      "labels": [
+        "Product-Advanced Paste",
+        "Ready for review"
+      ],
+      "assignees": [],
+      "created_at": "2026-12-07T12:38:33Z",
+      "updated_at": "2026-12-07T12:39:01Z",
+      "comments": 3
     },
     {
       "track": null,
@@ -386606,46 +386565,6 @@ window.BOARD_INDEX = {
       "comments": 0
     },
     {
-      "issue_type": null,
-      "priority": null,
-      "review_decision": null,
-      "ci_state": null,
-      "merge_state": null,
-      "id": "pr-52605",
-      "kind": "pr",
-      "number": 52605,
-      "url": "https://github.com/microsoft/PowerToys/pull/52605",
-      "author": "niels9001",
-      "state": "open",
-      "is_community": false,
-      "mine": false,
-      "is_cmdpal": false,
-      "assignees": [],
-      "created_at": "2026-12-07T14:47:06Z",
-      "comments": 0,
-      "track": "review",
-      "stage": "review_ready",
-      "owes": "maintainer",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": true,
-      "agent_status": "review",
-      "title": "Color Picker, Text Extractor: Respect cleared activation shortcut",
-      "updated_at": "2026-12-07T16:57:25Z",
-      "is_draft": false,
-      "labels": [
-        "Product-Color Picker",
-        "Product-Text Extractor",
-        "Ready for review"
-      ],
-      "proposed_open": 0,
-      "primary_action": {
-        "type": "approve",
-        "label": "Approve"
-      },
-      "needs_revalidation": false
-    },
-    {
       "track": null,
       "stage": null,
       "owes": "us",
@@ -386678,5 +386597,5 @@ window.BOARD_INDEX = {
       "comments": 0
     }
   ],
-  "pr_inventory_updated_at": "2026-12-07T16:41:48.3580936+00:00"
+  "pr_inventory_updated_at": "2026-12-07T17:37:45.5280292+00:00"
 };
