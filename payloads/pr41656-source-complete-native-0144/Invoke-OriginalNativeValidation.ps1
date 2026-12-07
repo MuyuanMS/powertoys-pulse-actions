@@ -142,24 +142,6 @@ function Save-Receipt {
 function Expand-FrozenArchive([string]$Archive, [string]$Destination, [bool]$StripRoot) {
     $zip = [IO.Compression.ZipFile]::OpenRead($Archive)
     try {
-        $sourceArchivePath = Join-Path $owned $inputs.source_archive
-        $sourceStream = [IO.File]::Create($sourceArchivePath)
-        try {
-            foreach ($part in $inputs.source_archive_parts) {
-                $partPath = Join-Path $packet $part.path
-                if ((Get-Item -LiteralPath $partPath).Length -ne $part.bytes -or
-                    (Get-FileHash -LiteralPath $partPath).Hash -ne $part.sha256) {
-                    throw "Original source transport part differs: $($part.path)"
-                }
-                $partStream = [IO.File]::OpenRead($partPath)
-                try { $partStream.CopyTo($sourceStream) } finally { $partStream.Dispose() }
-            }
-        } finally { $sourceStream.Dispose() }
-        $sourceArchiveRecord = $inputs.archives | Where-Object path -eq $inputs.source_archive
-        if ((Get-Item -LiteralPath $sourceArchivePath).Length -ne $sourceArchiveRecord.bytes -or
-            (Get-FileHash -LiteralPath $sourceArchivePath).Hash -ne $sourceArchiveRecord.sha256) {
-            throw 'Reconstructed full original source ZIP differs'
-        }
         foreach ($entry in $zip.Entries) {
             if (-not $entry.Name) { continue }
             $name = $entry.FullName.Replace('/', '\')
@@ -198,6 +180,24 @@ function Assert-PackageFiles([string]$Root, $Package) {
     }
 }
 try {
+    $sourceArchivePath = Join-Path $owned $inputs.source_archive
+    $sourceStream = [IO.File]::Create($sourceArchivePath)
+    try {
+        foreach ($part in $inputs.source_archive_parts) {
+            $partPath = Join-Path $packet $part.path
+            if ((Get-Item -LiteralPath $partPath).Length -ne $part.bytes -or
+                (Get-FileHash -LiteralPath $partPath).Hash -ne $part.sha256) {
+                throw "Original source transport part differs: $($part.path)"
+            }
+            $partStream = [IO.File]::OpenRead($partPath)
+            try { $partStream.CopyTo($sourceStream) } finally { $partStream.Dispose() }
+        }
+    } finally { $sourceStream.Dispose() }
+    $sourceArchiveRecord = $inputs.archives | Where-Object path -eq $inputs.source_archive
+    if ((Get-Item -LiteralPath $sourceArchivePath).Length -ne $sourceArchiveRecord.bytes -or
+        (Get-FileHash -LiteralPath $sourceArchivePath).Hash -ne $sourceArchiveRecord.sha256) {
+        throw 'Reconstructed full original source ZIP differs'
+    }
     foreach ($package in $inputs.packages) {
         $archive = Join-Path $packet $package.archive
         $log = Join-Path $results "$($package.id)-security.log"
