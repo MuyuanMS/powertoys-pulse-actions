@@ -1,0 +1,106 @@
+name: PR52382 condition-aware original headless qualification
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: pr52382-original-native
+  cancel-in-progress: false
+jobs:
+  original:
+    runs-on: windows-2025-vs2026
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify frozen input packet and owned image; materialize literal original bytes
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ($env:ImageVersion -ne '20261129.326.1') { throw "Named guest image changed: $env:ImageVersion" }
+          $inputRoot = Join-Path $env:GITHUB_WORKSPACE 'pr52382-native'
+          $owned = Join-Path $env:GITHUB_WORKSPACE 'pr52382-owned'
+          $source = Join-Path $owned 'original'
+          $sdk = Join-Path $owned 'sdk'
+          $result = Join-Path $owned 'result'
+          New-Item -ItemType Directory -Path $owned, $sdk, $result -Force | Out-Null
+          $identity = Get-Content -LiteralPath "$inputRoot\sdk11-original-archive.private.json" -Raw | ConvertFrom-Json
+          $archive = Join-Path $inputRoot 'payloads\dotnet-sdk-11.0.100-win-x64.tar.gz'
+          if (-not (Test-Path -LiteralPath $archive)) {
+            Invoke-WebRequest -Uri $identity.original_url -OutFile $archive -MaximumRedirection 0
+          }
+          if ((Get-FileHash -LiteralPath $archive -Algorithm SHA512).Hash.ToLowerInvariant() -ne $identity.official_sha512) {
+            throw 'Original SDK archive differs from frozen official release hash'
+          }
+          $inputs = Get-Content -LiteralPath "$inputRoot\execution-inputs.private.json" -Raw | ConvertFrom-Json
+          foreach ($file in $inputs.files) {
+            $path = Join-Path $inputRoot $file.relative_path
+            $item = Get-Item -LiteralPath $path
+            if ($item.Length -ne $file.bytes -or (Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash.ToLowerInvariant() -ne $file.sha256) {
+              throw "Frozen private job input changed: $($file.relative_path)"
+            }
+          }
+          $repair = Join-Path $inputRoot 'execution-repair'
+          $repairInputs = Get-Content -LiteralPath "$repair\execution-inputs.private.json" -Raw | ConvertFrom-Json
+          foreach ($file in $repairInputs.files) {
+            $path = Join-Path $repair $file.relative_path
+            $item = Get-Item -LiteralPath $path
+            if ($item.Length -ne $file.bytes -or (Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash.ToLowerInvariant() -ne $file.sha256) {
+              throw "Condition-aware repair input changed: $($file.relative_path)"
+            }
+          }
+          & tar.exe -xzf $archive -C $sdk
+          if ($LASTEXITCODE) { throw 'Original SDK archive extraction failed' }
+          & git -c core.autocrlf=false -c core.eol=lf -c core.symlinks=false -c credential.helper= clone --no-checkout https://github.com/microsoft/PowerToys.git $source
+          if ($LASTEXITCODE) { throw 'Original public source clone failed' }
+          & git -C $source -c core.autocrlf=false -c core.eol=lf -c core.symlinks=false checkout --detach 8521c40d6ac95cea2e28a5e3fc012bd4ebe78474
+          if ($LASTEXITCODE) { throw 'Pinned original checkout failed' }
+          & python "$inputRoot\Materialize-RawSource.py" $source "$inputRoot\original-full-raw-source.private.json" | Set-Content -LiteralPath "$result\raw-source-materialization.private.json" -Encoding utf8
+          if ($LASTEXITCODE) { throw 'Pinned raw original source materialization failed' }
+          $envNames = @([Environment]::GetEnvironmentVariables().Keys | ForEach-Object { [string]$_ })
+          if (@($envNames | Where-Object { $_ -match '^(HTTP_PROXY|HTTPS_PROXY|ALL_PROXY|GIT_ASKPASS|SSH_AUTH_SOCK)$' }).Count) {
+            throw 'Unexpected guest proxy/auth route: do not remove it to bypass isolation or security'
+          }
+          $allow = @('ALLUSERSPROFILE','APPDATA','CommonProgramFiles','CommonProgramFiles(x86)','CommonProgramW6432',
+            'COMPUTERNAME','ComSpec','HOMEDRIVE','HOMEPATH','LOCALAPPDATA','NUMBER_OF_PROCESSORS','OS','PATH','PATHEXT',
+            'PROCESSOR_ARCHITECTURE','PROCESSOR_IDENTIFIER','PROCESSOR_LEVEL','PROCESSOR_REVISION','ProgramData',
+            'ProgramFiles','ProgramFiles(x86)','ProgramW6432','PSModulePath','PUBLIC','SystemDrive','SystemRoot','TEMP','TMP',
+            'USERDOMAIN','USERNAME','USERPROFILE','windir')
+          $psi = [Diagnostics.ProcessStartInfo]::new()
+          $psi.FileName = $env:ComSpec
+          $psi.UseShellExecute = $false
+          $psi.WorkingDirectory = $source
+          $psi.Environment.Clear()
+          foreach ($name in $allow) {
+            $value = [Environment]::GetEnvironmentVariable($name)
+            if ($null -ne $value) { $psi.Environment[$name] = $value }
+          }
+          $psi.Environment['PR52382_OWNED_GUEST'] = 'github-windows-2025-vs2026-20261129.326.1'
+          $launch = Join-Path $result 'original-guest-launch.cmd'
+          $pwsh = (Get-Command pwsh.exe).Source
+          $lines = @(
+            '@echo off',
+            'call "C:\Program Files\Microsoft Visual Studio\18\Enterprise\Common7\Tools\VsDevCmd.bat" -no_logo -arch=x64 -host_arch=x64',
+            'if errorlevel 1 exit /b %errorlevel%',
+            ('"{0}" -NoLogo -NoProfile -File "{1}" -SourceRoot "{2}" -InputRoot "{3}" -ReceiptRoot "{4}" -DotNetRoot "{5}"' -f $pwsh, "$repair\Invoke-PR52382ConditionAwareGuest.ps1", $source, $inputRoot, $result, $sdk),
+            'exit /b %errorlevel%'
+          )
+          $lines -join "`r`n" | Set-Content -LiteralPath $launch -Encoding ascii
+          $psi.ArgumentList.Add('/d')
+          $psi.ArgumentList.Add('/c')
+          $psi.ArgumentList.Add($launch)
+          $process = [Diagnostics.Process]::Start($psi)
+          $process.WaitForExit()
+          if ($process.ExitCode -ne 0) { throw "Original headless guest job failed: $($process.ExitCode)" }
+      - name: Retain exact headless evidence, including actual failures
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: pr52382-8521c40d-original-headless
+          path: |
+            pr52382-owned\result
+            pr52382-owned\original\artifacts\logs
+          if-no-files-found: error
+

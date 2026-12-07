@@ -1,0 +1,83 @@
+<Project DefaultTargets="Capture" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <UsingTask TaskName="CaptureOriginalLinkMetadata" TaskFactory="RoslynCodeTaskFactory" AssemblyFile="$(MSBuildToolsPath)\Microsoft.Build.Tasks.Core.dll">
+    <ParameterGroup>
+      <ProjectPath ParameterType="System.String" Required="true" />
+      <SourceRoot ParameterType="System.String" Required="true" />
+      <ReceiptPath ParameterType="System.String" Required="true" />
+    </ParameterGroup>
+    <Task>
+      <Reference Include="$(MSBuildToolsPath)\Microsoft.Build.dll" />
+      <Reference Include="System.Xml" />
+      <Using Namespace="System" />
+      <Using Namespace="System.IO" />
+      <Using Namespace="System.Xml" />
+      <Using Namespace="System.Collections.Generic" />
+      <Using Namespace="Microsoft.Build.Evaluation" />
+      <Code Type="Fragment" Language="cs"><![CDATA[
+        var globals = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase) {
+            {"Platform", "x64"}, {"Configuration", "Debug"}, {"VisualStudioVersion", "18.0"},
+            {"BuildTests", "true"}, {"SolutionDir", SourceRoot.TrimEnd('\\') + "\\"}
+        };
+        using (var collection = new ProjectCollection(globals)) {
+            var project = collection.LoadProject(ProjectPath);
+            var settings = new XmlWriterSettings { Indent = true };
+            using (var writer = XmlWriter.Create(ReceiptPath, settings)) {
+                writer.WriteStartElement("OriginalEvaluation");
+                writer.WriteAttributeString("Project", project.FullPath);
+                writer.WriteAttributeString("OriginalProjectTargetsExecuted", "false");
+                foreach (var name in new[] {"ConfigurationType", "Platform", "Configuration", "VisualStudioVersion",
+                    "LinkSkippedExecution", "PROCESSOR_ARCHITECTURE", "PROCESSOR_ARCHITEW6432",
+                    "ResolveNuGetPackages", "ProjectLockFile", "ResolveNuGetPackageAssetsDependsOn"}) {
+                    writer.WriteStartElement("Property");
+                    writer.WriteAttributeString("Name", name);
+                    writer.WriteAttributeString("Value", project.GetPropertyValue(name));
+                    writer.WriteEndElement();
+                }
+                var lockFile = project.GetPropertyValue("ProjectLockFile");
+                var lockPath = Path.IsPathRooted(lockFile) ? lockFile : Path.Combine(project.DirectoryPath, lockFile);
+                writer.WriteStartElement("LegacyNuGetLock");
+                writer.WriteAttributeString("Path", lockPath);
+                writer.WriteAttributeString("Exists", File.Exists(lockPath) ? "true" : "false");
+                writer.WriteEndElement();
+                writer.WriteStartElement("LinkDefinition");
+                ProjectItemDefinition definition;
+                if (project.ItemDefinitions.TryGetValue("Link", out definition)) {
+                    foreach (var name in new[] {"RegisterOutput", "PerUserRedirection"}) {
+                        writer.WriteStartElement("Metadata");
+                        writer.WriteAttributeString("Name", name);
+                        writer.WriteAttributeString("Value", definition.GetMetadataValue(name));
+                        var metadata = definition.GetMetadata(name);
+                        if (metadata != null && metadata.Xml != null)
+                            writer.WriteAttributeString("Source", metadata.Xml.Location.ToString());
+                        writer.WriteEndElement();
+                    }
+                }
+                writer.WriteEndElement();
+                foreach (var item in project.Items) {
+                    writer.WriteStartElement("Item");
+                    writer.WriteAttributeString("Type", item.ItemType);
+                    writer.WriteAttributeString("Include", item.EvaluatedInclude);
+                    foreach (var name in new[] {"RegisterOutput", "PerUserRedirection", "OutputItemType", "IncludeFileToTool", "NuGetItemType", "Command", "Outputs"}) {
+                        writer.WriteStartElement("Metadata");
+                        writer.WriteAttributeString("Name", name);
+                        writer.WriteAttributeString("Value", item.GetMetadataValue(name));
+                        writer.WriteEndElement();
+                    }
+                    writer.WriteEndElement();
+                }
+                foreach (var import in project.Imports) {
+                    writer.WriteStartElement("Import");
+                    writer.WriteAttributeString("Path", import.ImportedProject.FullPath);
+                    writer.WriteEndElement();
+                }
+                writer.WriteEndElement();
+            }
+        }
+        return true;
+      ]]></Code>
+    </Task>
+  </UsingTask>
+  <Target Name="Capture">
+    <CaptureOriginalLinkMetadata ProjectPath="$(AuditProjectPath)" SourceRoot="$(AuditSourceRoot)" ReceiptPath="$(AuditReceiptPath)" />
+  </Target>
+</Project>
