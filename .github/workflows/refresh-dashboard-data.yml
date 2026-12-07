@@ -17,7 +17,8 @@ jobs:
           $signature = Get-AuthenticodeSignature -LiteralPath $vswhere
           if ($signature.Status -ne 'Valid' -or $signature.SignerCertificate.Subject -notmatch 'Microsoft') { throw 'Installed metadata reader is not verified Microsoft software.' }
           $install = (& $vswhere -version '[17.14,18.0)' -products '*' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -format json | ConvertFrom-Json) | Select-Object -First 1
-          if (!$install -or $install.installationVersion -ne '17.14.37906.3') { throw 'Pinned VS2022 installation is unavailable.' }
+          if (!$install) { throw 'VS2022 v143 metadata is unavailable.' }
+          $originalVsPinAvailable = $install.installationVersion -eq '17.14.37906.3'
           $vs = $install.installationPath
           $vcVersion = (Get-Content "$vs\VC\Auxiliary\Build\Microsoft.VCToolsVersion.default.txt" -Raw).Trim()
           $files = @(
@@ -56,5 +57,7 @@ jobs:
             compiler_executed = $false
             project_evaluation_executed = $false
             restore_or_tests_executed = $false
+            original_vs_pin_available = $originalVsPinAvailable
             tools = @($tools)
           } | ConvertTo-Json -Depth 7
+          if (!$originalVsPinAvailable) { throw 'Actual metadata recorded; original VS patch qualification remains failed.' }
