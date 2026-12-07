@@ -1,51 +1,62 @@
-name: PR52582 original sparse-package lifecycle
+name: PR52582 original lifecycle runtime repair
 on:
   workflow_dispatch:
     inputs:
       lease_id:
-        description: Explicit coordinator lease for this frozen two-stage operation
+        description: New explicit coordinator lease for runtime-only original module observation
         required: true
         type: string
 permissions:
   contents: read
+  actions: read
 jobs:
-  compile-observer:
-    runs-on: windows-2022
-    env:
-      PR52582_HEADLESS_ISOLATED_LEASE_ID: ${{ inputs.lease_id }}
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - name: Compile separate observer against original source-declared imports
-        shell: pwsh
-        run: '& .\pr52582-lifecycle\Compile-Observer.ps1 -LeaseId $env:PR52582_HEADLESS_ISOLATED_LEASE_ID'
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: pr52582-compiled-observer
-          path: pr52582-owned\result
-          if-no-files-found: error
-  original-lifecycle:
-    needs: compile-observer
+  original-lifecycle-runtime-repair:
     runs-on: windows-2025
     env:
       PR52582_HEADLESS_ISOLATED_LEASE_ID: ${{ inputs.lease_id }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
-      - uses: actions/download-artifact@v4
+      - name: Download immutable successful original observer artifact
+        id: download
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
-          name: pr52582-compiled-observer
+          artifact-ids: '16033368086'
+          run-id: '47758943026'
+          repository: MuyuanMS/powertoys-pulse-actions
+          github-token: ${{ github.token }}
           path: compiled-observer
-      - name: Observe actual original module lifecycle without signing or activation changes
+          merge-multiple: true
+      - name: Observe unchanged original lifecycle using the successful original observer
+        id: observe
         shell: pwsh
-        run: '& .\pr52582-lifecycle\Run-Lifecycle.ps1 -LeaseId $env:PR52582_HEADLESS_ISOLATED_LEASE_ID'
-      - uses: actions/upload-artifact@v4
+        run: '& .\pr52582-runtime-repair\Invoke-RuntimeOnly.ps1 -LeaseId $env:PR52582_HEADLESS_ISOLATED_LEASE_ID'
+      - name: Preserve runtime preflight boundary even when observation has not begun
+        if: always()
+        shell: pwsh
+        env:
+          DOWNLOAD_OUTCOME: ${{ steps.download.outcome }}
+          OBSERVE_OUTCOME: ${{ steps.observe.outcome }}
+        run: |
+          $result = Join-Path $env:GITHUB_WORKSPACE 'pr52582-owned\result'
+          New-Item -ItemType Directory -Path $result -Force | Out-Null
+          @{
+            number = 52582
+            run_id = $env:GITHUB_RUN_ID
+            job_source_sha = $env:GITHUB_SHA
+            image_os = $env:ImageOS
+            image_version = $env:ImageVersion
+            download_outcome = $env:DOWNLOAD_OUTCOME
+            observation_step_outcome = $env:OBSERVE_OUTCOME
+            compiler_executed = $false
+            native_lifecycle_result_present = Test-Path (Join-Path $result 'lifecycle-result.private.json')
+            product_defect_established = $false
+          } | ConvertTo-Json | Set-Content (Join-Path $result 'runtime-job-boundary.private.json') -Encoding utf8
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: pr52582-original-lifecycle-observations
+          name: pr52582-original-lifecycle-runtime-repair
           path: |
             pr52582-owned\result
             C:\Users\runneradmin\AppData\Local\Microsoft\PowerToys\**\Logs\**
