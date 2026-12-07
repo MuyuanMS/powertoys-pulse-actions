@@ -5,7 +5,7 @@ permissions: {}
 jobs:
   tool-metadata-only:
     if: github.repository == 'MuyuanMS/powertoys-pulse-actions' && github.ref == 'refs/heads/validation-native/52586-a9d5a7cf'
-    runs-on: windows-2025
+    runs-on: windows-2022
     timeout-minutes: 10
     steps:
       - name: Read installed tool metadata without compiler execution
@@ -16,6 +16,8 @@ jobs:
           $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
           $signature = Get-AuthenticodeSignature -LiteralPath $vswhere
           if ($signature.Status -ne 'Valid' -or $signature.SignerCertificate.Subject -notmatch 'Microsoft') { throw 'Installed metadata reader is not verified Microsoft software.' }
+          & $vswhere -all -products '*' -format json
+          if ($LASTEXITCODE) { throw 'Installed Visual Studio inventory failed.' }
           $install = (& $vswhere -version '[17.14,18.0)' -products '*' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -format json | ConvertFrom-Json) | Select-Object -First 1
           if (!$install) { throw 'VS2022 v143 metadata is unavailable.' }
           $originalVsPinAvailable = $install.installationVersion -eq '17.14.37906.3'
