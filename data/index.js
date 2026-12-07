@@ -85,10 +85,10 @@ window.BOARD_INDEX = {
     ]
   },
   "counts": {
-    "open_prs": 233,
+    "open_prs": 231,
     "open_issues": 11218,
     "community": 10343,
-    "artifacts": 2260
+    "artifacts": 2258
   },
   "impact": {
     "as_of": "2026-11-21T15:52:25.2381377+08:00",
@@ -2352,8 +2352,6 @@ window.BOARD_INDEX = {
     52544,
     52560,
     52583,
-    52584,
-    52581,
     52588,
     49412,
     52533,
@@ -386274,8 +386272,8 @@ window.BOARD_INDEX = {
       ],
       "assignees": [],
       "created_at": "2026-12-04T08:59:12Z",
-      "updated_at": "2026-12-07T04:15:37Z",
-      "comments": 1
+      "updated_at": "2026-12-07T06:40:24Z",
+      "comments": 2
     },
     {
       "issue_type": null,
@@ -386283,18 +386281,6 @@ window.BOARD_INDEX = {
       "review_decision": null,
       "ci_state": null,
       "merge_state": null,
-      "id": "pr-52544",
-      "kind": "pr",
-      "number": 52544,
-      "url": "https://github.com/microsoft/PowerToys/pull/52544",
-      "author": "MuyuanMS",
-      "state": "open",
-      "is_community": false,
-      "mine": true,
-      "is_cmdpal": false,
-      "assignees": [],
-      "created_at": "2026-12-04T10:17:43Z",
-      "comments": 1,
       "track": "review",
       "stage": "awaiting_author",
       "owes": "author",
@@ -386302,16 +386288,28 @@ window.BOARD_INDEX = {
       "waiting_since": "2026-12-07T03:27:39Z",
       "has_artifact": true,
       "agent_status": "review",
+      "proposed_open": 0,
+      "primary_action": null,
+      "needs_revalidation": true,
+      "id": "pr-52544",
+      "kind": "pr",
+      "number": 52544,
+      "url": "https://github.com/microsoft/PowerToys/pull/52544",
       "title": "[Settings CLI] Apply module enable and disable changes immediately",
-      "updated_at": "2026-12-07T05:44:13Z",
+      "author": "MuyuanMS",
+      "state": "open",
       "is_draft": false,
+      "is_community": false,
+      "mine": true,
+      "is_cmdpal": false,
       "labels": [
         "Product-General",
         "Ready for review"
       ],
-      "proposed_open": 0,
-      "primary_action": null,
-      "needs_revalidation": true
+      "assignees": [],
+      "created_at": "2026-12-04T10:17:43Z",
+      "updated_at": "2026-12-07T05:44:13Z",
+      "comments": 1
     },
     {
       "track": null,
@@ -386568,18 +386566,6 @@ window.BOARD_INDEX = {
       "review_decision": null,
       "ci_state": null,
       "merge_state": null,
-      "id": "pr-52586",
-      "kind": "pr",
-      "number": 52586,
-      "url": "https://github.com/microsoft/PowerToys/pull/52586",
-      "author": "crutkas",
-      "state": "open",
-      "is_community": false,
-      "mine": false,
-      "is_cmdpal": false,
-      "assignees": [],
-      "created_at": "2026-12-06T18:46:55Z",
-      "comments": 2,
       "track": "review",
       "stage": "review_with_findings",
       "owes": "reviewer",
@@ -386587,19 +386573,31 @@ window.BOARD_INDEX = {
       "waiting_since": null,
       "has_artifact": true,
       "agent_status": "review",
-      "title": "[PowerRename] Fix context menu COM leaks and hot-path overhead",
-      "updated_at": "2026-12-06T19:59:14Z",
-      "is_draft": false,
-      "labels": [
-        "Product-PowerRename",
-        "Ready for review"
-      ],
       "proposed_open": 1,
       "primary_action": {
         "type": "post_review",
         "label": "Post loader-lock cleanup review"
       },
-      "needs_revalidation": false
+      "needs_revalidation": false,
+      "id": "pr-52586",
+      "kind": "pr",
+      "number": 52586,
+      "url": "https://github.com/microsoft/PowerToys/pull/52586",
+      "title": "[PowerRename] Fix context menu COM leaks and hot-path overhead",
+      "author": "crutkas",
+      "state": "open",
+      "is_draft": false,
+      "is_community": false,
+      "mine": false,
+      "is_cmdpal": false,
+      "labels": [
+        "Product-PowerRename",
+        "Ready for review"
+      ],
+      "assignees": [],
+      "created_at": "2026-12-06T18:46:55Z",
+      "updated_at": "2026-12-06T19:59:14Z",
+      "comments": 2
     },
     {
       "track": null,
@@ -386633,46 +386631,7 @@ window.BOARD_INDEX = {
       ],
       "assignees": [],
       "created_at": "2026-12-06T18:46:49Z",
-      "updated_at": "2026-12-06T19:59:04Z",
-      "comments": 2
-    },
-    {
-      "issue_type": null,
-      "priority": null,
-      "review_decision": null,
-      "ci_state": null,
-      "merge_state": null,
-      "track": "review",
-      "stage": "review_ready",
-      "owes": "maintainer",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": true,
-      "agent_status": "review",
-      "proposed_open": 0,
-      "primary_action": {
-        "type": "approve",
-        "label": "Approve PR"
-      },
-      "needs_revalidation": false,
-      "id": "pr-52584",
-      "kind": "pr",
-      "number": 52584,
-      "url": "https://github.com/microsoft/PowerToys/pull/52584",
-      "title": "[Image Resizer] Scope Win11 context menu to image extensions and fix leaks/perf",
-      "author": "crutkas",
-      "state": "open",
-      "is_draft": false,
-      "is_community": false,
-      "mine": false,
-      "is_cmdpal": false,
-      "labels": [
-        "Product-Image Resizer",
-        "Ready for review"
-      ],
-      "assignees": [],
-      "created_at": "2026-12-06T18:46:43Z",
-      "updated_at": "2026-12-07T02:02:08Z",
+      "updated_at": "2026-12-07T06:30:59Z",
       "comments": 2
     },
     {
@@ -386760,42 +386719,6 @@ window.BOARD_INDEX = {
       "merge_state": null,
       "track": "review",
       "stage": "review_ready",
-      "owes": "maintainer",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": true,
-      "agent_status": "review",
-      "proposed_open": 0,
-      "primary_action": null,
-      "needs_revalidation": false,
-      "id": "pr-52581",
-      "kind": "pr",
-      "number": 52581,
-      "url": "https://github.com/microsoft/PowerToys/pull/52581",
-      "title": "[Common] Lazily initialize ETWTrace inside Start()",
-      "author": "crutkas",
-      "state": "open",
-      "is_draft": false,
-      "is_community": false,
-      "mine": false,
-      "is_cmdpal": false,
-      "labels": [
-        "Product-General",
-        "Ready for review"
-      ],
-      "assignees": [],
-      "created_at": "2026-12-06T18:45:29Z",
-      "updated_at": "2026-12-07T01:58:42Z",
-      "comments": 3
-    },
-    {
-      "issue_type": null,
-      "priority": null,
-      "review_decision": null,
-      "ci_state": null,
-      "merge_state": null,
-      "track": "review",
-      "stage": "review_ready",
       "owes": "us",
       "pending_author": false,
       "waiting_since": null,
@@ -386828,5 +386751,5 @@ window.BOARD_INDEX = {
       "comments": 0
     }
   ],
-  "pr_inventory_updated_at": "2026-12-07T05:51:19.5919966+00:00"
+  "pr_inventory_updated_at": "2026-12-07T06:54:59.4365085+00:00"
 };
