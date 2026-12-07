@@ -85,7 +85,7 @@ window.BOARD_INDEX = {
     ]
   },
   "counts": {
-    "open_prs": 227,
+    "open_prs": 228,
     "open_issues": 11218,
     "community": 10344,
     "artifacts": 2258
@@ -384744,7 +384744,7 @@ window.BOARD_INDEX = {
       ],
       "assignees": [],
       "created_at": "2026-11-22T16:50:10Z",
-      "updated_at": "2026-12-04T10:13:47Z",
+      "updated_at": "2026-12-07T19:34:04Z",
       "comments": 2
     },
     {
@@ -384980,18 +384980,6 @@ window.BOARD_INDEX = {
       "review_decision": null,
       "ci_state": null,
       "merge_state": null,
-      "id": "pr-52443",
-      "kind": "pr",
-      "number": 52443,
-      "url": "https://github.com/microsoft/PowerToys/pull/52443",
-      "author": "khmyznikov",
-      "state": "open",
-      "is_community": false,
-      "mine": false,
-      "is_cmdpal": false,
-      "assignees": [],
-      "created_at": "2026-11-30T18:57:34Z",
-      "comments": 2,
       "track": "review",
       "stage": "review_ready",
       "owes": "us",
@@ -384999,18 +384987,30 @@ window.BOARD_INDEX = {
       "waiting_since": null,
       "has_artifact": true,
       "agent_status": "review",
-      "title": "[CI] Skip builds for docs and repository metadata",
-      "updated_at": "2026-12-07T19:22:25Z",
-      "is_draft": false,
-      "labels": [
-        "Ready for review"
-      ],
       "proposed_open": 0,
       "primary_action": {
         "type": "approve",
         "label": "Approve reviewed PR"
       },
-      "needs_revalidation": false
+      "needs_revalidation": false,
+      "id": "pr-52443",
+      "kind": "pr",
+      "number": 52443,
+      "url": "https://github.com/microsoft/PowerToys/pull/52443",
+      "title": "[CI] Skip builds for docs and repository metadata",
+      "author": "khmyznikov",
+      "state": "open",
+      "is_draft": false,
+      "is_community": false,
+      "mine": false,
+      "is_cmdpal": false,
+      "labels": [
+        "Ready for review"
+      ],
+      "assignees": [],
+      "created_at": "2026-11-30T18:57:34Z",
+      "updated_at": "2026-12-07T19:22:25Z",
+      "comments": 2
     },
     {
       "track": null,
@@ -385467,7 +385467,7 @@ window.BOARD_INDEX = {
       ],
       "assignees": [],
       "created_at": "2026-12-01T23:41:19Z",
-      "updated_at": "2026-12-02T03:40:30Z",
+      "updated_at": "2026-12-07T19:22:16Z",
       "comments": 1
     },
     {
@@ -386280,20 +386280,6 @@ window.BOARD_INDEX = {
       "review_decision": null,
       "ci_state": null,
       "merge_state": null,
-      "id": "pr-49412",
-      "kind": "pr",
-      "number": 49412,
-      "url": "https://github.com/microsoft/PowerToys/pull/49412",
-      "author": "class-Avirup",
-      "state": "open",
-      "is_community": true,
-      "mine": false,
-      "is_cmdpal": false,
-      "assignees": [
-        "MuyuanMS"
-      ],
-      "created_at": "2026-07-20T05:00:23Z",
-      "comments": 13,
       "track": "review",
       "stage": "awaiting_author",
       "owes": "author",
@@ -386301,17 +386287,31 @@ window.BOARD_INDEX = {
       "waiting_since": "2026-12-07T13:16:36Z",
       "has_artifact": true,
       "agent_status": "review",
+      "proposed_open": 0,
+      "primary_action": null,
+      "needs_revalidation": false,
+      "id": "pr-49412",
+      "kind": "pr",
+      "number": 49412,
+      "url": "https://github.com/microsoft/PowerToys/pull/49412",
       "title": "Add audio feedback using custom .wav files",
-      "updated_at": "2026-12-07T17:57:44Z",
+      "author": "class-Avirup",
+      "state": "open",
       "is_draft": false,
+      "is_community": true,
+      "mine": false,
+      "is_cmdpal": false,
       "labels": [
         "Product-PowerToys Run",
         "Product-Settings",
         "Ready for review"
       ],
-      "proposed_open": 0,
-      "primary_action": null,
-      "needs_revalidation": false
+      "assignees": [
+        "MuyuanMS"
+      ],
+      "created_at": "2026-07-20T05:00:23Z",
+      "updated_at": "2026-12-07T17:57:44Z",
+      "comments": 13
     },
     {
       "issue_type": null,
@@ -386319,18 +386319,6 @@ window.BOARD_INDEX = {
       "review_decision": null,
       "ci_state": null,
       "merge_state": null,
-      "id": "pr-52587",
-      "kind": "pr",
-      "number": 52587,
-      "url": "https://github.com/microsoft/PowerToys/pull/52587",
-      "author": "crutkas",
-      "state": "open",
-      "is_community": false,
-      "mine": false,
-      "is_cmdpal": false,
-      "assignees": [],
-      "created_at": "2026-12-06T18:46:55Z",
-      "comments": 2,
       "track": "review",
       "stage": "review_in_progress",
       "owes": "us",
@@ -386338,15 +386326,27 @@ window.BOARD_INDEX = {
       "waiting_since": null,
       "has_artifact": true,
       "agent_status": "review",
+      "proposed_open": 0,
+      "primary_action": null,
+      "id": "pr-52587",
+      "kind": "pr",
+      "number": 52587,
+      "url": "https://github.com/microsoft/PowerToys/pull/52587",
       "title": "[File Locksmith] Optimize context menus and fix GDI HBITMAP leak",
-      "updated_at": "2026-12-07T17:26:39Z",
+      "author": "crutkas",
+      "state": "open",
       "is_draft": false,
+      "is_community": false,
+      "mine": false,
+      "is_cmdpal": false,
       "labels": [
         "Product-File Locksmith",
         "Ready for review"
       ],
-      "proposed_open": 0,
-      "primary_action": null
+      "assignees": [],
+      "created_at": "2026-12-06T18:46:55Z",
+      "updated_at": "2026-12-07T17:26:39Z",
+      "comments": 2
     },
     {
       "issue_type": null,
@@ -386594,7 +386594,43 @@ window.BOARD_INDEX = {
       "created_at": "2026-12-07T15:01:42Z",
       "updated_at": "2026-12-07T15:01:42Z",
       "comments": 0
+    },
+    {
+      "id": "pr-52610",
+      "kind": "pr",
+      "number": 52610,
+      "url": "https://github.com/microsoft/PowerToys/pull/52610",
+      "title": "CmdPal: Restore CsWinRT wrapper generation for Command Palette Toolkit",
+      "author": "jiripolasek",
+      "state": "open",
+      "is_draft": false,
+      "is_community": false,
+      "mine": false,
+      "is_cmdpal": true,
+      "track": null,
+      "stage": null,
+      "owes": "us",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": false,
+      "agent_status": "none",
+      "issue_type": null,
+      "proposed_open": 0,
+      "primary_action": null,
+      "labels": [
+        "Product-Command Palette",
+        "Ready for review",
+        "0.103"
+      ],
+      "assignees": [],
+      "created_at": "2026-12-07T19:15:25Z",
+      "updated_at": "2026-12-07T19:35:47Z",
+      "comments": 1,
+      "priority": null,
+      "review_decision": null,
+      "ci_state": null,
+      "merge_state": null
     }
   ],
-  "pr_inventory_updated_at": "2026-12-07T18:52:50.2400404+00:00"
+  "pr_inventory_updated_at": "2026-12-07T19:56:30.8966402+00:00"
 };
