@@ -1,4 +1,4 @@
-name: PR52382 exact original headless qualification
+name: PR52382 actual MSBuild runtime reference measurement
 on:
   workflow_dispatch:
     inputs:
@@ -15,8 +15,7 @@ on:
         required: true
         type: string
       packet_path:
-        description: Frozen native input directory
-        default: 'pr52382-native'
+        description: Frozen measurement input directory
         required: true
         type: string
 permissions:
@@ -26,15 +25,15 @@ concurrency:
   group: powertoys-sole-native-compiler
   cancel-in-progress: false
 jobs:
-  original:
+  measure:
     runs-on: windows-2025-vs2026
-    timeout-minutes: 90
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           ref: ${{ inputs.packet_commit_sha }}
           persist-credentials: false
-      - name: Verify frozen input packet and owned image; materialize literal original bytes
+      - name: Verify frozen packet and measure in credential-free owned guest
         shell: pwsh
         env:
           NATIVE_LEASE_ID: ${{ inputs.compiler_lease_id }}
@@ -43,46 +42,41 @@ jobs:
         run: |
           $ErrorActionPreference = 'Stop'
           if ($env:GITHUB_ACTIONS -ne 'true' -or
+              $env:RUNNER_ENVIRONMENT -ne 'github-hosted' -or
+              $env:RUNNER_OS -ne 'Windows' -or
               [guid]$env:NATIVE_LEASE_ID -eq [guid]::Empty -or
-              $env:NATIVE_INPUT_PATH -ne 'pr52382-native') { throw 'Explicit owned native lease and input directory required' }
+              $env:NATIVE_INPUT_PATH -ne 'pr52382-native\assembly-measurement') {
+            throw 'Explicit owned native lease and measurement directory required'
+          }
           if ($env:ImageVersion -ne '20261129.326.1') { throw "Named guest image changed: $env:ImageVersion" }
-          $inputRoot = Join-Path $env:GITHUB_WORKSPACE 'pr52382-native'
+          $inputRoot = Join-Path $env:GITHUB_WORKSPACE $env:NATIVE_INPUT_PATH
+          $result = Join-Path $env:GITHUB_WORKSPACE 'pr52382-assembly-result'
+          New-Item -ItemType Directory -Path $result -Force | Out-Null
           if ((Get-FileHash -LiteralPath "$inputRoot\execution-inputs.private.json").Hash -ine $env:NATIVE_INPUT_HASH) {
             throw 'Coordinator execution transport digest changed'
-          }
-          $owned = Join-Path $env:GITHUB_WORKSPACE 'pr52382-owned'
-          $source = Join-Path $owned 'original'
-          $sdk = Join-Path $owned 'sdk'
-          $result = Join-Path $owned 'result'
-          New-Item -ItemType Directory -Path $owned, $sdk, $result -Force | Out-Null
-          $identity = Get-Content -LiteralPath "$inputRoot\sdk11-original-archive.private.json" -Raw | ConvertFrom-Json
-          $archive = Join-Path $inputRoot 'payloads\dotnet-sdk-11.0.100-win-x64.tar.gz'
-          if (-not (Test-Path -LiteralPath $archive)) {
-            Invoke-WebRequest -Uri $identity.original_url -OutFile $archive -MaximumRedirection 0
-          }
-          if ((Get-FileHash -LiteralPath $archive -Algorithm SHA512).Hash.ToLowerInvariant() -ne $identity.official_sha512) {
-            throw 'Original SDK archive differs from frozen official release hash'
           }
           $inputs = Get-Content -LiteralPath "$inputRoot\execution-inputs.private.json" -Raw | ConvertFrom-Json
           foreach ($file in $inputs.files) {
             $path = Join-Path $inputRoot $file.relative_path
-            $item = Get-Item -LiteralPath $path
-            if ($item.Length -ne $file.bytes -or (Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash.ToLowerInvariant() -ne $file.sha256) {
-              throw "Frozen private job input changed: $($file.relative_path)"
+            if ((Get-Item -LiteralPath $path).Length -ne $file.bytes -or
+                (Get-FileHash -LiteralPath $path).Hash.ToLowerInvariant() -ne $file.sha256) {
+              throw "Frozen measurement input changed: $($file.relative_path)"
             }
           }
-          & tar.exe -xzf $archive -C $sdk
-          if ($LASTEXITCODE) { throw 'Original SDK archive extraction failed' }
-          & git -c core.autocrlf=false -c core.eol=lf -c core.symlinks=false -c credential.helper= clone --no-checkout https://github.com/microsoft/PowerToys.git $source
-          if ($LASTEXITCODE) { throw 'Original public source clone failed' }
-          & git -C $source -c core.autocrlf=false -c core.eol=lf -c core.symlinks=false checkout --detach 8521c40d6ac95cea2e28a5e3fc012bd4ebe78474
-          if ($LASTEXITCODE) { throw 'Pinned original checkout failed' }
-          & python "$inputRoot\Materialize-RawSource.py" $source "$inputRoot\original-full-raw-source.private.json" | Set-Content -LiteralPath "$result\raw-source-materialization.private.json" -Encoding utf8
-          if ($LASTEXITCODE) { throw 'Pinned raw original source materialization failed' }
-          $envNames = @([Environment]::GetEnvironmentVariables().Keys | ForEach-Object { [string]$_ })
-          if (@($envNames | Where-Object { $_ -match '^(HTTP_PROXY|HTTPS_PROXY|ALL_PROXY|GIT_ASKPASS|SSH_AUTH_SOCK)$' }).Count) {
-            throw 'Unexpected guest proxy/auth route: do not remove it to bypass isolation or security'
+          $names = @([Environment]::GetEnvironmentVariables().Keys | ForEach-Object { [string]$_ })
+          if (@($names | Where-Object { $_ -match '^(HTTP_PROXY|HTTPS_PROXY|ALL_PROXY|GIT_ASKPASS|SSH_AUTH_SOCK)$' }).Count) {
+            throw 'Unexpected guest proxy/auth route; no bypass'
           }
+          $launch = Join-Path $result 'measurement-launch.cmd'
+          $pwsh = (Get-Command pwsh.exe).Source
+          $lines = @(
+            '@echo off',
+            'call "C:\Program Files\Microsoft Visual Studio\18\Enterprise\Common7\Tools\VsDevCmd.bat" -no_logo -arch=x64 -host_arch=x64',
+            'if errorlevel 1 exit /b %errorlevel%',
+            ('"{0}" -NoLogo -NoProfile -File "{1}" -InputRoot "{2}" -ReceiptRoot "{3}"' -f $pwsh, "$inputRoot\Invoke-AssemblyMeasurementGuest.ps1", $inputRoot, $result),
+            'exit /b %errorlevel%'
+          )
+          [IO.File]::WriteAllLines($launch, $lines, [Text.ASCIIEncoding]::new())
           $allow = @('ALLUSERSPROFILE','APPDATA','CommonProgramFiles','CommonProgramFiles(x86)','CommonProgramW6432',
             'COMPUTERNAME','ComSpec','HOMEDRIVE','HOMEPATH','LOCALAPPDATA','NUMBER_OF_PROCESSORS','OS','PATH','PATHEXT',
             'PROCESSOR_ARCHITECTURE','PROCESSOR_IDENTIFIER','PROCESSOR_LEVEL','PROCESSOR_REVISION','ProgramData',
@@ -91,32 +85,21 @@ jobs:
           $psi = [Diagnostics.ProcessStartInfo]::new()
           $psi.FileName = $env:ComSpec
           $psi.UseShellExecute = $false
-          $psi.WorkingDirectory = $source
+          $psi.WorkingDirectory = $inputRoot
           $psi.Environment.Clear()
           foreach ($name in $allow) {
             $value = [Environment]::GetEnvironmentVariable($name)
             if ($null -ne $value) { $psi.Environment[$name] = $value }
           }
           $psi.Environment['PR52382_OWNED_GUEST'] = 'github-windows-2025-vs2026-20261129.326.1'
-          $launch = Join-Path $result 'original-guest-launch.cmd'
-          $lines = @(
-            '@echo off',
-            'call "C:\Program Files\Microsoft Visual Studio\18\Enterprise\Common7\Tools\VsDevCmd.bat" -no_logo -arch=x64 -host_arch=x64',
-            'if errorlevel 1 exit /b %errorlevel%',
-            ('"' + (Get-Command pwsh.exe).Source + '" -NoLogo -NoProfile -File "' + $inputRoot + '\execution-repair\Invoke-PR52382ConditionAwareGuest.ps1" -SourceRoot "' + $source + '" -InputRoot "' + $inputRoot + '" -ReceiptRoot "' + $result + '" -DotNetRoot "' + $sdk + '"'),
-            'exit /b %errorlevel%'
-          )
-          [IO.File]::WriteAllLines($launch, $lines, [Text.ASCIIEncoding]::new())
           $psi.Arguments = '/d /s /c ""' + $launch + '""'
           $process = [Diagnostics.Process]::Start($psi)
           $process.WaitForExit()
-          if ($process.ExitCode -ne 0) { throw "Original headless guest job failed: $($process.ExitCode)" }
-      - name: Retain exact headless evidence, including actual failures
+          if ($process.ExitCode) { throw "Actual runtime measurement failed: $($process.ExitCode)" }
+      - name: Preserve actual measurement and failures
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: pr52382-8521c40d-original-headless
-          path: |
-            pr52382-owned\result
-            pr52382-owned\original\artifacts\logs
+          name: pr52382-actual-assembly-reference-measurement
+          path: pr52382-assembly-result
           if-no-files-found: error
