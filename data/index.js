@@ -88,7 +88,7 @@ window.BOARD_INDEX = {
     "open_prs": 233,
     "open_issues": 11218,
     "community": 10343,
-    "artifacts": 2257
+    "artifacts": 2258
   },
   "impact": {
     "as_of": "2026-11-21T15:52:25.2381377+08:00",
@@ -2354,7 +2354,8 @@ window.BOARD_INDEX = {
     52583,
     52584,
     52581,
-    52588
+    52588,
+    49412
   ],
   "items": [
     {
@@ -386480,16 +386481,7 @@ window.BOARD_INDEX = {
       "comments": 1
     },
     {
-      "track": null,
-      "stage": null,
-      "owes": "us",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": false,
-      "agent_status": "none",
       "issue_type": null,
-      "proposed_open": 0,
-      "primary_action": null,
       "priority": null,
       "review_decision": null,
       "ci_state": null,
@@ -386498,24 +386490,37 @@ window.BOARD_INDEX = {
       "kind": "pr",
       "number": 49412,
       "url": "https://github.com/microsoft/PowerToys/pull/49412",
-      "title": "Add audio feedback using custom .wav files",
       "author": "class-Avirup",
       "state": "open",
-      "is_draft": false,
       "is_community": true,
       "mine": false,
       "is_cmdpal": false,
+      "assignees": [
+        "MuyuanMS"
+      ],
+      "created_at": "2026-07-20T05:00:23Z",
+      "comments": 13,
+      "track": "review",
+      "stage": "awaiting_review_approval",
+      "owes": "maintainer",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": true,
+      "agent_status": "review",
+      "title": "Add audio feedback using custom .wav files",
+      "updated_at": "2026-12-06T14:43:44Z",
+      "is_draft": false,
       "labels": [
         "Product-PowerToys Run",
         "Product-Settings",
         "Ready for review"
       ],
-      "assignees": [
-        "MuyuanMS"
-      ],
-      "created_at": "2026-07-20T05:00:23Z",
-      "updated_at": "2026-12-06T14:43:44Z",
-      "comments": 13
+      "proposed_open": 1,
+      "primary_action": {
+        "type": "post_review",
+        "label": "Post the installer asset finding as a general PR comment"
+      },
+      "needs_revalidation": false
     },
     {
       "track": null,
