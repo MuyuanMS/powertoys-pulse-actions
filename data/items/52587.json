@@ -1,61 +1,20 @@
 {
-  "schemaVersion": 5,
   "number": 52587,
   "kind": "pr",
-  "repository": "microsoft/PowerToys",
   "title": "[File Locksmith] Optimize context menus and fix GDI HBITMAP leak",
   "url": "https://github.com/microsoft/PowerToys/pull/52587",
   "track": "review",
-  "stage": "awaiting_author",
-  "owes": "author",
-  "pending_author": true,
-  "waiting_since": "2026-12-07T13:15:13Z",
-  "generated_at": "2026-12-07T14:21:20.1811361Z",
+  "stage": "review_in_progress",
+  "owes": "us",
+  "pending_author": false,
+  "generated_at": "2026-12-07T19:03:25.0064068Z",
   "evaluated_at": "2026-12-07T14:21:20.1811361Z",
-  "source_updated_at": "2026-12-07T13:15:13Z",
-  "head_sha": "986b9e19b2cf4eefdcecdf0db1cd9d4d65310a6d",
-  "needs_revalidation": false,
+  "source_updated_at": "2026-12-07T17:26:39Z",
+  "head_sha": "b8f157d3e5593de9228cccd233e7d937302b0a4e",
   "proposed_comments": [],
   "actions": [],
-  "author_wait_evidence": [
-    {
-      "kind": "maintainer_change_request",
-      "review_url": "https://github.com/microsoft/PowerToys/pull/52587#pullrequestreview-6221887977",
-      "request": "Calling ReleaseCachedIconBitmap() -> DeleteObject() here runs a Gdi32.dll call under the OS loader lock inside explorer.exe and other host processes, which violates Win32 DllMain rules and risks loader-lock deadlocks on dynamic unload (and also freezes the cached icon size across DPI changes). Since fast-path bailouts already skip QueryContextMenu on double-click and hidden states, keeping m_hbmpIcon per instance and freeing it in ~ExplorerCommand() (like PowerRenameExt and NewPlus) fixes the GDI leak cleanly without touching GDI in DllMain.",
-      "resolved": false,
-      "head_sha": "986b9e19b2cf4eefdcecdf0db1cd9d4d65310a6d",
-      "comment_urls": [
-        "https://github.com/microsoft/PowerToys/pull/52587#discussion_r4825845045"
-      ],
-      "requested_at": "2026-12-07T13:15:13Z",
-      "url": "https://github.com/microsoft/PowerToys/pull/52587#discussion_r4825845045",
-      "review_id": 6221887977
-    },
-    {
-      "kind": "maintainer_change_request",
-      "review_url": "https://github.com/microsoft/PowerToys/pull/52587#pullrequestreview-6221887977",
-      "request": "Because FileBackup operates on the real LocalAppData PowerToys settings.json, silently ignoring a failed std::ifstream open/read here leaves bytes empty while existed is true. When Restore() runs afterward, it opens settings.json with std::ios::trunc and overwrites the user's real settings file with 0 bytes. Can we assert that the stream opens and reads the expected byte count before allowing the test to modify the file?",
-      "resolved": false,
-      "head_sha": "986b9e19b2cf4eefdcecdf0db1cd9d4d65310a6d",
-      "comment_urls": [
-        "https://github.com/microsoft/PowerToys/pull/52587#discussion_r4825845055"
-      ],
-      "requested_at": "2026-12-07T13:15:13Z",
-      "url": "https://github.com/microsoft/PowerToys/pull/52587#discussion_r4825845055",
-      "review_id": 6221887977
-    },
-    {
-      "kind": "maintainer_change_request",
-      "review_url": "https://github.com/microsoft/PowerToys/pull/52587#pullrequestreview-6221887977",
-      "request": "Restore() runs from ~ScopedFileLocksmithSettings(), so calling SetFileWriteTime() (which throws AssertFailedException via Assert::IsTrue) inside an implicitly noexcept destructor will invoke std::terminate() and abort the test host if a transient lock occurs or if another assertion is unwinding (and ~ScopedComDll() has the same issue via Unload()). SetFileWriteTime() also leaks hFile if SetFileTime() fails before CloseHandle(). Can we make destructor cleanup non-throwing and close hFile on all paths?",
-      "resolved": false,
-      "head_sha": "986b9e19b2cf4eefdcecdf0db1cd9d4d65310a6d",
-      "comment_urls": [
-        "https://github.com/microsoft/PowerToys/pull/52587#discussion_r4825845066"
-      ],
-      "requested_at": "2026-12-07T13:15:13Z",
-      "url": "https://github.com/microsoft/PowerToys/pull/52587#discussion_r4825845066",
-      "review_id": 6221887977
-    }
-  ]
+  "freshness": {
+    "queued_at": "2026-12-07T19:03:25.0064068Z",
+    "checkpoint_at": "2026-12-07T19:03:25.0064068Z"
+  }
 }
