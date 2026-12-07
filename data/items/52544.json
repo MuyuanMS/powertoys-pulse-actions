@@ -9,20 +9,32 @@
   "stage": "awaiting_author",
   "owes": "author",
   "pending_author": true,
-  "waiting_since": "2026-12-07T03:27:39Z",
-  "generated_at": "2026-12-07T05:59:35.736305+00:00",
-  "evaluated_at": "2026-12-07T03:39:25.3659999+00:00",
-  "source_updated_at": "2026-12-07T05:44:13Z",
-  "head_sha": "10f464e7542470268ade7aa8c3589e64bfd3eb02",
+  "waiting_since": "2026-12-07T07:51:33Z",
+  "generated_at": "2026-12-07T08:07:33.540076+00:00",
+  "evaluated_at": "2026-12-07T08:07:33.540076+00:00",
+  "source_updated_at": "2026-12-07T08:01:51Z",
+  "head_sha": "71233171df68aa1599b29fa70ea970651ce17a3f",
   "needs_revalidation": true,
   "proposed_comments": [],
   "actions": [],
   "author_wait_evidence": [
     {
-      "url": "https://github.com/microsoft/PowerToys/pull/52544#discussion_r4820563711",
-      "requested_at": "2026-12-07T03:27:39Z",
-      "head_sha": "10f464e7542470268ade7aa8c3589e64bfd3eb02",
-      "request": "The serialized key is not always the Runner's module key. `PowerPreview` maps to `File Explorer Preview`, but the Runner catalog (`src/runner/main.cpp:69`) and the preview module register `File Explorer`. Consequently, both CLI toggles for `PowerPreview` now fail as unavailable even when its DLL is loaded. Please distinguish this module's runtime key from its persisted preference key, preserving the existing preference for `status` and subsequent saves."
+      "url": "https://github.com/microsoft/PowerToys/pull/52544#discussion_r4822340998",
+      "requested_at": "2026-12-07T07:51:32Z",
+      "head_sha": "f9d4ffb609e2a2b999c85bff991c1b7c5a287470",
+      "request": "`disable PowerPreview` skips this check because its catalog entry has no `gpoPolicy`, then `PowerPreviewModule::disable()` unregisters even handlers forced enabled by Group Policy. The CLI also saves the aggregate disable, overriding the administrator's required handler state. Reject aggregate disables when any handler is forced enabled, before changing runtime state or persistence."
+    },
+    {
+      "url": "https://github.com/microsoft/PowerToys/pull/52544#discussion_r4822341051",
+      "requested_at": "2026-12-07T07:51:32Z",
+      "head_sha": "f9d4ffb609e2a2b999c85bff991c1b7c5a287470",
+      "request": "This filters Settings-window messages, but `QuickAccessCoordinator.SendSortOrderUpdate` still sends the full settings object directly (`QuickAccess.UI/Services/QuickAccessCoordinator.cs:105–108`). Changing flyout sort order after a CLI toggle is saved but before the queued reload runs can therefore send the old module states back to Runner and undo that toggle. Apply the same filtering to the Quick Access send path, or send only the sort-order setting."
+    },
+    {
+      "url": "https://github.com/microsoft/PowerToys/pull/52544#discussion_r4822341095",
+      "requested_at": "2026-12-07T07:51:32Z",
+      "head_sha": "f9d4ffb609e2a2b999c85bff991c1b7c5a287470",
+      "request": "If Runner saves a UI enable and then a CLI disable before the queued reload runs, the reload never observes the intermediate enabled state. With `current=true`, `previous=false`, and `previousEnabled=true`, this condition keeps treating the completed UI edit as pending, leaving Settings showing enabled across subsequent reloads of the disabled state. Track completion through Runner acknowledgements or revisions, preserving genuinely unsent edits, and add a regression with two superseding saves before any reload."
     }
   ]
 }
