@@ -1,0 +1,78 @@
+[
+  {
+    "relative_path": "Directory.Build.targets",
+    "sha256": "b401e47cd826d86c44e44dd612bf113038e33b59d37e5f8ebb2630170a423d75",
+    "target": {
+      "Name": "EnsureNuGetRestoreForVcxproj",
+      "BeforeTargets": "PrepareForBuild",
+      "Condition": "             '$(BuildingInsideVisualStudio)' == 'true'             and '$(DesignTimeBuild)' != 'true'             and '$(RestoreInProgress)' != 'true'             and '$(MSBuildProjectExtension)' == '.vcxproj'             and '$(RestoreProjectStyle)' == 'PackageReference'             and '$(MSBuildProjectExtensionsPath)' != ''             and !Exists('$(MSBuildProjectExtensionsPath)project.assets.json')           "
+    },
+    "operations": [
+      {
+        "task": "MSBuild",
+        "attributes": {
+          "Projects": "$(MSBuildProjectFullPath)",
+          "Targets": "Restore",
+          "Properties": "RestoreInProgress=true",
+          "BuildInParallel": "false"
+        }
+      }
+    ]
+  },
+  {
+    "relative_path": "Directory.Build.targets",
+    "sha256": "b401e47cd826d86c44e44dd612bf113038e33b59d37e5f8ebb2630170a423d75",
+    "target": {
+      "Name": "RemoveUnusedVCRuntimeDlls",
+      "AfterTargets": "Build",
+      "Condition": "'$(CopyCppRuntimeToOutputDir)' == 'true' and '$(MSBuildProjectExtension)' == '.vcxproj'"
+    },
+    "operations": [
+      {
+        "task": "Delete",
+        "attributes": {
+          "Files": "@(_UnusedVCRuntimeDlls)",
+          "Condition": "'@(_UnusedVCRuntimeDlls)' != ''"
+        }
+      }
+    ]
+  },
+  {
+    "relative_path": "src\\Common.Dotnet.PrepareGeneratedFolder.targets",
+    "sha256": "0481c9db47fa37e157ec71aecca2de86b1b97991d09eb4fbad0ff74891aaccb2",
+    "target": {
+      "Name": "EnsureGeneratedBaseFolder",
+      "BeforeTargets": "XamlPreCompile"
+    },
+    "operations": [
+      {
+        "task": "MakeDir",
+        "attributes": {
+          "Directories": "$(CompilerGeneratedFilesOutputPath)"
+        }
+      }
+    ]
+  },
+  {
+    "relative_path": "src\\common\\version\\version.vcxproj",
+    "sha256": "60c714c912832a961ffbf96dcc32685c1dba4e5a0b234e2cedb43895c195c5ac",
+    "target": {
+      "Name": "GenerateVersionData",
+      "BeforeTargets": "PrepareForBuild",
+      "Inputs": "$(RepoRoot)src\\Version.props",
+      "Outputs": "$(MSBuildProjectDirectory)\\Generated Files\\version_gen.h"
+    },
+    "operations": [
+      {
+        "task": "WriteLinesToFile",
+        "attributes": {
+          "File": "Generated Files\\version_gen.h",
+          "Lines": "@(HeaderLines)",
+          "Overwrite": "true",
+          "Encoding": "Unicode",
+          "WriteOnlyWhenDifferent": "true"
+        }
+      }
+    ]
+  }
+]
