@@ -1,123 +1,60 @@
-name: Refresh dashboard action data
-
+name: PR52586 hosted native tool preflight
 on:
-  schedule:
-    # Finish before Pulse's 06:00 and 18:00 UTC refreshes.
-    - cron: "30 5,17 * * *"
   workflow_dispatch:
-    inputs:
-      mode:
-        description: "Inventory is read-only; refresh requires DASHBOARD_READ_TOKEN"
-        required: true
-        default: "inventory"
-        type: choice
-        options:
-          - inventory
-          - refresh
-
-permissions:
-  contents: write
-  pull-requests: write
-
-concurrency:
-  group: dashboard-data-refresh
-  cancel-in-progress: false
-
+permissions: {}
 jobs:
-  refresh:
-    runs-on: windows-latest
-    timeout-minutes: 55
-
+  tool-metadata-only:
+    if: github.repository == 'MuyuanMS/powertoys-pulse-actions' && github.ref == 'refs/heads/validation-native/52586-a9d5a7cf'
+    runs-on: windows-2025
+    timeout-minutes: 10
     steps:
-      - name: Checkout canonical action repository
-        uses: actions/checkout@v6
-        with:
-          fetch-depth: 0
-
-      - name: Collect read-only automation inventory
+      - name: Read installed tool metadata without compiler execution
         shell: pwsh
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: .\Get-DashboardAutomationInventory.ps1
-
-      - name: Upload inventory report
-        uses: actions/upload-artifact@v6
-        with:
-          name: dashboard-automation-inventory
-          path: automation-output/dashboard-inventory.json
-          retention-days: 14
-
-      - name: Require full-refresh credential
-        if: github.event_name == 'workflow_dispatch' && inputs.mode == 'refresh'
-        shell: pwsh
-        env:
-          DASHBOARD_READ_TOKEN: ${{ secrets.DASHBOARD_READ_TOKEN }}
         run: |
-          if ([string]::IsNullOrWhiteSpace($env:DASHBOARD_READ_TOKEN)) {
-            throw @'
-          DASHBOARD_READ_TOKEN is required for a full refresh because the
-          repository GITHUB_TOKEN cannot reliably enumerate the complete
-          cross-organization PowerToys issue history. Configure a fine-grained
-          read token, then dispatch the workflow in refresh mode.
-          '@
+          $ErrorActionPreference = 'Stop'
+          if ($env:RUNNER_ENVIRONMENT -ne 'github-hosted') { throw 'An isolated GitHub-hosted runner is required.' }
+          $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
+          $signature = Get-AuthenticodeSignature -LiteralPath $vswhere
+          if ($signature.Status -ne 'Valid' -or $signature.SignerCertificate.Subject -notmatch 'Microsoft') { throw 'Installed metadata reader is not verified Microsoft software.' }
+          $install = (& $vswhere -version '[17.14,18.0)' -products '*' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -format json | ConvertFrom-Json) | Select-Object -First 1
+          if (!$install -or $install.installationVersion -ne '17.14.37906.3') { throw 'Pinned VS2022 installation is unavailable.' }
+          $vs = $install.installationPath
+          $vcVersion = (Get-Content "$vs\VC\Auxiliary\Build\Microsoft.VCToolsVersion.default.txt" -Raw).Trim()
+          $files = @(
+            "$vs\MSBuild\Current\Bin\amd64\MSBuild.exe",
+            "$vs\VC\Tools\MSVC\$vcVersion\bin\Hostx64\x64\cl.exe",
+            "$vs\VC\Tools\MSVC\$vcVersion\bin\Hostx64\x64\link.exe",
+            "$vs\VC\vcpkg\vcpkg.exe",
+            "$vs\Common7\IDE\Extensions\TestPlatform\vstest.console.exe",
+            "$vs\VC\Auxiliary\Build\vcvars64.bat",
+            "${env:ProgramFiles(x86)}\Windows Kits\10\Include\10.0.26100.0\um\Windows.h",
+            "$vs\VC\Auxiliary\VS\UnitTest\include\CppUnitTest.h",
+            (Get-Command nuget.exe -ErrorAction Stop).Source
+          )
+          foreach ($file in $files) { if (!(Test-Path -LiteralPath $file)) { throw "Missing required tool/header: $file" } }
+          $tools = foreach ($file in $files) {
+            [ordered]@{
+              path = $file
+              sha256 = (Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash.ToLowerInvariant()
+              file_version = (Get-Item -LiteralPath $file).VersionInfo.FileVersion
+            }
           }
-
-      - name: Refresh and validate public artifacts
-        if: github.event_name == 'workflow_dispatch' && inputs.mode == 'refresh'
-        shell: pwsh
-        env:
-          GH_TOKEN: ${{ secrets.DASHBOARD_READ_TOKEN }}
-        run: .\Invoke-DashboardRefresh.ps1
-
-      - name: Publish refresh branch
-        if: github.event_name == 'workflow_dispatch' && inputs.mode == 'refresh'
-        id: publish
-        shell: pwsh
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          $changes = @(git status --short -- data)
-          if ($changes.Count -eq 0) {
-            "changed=false" >> $env:GITHUB_OUTPUT
-            exit 0
-          }
-
-          $branch = 'automation/dashboard-data-refresh'
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git checkout -B $branch
-          git add data
-          git diff --cached --check
-          git commit -m 'Refresh PowerToys dashboard action data'
-          git push --force origin "HEAD:refs/heads/$branch"
-          "changed=true" >> $env:GITHUB_OUTPUT
-
-          $existing = gh pr list `
-            --repo $env:GITHUB_REPOSITORY `
-            --head $branch `
-            --state open `
-            --json number `
-            --jq '.[0].number'
-          if (-not $existing) {
-            $body = @(
-              'Automated deterministic refresh of the public PowerToys Pulse action feed.'
-              ''
-              'This workflow:'
-              '- inventories the live public PowerToys backlog;'
-              '- preserves existing reviewed/triaged artifacts;'
-              '- sanitizes public output;'
-              '- validates the complete artifact and skill contracts;'
-              '- does not post or modify anything in `microsoft/PowerToys`.'
-            ) -join "`n"
-            gh pr create `
-              --repo $env:GITHUB_REPOSITORY `
-              --base main `
-              --head $branch `
-              --title 'Refresh PowerToys dashboard action data' `
-              --body $body
-          }
-
-      - name: Summarize unchanged refresh
-        if: github.event_name == 'workflow_dispatch' && inputs.mode == 'refresh' && steps.publish.outputs.changed == 'false'
-        shell: pwsh
-        run: '"No dashboard data changes were detected." >> $env:GITHUB_STEP_SUMMARY'
+          [ordered]@{
+            original_sha = '6df32ca7162cc4d22c8d3d91e3df03ca8eb0bcc1'
+            original_base_sha = '7060cd09a87bc9b9ace904987ab21771bb7d9d27'
+            candidate_sha = 'a9d5a7cfedf1c1c2794d69667dfad39127d9395e'
+            candidate_source_sha256 = '281f2164aea65615f9527d841c042bf7e949a766547a462a83cd5f3ba6ef1a22'
+            coordinator_repository = $env:GITHUB_REPOSITORY
+            job_source_sha = $env:GITHUB_SHA
+            run_id = $env:GITHUB_RUN_ID
+            runner_os = $env:RUNNER_OS
+            image_version = $env:ImageVersion
+            image_os = $env:ImageOS
+            vs_version = $install.installationVersion
+            vc_tools_version = $vcVersion
+            sdk = '10.0.26100.0'
+            compiler_executed = $false
+            project_evaluation_executed = $false
+            restore_or_tests_executed = $false
+            tools = @($tools)
+          } | ConvertTo-Json -Depth 7
