@@ -1,69 +1,35 @@
 {
-  "schema_version": 5,
+  "schemaVersion": 5,
   "number": 52586,
   "kind": "pr",
   "repository": "microsoft/PowerToys",
   "title": "[PowerRename] Fix context menu COM leaks and hot-path overhead",
   "url": "https://github.com/microsoft/PowerToys/pull/52586",
   "track": "review",
-  "stage": "review_with_findings",
-  "owes": "reviewer",
-  "pending_author": false,
+  "stage": "awaiting_author",
+  "owes": "author",
+  "pending_author": true,
+  "waiting_since": "2026-12-07T13:15:45Z",
   "generated_at": "2026-12-07T05:43:57.200248+00:00",
   "evaluated_at": "2026-12-07T05:43:57.200248+00:00",
-  "source_updated_at": "2026-12-06T19:59:14Z",
+  "source_updated_at": "2026-12-07T13:15:45Z",
   "head_sha": "6df32ca7162cc4d22c8d3d91e3df03ca8eb0bcc1",
   "needs_revalidation": false,
-  "proposed_comments": [
+  "proposed_comments": [],
+  "actions": [],
+  "author_wait_evidence": [
     {
-      "id": "powerrename-loader-lock-cleanup",
-      "kind": "inline",
-      "path": "src/modules/powerrename/dll/dllmain.cpp",
-      "line": 117,
-      "side": "RIGHT",
-      "title": "Move cached bitmap cleanup out of DllMain",
-      "severity": "medium",
-      "body": "### Move cached bitmap cleanup out of DllMain\n\n**Severity:** `medium`\n\n**Affected code:** `src/modules/powerrename/dll/dllmain.cpp`: `DLL_PROCESS_DETACH`, `ModuleRelease`, `ModuleAddRef`, and `DllCanUnloadNow`; `CPowerRenameMenu::ClearCachedMenuIcon`.\n\n**Problem:** Explicit unload now calls `ClearCachedMenuIcon()` -> `DeleteObject()` while `DllMain` holds the loader lock. [DLL best practices](https://learn.microsoft.com/en-us/windows/win32/dlls/dynamic-link-library-best-practices) explicitly exclude Gdi32 calls from this context; this project also delay-loads `gdi32.dll`. The `lpReserved` guard avoids process-termination cleanup, but does not make explicit-unload GDI calls loader-lock safe.\n\n**Why it matters:** This introduces an unsupported loader-lock call into the Explorer-loaded extension, with potential deadlock or invalid DLL-order access. A deadlock has not been reproduced; a successful `FreeLibrary`/GDI-count check does not establish that this call is safe.\n\n**Suggested change:** Please move deletion to the last-module-reference release outside `DllMain`, preserving cleanup instead of simply dropping it. Serialize new references and the unload check with the same lifetime lock, so neither can overtake cleanup. Live menu objects already hold a module reference; the icon initialization lock alone does not protect the getter's fast path. Apply the following changes together:\n\n```diff\ndiff --git a/src/modules/powerrename/dll/dllmain.cpp b/src/modules/powerrename/dll/dllmain.cpp\nindex c2ff79ac8b..704a34ca2a 100644\n--- a/src/modules/powerrename/dll/dllmain.cpp\n+++ b/src/modules/powerrename/dll/dllmain.cpp\n@@ -24,0 +25,5 @@ HINSTANCE g_hInst = 0;\n+namespace\n+{\n+    SRWLOCK g_moduleRefLock = SRWLOCK_INIT;\n+}\n+\n@@ -105 +110 @@ private:\n-BOOL WINAPI DllMain(HINSTANCE hInstance, DWORD dwReason, void* lpReserved)\n+BOOL WINAPI DllMain(HINSTANCE hInstance, DWORD dwReason, void*)\n@@ -115,4 +119,0 @@ BOOL WINAPI DllMain(HINSTANCE hInstance, DWORD dwReason, void* lpReserved)\n-        if (lpReserved == nullptr)\n-        {\n-            CPowerRenameMenu::ClearCachedMenuIcon();\n-        }\n@@ -130 +131,4 @@ STDAPI DllCanUnloadNow(void)\n-    return (g_dwModuleRefCount == 0) ? S_OK : S_FALSE;\n+    AcquireSRWLockShared(&g_moduleRefLock);\n+    const HRESULT result = (g_dwModuleRefCount == 0) ? S_OK : S_FALSE;\n+    ReleaseSRWLockShared(&g_moduleRefLock);\n+    return result;\n@@ -157,0 +162 @@ void ModuleAddRef()\n+    AcquireSRWLockExclusive(&g_moduleRefLock);\n@@ -158,0 +164 @@ void ModuleAddRef()\n+    ReleaseSRWLockExclusive(&g_moduleRefLock);\n@@ -163 +169,7 @@ void ModuleRelease()\n-    g_dwModuleRefCount--;\n+    // Keep new module references out until the last reference's bitmap cleanup finishes.\n+    AcquireSRWLockExclusive(&g_moduleRefLock);\n+    if (--g_dwModuleRefCount == 0)\n+    {\n+        CPowerRenameMenu::ClearCachedMenuIcon();\n+    }\n+    ReleaseSRWLockExclusive(&g_moduleRefLock);\n```\n\n**Verification:** The affected x64 Release native build and all nine added COM/lazy-flags tests pass with this patch. The focused test of the exact production lifetime functions verifies non-final retention, final-release cleanup, and concurrent new-reference/unload-check serialization; its cleanup callback is a test double, not an Explorer/GDI stress test.\n",
-      "confidence": {
-        "score": 94,
-        "rationale": "PR adds the exact Gdi32 call under loader lock; source ownership supports the bounded remedy and the literal original-source patch equals the native-tested candidate."
-      },
-      "in_diff": true,
-      "disposition": "proposed"
-    }
-  ],
-  "actions": [
-    {
-      "id": "post-loader-lock-review",
-      "type": "post_review",
-      "label": "Post loader-lock cleanup review",
-      "review": {
-        "event": "COMMENT"
-      }
-    }
-  ],
-  "validation": {
-    "suggestion_patch": {
+      "kind": "current_changes_requested_review",
+      "review_url": "https://github.com/microsoft/PowerToys/pull/52586#pullrequestreview-6221897528",
+      "request": "The COM leak fixes, lazy `power-rename-ui-flags` loading, and `QueryContextMenu` hot-path reordering make sense. One thing to change before merging: `DllMain(DLL_PROCESS_DETACH)` calls delay-loaded `gdi32!DeleteObject` via `ClearCachedMenuIcon()` under the loader lock, so please keep `m_hbmpIcon` per `CPowerRenameMenu` instance instead.",
+      "resolved": false,
       "head_sha": "6df32ca7162cc4d22c8d3d91e3df03ca8eb0bcc1",
-      "result": "passed",
-      "minimal_ranges_reviewed": true,
-      "applied_comment_ids": [
-        "powerrename-loader-lock-cleanup"
-      ]
-    },
-    "line_ending_safety": {
-      "head_sha": "6df32ca7162cc4d22c8d3d91e3df03ca8eb0bcc1",
-      "result": "passed",
-      "checked_comment_ids": [
-        "powerrename-loader-lock-cleanup"
+      "comment_urls": [
+        "https://github.com/microsoft/PowerToys/pull/52586#discussion_r4825852379"
       ],
-      "files": [
-        {
-          "path": "src/modules/powerrename/dll/dllmain.cpp",
-          "result": "passed",
-          "line_endings": "crlf"
-        }
-      ]
+      "requested_at": "2026-12-07T13:15:45Z",
+      "url": "https://github.com/microsoft/PowerToys/pull/52586#pullrequestreview-6221897528",
+      "review_id": 6221897528
     }
-  }
+  ]
 }
