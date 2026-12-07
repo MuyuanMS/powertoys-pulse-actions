@@ -386264,7 +386264,7 @@ window.BOARD_INDEX = {
       "has_artifact": true,
       "agent_status": "review",
       "title": "PowerScripts: Make Advanced Paste scriptable with a reusable host (Part 1)",
-      "updated_at": "2026-12-07T07:51:36Z",
+      "updated_at": "2026-12-07T08:53:19Z",
       "is_draft": false,
       "labels": [
         "Product-Advanced Paste",
