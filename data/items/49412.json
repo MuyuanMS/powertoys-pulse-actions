@@ -6,63 +6,31 @@
   "title": "Add audio feedback using custom .wav files",
   "url": "https://github.com/microsoft/PowerToys/pull/49412",
   "track": "review",
-  "stage": "awaiting_review_approval",
-  "owes": "maintainer",
-  "pending_author": false,
+  "stage": "awaiting_author",
+  "owes": "author",
+  "pending_author": true,
+  "waiting_since": "2026-12-07T13:16:36Z",
   "generated_at": "2026-12-07T03:12:59.162345+00:00",
   "evaluated_at": "2026-12-07T03:12:59.162345+00:00",
-  "source_updated_at": "2026-12-06T14:43:44Z",
+  "source_updated_at": "2026-12-07T13:16:36Z",
   "head_sha": "b39349cfdccb45512b134b997aec480a598f7c42",
   "needs_revalidation": false,
-  "proposed_comments": [
+  "proposed_comments": [],
+  "actions": [],
+  "author_wait_evidence": [
     {
-      "id": "installer-sound-assets",
-      "kind": "companion",
-      "in_diff": false,
-      "out_of_diff_reason": "The required installer authoring is in unchanged Run.wxs, outside this PR's diff.",
-      "title": "Include the audible-feedback assets in the installer",
-      "severity": "high",
-      "body": "### Include the audible-feedback assets in the installer\n\n**Affected code:** `src/modules/launcher/PowerLauncher/PowerLauncher.csproj`, `installer/PowerToysSetupVNext/Run.wxs`, and `installer/PowerToysSetupVNext/generateAllFileComponents.ps1`.\n\n**Problem:** The project copies both WAVs to `Sounds`, but the installer has neither a `Sounds` directory nor file components for them. The generic harvester is nonrecursive, excludes WAVs from its inclusion list, and has no harvest call for this directory.\n\n**Why it matters:** `PinnedSound.Load` reads `Sounds/open.wav` and `Sounds/close.wav` beside the Run executable, returning null when they are absent. Consequently the installed feature cannot load either sound even when audible feedback is enabled.\n\n**Suggested change:** Include the assets explicitly in the existing Run component group:\n\n1. Add a `Sounds` directory under `INSTALLFOLDER`.\n2. Add one component per WAV to `RunComponentGroup`, using the existing scoped registry-keypath convention.\n3. Add uninstall cleanup for the directory. `Product.wxs` already references this component group.\n\nThe following minimal companion patch leaves generated component placeholders untouched:\n\n```diff\ndiff --git a/installer/PowerToysSetupVNext/Run.wxs b/installer/PowerToysSetupVNext/Run.wxs\n--- a/installer/PowerToysSetupVNext/Run.wxs\n+++ b/installer/PowerToysSetupVNext/Run.wxs\n@@ -111,6 +111,7 @@\n     </DirectoryRef>\n \n     <DirectoryRef Id=\"INSTALLFOLDER\">\n+      <Directory Id=\"LauncherSoundsFolder\" Name=\"Sounds\" />\n       <!-- Plugins -->\n       <Directory Id=\"LauncherPluginsFolder\" Name=\"RunPlugins\">\n         <Directory Id=\"WebSearchPluginFolder\" Name=\"WebSearch\">\n@@ -394,6 +395,18 @@\n     </DirectoryRef>\n \n     <ComponentGroup Id=\"RunComponentGroup\">\n+      <Component Id=\"LauncherOpeningSound\" Guid=\"801790B3-799C-4F3D-8532-6A8037F37129\" Directory=\"LauncherSoundsFolder\">\n+        <RegistryKey Root=\"$(var.RegistryScope)\" Key=\"Software\\Classes\\powertoys\\components\">\n+          <RegistryValue Type=\"string\" Name=\"LauncherOpeningSound\" Value=\"\" KeyPath=\"yes\" />\n+        </RegistryKey>\n+        <File Id=\"LauncherOpeningSoundFile\" Source=\"$(var.BinDir)Sounds\\open.wav\" />\n+      </Component>\n+      <Component Id=\"LauncherClosingSound\" Guid=\"F59B1FD6-606F-486B-818A-578514892C8D\" Directory=\"LauncherSoundsFolder\">\n+        <RegistryKey Root=\"$(var.RegistryScope)\" Key=\"Software\\Classes\\powertoys\\components\">\n+          <RegistryValue Type=\"string\" Name=\"LauncherClosingSound\" Value=\"\" KeyPath=\"yes\" />\n+        </RegistryKey>\n+        <File Id=\"LauncherClosingSoundFile\" Source=\"$(var.BinDir)Sounds\\close.wav\" />\n+      </Component>\n       <Component Id=\"RemoveLauncherFolder\" Guid=\"3FFDC0B6-82BC-4C57-AEB1-C710DB108C23\" Directory=\"INSTALLFOLDER\">\n         <RegistryKey Root=\"$(var.RegistryScope)\" Key=\"Software\\Classes\\powertoys\\components\">\n           <RegistryValue Type=\"string\" Name=\"RemoveLauncherFolder\" Value=\"\" KeyPath=\"yes\" />\n@@ -401,4 +414,5 @@\n         </RegistryKey>\n+        <RemoveFolder Id=\"RemoveFolderLauncherSoundsFolder\" Directory=\"LauncherSoundsFolder\" On=\"uninstall\" />\n         <RemoveFolder Id=\"RemoveFolderLauncherImagesFolder\" Directory=\"LauncherImagesFolder\" On=\"uninstall\" />\n         <RemoveFolder Id=\"RemoveFolderLauncherPluginsFolder\" Directory=\"LauncherPluginsFolder\" On=\"uninstall\" />\n         <RemoveFolder Id=\"RemoveFolderCalculatorPluginFolder\" Directory=\"CalculatorPluginFolder\" On=\"uninstall\" />\n```\n\n**Verification:** The literal patch applies and reverses cleanly against this head with LF preserved. WiX 5.0.2 compiled the corrected x64/per-user Run fragment and bound both original WAVs; their embedded bytes match the originals, and the directory, component-group membership, scoped registry keypaths and uninstall-directory metadata were inspected. This is fragment validation, not a complete generated MSI or playback test. Verify both files in the shipping per-user and per-machine installer payloads and exercise enabled opening/closing feedback before shipping.\n",
-      "confidence": {
-        "score": 95,
-        "rationale": "Exact current source proves the omission; the literal correction compiles and embeds both original WAVs with verified component metadata."
-      }
-    }
-  ],
-  "actions": [
-    {
-      "id": "post-installer-assets-review",
-      "type": "post_review",
-      "label": "Post the installer asset finding as a general PR comment",
-      "note": "Posts the selected companion finding as a separate general PR comment in the conversation.",
-      "review": {
-        "event": "COMMENT",
-        "commit_id": "b39349cfdccb45512b134b997aec480a598f7c42"
-      }
-    }
-  ],
-  "validation": {
-    "suggestion_patch": {
+      "kind": "current_changes_requested_review",
+      "review_url": "https://github.com/microsoft/PowerToys/pull/49412#pullrequestreview-6221910896",
+      "request": "The code cleanup looks much better, but the bundled WAV files aren't packaged by the WiX installer yet so audible feedback won't work in installed builds, and the child sound cards need Name attributes for Settings Search navigation. We also still need @niels9001's sign-off on the custom sounds (and whether we want bundled CC BY 3.0 WAVs vs. built-in OS sounds) and the Opening/Closing wording.",
+      "resolved": false,
       "head_sha": "b39349cfdccb45512b134b997aec480a598f7c42",
-      "result": "passed",
-      "minimal_ranges_reviewed": true,
-      "applied_comment_ids": [
-        "installer-sound-assets"
-      ]
-    },
-    "line_ending_safety": {
-      "head_sha": "b39349cfdccb45512b134b997aec480a598f7c42",
-      "result": "passed",
-      "checked_comment_ids": [
-        "installer-sound-assets"
+      "comment_urls": [
+        "https://github.com/microsoft/PowerToys/pull/49412#discussion_r4825863154",
+        "https://github.com/microsoft/PowerToys/pull/49412#discussion_r4825863169"
       ],
-      "files": [
-        {
-          "path": "installer/PowerToysSetupVNext/Run.wxs",
-          "result": "passed",
-          "line_endings": "lf"
-        }
-      ]
+      "requested_at": "2026-12-07T13:16:36Z",
+      "url": "https://github.com/microsoft/PowerToys/pull/49412#pullrequestreview-6221910896",
+      "review_id": 6221910896
     }
-  }
+  ]
 }
