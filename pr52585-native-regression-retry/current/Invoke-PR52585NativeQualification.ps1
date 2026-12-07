@@ -127,7 +127,23 @@ try {
         Invoke-RecordedTool $NuGetExe @('verify', '-Signatures', $ArchivePath, '-Verbosity', 'detailed') ("signature-" + $Package.id) | Out-Null
     }
     $Projects = @('src\modules\NewPlus\Tests\NewPlus.UnitTests\NewPlus.UnitTests.vcxproj')
+    $ProjectionPowerShell = [Diagnostics.Process]::GetCurrentProcess().MainModule.FileName
+    if ($PSVersionTable.PSVersion.Major -lt 7 -or [IO.Path]::GetFileName($ProjectionPowerShell) -ine 'pwsh.exe') {
+        throw 'Use the existing hosted PowerShell7 qualification process for the projection helper; do not fall back to Windows PowerShell.'
+    }
+    $HashCommand = Get-Command Get-FileHash -CommandType Cmdlet -ErrorAction Stop
+    Record-Tool $ProjectionPowerShell
+    [pscustomobject]@{
+        executable = $ProjectionPowerShell
+        executable_sha256 = (Get-FileHash $ProjectionPowerShell -Algorithm SHA256).Hash.ToLowerInvariant()
+        ps_version = $PSVersionTable.PSVersion.ToString()
+        ps_home = $PSHOME
+        hash_cmdlet_source = $HashCommand.Source
+        hash_cmdlet_module_path = $HashCommand.Module.Path
+        helper_uses_same_already_functional_interpreter = $true
+    } | ConvertTo-Json | Set-Content (Join-Path $ReceiptRoot 'projection-helper-runtime-binding.private.json') -Encoding utf8
     $Common = @('/p:RestorePackagesConfig=true', '/p:CIBuild=true', '/p:BuildTests=True', "/p:platform=$Platform", '/p:configuration=Release', '/p:VisualStudioVersion=18.0', "/p:SourceCommit=$OriginalHead")
+    $Common += "/p:PR52585ProjectionPowerShell=$ProjectionPowerShell"
     $Common += @("/p:ForceImportAfterCppTargets=$(Join-Path $SharedInputs 'RegressionProjectionClosure.targets')", "/p:PR52585ProjectionHelper=$(Join-Path $SharedInputs 'Ensure-CppWinRTProjectionClosure.ps1')", "/p:PR52585ProjectionEvidence=$(Join-Path $ReceiptRoot 'projection-closure')", '/p:PR52585GeneratorSHA256=36d0569bf8a6447219970d163c56e629bba8ccaffe92b0bf345c3ff34065296b')
     foreach ($Project in $Projects) {
         $ProjectPath = Join-Path $SourceRoot $Project

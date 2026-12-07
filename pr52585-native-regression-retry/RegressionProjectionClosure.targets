@@ -4,10 +4,12 @@
           BeforeTargets="ClCompile"
           DependsOnTargets="CppWinRTMakePlatformProjection"
           Condition="'$(CppWinRTEnablePlatformProjection)' == 'true' AND '$(CppWinRTOverrideSDKReferences)' != 'true'">
+    <Error Condition="'$(PR52585ProjectionPowerShell)' == ''"
+           Text="Projection helper requires the explicitly bound, already functional hosted PowerShell7 executable." />
     <PropertyGroup>
       <PR52585GeneratorExe>$([System.String]::Copy('$(CppWinRTPath)').Replace('&quot;', ''))cppwinrt.exe</PR52585GeneratorExe>
     </PropertyGroup>
     <Exec WorkingDirectory="$(MSBuildStartupDirectory)"
-          Command="powershell -NoProfile -NonInteractive -File &quot;$(PR52585ProjectionHelper)&quot; -GeneratedDirectory &quot;$(GeneratedFilesDir).&quot; -ResponseFile &quot;$(CppWinRTPlatformProjectionResponseFile)&quot; -CppWinRTExe &quot;$(PR52585GeneratorExe)&quot; -SourceRoot &quot;$(RepoRoot).&quot; -ProjectFile &quot;$(MSBuildProjectFullPath)&quot; -EvidenceDirectory &quot;$(PR52585ProjectionEvidence)&quot; -ExpectedGeneratorSHA256 &quot;$(PR52585GeneratorSHA256)&quot;" />
+          Command="&quot;$(PR52585ProjectionPowerShell)&quot; -NoProfile -NonInteractive -File &quot;$(PR52585ProjectionHelper)&quot; -GeneratedDirectory &quot;$(GeneratedFilesDir).&quot; -ResponseFile &quot;$(CppWinRTPlatformProjectionResponseFile)&quot; -CppWinRTExe &quot;$(PR52585GeneratorExe)&quot; -SourceRoot &quot;$(RepoRoot).&quot; -ProjectFile &quot;$(MSBuildProjectFullPath)&quot; -EvidenceDirectory &quot;$(PR52585ProjectionEvidence)&quot; -ExpectedGeneratorSHA256 &quot;$(PR52585GeneratorSHA256)&quot;" />
   </Target>
 </Project>
