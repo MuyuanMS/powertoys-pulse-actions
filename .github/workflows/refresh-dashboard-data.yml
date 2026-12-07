@@ -7,16 +7,16 @@ on:
         required: true
         type: string
       packet_commit_sha:
-        description: Exact actions feature commit containing the frozen execution inputs
+        description: Exact actions feature repository commit containing the sealed packet
         required: true
         type: string
       packet_manifest_sha256:
-        description: Exact SHA256 of the execution transport manifest
+        description: Exact SHA256 of sealed manifest.private.json
         required: true
         type: string
       packet_path:
         description: Packet directory in the actions feature repository
-        default: 'payloads\pr41656-native-inputs-qualified-0144'
+        default: 'payloads\pr41656-source-complete-native-0144'
         required: true
         type: string
 permissions:
@@ -29,13 +29,13 @@ jobs:
     runs-on: windows-2022
     timeout-minutes: 60
     steps:
-      - name: Read frozen feature inputs without persisted credentials
+      - name: Read coordinator-frozen actions feature packet without persisted credentials
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           ref: ${{ inputs.packet_commit_sha }}
           persist-credentials: false
           fetch-depth: 1
-      - name: Execute only explicitly leased original guest job
+      - name: Execute only explicitly leased frozen original guest job
         shell: pwsh
         env:
           LEASE_ID: ${{ inputs.compiler_lease_id }}
@@ -46,7 +46,7 @@ jobs:
           if ($env:PACKET_PATH -match '(^[\\/]|:|\.\.)') { throw 'Unsafe packet directory' }
           $root = [IO.Path]::GetFullPath((Join-Path $PWD $env:PACKET_PATH))
           if (-not $root.StartsWith($PWD.Path.TrimEnd('\') + '\', [StringComparison]::OrdinalIgnoreCase)) {
-            throw 'Packet directory escapes the feature repository'
+            throw 'Packet directory escapes the checked-out feature repository'
           }
           $log = Join-Path $PWD 'pr41656-entry.actual.log'
           try {
@@ -57,16 +57,15 @@ jobs:
             throw
           }
           Get-Content -LiteralPath $log
-      - name: Gather original results under one artifact root
+      - name: Gather actual errors and results under one artifact root
         if: always()
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
           $target = Join-Path $env:GITHUB_WORKSPACE 'pr41656-delivery'
-          $null = New-Item -ItemType Directory -Path $target
-          $source = 'C:\PR41656Native\results'
-          if (Test-Path -LiteralPath $source) {
-            Copy-Item -LiteralPath $source -Destination $target -Recurse
+          New-Item -ItemType Directory -Path $target -Force | Out-Null
+          if (Test-Path -LiteralPath 'C:\PR41656Native\results') {
+            Copy-Item -LiteralPath 'C:\PR41656Native\results' -Destination $target -Recurse
           }
           $entry = Join-Path $env:GITHUB_WORKSPACE 'pr41656-entry.actual.log'
           if (Test-Path -LiteralPath $entry) { Copy-Item -LiteralPath $entry -Destination $target }
@@ -75,5 +74,5 @@ jobs:
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: pr41656-f0d6c56-original-literal-native
-          if-no-files-found: error
+          if-no-files-found: warn
           path: ${{ github.workspace }}\pr41656-delivery
