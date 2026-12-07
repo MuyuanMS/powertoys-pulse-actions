@@ -386097,18 +386097,6 @@ window.BOARD_INDEX = {
       "review_decision": null,
       "ci_state": null,
       "merge_state": null,
-      "id": "pr-52541",
-      "kind": "pr",
-      "number": 52541,
-      "url": "https://github.com/microsoft/PowerToys/pull/52541",
-      "author": "MuyuanMS",
-      "state": "open",
-      "is_community": false,
-      "mine": true,
-      "is_cmdpal": false,
-      "assignees": [],
-      "created_at": "2026-12-04T08:59:12Z",
-      "comments": 2,
       "track": "review",
       "stage": "review_in_progress",
       "owes": "reviewer",
@@ -386116,17 +386104,29 @@ window.BOARD_INDEX = {
       "waiting_since": null,
       "has_artifact": true,
       "agent_status": "review",
+      "proposed_open": 0,
+      "primary_action": null,
+      "needs_revalidation": true,
+      "id": "pr-52541",
+      "kind": "pr",
+      "number": 52541,
+      "url": "https://github.com/microsoft/PowerToys/pull/52541",
       "title": "PowerScripts: Make Advanced Paste scriptable with a reusable host (Part 1)",
-      "updated_at": "2026-12-07T12:14:40Z",
+      "author": "MuyuanMS",
+      "state": "open",
       "is_draft": false,
+      "is_community": false,
+      "mine": true,
+      "is_cmdpal": false,
       "labels": [
         "Product-Advanced Paste",
         "Product-Mouse Without Borders",
         "Ready for review"
       ],
-      "proposed_open": 0,
-      "primary_action": null,
-      "needs_revalidation": true
+      "assignees": [],
+      "created_at": "2026-12-04T08:59:12Z",
+      "updated_at": "2026-12-07T12:14:40Z",
+      "comments": 2
     },
     {
       "issue_type": null,
@@ -386163,7 +386163,7 @@ window.BOARD_INDEX = {
       ],
       "assignees": [],
       "created_at": "2026-12-04T10:17:43Z",
-      "updated_at": "2026-12-07T10:08:07Z",
+      "updated_at": "2026-12-07T13:06:49Z",
       "comments": 1
     },
     {
@@ -386307,7 +386307,7 @@ window.BOARD_INDEX = {
         "MuyuanMS"
       ],
       "created_at": "2026-07-20T05:00:23Z",
-      "updated_at": "2026-12-06T14:43:44Z",
+      "updated_at": "2026-12-07T13:16:36Z",
       "comments": 13
     },
     {
@@ -386342,7 +386342,7 @@ window.BOARD_INDEX = {
       ],
       "assignees": [],
       "created_at": "2026-12-06T18:46:55Z",
-      "updated_at": "2026-12-06T19:59:19Z",
+      "updated_at": "2026-12-07T13:15:13Z",
       "comments": 2
     },
     {
@@ -386381,7 +386381,7 @@ window.BOARD_INDEX = {
       ],
       "assignees": [],
       "created_at": "2026-12-06T18:46:55Z",
-      "updated_at": "2026-12-06T19:59:14Z",
+      "updated_at": "2026-12-07T13:15:45Z",
       "comments": 2
     },
     {
@@ -386420,7 +386420,7 @@ window.BOARD_INDEX = {
       ],
       "assignees": [],
       "created_at": "2026-12-06T18:46:49Z",
-      "updated_at": "2026-12-07T06:30:59Z",
+      "updated_at": "2026-12-07T13:09:47Z",
       "comments": 2
     },
     {
@@ -386497,7 +386497,7 @@ window.BOARD_INDEX = {
       ],
       "assignees": [],
       "created_at": "2026-12-06T18:46:32Z",
-      "updated_at": "2026-12-06T19:59:09Z",
+      "updated_at": "2026-12-07T13:15:59Z",
       "comments": 2
     },
     {
@@ -386537,6 +386537,20 @@ window.BOARD_INDEX = {
       "comments": 0
     },
     {
+      "track": null,
+      "stage": null,
+      "owes": "us",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": false,
+      "agent_status": "none",
+      "issue_type": null,
+      "proposed_open": 0,
+      "primary_action": null,
+      "priority": null,
+      "review_decision": null,
+      "ci_state": null,
+      "merge_state": null,
       "id": "pr-52599",
       "kind": "pr",
       "number": 52599,
@@ -386548,16 +386562,6 @@ window.BOARD_INDEX = {
       "is_community": true,
       "mine": false,
       "is_cmdpal": false,
-      "track": null,
-      "stage": null,
-      "owes": "us",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": false,
-      "agent_status": "none",
-      "issue_type": null,
-      "proposed_open": 0,
-      "primary_action": null,
       "labels": [
         "Product-Advanced Paste",
         "Ready for review"
@@ -386565,12 +386569,8 @@ window.BOARD_INDEX = {
       "assignees": [],
       "created_at": "2026-12-07T12:38:33Z",
       "updated_at": "2026-12-07T12:39:01Z",
-      "comments": 3,
-      "priority": null,
-      "review_decision": null,
-      "ci_state": null,
-      "merge_state": null
+      "comments": 3
     }
   ],
-  "pr_inventory_updated_at": "2026-12-07T12:58:20.4245561+00:00"
+  "pr_inventory_updated_at": "2026-12-07T13:27:22.7465968+00:00"
 };
