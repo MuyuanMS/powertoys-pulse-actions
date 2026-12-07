@@ -1,123 +1,79 @@
-name: Refresh dashboard action data
-
+name: PR41656 frozen original v143 native validation
 on:
-  schedule:
-    # Finish before Pulse's 06:00 and 18:00 UTC refreshes.
-    - cron: "30 5,17 * * *"
   workflow_dispatch:
     inputs:
-      mode:
-        description: "Inventory is read-only; refresh requires DASHBOARD_READ_TOKEN"
+      compiler_lease_id:
+        description: Coordinator granted sole native lease UUID
         required: true
-        default: "inventory"
-        type: choice
-        options:
-          - inventory
-          - refresh
-
+        type: string
+      packet_commit_sha:
+        description: Exact actions feature commit containing the frozen execution inputs
+        required: true
+        type: string
+      packet_manifest_sha256:
+        description: Exact SHA256 of the execution transport manifest
+        required: true
+        type: string
+      packet_path:
+        description: Packet directory in the actions feature repository
+        default: 'payloads\pr41656-native-inputs-qualified-0144'
+        required: true
+        type: string
 permissions:
-  contents: write
-  pull-requests: write
-
+  contents: read
 concurrency:
-  group: dashboard-data-refresh
+  group: powertoys-sole-native-compiler
   cancel-in-progress: false
-
 jobs:
-  refresh:
-    runs-on: windows-latest
-    timeout-minutes: 55
-
+  original-native:
+    runs-on: windows-2022
+    timeout-minutes: 60
     steps:
-      - name: Checkout canonical action repository
-        uses: actions/checkout@v6
+      - name: Read frozen feature inputs without persisted credentials
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          fetch-depth: 0
-
-      - name: Collect read-only automation inventory
+          ref: ${{ inputs.packet_commit_sha }}
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Execute only explicitly leased original guest job
         shell: pwsh
         env:
-          GH_TOKEN: ${{ github.token }}
-        run: .\Get-DashboardAutomationInventory.ps1
-
-      - name: Upload inventory report
-        uses: actions/upload-artifact@v6
+          LEASE_ID: ${{ inputs.compiler_lease_id }}
+          PACKET_PATH: ${{ inputs.packet_path }}
+          PACKET_SHA256: ${{ inputs.packet_manifest_sha256 }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ($env:PACKET_PATH -match '(^[\\/]|:|\.\.)') { throw 'Unsafe packet directory' }
+          $root = [IO.Path]::GetFullPath((Join-Path $PWD $env:PACKET_PATH))
+          if (-not $root.StartsWith($PWD.Path.TrimEnd('\') + '\', [StringComparison]::OrdinalIgnoreCase)) {
+            throw 'Packet directory escapes the feature repository'
+          }
+          $log = Join-Path $PWD 'pr41656-entry.actual.log'
+          try {
+            & (Join-Path $root 'Invoke-OriginalNativeValidation.ps1') -CompilerLeaseId ([guid]$env:LEASE_ID) -ExpectedPacketManifestSha256 $env:PACKET_SHA256 *> $log
+          } catch {
+            $_ | Out-String | Add-Content -LiteralPath $log
+            Get-Content -LiteralPath $log
+            throw
+          }
+          Get-Content -LiteralPath $log
+      - name: Gather original results under one artifact root
+        if: always()
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $target = Join-Path $env:GITHUB_WORKSPACE 'pr41656-delivery'
+          $null = New-Item -ItemType Directory -Path $target
+          $source = 'C:\PR41656Native\results'
+          if (Test-Path -LiteralPath $source) {
+            Copy-Item -LiteralPath $source -Destination $target -Recurse
+          }
+          $entry = Join-Path $env:GITHUB_WORKSPACE 'pr41656-entry.actual.log'
+          if (Test-Path -LiteralPath $entry) { Copy-Item -LiteralPath $entry -Destination $target }
+      - name: Retain actual errors, original builds and bounded native TRX
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: dashboard-automation-inventory
-          path: automation-output/dashboard-inventory.json
-          retention-days: 14
-
-      - name: Require full-refresh credential
-        if: github.event_name == 'workflow_dispatch' && inputs.mode == 'refresh'
-        shell: pwsh
-        env:
-          DASHBOARD_READ_TOKEN: ${{ secrets.DASHBOARD_READ_TOKEN }}
-        run: |
-          if ([string]::IsNullOrWhiteSpace($env:DASHBOARD_READ_TOKEN)) {
-            throw @'
-          DASHBOARD_READ_TOKEN is required for a full refresh because the
-          repository GITHUB_TOKEN cannot reliably enumerate the complete
-          cross-organization PowerToys issue history. Configure a fine-grained
-          read token, then dispatch the workflow in refresh mode.
-          '@
-          }
-
-      - name: Refresh and validate public artifacts
-        if: github.event_name == 'workflow_dispatch' && inputs.mode == 'refresh'
-        shell: pwsh
-        env:
-          GH_TOKEN: ${{ secrets.DASHBOARD_READ_TOKEN }}
-        run: .\Invoke-DashboardRefresh.ps1
-
-      - name: Publish refresh branch
-        if: github.event_name == 'workflow_dispatch' && inputs.mode == 'refresh'
-        id: publish
-        shell: pwsh
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          $changes = @(git status --short -- data)
-          if ($changes.Count -eq 0) {
-            "changed=false" >> $env:GITHUB_OUTPUT
-            exit 0
-          }
-
-          $branch = 'automation/dashboard-data-refresh'
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git checkout -B $branch
-          git add data
-          git diff --cached --check
-          git commit -m 'Refresh PowerToys dashboard action data'
-          git push --force origin "HEAD:refs/heads/$branch"
-          "changed=true" >> $env:GITHUB_OUTPUT
-
-          $existing = gh pr list `
-            --repo $env:GITHUB_REPOSITORY `
-            --head $branch `
-            --state open `
-            --json number `
-            --jq '.[0].number'
-          if (-not $existing) {
-            $body = @(
-              'Automated deterministic refresh of the public PowerToys Pulse action feed.'
-              ''
-              'This workflow:'
-              '- inventories the live public PowerToys backlog;'
-              '- preserves existing reviewed/triaged artifacts;'
-              '- sanitizes public output;'
-              '- validates the complete artifact and skill contracts;'
-              '- does not post or modify anything in `microsoft/PowerToys`.'
-            ) -join "`n"
-            gh pr create `
-              --repo $env:GITHUB_REPOSITORY `
-              --base main `
-              --head $branch `
-              --title 'Refresh PowerToys dashboard action data' `
-              --body $body
-          }
-
-      - name: Summarize unchanged refresh
-        if: github.event_name == 'workflow_dispatch' && inputs.mode == 'refresh' && steps.publish.outputs.changed == 'false'
-        shell: pwsh
-        run: '"No dashboard data changes were detected." >> $env:GITHUB_STEP_SUMMARY'
+          name: pr41656-f0d6c56-original-literal-native
+          if-no-files-found: error
+          path: ${{ github.workspace }}\pr41656-delivery
