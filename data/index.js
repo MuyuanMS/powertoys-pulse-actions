@@ -88,7 +88,7 @@ window.BOARD_INDEX = {
     "open_prs": 233,
     "open_issues": 11218,
     "community": 10343,
-    "artifacts": 2258
+    "artifacts": 2259
   },
   "impact": {
     "as_of": "2026-11-21T15:52:25.2381377+08:00",
@@ -2355,7 +2355,8 @@ window.BOARD_INDEX = {
     52584,
     52581,
     52588,
-    49412
+    49412,
+    52533
   ],
   "items": [
     {
@@ -386163,16 +386164,7 @@ window.BOARD_INDEX = {
       "comments": 1
     },
     {
-      "track": null,
-      "stage": null,
-      "owes": "us",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": false,
-      "agent_status": "none",
       "issue_type": null,
-      "proposed_open": 0,
-      "primary_action": null,
       "priority": null,
       "review_decision": null,
       "ci_state": null,
@@ -386181,22 +386173,35 @@ window.BOARD_INDEX = {
       "kind": "pr",
       "number": 52533,
       "url": "https://github.com/microsoft/PowerToys/pull/52533",
-      "title": "Build(deps): Bump dompurify from 3.4.17 to 3.5.0 in /src/Monaco",
       "author": "dependabot",
       "state": "open",
-      "is_draft": false,
       "is_community": true,
       "mine": false,
       "is_cmdpal": false,
+      "assignees": [],
+      "created_at": "2026-12-04T02:16:09Z",
+      "comments": 2,
+      "track": "review",
+      "stage": "review_ready",
+      "owes": "maintainer",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": true,
+      "agent_status": "review",
+      "title": "Build(deps): Bump dompurify from 3.4.17 to 3.5.0 in /src/Monaco",
+      "updated_at": "2026-12-04T02:16:30Z",
+      "is_draft": false,
       "labels": [
         "dependencies",
         "Ready for review",
         "javascript"
       ],
-      "assignees": [],
-      "created_at": "2026-12-04T02:16:09Z",
-      "updated_at": "2026-12-04T02:16:30Z",
-      "comments": 2
+      "proposed_open": 0,
+      "primary_action": {
+        "type": "approve",
+        "label": "Approve PR"
+      },
+      "needs_revalidation": false
     },
     {
       "track": null,
