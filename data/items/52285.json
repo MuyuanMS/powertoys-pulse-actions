@@ -1,24 +1,48 @@
 {
+  "schemaVersion": 5,
   "number": 52285,
   "kind": "pr",
+  "repository": "microsoft/PowerToys",
   "title": "[Text Extractor] Add \"Default capture mode\" setting",
   "url": "https://github.com/microsoft/PowerToys/pull/52285",
   "track": "review",
   "stage": "awaiting_author",
   "owes": "author",
   "pending_author": true,
-  "waiting_since": "2026-11-30T06:54:32Z",
+  "waiting_since": "2026-12-04T10:13:32Z",
   "generated_at": "2026-11-30T13:38:26.7894012+00:00",
   "evaluated_at": "2026-11-30T13:38:26.7894012+00:00",
-  "source_updated_at": "2026-11-30T06:54:33Z",
+  "source_updated_at": "2026-12-04T10:13:47Z",
   "head_sha": "822838e13b8046b286c2c0b93e1c788f70da7079",
   "needs_revalidation": false,
   "proposed_comments": [],
   "actions": [],
-  "author_wait_evidence": {
-    "author": "moooyo",
-    "url": "https://github.com/microsoft/PowerToys/pull/52285#pullrequestreview-6107975342",
-    "timestamp": "2026-11-30T06:54:32Z",
-    "requested_evidence": "Respond to the seven current inline maintainer requests covering duplicate Settings/Runner writes, the first capture after a save, externally reloaded settings, invalid capture-mode values, DSC behavior, setting descriptions, and Settings-to-overlay test coverage."
-  }
+  "author_wait_evidence": [
+    {
+      "kind": "maintainer_change_request",
+      "review_url": "https://github.com/microsoft/PowerToys/pull/52285#pullrequestreview-6187149388",
+      "request": "That approach makes sense. Two details to watch when wiring it up: SettingsRepository.SettingsChanged runs on a FileSystemWatcher thread-pool thread, so marshal UI updates onto DispatcherQueue (falling back to running inline when GetForCurrentThread() is null in unit tests), and avoid calling UpdateLanguages() from the reload handler because setting LanguageIndex currently triggers NotifySettingsChanged(). Also apply edits against the latest repository SettingsConfig so an edit cannot overwrite a reload that has not yet reached the UI thread.",
+      "resolved": false,
+      "head_sha": "822838e13b8046b286c2c0b93e1c788f70da7079",
+      "comment_urls": [
+        "https://github.com/microsoft/PowerToys/pull/52285#discussion_r4798406138"
+      ],
+      "requested_at": "2026-12-04T10:13:32Z",
+      "url": "https://github.com/microsoft/PowerToys/pull/52285#discussion_r4798406138",
+      "review_id": 6187149388
+    },
+    {
+      "kind": "maintainer_change_request",
+      "review_url": "https://github.com/microsoft/PowerToys/pull/52285#pullrequestreview-6187150196",
+      "request": "A dedicated JsonConverter for DefaultCaptureMode is the right fix. Make sure to override HandleNull => true on JsonConverter<PowerOcrCaptureMode> (otherwise System.Text.Json throws on null for a non-nullable enum before Read runs) and call reader.Skip() on StartObject/StartArray tokens so malformed values do not break the rest of the settings object.",
+      "resolved": false,
+      "head_sha": "822838e13b8046b286c2c0b93e1c788f70da7079",
+      "comment_urls": [
+        "https://github.com/microsoft/PowerToys/pull/52285#discussion_r4798406777"
+      ],
+      "requested_at": "2026-12-04T10:13:35Z",
+      "url": "https://github.com/microsoft/PowerToys/pull/52285#discussion_r4798406777",
+      "review_id": 6187150196
+    }
+  ]
 }
