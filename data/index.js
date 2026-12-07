@@ -384267,6 +384267,18 @@ window.BOARD_INDEX = {
       "review_decision": "REVIEW_REQUIRED",
       "ci_state": null,
       "merge_state": "BLOCKED",
+      "id": "pr-52283",
+      "kind": "pr",
+      "number": 52283,
+      "url": "https://github.com/microsoft/PowerToys/pull/52283",
+      "author": "furious",
+      "state": "open",
+      "is_community": true,
+      "mine": false,
+      "is_cmdpal": false,
+      "assignees": [],
+      "created_at": "2026-11-22T15:32:37Z",
+      "comments": 10,
       "track": "review",
       "stage": "review_ready",
       "owes": "us",
@@ -384274,31 +384286,19 @@ window.BOARD_INDEX = {
       "waiting_since": null,
       "has_artifact": true,
       "agent_status": "review",
+      "title": "Mouse Utils: Add Scroll Acceleration",
+      "updated_at": "2026-12-07T09:02:07Z",
+      "is_draft": false,
+      "labels": [
+        "Product-Mouse Utilities",
+        "Ready for review"
+      ],
       "proposed_open": 0,
       "primary_action": {
         "type": "approve",
         "label": "Approve"
       },
-      "needs_revalidation": false,
-      "id": "pr-52283",
-      "kind": "pr",
-      "number": 52283,
-      "url": "https://github.com/microsoft/PowerToys/pull/52283",
-      "title": "Mouse Utils: Add Scroll Acceleration",
-      "author": "furious",
-      "state": "open",
-      "is_draft": false,
-      "is_community": true,
-      "mine": false,
-      "is_cmdpal": false,
-      "labels": [
-        "Product-Mouse Utilities",
-        "Ready for review"
-      ],
-      "assignees": [],
-      "created_at": "2026-11-22T15:32:37Z",
-      "updated_at": "2026-12-07T09:02:07Z",
-      "comments": 10
+      "needs_revalidation": false
     },
     {
       "issue_type": null,
