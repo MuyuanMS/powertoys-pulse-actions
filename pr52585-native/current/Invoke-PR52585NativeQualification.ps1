@@ -31,7 +31,8 @@ Push-Location $SourceRoot
 
 function Invoke-RecordedTool {
     param([string]$Executable, [string[]]$Arguments, [string]$Name, [int[]]$AllowedCodes = @(0))
-    $Log = Join-Path $ReceiptRoot "$Name.log"
+    $LogName = $Name -replace '[^A-Za-z0-9_.-]', '-'
+    $Log = Join-Path $ReceiptRoot "$LogName.log"
     & $Executable @Arguments 2>&1 | Out-File $Log -Encoding utf8
     $Code = $LASTEXITCODE
     $Commands.Add([pscustomobject]@{ executable = $Executable; arguments = $Arguments; exit_code = $Code; log = $Log })
@@ -111,9 +112,13 @@ try {
     $env:BUILD_SOURCEVERSION = $OriginalHead
     $PackageAudit = Get-Content (Join-Path $SharedInputs 'native-package-provider-audit.private.json') -Raw | ConvertFrom-Json
     $NativePackages = @($PackageAudit | Where-Object { $_.http_status -eq 200 })
-    $Configs = @($NativePackages.original_configs | ForEach-Object { $_ } | Sort-Object -Unique)
+    $Configs = @($NativePackages.original_configs | ForEach-Object { $_ } |
+        Where-Object { $_ -match '(^|[/\\])packages\.config$' } | Sort-Object -Unique)
+    if (-not $Configs.Count) { throw 'No original packages.config inputs were recovered.' }
     foreach ($Config in $Configs) {
         $ConfigPath = Join-Path $SourceRoot $Config.Replace('/', '\')
+        [xml]$ConfigXml = Get-Content $ConfigPath -Raw
+        if ($ConfigXml.DocumentElement.Name -ne 'packages') { throw "Invalid original package config: $Config." }
         Invoke-RecordedTool $NuGetExe @('restore', $ConfigPath, '-PackagesDirectory', (Join-Path $SourceRoot 'packages'), '-NonInteractive', '-Verbosity', 'detailed') ("restore-" + ($Config -replace '[\\/.]', '-')) | Out-Null
     }
     foreach ($Package in $NativePackages) {

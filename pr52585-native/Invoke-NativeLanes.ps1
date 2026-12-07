@@ -32,6 +32,10 @@ foreach ($package in @($packages | Where-Object http_status -eq 200)) {
     Download-Verified $package.endpoint (Join-Path $packageRoot $package.archive_path) SHA512 $package.sha512
 }
 $toolManifest = Get-Content "$TestToolsRoot\tools.private.json" -Raw | ConvertFrom-Json
+if ($toolManifest.producer_sha -ne 'd0600ab13164011fe26fdbf7cc592e333ea006b5' -or
+    $toolManifest.image_os -ne 'win22' -or $toolManifest.image_version -ne '20261129.381.1') {
+    throw 'Reused native test tools are not the successful original provider artifact.'
+}
 foreach ($file in $toolManifest.files) {
     if ((Get-FileHash (Join-Path $TestToolsRoot $file.relative_path)).Hash -ine $file.sha256) {
         throw 'Immutable original VSTest transport changed.'
