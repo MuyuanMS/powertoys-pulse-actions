@@ -85,7 +85,7 @@ window.BOARD_INDEX = {
     ]
   },
   "counts": {
-    "open_prs": 227,
+    "open_prs": 229,
     "open_issues": 11218,
     "community": 10344,
     "artifacts": 2257
@@ -5275,8 +5275,8 @@ window.BOARD_INDEX = {
         "Copilot"
       ],
       "created_at": "2026-10-21T23:33:34Z",
-      "updated_at": "2026-12-07T16:33:21Z",
-      "comments": 28
+      "updated_at": "2026-12-07T22:09:21Z",
+      "comments": 29
     },
     {
       "track": null,
@@ -385056,43 +385056,6 @@ window.BOARD_INDEX = {
       "review_decision": null,
       "ci_state": null,
       "merge_state": null,
-      "id": "pr-52334",
-      "kind": "pr",
-      "number": 52334,
-      "url": "https://github.com/microsoft/PowerToys/pull/52334",
-      "title": "CmdPal: Replace Clipboard History image preview with Image content viewer",
-      "author": "jiripolasek",
-      "state": "open",
-      "is_draft": false,
-      "is_community": false,
-      "mine": false,
-      "is_cmdpal": true,
-      "labels": [
-        "Product-Command Palette",
-        "Ready for review"
-      ],
-      "assignees": [
-        "jiripolasek"
-      ],
-      "created_at": "2026-11-24T15:52:56Z",
-      "updated_at": "2026-11-24T16:07:41Z",
-      "comments": 1
-    },
-    {
-      "track": null,
-      "stage": null,
-      "owes": "us",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": false,
-      "agent_status": "none",
-      "issue_type": null,
-      "proposed_open": 0,
-      "primary_action": null,
-      "priority": null,
-      "review_decision": null,
-      "ci_state": null,
-      "merge_state": null,
       "id": "pr-52307",
       "kind": "pr",
       "number": 52307,
@@ -386271,7 +386234,7 @@ window.BOARD_INDEX = {
         "MuyuanMS"
       ],
       "created_at": "2026-07-20T05:00:23Z",
-      "updated_at": "2026-12-07T17:57:44Z",
+      "updated_at": "2026-12-07T22:25:32Z",
       "comments": 13
     },
     {
@@ -386591,7 +386554,116 @@ window.BOARD_INDEX = {
       "created_at": "2026-12-07T20:41:36Z",
       "updated_at": "2026-12-07T20:51:30Z",
       "comments": 0
+    },
+    {
+      "id": "pr-52618",
+      "kind": "pr",
+      "number": 52618,
+      "url": "https://github.com/microsoft/PowerToys/pull/52618",
+      "title": "CmdPal: Stop writing Clipboard History image previews to disk",
+      "author": "jiripolasek",
+      "state": "open",
+      "is_draft": false,
+      "is_community": false,
+      "mine": false,
+      "is_cmdpal": true,
+      "track": null,
+      "stage": null,
+      "owes": "us",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": false,
+      "agent_status": "none",
+      "issue_type": null,
+      "proposed_open": 0,
+      "primary_action": null,
+      "labels": [
+        "Product-Command Palette",
+        "Ready for review",
+        "0.103"
+      ],
+      "assignees": [
+        "jiripolasek"
+      ],
+      "created_at": "2026-12-07T22:37:31Z",
+      "updated_at": "2026-12-07T23:05:48Z",
+      "comments": 1,
+      "priority": null,
+      "review_decision": null,
+      "ci_state": null,
+      "merge_state": null
+    },
+    {
+      "id": "pr-52617",
+      "kind": "pr",
+      "number": 52617,
+      "url": "https://github.com/microsoft/PowerToys/pull/52617",
+      "title": "CmdPal: Decode image previews to their display size",
+      "author": "jiripolasek",
+      "state": "open",
+      "is_draft": false,
+      "is_community": false,
+      "mine": false,
+      "is_cmdpal": true,
+      "track": null,
+      "stage": null,
+      "owes": "us",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": false,
+      "agent_status": "none",
+      "issue_type": null,
+      "proposed_open": 0,
+      "primary_action": null,
+      "labels": [
+        "Product-Command Palette",
+        "0.103"
+      ],
+      "assignees": [],
+      "created_at": "2026-12-07T22:36:21Z",
+      "updated_at": "2026-12-07T23:08:21Z",
+      "comments": 1,
+      "priority": null,
+      "review_decision": null,
+      "ci_state": null,
+      "merge_state": null
+    },
+    {
+      "id": "pr-52616",
+      "kind": "pr",
+      "number": 52616,
+      "url": "https://github.com/microsoft/PowerToys/pull/52616",
+      "title": "CmdPal: Fit image previews to the details pane",
+      "author": "jiripolasek",
+      "state": "open",
+      "is_draft": false,
+      "is_community": false,
+      "mine": false,
+      "is_cmdpal": true,
+      "track": null,
+      "stage": null,
+      "owes": "us",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": false,
+      "agent_status": "none",
+      "issue_type": null,
+      "proposed_open": 0,
+      "primary_action": null,
+      "labels": [
+        "Product-Command Palette",
+        "Ready for review",
+        "0.103"
+      ],
+      "assignees": [],
+      "created_at": "2026-12-07T22:35:35Z",
+      "updated_at": "2026-12-07T23:05:45Z",
+      "comments": 1,
+      "priority": null,
+      "review_decision": null,
+      "ci_state": null,
+      "merge_state": null
     }
   ],
-  "pr_inventory_updated_at": "2026-12-07T22:03:50.2522730+00:00"
+  "pr_inventory_updated_at": "2026-12-07T23:08:51.4266357+00:00"
 };
