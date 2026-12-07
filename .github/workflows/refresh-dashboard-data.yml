@@ -53,12 +53,37 @@ jobs:
             native_lifecycle_result_present = Test-Path (Join-Path $result 'lifecycle-result.private.json')
             product_defect_established = $false
           } | ConvertTo-Json | Set-Content (Join-Path $result 'runtime-job-boundary.private.json') -Encoding utf8
+      - name: Gather original module logs into the single-drive artifact root
+        if: always()
+        shell: pwsh
+        run: |
+          $result = Join-Path $env:GITHUB_WORKSPACE 'pr52582-owned\result'
+          $profile = Join-Path $env:LOCALAPPDATA 'Microsoft\PowerToys'
+          New-Item -ItemType Directory -Path $result -Force | Out-Null
+          $copied = @()
+          if (Test-Path -LiteralPath $profile) {
+            foreach ($module in Get-ChildItem -LiteralPath $profile -Directory) {
+              foreach ($relative in @('Logs', 'ModuleInterface\Logs')) {
+                $source = Join-Path $module.FullName $relative
+                if (-not (Test-Path -LiteralPath $source)) { continue }
+                $destination = Join-Path $result "module-logs\$($module.Name)\$relative"
+                New-Item -ItemType Directory -Path (Split-Path $destination) -Force | Out-Null
+                Copy-Item -LiteralPath $source -Destination $destination -Recurse
+                foreach ($file in Get-ChildItem -LiteralPath $destination -File -Recurse) {
+                  $copied += @{
+                    path = [IO.Path]::GetRelativePath($result, $file.FullName)
+                    bytes = $file.Length
+                    sha256 = (Get-FileHash -LiteralPath $file.FullName -Algorithm SHA256).Hash
+                  }
+                }
+              }
+            }
+          }
+          @{ number = 52582; original_logs_copied = $copied } |
+            ConvertTo-Json -Depth 10 | Set-Content (Join-Path $result 'module-log-capture.private.json')
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
           name: pr52582-original-lifecycle-runtime-repair
-          path: |
-            pr52582-owned\result
-            C:\Users\runneradmin\AppData\Local\Microsoft\PowerToys\**\Logs\**
-            C:\Users\runneradmin\AppData\Local\Microsoft\PowerToys\**\ModuleInterface\**
+          path: pr52582-owned\result
           if-no-files-found: error
