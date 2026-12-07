@@ -6118,18 +6118,6 @@ window.BOARD_INDEX = {
       "review_decision": "APPROVED",
       "ci_state": "failed",
       "merge_state": "DIRTY",
-      "id": "pr-51131",
-      "kind": "pr",
-      "number": 51131,
-      "url": "https://github.com/microsoft/PowerToys/pull/51131",
-      "author": "daverayment",
-      "state": "open",
-      "is_community": false,
-      "mine": false,
-      "is_cmdpal": false,
-      "assignees": [],
-      "created_at": "2026-10-08T20:57:26Z",
-      "comments": 9,
       "track": "review",
       "stage": "awaiting_review_approval",
       "owes": "us",
@@ -6137,19 +6125,31 @@ window.BOARD_INDEX = {
       "waiting_since": null,
       "has_artifact": true,
       "agent_status": "review",
-      "title": "[Docs] Add notice for Boost and Boost.Regex under PowerRename",
-      "updated_at": "2026-12-04T03:34:46Z",
-      "is_draft": false,
-      "labels": [
-        "Issue-Docs",
-        "Ready for review"
-      ],
       "proposed_open": 1,
       "primary_action": {
         "type": "post_review",
         "label": "Review one inline comment"
       },
-      "needs_revalidation": false
+      "needs_revalidation": false,
+      "id": "pr-51131",
+      "kind": "pr",
+      "number": 51131,
+      "url": "https://github.com/microsoft/PowerToys/pull/51131",
+      "title": "[Docs] Add notice for Boost and Boost.Regex under PowerRename",
+      "author": "daverayment",
+      "state": "open",
+      "is_draft": false,
+      "is_community": false,
+      "mine": false,
+      "is_cmdpal": false,
+      "labels": [
+        "Issue-Docs",
+        "Ready for review"
+      ],
+      "assignees": [],
+      "created_at": "2026-10-08T20:57:26Z",
+      "updated_at": "2026-12-04T03:34:46Z",
+      "comments": 9
     },
     {
       "track": "review",
@@ -386169,18 +386169,6 @@ window.BOARD_INDEX = {
       "review_decision": null,
       "ci_state": null,
       "merge_state": null,
-      "id": "pr-52533",
-      "kind": "pr",
-      "number": 52533,
-      "url": "https://github.com/microsoft/PowerToys/pull/52533",
-      "author": "dependabot",
-      "state": "open",
-      "is_community": true,
-      "mine": false,
-      "is_cmdpal": false,
-      "assignees": [],
-      "created_at": "2026-12-04T02:16:09Z",
-      "comments": 2,
       "track": "review",
       "stage": "review_ready",
       "owes": "maintainer",
@@ -386188,20 +386176,32 @@ window.BOARD_INDEX = {
       "waiting_since": null,
       "has_artifact": true,
       "agent_status": "review",
-      "title": "Build(deps): Bump dompurify from 3.4.17 to 3.5.0 in /src/Monaco",
-      "updated_at": "2026-12-04T02:16:30Z",
-      "is_draft": false,
-      "labels": [
-        "dependencies",
-        "Ready for review",
-        "javascript"
-      ],
       "proposed_open": 0,
       "primary_action": {
         "type": "approve",
         "label": "Approve PR"
       },
-      "needs_revalidation": false
+      "needs_revalidation": false,
+      "id": "pr-52533",
+      "kind": "pr",
+      "number": 52533,
+      "url": "https://github.com/microsoft/PowerToys/pull/52533",
+      "title": "Build(deps): Bump dompurify from 3.4.17 to 3.5.0 in /src/Monaco",
+      "author": "dependabot",
+      "state": "open",
+      "is_draft": false,
+      "is_community": true,
+      "mine": false,
+      "is_cmdpal": false,
+      "labels": [
+        "dependencies",
+        "Ready for review",
+        "javascript"
+      ],
+      "assignees": [],
+      "created_at": "2026-12-04T02:16:09Z",
+      "updated_at": "2026-12-04T02:16:30Z",
+      "comments": 2
     },
     {
       "track": null,
@@ -386271,7 +386271,7 @@ window.BOARD_INDEX = {
       ],
       "assignees": [],
       "created_at": "2026-12-04T08:59:12Z",
-      "updated_at": "2026-12-07T03:00:13Z",
+      "updated_at": "2026-12-07T04:15:37Z",
       "comments": 1
     },
     {
@@ -386280,18 +386280,6 @@ window.BOARD_INDEX = {
       "review_decision": null,
       "ci_state": null,
       "merge_state": null,
-      "id": "pr-52544",
-      "kind": "pr",
-      "number": 52544,
-      "url": "https://github.com/microsoft/PowerToys/pull/52544",
-      "author": "MuyuanMS",
-      "state": "open",
-      "is_community": false,
-      "mine": true,
-      "is_cmdpal": false,
-      "assignees": [],
-      "created_at": "2026-12-04T10:17:43Z",
-      "comments": 1,
       "track": "review",
       "stage": "review_in_progress",
       "owes": "us",
@@ -386299,16 +386287,28 @@ window.BOARD_INDEX = {
       "waiting_since": null,
       "has_artifact": true,
       "agent_status": "review",
+      "proposed_open": 0,
+      "primary_action": null,
+      "needs_revalidation": true,
+      "id": "pr-52544",
+      "kind": "pr",
+      "number": 52544,
+      "url": "https://github.com/microsoft/PowerToys/pull/52544",
       "title": "[Settings CLI] Apply module enable and disable changes immediately",
-      "updated_at": "2026-12-07T03:27:40Z",
+      "author": "MuyuanMS",
+      "state": "open",
       "is_draft": false,
+      "is_community": false,
+      "mine": true,
+      "is_cmdpal": false,
       "labels": [
         "Product-General",
         "Ready for review"
       ],
-      "proposed_open": 0,
-      "primary_action": null,
-      "needs_revalidation": true
+      "assignees": [],
+      "created_at": "2026-12-04T10:17:43Z",
+      "updated_at": "2026-12-07T03:27:40Z",
+      "comments": 1
     },
     {
       "track": null,
@@ -386342,7 +386342,7 @@ window.BOARD_INDEX = {
       ],
       "assignees": [],
       "created_at": "2026-12-04T13:28:26Z",
-      "updated_at": "2026-12-07T01:33:13Z",
+      "updated_at": "2026-12-07T04:10:09Z",
       "comments": 1
     },
     {
@@ -386821,5 +386821,5 @@ window.BOARD_INDEX = {
       "comments": 0
     }
   ],
-  "pr_inventory_updated_at": "2026-12-07T03:38:05.9162530+00:00"
+  "pr_inventory_updated_at": "2026-12-07T04:41:55.0836803+00:00"
 };
