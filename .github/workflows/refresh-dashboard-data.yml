@@ -98,7 +98,16 @@ jobs:
             if ($null -ne $value) { $psi.Environment[$name] = $value }
           }
           $psi.Environment['PR52382_OWNED_GUEST'] = 'github-windows-2025-vs2026-20261129.326.1'
-          $psi.Arguments = '/d /s /c "call ""C:\Program Files\Microsoft Visual Studio\18\Enterprise\Common7\Tools\VsDevCmd.bat"" -no_logo -arch=x64 -host_arch=x64 && pwsh.exe -NoLogo -NoProfile -File ""' + $inputRoot + '\Invoke-PR52382Guest.ps1"" -SourceRoot ""' + $source + '"" -InputRoot ""' + $inputRoot + '"" -ReceiptRoot ""' + $result + '"" -DotNetRoot ""' + $sdk + '"""'
+          $launch = Join-Path $result 'original-guest-launch.cmd'
+          $lines = @(
+            '@echo off',
+            'call "C:\Program Files\Microsoft Visual Studio\18\Enterprise\Common7\Tools\VsDevCmd.bat" -no_logo -arch=x64 -host_arch=x64',
+            'if errorlevel 1 exit /b %errorlevel%',
+            ('"' + (Get-Command pwsh.exe).Source + '" -NoLogo -NoProfile -File "' + $inputRoot + '\Invoke-PR52382Guest.ps1" -SourceRoot "' + $source + '" -InputRoot "' + $inputRoot + '" -ReceiptRoot "' + $result + '" -DotNetRoot "' + $sdk + '"'),
+            'exit /b %errorlevel%'
+          )
+          [IO.File]::WriteAllLines($launch, $lines, [Text.ASCIIEncoding]::new())
+          $psi.Arguments = '/d /s /c ""' + $launch + '""'
           $process = [Diagnostics.Process]::Start($psi)
           $process.WaitForExit()
           if ($process.ExitCode -ne 0) { throw "Original headless guest job failed: $($process.ExitCode)" }
