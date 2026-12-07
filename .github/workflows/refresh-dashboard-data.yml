@@ -1,123 +1,107 @@
-name: Refresh dashboard action data
-
+name: PR52533 exact original Monaco validation
 on:
-  schedule:
-    # Finish before Pulse's 06:00 and 18:00 UTC refreshes.
-    - cron: "30 5,17 * * *"
   workflow_dispatch:
-    inputs:
-      mode:
-        description: "Inventory is read-only; refresh requires DASHBOARD_READ_TOKEN"
-        required: true
-        default: "inventory"
-        type: choice
-        options:
-          - inventory
-          - refresh
-
 permissions:
-  contents: write
-  pull-requests: write
-
-concurrency:
-  group: dashboard-data-refresh
-  cancel-in-progress: false
-
+  contents: read
 jobs:
-  refresh:
-    runs-on: windows-latest
-    timeout-minutes: 55
-
+  monaco:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
     steps:
-      - name: Checkout canonical action repository
-        uses: actions/checkout@v6
+      - uses: actions/checkout@v4
         with:
-          fetch-depth: 0
-
-      - name: Collect read-only automation inventory
-        shell: pwsh
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: .\Get-DashboardAutomationInventory.ps1
-
-      - name: Upload inventory report
-        uses: actions/upload-artifact@v6
+          repository: microsoft/PowerToys
+          ref: f34eaf3cab622bf62057c52f803ec08ef17b5a01
+          path: original
+          persist-credentials: false
+          submodules: false
+          lfs: false
+          sparse-checkout: |
+            src/Monaco
+            src/Monaco.props
+            doc/devdocs/common/monaco-editor.md
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
         with:
-          name: dashboard-automation-inventory
-          path: automation-output/dashboard-inventory.json
-          retention-days: 14
-
-      - name: Require full-refresh credential
-        if: github.event_name == 'workflow_dispatch' && inputs.mode == 'refresh'
-        shell: pwsh
-        env:
-          DASHBOARD_READ_TOKEN: ${{ secrets.DASHBOARD_READ_TOKEN }}
+          node-version: 26.13.0
+      - name: Verify exact original source and native runtime
+        working-directory: original
+        shell: bash
         run: |
-          if ([string]::IsNullOrWhiteSpace($env:DASHBOARD_READ_TOKEN)) {
-            throw @'
-          DASHBOARD_READ_TOKEN is required for a full refresh because the
-          repository GITHUB_TOKEN cannot reliably enumerate the complete
-          cross-organization PowerToys issue history. Configure a fine-grained
-          read token, then dispatch the workflow in refresh mode.
-          '@
-          }
-
-      - name: Refresh and validate public artifacts
-        if: github.event_name == 'workflow_dispatch' && inputs.mode == 'refresh'
-        shell: pwsh
-        env:
-          GH_TOKEN: ${{ secrets.DASHBOARD_READ_TOKEN }}
-        run: .\Invoke-DashboardRefresh.ps1
-
-      - name: Publish refresh branch
-        if: github.event_name == 'workflow_dispatch' && inputs.mode == 'refresh'
-        id: publish
-        shell: pwsh
-        env:
-          GH_TOKEN: ${{ github.token }}
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = f34eaf3cab622bf62057c52f803ec08ef17b5a01
+          test "$(node --version)" = v26.13.0
+          test "$(npm --version)" = 11.20.0
+          python3 - <<'PY'
+          import hashlib, json, os, pathlib, platform, subprocess
+          head = "f34eaf3cab622bf62057c52f803ec08ef17b5a01"
+          rows = subprocess.check_output(["git", "ls-tree", "-rz", head, "--",
+              "src/Monaco", "src/Monaco.props", "doc/devdocs/common/monaco-editor.md"]).split(b"\0")
+          files = []
+          for row in rows:
+              if not row:
+                  continue
+              metadata, name = row.split(b"\t", 1)
+              mode, kind, oid = metadata.decode().split()
+              assert mode in ("100644", "100755") and kind == "blob"
+              path = pathlib.Path(name.decode())
+              data = path.read_bytes()
+              actual = hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest()
+              assert actual == oid, str(path)
+              files.append({"repo_path": str(path), "git_blob_sha": oid,
+                  "sha256": hashlib.sha256(data).hexdigest(), "bytes": len(data)})
+          assert len(files) == 17
+          evidence = pathlib.Path(os.environ["GITHUB_WORKSPACE"]) / "validation-evidence"
+          evidence.mkdir(exist_ok=True)
+          receipt = {"source_repository": "microsoft/PowerToys", "head_sha": head,
+              "files": files, "platform": platform.platform(), "machine": platform.machine(),
+              "run_id": os.environ["GITHUB_RUN_ID"], "workflow_sha": os.environ["GITHUB_SHA"]}
+          (evidence / "source-receipt.json").write_text(json.dumps(receipt, indent=2) + "\n")
+          PY
+      - name: Actual original Monaco build and language checks
+        working-directory: original/src/Monaco
+        shell: bash
         run: |
-          $changes = @(git status --short -- data)
-          if ($changes.Count -eq 0) {
-            "changed=false" >> $env:GITHUB_OUTPUT
-            exit 0
-          }
-
-          $branch = 'automation/dashboard-data-refresh'
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git checkout -B $branch
-          git add data
-          git diff --cached --check
-          git commit -m 'Refresh PowerToys dashboard action data'
-          git push --force origin "HEAD:refs/heads/$branch"
-          "changed=true" >> $env:GITHUB_OUTPUT
-
-          $existing = gh pr list `
-            --repo $env:GITHUB_REPOSITORY `
-            --head $branch `
-            --state open `
-            --json number `
-            --jq '.[0].number'
-          if (-not $existing) {
-            $body = @(
-              'Automated deterministic refresh of the public PowerToys Pulse action feed.'
-              ''
-              'This workflow:'
-              '- inventories the live public PowerToys backlog;'
-              '- preserves existing reviewed/triaged artifacts;'
-              '- sanitizes public output;'
-              '- validates the complete artifact and skill contracts;'
-              '- does not post or modify anything in `microsoft/PowerToys`.'
-            ) -join "`n"
-            gh pr create `
-              --repo $env:GITHUB_REPOSITORY `
-              --base main `
-              --head $branch `
-              --title 'Refresh PowerToys dashboard action data' `
-              --body $body
-          }
-
-      - name: Summarize unchanged refresh
-        if: github.event_name == 'workflow_dispatch' && inputs.mode == 'refresh' && steps.publish.outputs.changed == 'false'
-        shell: pwsh
-        run: '"No dashboard data changes were detected." >> $env:GITHUB_STEP_SUMMARY'
+          set -euo pipefail
+          runtime="$GITHUB_WORKSPACE/validation-runtime"
+          evidence="$GITHUB_WORKSPACE/validation-evidence"
+          mkdir -p "$runtime"/{scratch,npm-cache,npm-logs,npm-prefix} "$evidence"
+          : > "$runtime/user.npmrc"
+          : > "$runtime/global.npmrc"
+          export TEMP="$runtime/scratch" TMP="$runtime/scratch" TMPDIR="$runtime/scratch"
+          export NPM_CONFIG_CACHE="$runtime/npm-cache" NPM_CONFIG_LOGS_DIR="$runtime/npm-logs"
+          export NPM_CONFIG_PREFIX="$runtime/npm-prefix" NPM_CONFIG_USERCONFIG="$runtime/user.npmrc"
+          export NPM_CONFIG_GLOBALCONFIG="$runtime/global.npmrc" NPM_CONFIG_IGNORE_SCRIPTS=true
+          export NPM_CONFIG_REGISTRY=https://registry.npmjs.org/ NPM_CONFIG_FETCH_RETRIES=0
+          export NPM_CONFIG_FETCH_TIMEOUT=60000 NPM_CONFIG_AUDIT=false NPM_CONFIG_FUND=false
+          export NPM_CONFIG_UPDATE_NOTIFIER=false
+          unset GH_TOKEN GITHUB_TOKEN NODE_AUTH_TOKEN NPM_TOKEN
+          # Original build.mjs performs original-lockfile npm ci; no substitute packages.
+          set +e
+          node ./build.mjs > "$evidence/monaco-build.log" 2>&1
+          build_exit=$?
+          printf '%s\n' "$build_exit" > "$evidence/build-exit.txt"
+          set -e
+          test "$build_exit" -eq 0
+          set +e
+          node ./tools/generate-languages.mjs --check > "$evidence/monaco-language-check.log" 2>&1
+          languages_exit=$?
+          printf '%s\n' "$languages_exit" > "$evidence/languages-exit.txt"
+          set -e
+          test "$languages_exit" -eq 0
+          git diff --exit-code
+          test -z "$(git status --porcelain --untracked-files=no)"
+          node --version > "$evidence/node-version.txt"
+          npm --version > "$evidence/npm-version.txt"
+          sha256sum dist/* dist/.stamp > "$evidence/outputs-sha256.txt"
+          cp package-lock.json "$evidence/package-lock.json"
+          cp -a dist "$evidence/dist"
+      - name: Preserve actual execution evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pr52533-exact-original-validation
+          path: |
+            validation-evidence
+            validation-runtime/npm-logs
+          if-no-files-found: error
