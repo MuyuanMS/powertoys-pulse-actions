@@ -12,9 +12,50 @@
   "waiting_since": "2026-10-09T06:42:28Z",
   "generated_at": "2026-11-26T06:38:02.4279386Z",
   "evaluated_at": "2026-11-26T06:38:02.4279386Z",
-  "source_updated_at": "2026-11-23T16:33:34Z",
+  "source_updated_at": "2026-12-03T17:58:58Z",
   "head_sha": "84671b79a4d286848e6f93c375a5a05932509fb3",
   "needs_revalidation": false,
   "proposed_comments": [],
-  "actions": []
+  "actions": [],
+  "author_wait_evidence": [
+    {
+      "kind": "maintainer_change_request",
+      "review_url": "https://github.com/microsoft/PowerToys/pull/49963#pullrequestreview-5466677947",
+      "request": "**[P2] Preserve the invoking monitor before showing a reopened window**\n\nFor an unpinned Peek window previously closed on monitor A, reopening an image from Explorer on monitor B takes the hidden-window `Initialize` path and skips the first-activation `CenterOnMonitor(launchWindowHandle)` call. Image sizing/loading yields, so this new `Show`/`BringToForeground` runs while Peek is still on A. When `PreviewSizeChanged` later fires, its handler reads `GetForegroundWindow()` and now gets Peek itself, causing placement and monitor calculations to use A instead of B. Previously the hidden window was shown by the size handler while Explorer was still foreground.\n\nPlease capture or establish the launch monitor before activation for each initialization, and use that target for the initial delayed size update. Preserve pinned-window behavior and allow later navigation to follow a user-moved Peek window. Cover closing on A and reopening a slow image from B with different DPI settings.",
+      "resolved": false,
+      "head_sha": "84671b79a4d286848e6f93c375a5a05932509fb3",
+      "comment_urls": [
+        "https://github.com/microsoft/PowerToys/pull/49963#discussion_r4227389575"
+      ],
+      "requested_at": "2026-10-09T06:42:28Z",
+      "url": "https://github.com/microsoft/PowerToys/pull/49963#discussion_r4227389575",
+      "review_id": 5466677947
+    },
+    {
+      "kind": "maintainer_change_request",
+      "review_url": "https://github.com/microsoft/PowerToys/pull/49963#pullrequestreview-5466677947",
+      "request": "**[P2] Capture the copy target before dispatching**\n\n`RunOnUiThread` always calls `TryEnqueue`, even when invoked from the UI thread. This callback therefore reads `Item` after a scheduling gap. If a copy starts for A and pending navigation calls `Rebind(B)` before the callback runs, the operation copies B. The previous implementation also dispatched, but its per-file previewer's `Item` was immutable; reuse introduces this regression.\n\nThe same issue exists in `src/modules/peek/Peek.FilePreviewer/Previewers/UnsupportedFilePreviewer/UnsupportedFilePreviewer.cs`, in `CopyAsync` at lines 202-208. Please capture `var targetItem = Item` at the entry of both methods and use that local inside the callback. Add coverage that queues a copy, rebinds, and then executes the callback. The inline headless fallback cannot expose this dispatcher gap.",
+      "resolved": false,
+      "head_sha": "84671b79a4d286848e6f93c375a5a05932509fb3",
+      "comment_urls": [
+        "https://github.com/microsoft/PowerToys/pull/49963#discussion_r4227389587"
+      ],
+      "requested_at": "2026-10-09T06:42:28Z",
+      "url": "https://github.com/microsoft/PowerToys/pull/49963#discussion_r4227389587",
+      "review_id": 5466677947
+    },
+    {
+      "kind": "maintainer_change_request",
+      "review_url": "https://github.com/microsoft/PowerToys/pull/49963#pullrequestreview-5466677947",
+      "request": "**[P2] Cancel pending navigation when focus or the external selection changes**\n\nWith the default `CloseAfterLosingFocus=false`, deactivation does not cancel `_pendingDirection`. If repeated navigation leaves a pending step and the user switches to another app before the next tick, this callback still navigates. Its preview-size event calls `Show`/`BringToForeground`, pulling focus back to Peek. This can be isolated from an already-running image load by using unsupported files: their size task completes synchronously, so the first navigation can finish positioning before focus changes, and only the new trailing step triggers the second activation. The old throttle discarded repeat requests and its tick only stopped the timer.\n\nThe visible-window `Toggle -> Initialize` path likewise leaves old pending navigation attached to the replacement item collection. Please cancel pending navigation on deactivation and before initializing a new selection, with coverage for both boundaries. Reuse `CancelPending` while preserving the existing delete-confirmation suspension; wiring activation directly to `Resume` would interfere with that suspension.",
+      "resolved": false,
+      "head_sha": "84671b79a4d286848e6f93c375a5a05932509fb3",
+      "comment_urls": [
+        "https://github.com/microsoft/PowerToys/pull/49963#discussion_r4227389595"
+      ],
+      "requested_at": "2026-10-09T06:42:28Z",
+      "url": "https://github.com/microsoft/PowerToys/pull/49963#discussion_r4227389595",
+      "review_id": 5466677947
+    }
+  ]
 }
