@@ -1,123 +1,78 @@
-name: Refresh dashboard action data
+name: Verify original Monaco input for PR52533
 
 on:
-  schedule:
-    # Finish before Pulse's 06:00 and 18:00 UTC refreshes.
-    - cron: "30 5,17 * * *"
   workflow_dispatch:
     inputs:
       mode:
-        description: "Inventory is read-only; refresh requires DASHBOARD_READ_TOKEN"
         required: true
-        default: "inventory"
+        default: inventory
         type: choice
-        options:
-          - inventory
-          - refresh
+        options: [inventory]
 
 permissions:
-  contents: write
-  pull-requests: write
-
-concurrency:
-  group: dashboard-data-refresh
-  cancel-in-progress: false
+  contents: read
 
 jobs:
-  refresh:
-    runs-on: windows-latest
-    timeout-minutes: 55
-
+  download:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-      - name: Checkout canonical action repository
-        uses: actions/checkout@v6
-        with:
-          fetch-depth: 0
-
-      - name: Collect read-only automation inventory
-        shell: pwsh
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: .\Get-DashboardAutomationInventory.ps1
-
-      - name: Upload inventory report
-        uses: actions/upload-artifact@v6
-        with:
-          name: dashboard-automation-inventory
-          path: automation-output/dashboard-inventory.json
-          retention-days: 14
-
-      - name: Require full-refresh credential
-        if: github.event_name == 'workflow_dispatch' && inputs.mode == 'refresh'
-        shell: pwsh
-        env:
-          DASHBOARD_READ_TOKEN: ${{ secrets.DASHBOARD_READ_TOKEN }}
+      - name: Download exact original payload
+        shell: bash
         run: |
-          if ([string]::IsNullOrWhiteSpace($env:DASHBOARD_READ_TOKEN)) {
-            throw @'
-          DASHBOARD_READ_TOKEN is required for a full refresh because the
-          repository GITHUB_TOKEN cannot reliably enumerate the complete
-          cross-organization PowerToys issue history. Configure a fine-grained
-          read token, then dispatch the workflow in refresh mode.
-          '@
-          }
-
-      - name: Refresh and validate public artifacts
-        if: github.event_name == 'workflow_dispatch' && inputs.mode == 'refresh'
-        shell: pwsh
-        env:
-          GH_TOKEN: ${{ secrets.DASHBOARD_READ_TOKEN }}
-        run: .\Invoke-DashboardRefresh.ps1
-
-      - name: Publish refresh branch
-        if: github.event_name == 'workflow_dispatch' && inputs.mode == 'refresh'
-        id: publish
-        shell: pwsh
-        env:
-          GH_TOKEN: ${{ github.token }}
+          mkdir payload
+          curl --fail --show-error --location \
+            --output payload/monaco-editor-0.57.0.tgz \
+            --write-out '%{url_effective}' \
+            https://registry.npmjs.org/monaco-editor/-/monaco-editor-0.57.0.tgz \
+            > payload/download-origin.txt
+      - name: Verify original lockfile integrity and package identity
+        shell: python
         run: |
-          $changes = @(git status --short -- data)
-          if ($changes.Count -eq 0) {
-            "changed=false" >> $env:GITHUB_OUTPUT
-            exit 0
+          import base64
+          import hashlib
+          import json
+          import os
+          import pathlib
+          import tarfile
+
+          origin = "https://registry.npmjs.org/monaco-editor/-/monaco-editor-0.57.0.tgz"
+          expected = "sha512-5BkI9KGoqrNvBGUe15/QlZq3OooZ8WLg1AxTpaqHRCP3HNpzPPZKE2EDz8M7c+VRmCeUw1Brp4cx/PWm3kI/5A=="
+          payload = pathlib.Path("payload/monaco-editor-0.57.0.tgz")
+          data = payload.read_bytes()
+          actual = "sha512-" + base64.b64encode(hashlib.sha512(data).digest()).decode("ascii")
+          if actual != expected:
+              raise RuntimeError("Payload differs from the exact upstream lockfile integrity")
+          if pathlib.Path("payload/download-origin.txt").read_text().strip() != origin:
+              raise RuntimeError("Download did not retain the original registry URL")
+          with tarfile.open(payload, "r:gz") as archive:
+              stream = archive.extractfile("package/package.json")
+              if stream is None:
+                  raise RuntimeError("Package identity is missing")
+              package = json.load(stream)
+          if package["name"] != "monaco-editor" or package["version"] != "0.57.0":
+              raise RuntimeError("Unexpected package identity")
+          receipt = {
+              "schemaVersion": 1,
+              "source_repository": "microsoft/PowerToys",
+              "source_head": "f34eaf3cab622bf62057c52f803ec08ef17b5a01",
+              "source_lockfile": "src/Monaco/package-lock.json",
+              "origin_url": origin,
+              "expected_integrity": expected,
+              "actual_integrity": actual,
+              "package_name": package["name"],
+              "package_version": package["version"],
+              "payload_bytes": len(data),
+              "payload_sha256": hashlib.sha256(data).hexdigest(),
+              "workflow_sha": os.environ["GITHUB_SHA"],
+              "workflow_ref": os.environ["GITHUB_WORKFLOW_REF"],
+              "run_id": os.environ["GITHUB_RUN_ID"],
           }
-
-          $branch = 'automation/dashboard-data-refresh'
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git checkout -B $branch
-          git add data
-          git diff --cached --check
-          git commit -m 'Refresh PowerToys dashboard action data'
-          git push --force origin "HEAD:refs/heads/$branch"
-          "changed=true" >> $env:GITHUB_OUTPUT
-
-          $existing = gh pr list `
-            --repo $env:GITHUB_REPOSITORY `
-            --head $branch `
-            --state open `
-            --json number `
-            --jq '.[0].number'
-          if (-not $existing) {
-            $body = @(
-              'Automated deterministic refresh of the public PowerToys Pulse action feed.'
-              ''
-              'This workflow:'
-              '- inventories the live public PowerToys backlog;'
-              '- preserves existing reviewed/triaged artifacts;'
-              '- sanitizes public output;'
-              '- validates the complete artifact and skill contracts;'
-              '- does not post or modify anything in `microsoft/PowerToys`.'
-            ) -join "`n"
-            gh pr create `
-              --repo $env:GITHUB_REPOSITORY `
-              --base main `
-              --head $branch `
-              --title 'Refresh PowerToys dashboard action data' `
-              --body $body
-          }
-
-      - name: Summarize unchanged refresh
-        if: github.event_name == 'workflow_dispatch' && inputs.mode == 'refresh' && steps.publish.outputs.changed == 'false'
-        shell: pwsh
-        run: '"No dashboard data changes were detected." >> $env:GITHUB_STEP_SUMMARY'
+          pathlib.Path("payload/provenance.json").write_text(json.dumps(receipt, indent=2) + "\n")
+      - name: Retain verified original bytes and provenance
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: original-monaco-pr52533
+          path: payload/
+          if-no-files-found: error
+          retention-days: 7
