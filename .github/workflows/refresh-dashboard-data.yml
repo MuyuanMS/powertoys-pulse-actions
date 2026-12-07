@@ -1,89 +1,75 @@
-name: PR52582 original lifecycle runtime repair
+name: PR52585 current-original native validation
 on:
   workflow_dispatch:
     inputs:
       lease_id:
-        description: New explicit coordinator lease for runtime-only original module observation
         required: true
         type: string
 permissions:
   contents: read
-  actions: read
 jobs:
-  original-lifecycle-runtime-repair:
-    runs-on: windows-2025
-    env:
-      PR52582_HEADLESS_ISOLATED_LEASE_ID: ${{ inputs.lease_id }}
+  original-test-tools:
+    runs-on: windows-2022
+    steps:
+      - name: Qualify and preserve original native test tools
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ('${{ inputs.lease_id }}' -eq '') { throw 'Native lease missing.' }
+          if ($env:ImageOS -ne 'win22' -or $env:ImageVersion -ne '20261129.381.1') {
+            throw 'Original VSTest provider image changed.'
+          }
+          $source = 'C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\IDE\Extensions\TestPlatform'
+          $root = Join-Path $env:GITHUB_WORKSPACE 'pr52585-test-tools'
+          New-Item $root -ItemType Directory -Force | Out-Null
+          Copy-Item $source "$root\TestPlatform" -Recurse
+          $vstest = "$root\TestPlatform\vstest.console.exe"
+          if ((Get-AuthenticodeSignature $vstest).Status -ne 'Valid') {
+            throw 'Original VSTest signature/trust failed.'
+          }
+          $version = & $vstest '/?' 2>&1 | Out-String
+          if ($LASTEXITCODE -or $version -notmatch 'VSTest version\s+17\.14\.0') {
+            throw 'Original native VSTest17.14.0 missing.'
+          }
+          $adapters = @(Get-ChildItem "$root\TestPlatform" -Recurse -File |
+            Where-Object Name -match 'CppUnitTestFramework')
+          if (-not $adapters.Count) { throw 'Original C++ test adapter closure missing.' }
+          $files = @(Get-ChildItem $root -Recurse -File | ForEach-Object {
+            @{ relative_path = [IO.Path]::GetRelativePath($root, $_.FullName)
+              sha256 = (Get-FileHash $_.FullName).Hash; bytes = $_.Length }
+          })
+          @{ files = $files; actual_vstest_version_output = $version
+            image_os = $env:ImageOS; image_version = $env:ImageVersion
+            producer_sha = $env:GITHUB_SHA; compilation_executed = $false } |
+            ConvertTo-Json -Depth 8 | Set-Content "$root\tools.private.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: pr52585-original-test-tools
+          path: pr52585-test-tools
+          if-no-files-found: error
+  original-native-lanes:
+    needs: original-test-tools
+    runs-on: windows-2025-vs2026
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
-      - name: Download immutable successful original observer artifact
-        id: download
-        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
-          artifact-ids: '16033368086'
-          run-id: '47758943026'
-          repository: MuyuanMS/powertoys-pulse-actions
-          github-token: ${{ github.token }}
-          path: compiled-observer
-          merge-multiple: true
-      - name: Observe unchanged original lifecycle using the successful original observer
-        id: observe
-        shell: pwsh
-        run: '& .\pr52582-runtime-repair\Invoke-RuntimeOnly.ps1 -LeaseId $env:PR52582_HEADLESS_ISOLATED_LEASE_ID'
-      - name: Preserve runtime preflight boundary even when observation has not begun
-        if: always()
-        shell: pwsh
-        env:
-          DOWNLOAD_OUTCOME: ${{ steps.download.outcome }}
-          OBSERVE_OUTCOME: ${{ steps.observe.outcome }}
-        run: |
-          $result = Join-Path $env:GITHUB_WORKSPACE 'pr52582-owned\result'
-          New-Item -ItemType Directory -Path $result -Force | Out-Null
-          @{
-            number = 52582
-            run_id = $env:GITHUB_RUN_ID
-            job_source_sha = $env:GITHUB_SHA
-            image_os = $env:ImageOS
-            image_version = $env:ImageVersion
-            download_outcome = $env:DOWNLOAD_OUTCOME
-            observation_step_outcome = $env:OBSERVE_OUTCOME
-            compiler_executed = $false
-            native_lifecycle_result_present = Test-Path (Join-Path $result 'lifecycle-result.private.json')
-            product_defect_established = $false
-          } | ConvertTo-Json | Set-Content (Join-Path $result 'runtime-job-boundary.private.json') -Encoding utf8
-      - name: Gather original module logs into the single-drive artifact root
-        if: always()
+          name: pr52585-original-test-tools
+          path: pr52585-owned/test-tools
+      - name: Execute exact source, literal and two-test lanes serially
         shell: pwsh
         run: |
-          $result = Join-Path $env:GITHUB_WORKSPACE 'pr52582-owned\result'
-          $profile = Join-Path $env:LOCALAPPDATA 'Microsoft\PowerToys'
-          New-Item -ItemType Directory -Path $result -Force | Out-Null
-          $copied = @()
-          if (Test-Path -LiteralPath $profile) {
-            foreach ($module in Get-ChildItem -LiteralPath $profile -Directory) {
-              foreach ($relative in @('Logs', 'ModuleInterface\Logs')) {
-                $source = Join-Path $module.FullName $relative
-                if (-not (Test-Path -LiteralPath $source)) { continue }
-                $destination = Join-Path $result "module-logs\$($module.Name)\$relative"
-                New-Item -ItemType Directory -Path (Split-Path $destination) -Force | Out-Null
-                Copy-Item -LiteralPath $source -Destination $destination -Recurse
-                foreach ($file in Get-ChildItem -LiteralPath $destination -File -Recurse) {
-                  $copied += @{
-                    path = [IO.Path]::GetRelativePath($result, $file.FullName)
-                    bytes = $file.Length
-                    sha256 = (Get-FileHash -LiteralPath $file.FullName -Algorithm SHA256).Hash
-                  }
-                }
-              }
-            }
-          }
-          @{ number = 52582; original_logs_copied = $copied } |
-            ConvertTo-Json -Depth 10 | Set-Content (Join-Path $result 'module-log-capture.private.json')
+          $ErrorActionPreference = 'Stop'
+          if ('${{ inputs.lease_id }}' -eq '') { throw 'Native lease missing.' }
+          & .\pr52585-native\Invoke-NativeLanes.ps1 `
+            -OwnedRoot "$env:GITHUB_WORKSPACE\pr52585-owned" `
+            -TestToolsRoot "$env:GITHUB_WORKSPACE\pr52585-owned\test-tools"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: pr52582-original-lifecycle-runtime-repair
-          path: pr52582-owned\result
+          name: pr52585-current-original-native-results
+          path: pr52585-owned/result
           if-no-files-found: error
