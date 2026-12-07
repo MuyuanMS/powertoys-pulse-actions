@@ -6898,6 +6898,20 @@ window.BOARD_INDEX = {
       "review_decision": "REVIEW_REQUIRED",
       "ci_state": null,
       "merge_state": "BLOCKED",
+      "id": "pr-50772",
+      "kind": "pr",
+      "number": 50772,
+      "url": "https://github.com/microsoft/PowerToys/pull/50772",
+      "author": "itshakemd",
+      "state": "open",
+      "is_community": true,
+      "mine": false,
+      "is_cmdpal": false,
+      "assignees": [
+        "MuyuanMS"
+      ],
+      "created_at": "2026-09-24T18:31:04Z",
+      "comments": 5,
       "track": "review",
       "stage": "awaiting_review_approval",
       "owes": "us",
@@ -6905,35 +6919,21 @@ window.BOARD_INDEX = {
       "waiting_since": null,
       "has_artifact": true,
       "agent_status": "review",
-      "proposed_open": 1,
-      "primary_action": {
-        "type": "post_review",
-        "label": "Review email error-fallback cleanup"
-      },
-      "needs_revalidation": false,
-      "id": "pr-50772",
-      "kind": "pr",
-      "number": 50772,
-      "url": "https://github.com/microsoft/PowerToys/pull/50772",
       "title": "[Peek] Add preview support for EML and MSG email files",
-      "author": "itshakemd",
-      "state": "open",
+      "updated_at": "2026-12-07T08:58:23Z",
       "is_draft": false,
-      "is_community": true,
-      "mine": false,
-      "is_cmdpal": false,
       "labels": [
         "Needs-Triage",
         "Needs-Team-Response",
         "Product-Peek",
         "Ready for review"
       ],
-      "assignees": [
-        "MuyuanMS"
-      ],
-      "created_at": "2026-09-24T18:31:04Z",
-      "updated_at": "2026-12-07T08:58:23Z",
-      "comments": 5
+      "proposed_open": 1,
+      "primary_action": {
+        "type": "post_review",
+        "label": "Review email error-fallback cleanup"
+      },
+      "needs_revalidation": false
     },
     {
       "issue_type": null,
