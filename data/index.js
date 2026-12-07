@@ -85,7 +85,7 @@ window.BOARD_INDEX = {
     ]
   },
   "counts": {
-    "open_prs": 230,
+    "open_prs": 229,
     "open_issues": 11218,
     "community": 10343,
     "artifacts": 2259
@@ -385092,41 +385092,6 @@ window.BOARD_INDEX = {
       "review_decision": null,
       "ci_state": null,
       "merge_state": null,
-      "id": "pr-52365",
-      "kind": "pr",
-      "number": 52365,
-      "url": "https://github.com/microsoft/PowerToys/pull/52365",
-      "title": "Environment Variables: isolate editor/profile logic and add regression tests",
-      "author": "yeelam-gordon",
-      "state": "open",
-      "is_draft": false,
-      "is_community": false,
-      "mine": false,
-      "is_cmdpal": false,
-      "labels": [
-        "Product-Environment Variables",
-        "Ready for review"
-      ],
-      "assignees": [],
-      "created_at": "2026-11-26T00:00:51Z",
-      "updated_at": "2026-12-07T10:26:37Z",
-      "comments": 1
-    },
-    {
-      "track": null,
-      "stage": null,
-      "owes": "us",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": false,
-      "agent_status": "none",
-      "issue_type": null,
-      "proposed_open": 0,
-      "primary_action": null,
-      "priority": null,
-      "review_decision": null,
-      "ci_state": null,
-      "merge_state": null,
       "id": "pr-52334",
       "kind": "pr",
       "number": 52334,
@@ -386719,9 +386684,9 @@ window.BOARD_INDEX = {
       ],
       "assignees": [],
       "created_at": "2026-12-06T19:33:16Z",
-      "updated_at": "2026-12-07T08:55:02Z",
+      "updated_at": "2026-12-07T11:01:54Z",
       "comments": 0
     }
   ],
-  "pr_inventory_updated_at": "2026-12-07T10:32:44.4400182+00:00"
+  "pr_inventory_updated_at": "2026-12-07T11:09:01.9230010+00:00"
 };
