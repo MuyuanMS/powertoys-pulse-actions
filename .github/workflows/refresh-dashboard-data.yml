@@ -1,123 +1,86 @@
-name: Refresh dashboard action data
-
+name: PR52585 original and literal regression-only validation
 on:
-  schedule:
-    # Finish before Pulse's 06:00 and 18:00 UTC refreshes.
-    - cron: "30 5,17 * * *"
   workflow_dispatch:
     inputs:
-      mode:
-        description: "Inventory is read-only; refresh requires DASHBOARD_READ_TOKEN"
+      compiler_lease_id:
         required: true
-        default: "inventory"
-        type: choice
-        options:
-          - inventory
-          - refresh
-
+        type: string
+      packet_commit_sha:
+        required: true
+        type: string
+      packet_manifest_sha256:
+        required: true
+        type: string
+      packet_path:
+        default: 'pr52585-native-regression-retry'
+        required: true
+        type: string
 permissions:
-  contents: write
-  pull-requests: write
-
+  contents: read
+  actions: read
 concurrency:
-  group: dashboard-data-refresh
+  group: powertoys-sole-native-compiler
   cancel-in-progress: false
-
 jobs:
-  refresh:
-    runs-on: windows-latest
-    timeout-minutes: 55
-
+  regression-only:
+    runs-on: windows-2025-vs2026
+    timeout-minutes: 90
     steps:
-      - name: Checkout canonical action repository
-        uses: actions/checkout@v6
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          fetch-depth: 0
-
-      - name: Collect read-only automation inventory
-        shell: pwsh
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: .\Get-DashboardAutomationInventory.ps1
-
-      - name: Upload inventory report
-        uses: actions/upload-artifact@v6
+          ref: ${{ inputs.packet_commit_sha }}
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
-          name: dashboard-automation-inventory
-          path: automation-output/dashboard-inventory.json
-          retention-days: 14
-
-      - name: Require full-refresh credential
-        if: github.event_name == 'workflow_dispatch' && inputs.mode == 'refresh'
+          name: pr52585-original-test-tools
+          path: C:\pr52585-original-testtools
+          run-id: 47769929895
+          github-token: ${{ github.token }}
+      - name: Run only the two frozen regression lanes
         shell: pwsh
         env:
-          DASHBOARD_READ_TOKEN: ${{ secrets.DASHBOARD_READ_TOKEN }}
+          NATIVE_LEASE_ID: ${{ inputs.compiler_lease_id }}
+          NATIVE_INPUT_HASH: ${{ inputs.packet_manifest_sha256 }}
+          NATIVE_INPUT_PATH: ${{ inputs.packet_path }}
         run: |
-          if ([string]::IsNullOrWhiteSpace($env:DASHBOARD_READ_TOKEN)) {
-            throw @'
-          DASHBOARD_READ_TOKEN is required for a full refresh because the
-          repository GITHUB_TOKEN cannot reliably enumerate the complete
-          cross-organization PowerToys issue history. Configure a fine-grained
-          read token, then dispatch the workflow in refresh mode.
-          '@
+          $ErrorActionPreference = 'Stop'
+          if ($env:GITHUB_ACTIONS -ne 'true' -or
+              [guid]$env:NATIVE_LEASE_ID -eq [guid]::Empty -or
+              $env:NATIVE_INPUT_PATH -ne 'pr52585-native-regression-retry') { throw 'Explicit owned native lease required' }
+          $root = Join-Path $env:GITHUB_WORKSPACE $env:NATIVE_INPUT_PATH
+          $manifest = Join-Path $root 'execution-inputs.private.json'
+          if ((Get-FileHash -LiteralPath $manifest).Hash -ine $env:NATIVE_INPUT_HASH) { throw 'Frozen execution transport changed' }
+          $inputs = Get-Content -LiteralPath $manifest -Raw | ConvertFrom-Json
+          foreach ($entry in $inputs.files) {
+            if ($entry.relative_path -match '(^[\\/]|\.\.|:)') { throw 'Unsafe frozen execution input' }
+            $path = Join-Path $root $entry.relative_path
+            if ((Get-Item -LiteralPath $path).Length -ne $entry.bytes -or
+                (Get-FileHash -LiteralPath $path).Hash -ine $entry.sha256) { throw "Frozen execution input changed: $($entry.relative_path)" }
           }
-
-      - name: Refresh and validate public artifacts
-        if: github.event_name == 'workflow_dispatch' && inputs.mode == 'refresh'
+          $log = Join-Path $env:GITHUB_WORKSPACE 'regression-entry.actual.log'
+          try {
+            & "$root\Invoke-RegressionRetry.ps1" -OwnedRoot 'C:\pr52585-regression-retry-0144' -TestToolsRoot 'C:\pr52585-original-testtools' *> $log
+          } catch {
+            $_ | Out-String | Add-Content -LiteralPath $log
+            Get-Content -LiteralPath $log
+            throw
+          }
+          Get-Content -LiteralPath $log
+      - name: Gather original results under one artifact root
+        if: always()
         shell: pwsh
-        env:
-          GH_TOKEN: ${{ secrets.DASHBOARD_READ_TOKEN }}
-        run: .\Invoke-DashboardRefresh.ps1
-
-      - name: Publish refresh branch
-        if: github.event_name == 'workflow_dispatch' && inputs.mode == 'refresh'
-        id: publish
-        shell: pwsh
-        env:
-          GH_TOKEN: ${{ github.token }}
         run: |
-          $changes = @(git status --short -- data)
-          if ($changes.Count -eq 0) {
-            "changed=false" >> $env:GITHUB_OUTPUT
-            exit 0
-          }
-
-          $branch = 'automation/dashboard-data-refresh'
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git checkout -B $branch
-          git add data
-          git diff --cached --check
-          git commit -m 'Refresh PowerToys dashboard action data'
-          git push --force origin "HEAD:refs/heads/$branch"
-          "changed=true" >> $env:GITHUB_OUTPUT
-
-          $existing = gh pr list `
-            --repo $env:GITHUB_REPOSITORY `
-            --head $branch `
-            --state open `
-            --json number `
-            --jq '.[0].number'
-          if (-not $existing) {
-            $body = @(
-              'Automated deterministic refresh of the public PowerToys Pulse action feed.'
-              ''
-              'This workflow:'
-              '- inventories the live public PowerToys backlog;'
-              '- preserves existing reviewed/triaged artifacts;'
-              '- sanitizes public output;'
-              '- validates the complete artifact and skill contracts;'
-              '- does not post or modify anything in `microsoft/PowerToys`.'
-            ) -join "`n"
-            gh pr create `
-              --repo $env:GITHUB_REPOSITORY `
-              --base main `
-              --head $branch `
-              --title 'Refresh PowerToys dashboard action data' `
-              --body $body
-          }
-
-      - name: Summarize unchanged refresh
-        if: github.event_name == 'workflow_dispatch' && inputs.mode == 'refresh' && steps.publish.outputs.changed == 'false'
-        shell: pwsh
-        run: '"No dashboard data changes were detected." >> $env:GITHUB_STEP_SUMMARY'
+          $ErrorActionPreference = 'Stop'
+          $target = Join-Path $env:GITHUB_WORKSPACE 'regression-delivery'
+          $null = New-Item -ItemType Directory -Path $target
+          $source = 'C:\pr52585-regression-retry-0144\result'
+          if (Test-Path -LiteralPath $source) { Copy-Item -LiteralPath $source -Destination $target -Recurse }
+          $entry = Join-Path $env:GITHUB_WORKSPACE 'regression-entry.actual.log'
+          if (Test-Path -LiteralPath $entry) { Copy-Item -LiteralPath $entry -Destination $target }
+      - name: Retain actual baseline and candidate evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: pr52585-b35ffc4e-regression-only
+          path: ${{ github.workspace }}\regression-delivery
+          if-no-files-found: error

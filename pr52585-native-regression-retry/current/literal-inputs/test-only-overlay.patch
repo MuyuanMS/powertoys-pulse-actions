@@ -1,0 +1,89 @@
+--- a/src/modules/NewPlus/Tests/NewPlus.UnitTests/IconUtilitiesTests.cpp
++++ b/src/modules/NewPlus/Tests/NewPlus.UnitTests/IconUtilitiesTests.cpp
+@@ -4,6 +4,7 @@
+ #include <shobjidl.h>
+ #include <shlguid.h>
+ #include <CppUnitTest.h>
++#include <chrono>
+ 
+ using namespace Microsoft::VisualStudio::CppUnitTestFramework;
+ using namespace newplus::icon_utilities;
+@@ -82,6 +83,38 @@
+             Assert::IsTrue(icon_b.find(L",43") != std::wstring::npos);
+         }
+ 
++        TEST_METHOD(UnsafeCustomIconIsNotReusedAfterItsTimestampBecomesCacheable)
++        {
++            ScopedComInit com;
++            ScopedTempDir temp(L"newplus_icon_racy");
++            clear_icon_cache();
++            const auto folder = temp.path() / L"CustomFolder";
++            std::filesystem::create_directory(folder);
++            const auto desktop_ini = folder / L"desktop.ini";
++
++            SHFOLDERCUSTOMSETTINGS fcs{};
++            fcs.dwSize = sizeof(fcs);
++            fcs.dwMask = FCSM_ICONFILE;
++            wchar_t icon_file[] = L"C:\\Windows\\System32\\shell32.dll";
++            fcs.pszIconFile = icon_file;
++            fcs.iIconIndex = 13;
++            Assert::IsTrue(SUCCEEDED(SHGetSetFolderCustomSettings(&fcs, folder.c_str(), FCS_FORCEWRITE)));
++            const auto mtime = std::filesystem::file_time_type::clock::now() + std::chrono::seconds(1);
++            std::filesystem::last_write_time(desktop_ini, mtime);
++            const std::wstring first = get_explorer_icon(folder, true);
++            Assert::IsTrue(first.find(L",13") != std::wstring::npos);
++
++            fcs.iIconIndex = 43;
++            Assert::IsTrue(SUCCEEDED(SHGetSetFolderCustomSettings(&fcs, folder.c_str(), FCS_FORCEWRITE)));
++            // Preserve the timestamp to exercise the same-tick cache-eligibility transition.
++            std::filesystem::last_write_time(desktop_ini, mtime);
++            Sleep(1200);
++
++            const std::wstring second = get_explorer_icon(folder, true);
++            Assert::IsTrue(second.find(L",43") != std::wstring::npos);
++            Assert::AreNotEqual(first, second);
++        }
++
+         TEST_METHOD(StandardFoldersShareCachedIconAndDesktopIniRefreshesOnChange)
+         {
+             ScopedComInit com;
+--- a/src/modules/NewPlus/Tests/NewPlus.UnitTests/TemplateFolderTests.cpp
++++ b/src/modules/NewPlus/Tests/NewPlus.UnitTests/TemplateFolderTests.cpp
+@@ -3,6 +3,7 @@
+ #include "template_item.h"
+ #include "TestSupport.h"
+ #include <CppUnitTest.h>
++#include <chrono>
+ 
+ using namespace Microsoft::VisualStudio::CppUnitTestFramework;
+ using namespace newplus;
+@@ -103,6 +104,29 @@
+             Assert::AreEqual(std::wstring(L"02. Gamma.txt"), fifth.get_template_item(0)->path.filename().wstring());
+         }
+ 
++        TEST_METHOD(UnsafeScanIsNotReusedAfterItsTimestampBecomesCacheable)
++        {
++            ScopedTempDir temp(L"newplus_tf_racy");
++            template_folder::clear_cache();
++            WriteTextFile(temp.path() / L"Alpha.txt", "alpha");
++
++            const auto mtime = std::filesystem::file_time_type::clock::now() + std::chrono::seconds(1);
++            std::filesystem::last_write_time(temp.path(), mtime);
++            template_folder first(temp.path());
++            first.rescan_template_folder();
++            Assert::AreEqual(static_cast<size_t>(1), first.list_of_templates.size());
++
++            WriteTextFile(temp.path() / L"Beta.txt", "beta");
++            // Preserve the timestamp to exercise the same-tick cache-eligibility transition.
++            std::filesystem::last_write_time(temp.path(), mtime);
++            Sleep(1200);
++
++            template_folder second(temp.path());
++            second.rescan_template_folder();
++            Assert::AreEqual(static_cast<size_t>(2), second.list_of_templates.size());
++            Assert::AreEqual(std::wstring(L"Beta.txt"), second.get_template_item(1)->path.filename().wstring());
++        }
++
+         TEST_METHOD(MissingFolderCreationIsConditional)
+         {
+             ScopedTempDir temp(L"newplus_tf_missing");
