@@ -88,7 +88,7 @@ window.BOARD_INDEX = {
     "open_prs": 233,
     "open_issues": 11218,
     "community": 10343,
-    "artifacts": 2256
+    "artifacts": 2257
   },
   "impact": {
     "as_of": "2026-11-21T15:52:25.2381377+08:00",
@@ -2353,7 +2353,8 @@ window.BOARD_INDEX = {
     52560,
     52583,
     52584,
-    52581
+    52581,
+    52588
   ],
   "items": [
     {
@@ -386774,16 +386775,7 @@ window.BOARD_INDEX = {
       "comments": 3
     },
     {
-      "track": null,
-      "stage": null,
-      "owes": "us",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": false,
-      "agent_status": "none",
       "issue_type": null,
-      "proposed_open": 0,
-      "primary_action": null,
       "priority": null,
       "review_decision": null,
       "ci_state": null,
@@ -386792,21 +386784,34 @@ window.BOARD_INDEX = {
       "kind": "pr",
       "number": 52588,
       "url": "https://github.com/microsoft/PowerToys/pull/52588",
-      "title": "[PowerRename] Fix invalid regex handling causing stale results",
       "author": "daverayment",
       "state": "open",
-      "is_draft": false,
       "is_community": false,
       "mine": false,
       "is_cmdpal": false,
+      "assignees": [],
+      "created_at": "2026-12-06T19:33:16Z",
+      "comments": 0,
+      "track": "review",
+      "stage": "review_ready",
+      "owes": "us",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": true,
+      "agent_status": "review",
+      "title": "[PowerRename] Fix invalid regex handling causing stale results",
+      "updated_at": "2026-12-06T19:33:35Z",
+      "is_draft": false,
       "labels": [
         "Product-PowerRename",
         "Ready for review"
       ],
-      "assignees": [],
-      "created_at": "2026-12-06T19:33:16Z",
-      "updated_at": "2026-12-06T19:33:35Z",
-      "comments": 0
+      "proposed_open": 0,
+      "primary_action": {
+        "type": "approve",
+        "label": "Approve PR"
+      },
+      "needs_revalidation": false
     }
   ],
   "pr_inventory_updated_at": "2026-12-07T02:34:17.9576641+00:00"
