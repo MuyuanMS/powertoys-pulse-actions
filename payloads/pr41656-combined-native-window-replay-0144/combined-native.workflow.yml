@@ -1,0 +1,126 @@
+name: PR41656 frozen original v143 native validation
+on:
+  workflow_dispatch:
+    inputs:
+      compiler_lease_id:
+        description: Coordinator granted sole native lease UUID
+        required: true
+        type: string
+      packet_commit_sha:
+        description: Exact actions feature repository commit containing the sealed packet
+        required: true
+        type: string
+      packet_manifest_sha256:
+        description: Exact SHA256 of sealed manifest.private.json
+        required: true
+        type: string
+      packet_path:
+        description: Packet directory in the actions feature repository
+        default: 'payloads\pr41656-combined-native-window-replay-0144'
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: powertoys-sole-native-compiler
+  cancel-in-progress: false
+jobs:
+  original-native:
+    runs-on: windows-2022
+    timeout-minutes: 60
+    steps:
+      - name: Read coordinator-frozen actions feature packet without persisted credentials
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ inputs.packet_commit_sha }}
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Execute only explicitly leased frozen original guest job
+        shell: pwsh
+        env:
+          LEASE_ID: ${{ inputs.compiler_lease_id }}
+          PACKET_PATH: ${{ inputs.packet_path }}
+          PACKET_SHA256: ${{ inputs.packet_manifest_sha256 }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ($env:PACKET_PATH -match '(^[\\/]|:|\.\.)') { throw 'Unsafe packet directory' }
+          $root = [IO.Path]::GetFullPath((Join-Path $PWD $env:PACKET_PATH))
+          if (-not $root.StartsWith($PWD.Path.TrimEnd('\') + '\', [StringComparison]::OrdinalIgnoreCase)) {
+            throw 'Packet directory escapes the checked-out feature repository'
+          }
+          $log = Join-Path $PWD 'pr41656-entry.actual.log'
+          try {
+            & (Join-Path $root 'Invoke-CombinedNativeReplay.ps1') -CompilerLeaseId ([guid]$env:LEASE_ID) -ExpectedPacketManifestSha256 $env:PACKET_SHA256 *> $log
+          } catch {
+            $_ | Out-String | Add-Content -LiteralPath $log
+            Get-Content -LiteralPath $log
+            throw
+          }
+          Get-Content -LiteralPath $log
+      - name: Capture and seal all freshly built Release binaries in this same guest
+        id: capture_built
+        shell: pwsh
+        env:
+          PACKET_PATH: ${{ inputs.packet_path }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ($env:PACKET_PATH -match '(^[\\/]|:|\.\.)') { throw 'Unsafe packet directory' }
+          $root = [IO.Path]::GetFullPath((Join-Path $PWD $env:PACKET_PATH))
+          if (-not $root.StartsWith($PWD.Path.TrimEnd('\') + '\', [StringComparison]::OrdinalIgnoreCase)) {
+            throw 'Packet directory escapes the checked-out feature repository'
+          }
+          $nativeSha = (Get-FileHash -LiteralPath 'C:\PR41656Native\results\native-validation.actual.private.json').Hash.ToLowerInvariant()
+          $log = Join-Path $PWD 'pr41656-capture.actual.log'
+          try {
+            & (Join-Path $root 'Capture-BuiltNativeInputs.ps1') -ExpectedNativeReceiptSha256 $nativeSha *> $log
+          } catch {
+            $_ | Out-String | Add-Content -LiteralPath $log
+            Get-Content -LiteralPath $log
+            throw
+          }
+          $builtSha = (Get-FileHash -LiteralPath 'C:\PR41656Native\results\built-native-inputs.private.json').Hash.ToLowerInvariant()
+          "native_receipt_sha256=$nativeSha" | Add-Content -LiteralPath $env:GITHUB_OUTPUT
+          "built_manifest_sha256=$builtSha" | Add-Content -LiteralPath $env:GITHUB_OUTPUT
+          Get-Content -LiteralPath $log
+      - name: Execute original six-window tests and actual desktop/window fixture in same guest
+        shell: pwsh
+        env:
+          PACKET_PATH: ${{ inputs.packet_path }}
+          NATIVE_RECEIPT_SHA256: ${{ steps.capture_built.outputs.native_receipt_sha256 }}
+          BUILT_MANIFEST_SHA256: ${{ steps.capture_built.outputs.built_manifest_sha256 }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ($env:PACKET_PATH -match '(^[\\/]|:|\.\.)') { throw 'Unsafe packet directory' }
+          $root = [IO.Path]::GetFullPath((Join-Path $PWD $env:PACKET_PATH))
+          if (-not $root.StartsWith($PWD.Path.TrimEnd('\') + '\', [StringComparison]::OrdinalIgnoreCase)) {
+            throw 'Packet directory escapes the checked-out feature repository'
+          }
+          $log = Join-Path $PWD 'pr41656-window-entry.actual.log'
+          try {
+            & (Join-Path $root 'Invoke-OriginalWindowRuntime.ps1') -ExpectedNativeReceiptSha256 $env:NATIVE_RECEIPT_SHA256 -ExpectedBuiltManifestSha256 $env:BUILT_MANIFEST_SHA256 *> $log
+          } catch {
+            $_ | Out-String | Add-Content -LiteralPath $log
+            Get-Content -LiteralPath $log
+            throw
+          }
+          Get-Content -LiteralPath $log
+      - name: Gather actual errors, results and all sealed binaries under D workspace artifact root
+        if: always()
+        shell: pwsh
+        env:
+          PACKET_PATH: ${{ inputs.packet_path }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ($env:PACKET_PATH -match '(^[\\/]|:|\.\.)') { throw 'Unsafe packet directory' }
+          $root = [IO.Path]::GetFullPath((Join-Path $PWD $env:PACKET_PATH))
+          if (-not $root.StartsWith($PWD.Path.TrimEnd('\') + '\', [StringComparison]::OrdinalIgnoreCase)) {
+            throw 'Packet directory escapes the checked-out feature repository'
+          }
+          & (Join-Path $root 'Export-BuiltGuestArtifacts.ps1')
+      - name: Retain fresh original builds, original window TRX, receipts and all captured binaries
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: pr41656-f0d6c56-original-literal-window-replay
+          if-no-files-found: warn
+          path: ${{ github.workspace }}\pr41656-delivery

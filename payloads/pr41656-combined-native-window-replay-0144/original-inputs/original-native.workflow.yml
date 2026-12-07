@@ -1,0 +1,68 @@
+name: PR41656 frozen original v143 native validation
+on:
+  workflow_dispatch:
+    inputs:
+      compiler_lease_id:
+        description: Coordinator granted sole native lease UUID
+        required: true
+        type: string
+      packet_commit_sha:
+        description: Exact actions feature repository commit containing the sealed packet
+        required: true
+        type: string
+      packet_manifest_sha256:
+        description: Exact SHA256 of sealed manifest.private.json
+        required: true
+        type: string
+      packet_path:
+        description: Packet directory in the actions feature repository
+        default: 'payloads\pr41656-source-complete-native-0144'
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: powertoys-sole-native-compiler
+  cancel-in-progress: false
+jobs:
+  original-native:
+    runs-on: windows-2022
+    timeout-minutes: 60
+    steps:
+      - name: Read coordinator-frozen actions feature packet without persisted credentials
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ inputs.packet_commit_sha }}
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Execute only explicitly leased frozen original guest job
+        shell: pwsh
+        env:
+          LEASE_ID: ${{ inputs.compiler_lease_id }}
+          PACKET_PATH: ${{ inputs.packet_path }}
+          PACKET_SHA256: ${{ inputs.packet_manifest_sha256 }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ($env:PACKET_PATH -match '(^[\\/]|:|\.\.)') { throw 'Unsafe packet directory' }
+          $root = [IO.Path]::GetFullPath((Join-Path $PWD $env:PACKET_PATH))
+          if (-not $root.StartsWith($PWD.Path.TrimEnd('\') + '\', [StringComparison]::OrdinalIgnoreCase)) {
+            throw 'Packet directory escapes the checked-out feature repository'
+          }
+          $log = Join-Path $PWD 'pr41656-entry.actual.log'
+          try {
+            & (Join-Path $root 'Invoke-OriginalNativeValidation.ps1') -CompilerLeaseId ([guid]$env:LEASE_ID) -ExpectedPacketManifestSha256 $env:PACKET_SHA256 *> $log
+          } catch {
+            $_ | Out-String | Add-Content -LiteralPath $log
+            Get-Content -LiteralPath $log
+            throw
+          }
+          Get-Content -LiteralPath $log
+      - name: Retain actual errors, original builds and bounded native TRX
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: pr41656-f0d6c56-original-literal-native
+          if-no-files-found: warn
+          path: |
+            C:\PR41656Native\results
+            ${{ github.workspace }}\pr41656-entry.actual.log
