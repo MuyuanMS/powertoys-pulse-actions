@@ -1,0 +1,59 @@
+name: PR51918 portable author CI validation
+run-name: PR51918 native lease ${{ inputs.compiler_lease_id }}
+on:
+  workflow_dispatch:
+    inputs:
+      compiler_lease_id:
+        description: Actual exclusive coordinator native lease
+        required: true
+        type: string
+      packet_commit_sha:
+        description: Immutable staged packet/workflow commit
+        required: true
+        type: string
+      packet_manifest_sha256:
+        description: SHA256 of the staged transport.manifest.json
+        required: true
+        type: string
+      packet_path:
+        description: Relative packet path in this coordinator repository
+        required: true
+        default: pr51918-author-ci
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: powertoys-native-validation
+  cancel-in-progress: false
+jobs:
+  validate:
+    runs-on: windows-2025-vs2026
+    timeout-minutes: 120
+    env:
+      COMPILER_LEASE_ID: ${{ inputs.compiler_lease_id }}
+      PACKET_COMMIT_SHA: ${{ inputs.packet_commit_sha }}
+      PACKET_MANIFEST_SHA256: ${{ inputs.packet_manifest_sha256 }}
+      PACKET_PATH: ${{ inputs.packet_path }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.packet_commit_sha }}
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Verify immutable leased packet and execute separate source-qualified lane
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          if ($env:PACKET_PATH -match '(^[\\/]|:|(^|[\\/])\.\.([\\/]|$))') { throw 'Unsafe relative packet path' }
+          $packet=Join-Path $env:GITHUB_WORKSPACE $env:PACKET_PATH
+          & (Join-Path $packet 'Invoke-PortableTransport.ps1') -PacketRoot $packet `
+            -ExpectedManifestSha256 $env:PACKET_MANIFEST_SHA256 -ExpectedPacketCommit $env:PACKET_COMMIT_SHA `
+            -CoordinatorLeaseId $env:COMPILER_LEASE_ID
+      - name: Retain actual original graph/build/native-provider receipts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pr51918-author-ci-${{ inputs.compiler_lease_id }}
+          path: D:\pr51918-author-ci\logs
+          if-no-files-found: warn
+          retention-days: 7
