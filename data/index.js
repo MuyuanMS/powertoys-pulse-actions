@@ -386666,6 +386666,20 @@ window.BOARD_INDEX = {
       "comments": 4
     },
     {
+      "track": null,
+      "stage": null,
+      "owes": "us",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": false,
+      "agent_status": "none",
+      "issue_type": null,
+      "proposed_open": 0,
+      "primary_action": null,
+      "priority": null,
+      "review_decision": null,
+      "ci_state": null,
+      "merge_state": null,
       "id": "pr-52619",
       "kind": "pr",
       "number": 52619,
@@ -386677,31 +386691,17 @@ window.BOARD_INDEX = {
       "is_community": true,
       "mine": false,
       "is_cmdpal": false,
-      "track": null,
-      "stage": null,
-      "owes": "us",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": false,
-      "agent_status": "none",
-      "issue_type": null,
-      "proposed_open": 0,
-      "primary_action": null,
       "labels": [
-        "Needs-Author-Feedback",
         "Needs-Triage",
         "Needs-Team-Response",
-        "Product-Grab And Move"
+        "Product-Grab And Move",
+        "Ready for review"
       ],
       "assignees": [],
       "created_at": "2026-12-07T23:45:40Z",
-      "updated_at": "2026-12-07T23:59:07Z",
-      "comments": 3,
-      "priority": null,
-      "review_decision": null,
-      "ci_state": null,
-      "merge_state": null
+      "updated_at": "2026-12-08T00:37:03Z",
+      "comments": 4
     }
   ],
-  "pr_inventory_updated_at": "2026-12-08T00:12:37.0299409+00:00"
+  "pr_inventory_updated_at": "2026-12-08T01:16:09.4066052+00:00"
 };
