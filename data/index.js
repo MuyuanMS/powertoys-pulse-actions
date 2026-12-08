@@ -85,10 +85,10 @@ window.BOARD_INDEX = {
     ]
   },
   "counts": {
-    "open_prs": 229,
+    "open_prs": 228,
     "open_issues": 11218,
     "community": 10345,
-    "artifacts": 2257
+    "artifacts": 2256
   },
   "impact": {
     "as_of": "2026-11-21T15:52:25.2381377+08:00",
@@ -151,7 +151,6 @@ window.BOARD_INDEX = {
     51162,
     51153,
     51149,
-    51148,
     51131,
     51128,
     51106,
@@ -6079,42 +6078,6 @@ window.BOARD_INDEX = {
       "created_at": "2026-10-09T13:55:43Z",
       "updated_at": "2026-12-03T16:35:04Z",
       "comments": 2
-    },
-    {
-      "issue_type": null,
-      "priority": null,
-      "review_decision": "CHANGES_REQUESTED",
-      "ci_state": null,
-      "merge_state": "BLOCKED",
-      "track": "review",
-      "stage": "waiting_on_author",
-      "owes": "author",
-      "pending_author": true,
-      "waiting_since": "2026-12-01T07:24:17Z",
-      "has_artifact": true,
-      "agent_status": "review",
-      "proposed_open": 0,
-      "primary_action": null,
-      "needs_revalidation": false,
-      "id": "pr-51148",
-      "kind": "pr",
-      "number": 51148,
-      "url": "https://github.com/microsoft/PowerToys/pull/51148",
-      "title": "[KBM] New editor: suspend the KBM engine while the remap dialog is open",
-      "author": "niels9001",
-      "state": "open",
-      "is_draft": false,
-      "is_community": false,
-      "mine": false,
-      "is_cmdpal": false,
-      "labels": [
-        "Needs-Author-Feedback",
-        "Product-Keyboard Manager"
-      ],
-      "assignees": [],
-      "created_at": "2026-10-09T13:54:14Z",
-      "updated_at": "2026-12-01T07:24:18Z",
-      "comments": 1
     },
     {
       "issue_type": null,
@@ -386037,7 +386000,7 @@ window.BOARD_INDEX = {
       ],
       "assignees": [],
       "created_at": "2026-12-04T08:59:12Z",
-      "updated_at": "2026-12-07T12:14:40Z",
+      "updated_at": "2026-12-08T07:55:21Z",
       "comments": 2
     },
     {
@@ -386286,7 +386249,7 @@ window.BOARD_INDEX = {
       ],
       "assignees": [],
       "created_at": "2026-12-06T18:46:55Z",
-      "updated_at": "2026-12-08T05:24:23Z",
+      "updated_at": "2026-12-08T08:01:47Z",
       "comments": 2
     },
     {
@@ -386321,7 +386284,7 @@ window.BOARD_INDEX = {
       ],
       "assignees": [],
       "created_at": "2026-12-06T18:46:49Z",
-      "updated_at": "2026-12-07T17:28:53Z",
+      "updated_at": "2026-12-08T08:01:35Z",
       "comments": 2
     },
     {
@@ -386359,7 +386322,7 @@ window.BOARD_INDEX = {
       ],
       "assignees": [],
       "created_at": "2026-12-06T18:46:32Z",
-      "updated_at": "2026-12-08T05:41:31Z",
+      "updated_at": "2026-12-08T07:55:23Z",
       "comments": 2
     },
     {
@@ -386685,5 +386648,5 @@ window.BOARD_INDEX = {
       "comments": 4
     }
   ],
-  "pr_inventory_updated_at": "2026-12-08T07:36:49.4802641+00:00"
+  "pr_inventory_updated_at": "2026-12-08T08:40:39.8305635+00:00"
 };
