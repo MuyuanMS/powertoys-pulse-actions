@@ -85,7 +85,7 @@ window.BOARD_INDEX = {
     ]
   },
   "counts": {
-    "open_prs": 225,
+    "open_prs": 227,
     "open_issues": 11218,
     "community": 10347,
     "artifacts": 2254
@@ -385330,7 +385330,7 @@ window.BOARD_INDEX = {
       ],
       "assignees": [],
       "created_at": "2026-12-01T18:33:39Z",
-      "updated_at": "2026-12-08T02:12:48Z",
+      "updated_at": "2026-12-08T17:26:58Z",
       "comments": 1
     },
     {
@@ -386178,8 +386178,8 @@ window.BOARD_INDEX = {
         "MuyuanMS"
       ],
       "created_at": "2026-07-20T05:00:23Z",
-      "updated_at": "2026-12-07T22:25:32Z",
-      "comments": 13
+      "updated_at": "2026-12-08T17:25:39Z",
+      "comments": 14
     },
     {
       "issue_type": null,
@@ -386409,19 +386409,20 @@ window.BOARD_INDEX = {
       "title": "Add haptic feedback to FancyZones Editor, Mouse Jump and Text Extractor",
       "author": "niels9001",
       "state": "open",
-      "is_draft": true,
+      "is_draft": false,
       "is_community": false,
       "mine": false,
       "is_cmdpal": false,
       "labels": [
         "Product-FancyZones",
         "Product-Text Extractor",
-        "Product-Mouse Jump"
+        "Product-Mouse Jump",
+        "Ready for review"
       ],
       "assignees": [],
       "created_at": "2026-12-07T20:41:36Z",
-      "updated_at": "2026-12-07T20:51:30Z",
-      "comments": 0
+      "updated_at": "2026-12-08T16:37:59Z",
+      "comments": 1
     },
     {
       "track": null,
@@ -386457,8 +386458,8 @@ window.BOARD_INDEX = {
       ],
       "assignees": [],
       "created_at": "2026-12-07T23:45:40Z",
-      "updated_at": "2026-12-08T00:37:03Z",
-      "comments": 4
+      "updated_at": "2026-12-08T16:55:49Z",
+      "comments": 5
     },
     {
       "track": null,
@@ -386529,9 +386530,78 @@ window.BOARD_INDEX = {
       ],
       "assignees": [],
       "created_at": "2026-12-08T12:00:52Z",
-      "updated_at": "2026-12-08T12:05:08Z",
+      "updated_at": "2026-12-08T16:39:41Z",
       "comments": 3
+    },
+    {
+      "id": "pr-52640",
+      "kind": "pr",
+      "number": 52640,
+      "url": "https://github.com/microsoft/PowerToys/pull/52640",
+      "title": "CmdPal: Fix filter popup placement in Dock pages",
+      "author": "jiripolasek",
+      "state": "open",
+      "is_draft": false,
+      "is_community": false,
+      "mine": false,
+      "is_cmdpal": true,
+      "track": null,
+      "stage": null,
+      "owes": "us",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": false,
+      "agent_status": "none",
+      "issue_type": null,
+      "proposed_open": 0,
+      "primary_action": null,
+      "labels": [
+        "Product-Command Palette"
+      ],
+      "assignees": [],
+      "created_at": "2026-12-08T16:53:39Z",
+      "updated_at": "2026-12-08T17:08:55Z",
+      "comments": 1,
+      "priority": null,
+      "review_decision": null,
+      "ci_state": null,
+      "merge_state": null
+    },
+    {
+      "id": "pr-52639",
+      "kind": "pr",
+      "number": 52639,
+      "url": "https://github.com/microsoft/PowerToys/pull/52639",
+      "title": "CmdPal: Fix image previews and zoom in Dock pages",
+      "author": "jiripolasek",
+      "state": "open",
+      "is_draft": false,
+      "is_community": false,
+      "mine": false,
+      "is_cmdpal": true,
+      "track": null,
+      "stage": null,
+      "owes": "us",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": false,
+      "agent_status": "none",
+      "issue_type": null,
+      "proposed_open": 0,
+      "primary_action": null,
+      "labels": [
+        "Needs-Author-Feedback",
+        "Product-Command Palette"
+      ],
+      "assignees": [],
+      "created_at": "2026-12-08T16:53:35Z",
+      "updated_at": "2026-12-08T17:08:50Z",
+      "comments": 1,
+      "priority": null,
+      "review_decision": null,
+      "ci_state": null,
+      "merge_state": null
     }
   ],
-  "pr_inventory_updated_at": "2026-12-08T13:13:50.4072090+00:00"
+  "pr_inventory_updated_at": "2026-12-08T17:28:39.8606597+00:00"
 };
