@@ -4,6 +4,20 @@ The coordinator alone publishes. Workers return drafts and private evidence.
 Canonical source is `MuyuanMS/powertoys-pulse-actions` `main`, root `data/`.
 Pulse is the user-facing dashboard, not the actions repository's Pages site.
 
+## Prevent upstream cross-references
+
+The no-upstream-write boundary also covers indirect GitHub cross-references.
+Before any auxiliary PR creation/edit, comment, commit or merge, validate its
+final title, body/comment and commit messages with
+`scripts/Assert-NoUpstreamReferences.ps1 -Title $Title -Body $Body -CommitMessages $CommitMessages`.
+The guard must run before the first write, including a feature-branch push.
+Use plain `PR 12345` or `microsoft/PowerToys PR 12345`, never numeric hash
+references, `GH-12345`, qualified hash references or upstream PR/issue URLs.
+This applies to actions publication PRs as well as fork mirrors and replies.
+Canonical artifact URL fields and separately approved upstream posting are
+not auxiliary metadata; do not strip their legitimate source links.
+Never describe a publication as having no upstream side effects without this gate.
+
 ## Persist privately, project publicly
 
 Save full PR state/evidence in the active private ledger and retained receipts.

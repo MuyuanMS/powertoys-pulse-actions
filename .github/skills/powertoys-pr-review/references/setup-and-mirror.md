@@ -117,6 +117,13 @@ Given PR number `N` from `microsoft/PowerToys`:
 
 > Never use `#<number>` in a fork PR title/body — it notifies the upstream thread. Use plain numbers.
 
+This boundary also applies to fork comments, commit messages and auxiliary
+publication PRs. Before writing or pushing, run the sibling dashboard-update
+skill's `scripts/Assert-NoUpstreamReferences.ps1` on the final title,
+body/comment and commit messages. It rejects numeric hash references,
+`GH-<number>` and upstream PR/issue URLs. A source URL belongs in private
+evidence or the canonical artifact, not auxiliary GitHub metadata.
+
 ## Step 2: Create local worktree
 
 1. `cd <CLONE_PATH>`
