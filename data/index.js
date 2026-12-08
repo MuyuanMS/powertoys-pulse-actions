@@ -3276,20 +3276,6 @@ window.BOARD_INDEX = {
       "review_decision": "CHANGES_REQUESTED",
       "ci_state": null,
       "merge_state": "BLOCKED",
-      "id": "pr-51982",
-      "kind": "pr",
-      "number": 51982,
-      "url": "https://github.com/microsoft/PowerToys/pull/51982",
-      "author": "daverayment",
-      "state": "open",
-      "is_community": false,
-      "mine": false,
-      "is_cmdpal": false,
-      "assignees": [
-        "LegendaryBlair"
-      ],
-      "created_at": "2026-11-07T10:09:29Z",
-      "comments": 8,
       "track": "review",
       "stage": "review_ready",
       "owes": "us",
@@ -3297,21 +3283,35 @@ window.BOARD_INDEX = {
       "waiting_since": null,
       "has_artifact": true,
       "agent_status": "review",
+      "proposed_open": 0,
+      "primary_action": {
+        "type": "approve",
+        "label": "Approve"
+      },
+      "needs_revalidation": false,
+      "id": "pr-51982",
+      "kind": "pr",
+      "number": 51982,
+      "url": "https://github.com/microsoft/PowerToys/pull/51982",
       "title": "[PowerRename] Add Sentence Case option (capitalises first letter only)",
-      "updated_at": "2026-12-04T18:10:09Z",
+      "author": "daverayment",
+      "state": "open",
       "is_draft": false,
+      "is_community": false,
+      "mine": false,
+      "is_cmdpal": false,
       "labels": [
         "Product-PowerRename",
         "Needs-Triage",
         "Needs-Team-Response",
         "Ready for review"
       ],
-      "proposed_open": 0,
-      "primary_action": {
-        "type": "approve",
-        "label": "Approve"
-      },
-      "needs_revalidation": false
+      "assignees": [
+        "LegendaryBlair"
+      ],
+      "created_at": "2026-11-07T10:09:29Z",
+      "updated_at": "2026-12-04T18:10:09Z",
+      "comments": 8
     },
     {
       "track": "review",
@@ -3588,18 +3588,6 @@ window.BOARD_INDEX = {
       "review_decision": "REVIEW_REQUIRED",
       "ci_state": null,
       "merge_state": "BLOCKED",
-      "id": "pr-51918",
-      "kind": "pr",
-      "number": 51918,
-      "url": "https://github.com/microsoft/PowerToys/pull/51918",
-      "author": "AnubhavMaheshwari",
-      "state": "open",
-      "is_community": true,
-      "mine": false,
-      "is_cmdpal": false,
-      "assignees": [],
-      "created_at": "2026-11-04T18:11:23Z",
-      "comments": 2,
       "track": "review",
       "stage": "review_ready",
       "owes": "maintainer",
@@ -3607,19 +3595,31 @@ window.BOARD_INDEX = {
       "waiting_since": null,
       "has_artifact": true,
       "agent_status": "review",
-      "title": "Improve Mouse Without Borders pairing error logging",
-      "updated_at": "2026-11-23T12:41:56Z",
-      "is_draft": false,
-      "labels": [
-        "Product-Settings",
-        "Ready for review"
-      ],
       "proposed_open": 0,
       "primary_action": {
         "type": "approve",
         "label": "Approve"
       },
-      "needs_revalidation": false
+      "needs_revalidation": false,
+      "id": "pr-51918",
+      "kind": "pr",
+      "number": 51918,
+      "url": "https://github.com/microsoft/PowerToys/pull/51918",
+      "title": "Improve Mouse Without Borders pairing error logging",
+      "author": "AnubhavMaheshwari",
+      "state": "open",
+      "is_draft": false,
+      "is_community": true,
+      "mine": false,
+      "is_cmdpal": false,
+      "labels": [
+        "Product-Settings",
+        "Ready for review"
+      ],
+      "assignees": [],
+      "created_at": "2026-11-04T18:11:23Z",
+      "updated_at": "2026-11-23T12:41:56Z",
+      "comments": 2
     },
     {
       "track": null,
@@ -7309,18 +7309,6 @@ window.BOARD_INDEX = {
       "review_decision": "REVIEW_REQUIRED",
       "ci_state": null,
       "merge_state": "BLOCKED",
-      "id": "pr-50528",
-      "kind": "pr",
-      "number": 50528,
-      "url": "https://github.com/microsoft/PowerToys/pull/50528",
-      "author": "niels9001",
-      "state": "open",
-      "is_community": false,
-      "mine": false,
-      "is_cmdpal": false,
-      "assignees": [],
-      "created_at": "2026-09-11T20:12:35Z",
-      "comments": 1,
       "track": "review",
       "stage": "review_ready",
       "owes": "maintainer",
@@ -7328,18 +7316,30 @@ window.BOARD_INDEX = {
       "waiting_since": null,
       "has_artifact": true,
       "agent_status": "review",
-      "title": "fix(cmdnotfound): preserve profiles with malformed removal markers",
-      "updated_at": "2026-11-30T14:45:09Z",
-      "is_draft": false,
-      "labels": [
-        "Product-Settings",
-        "Ready for review"
-      ],
       "proposed_open": 0,
       "primary_action": {
         "type": "approve",
         "label": "Approve"
-      }
+      },
+      "id": "pr-50528",
+      "kind": "pr",
+      "number": 50528,
+      "url": "https://github.com/microsoft/PowerToys/pull/50528",
+      "title": "fix(cmdnotfound): preserve profiles with malformed removal markers",
+      "author": "niels9001",
+      "state": "open",
+      "is_draft": false,
+      "is_community": false,
+      "mine": false,
+      "is_cmdpal": false,
+      "labels": [
+        "Product-Settings",
+        "Ready for review"
+      ],
+      "assignees": [],
+      "created_at": "2026-09-11T20:12:35Z",
+      "updated_at": "2026-11-30T14:45:09Z",
+      "comments": 1
     },
     {
       "track": "review",
@@ -384470,18 +384470,6 @@ window.BOARD_INDEX = {
       "review_decision": "REVIEW_REQUIRED",
       "ci_state": null,
       "merge_state": "BLOCKED",
-      "id": "pr-52343",
-      "kind": "pr",
-      "number": 52343,
-      "url": "https://github.com/microsoft/PowerToys/pull/52343",
-      "author": "crutkas",
-      "state": "open",
-      "is_community": false,
-      "mine": false,
-      "is_cmdpal": false,
-      "assignees": [],
-      "created_at": "2026-11-25T03:50:49Z",
-      "comments": 0,
       "track": "review",
       "stage": "review_ready",
       "owes": "us",
@@ -384489,18 +384477,30 @@ window.BOARD_INDEX = {
       "waiting_since": null,
       "has_artifact": true,
       "agent_status": "review",
-      "title": "[MWB] Retry settings.json writes on sharing violations",
-      "updated_at": "2026-11-30T23:22:32Z",
-      "is_draft": false,
-      "labels": [
-        "Product-Mouse Without Borders",
-        "Ready for review"
-      ],
       "proposed_open": 0,
       "primary_action": {
         "type": "approve",
         "label": "Approve PR"
-      }
+      },
+      "id": "pr-52343",
+      "kind": "pr",
+      "number": 52343,
+      "url": "https://github.com/microsoft/PowerToys/pull/52343",
+      "title": "[MWB] Retry settings.json writes on sharing violations",
+      "author": "crutkas",
+      "state": "open",
+      "is_draft": false,
+      "is_community": false,
+      "mine": false,
+      "is_cmdpal": false,
+      "labels": [
+        "Product-Mouse Without Borders",
+        "Ready for review"
+      ],
+      "assignees": [],
+      "created_at": "2026-11-25T03:50:49Z",
+      "updated_at": "2026-11-30T23:22:32Z",
+      "comments": 0
     },
     {
       "issue_type": null,
@@ -386316,7 +386316,7 @@ window.BOARD_INDEX = {
       ],
       "assignees": [],
       "created_at": "2026-12-06T18:46:55Z",
-      "updated_at": "2026-12-07T17:25:26Z",
+      "updated_at": "2026-12-08T05:24:23Z",
       "comments": 2
     },
     {
@@ -386715,5 +386715,5 @@ window.BOARD_INDEX = {
       "comments": 4
     }
   ],
-  "pr_inventory_updated_at": "2026-12-08T03:23:21.1424284+00:00"
+  "pr_inventory_updated_at": "2026-12-08T05:29:33.8883627+00:00"
 };
