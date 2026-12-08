@@ -385330,8 +385330,8 @@ window.BOARD_INDEX = {
       ],
       "assignees": [],
       "created_at": "2026-12-01T18:33:39Z",
-      "updated_at": "2026-12-08T17:26:58Z",
-      "comments": 1
+      "updated_at": "2026-12-08T18:08:05Z",
+      "comments": 2
     },
     {
       "issue_type": null,
@@ -386534,6 +386534,20 @@ window.BOARD_INDEX = {
       "comments": 3
     },
     {
+      "track": null,
+      "stage": null,
+      "owes": "us",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": false,
+      "agent_status": "none",
+      "issue_type": null,
+      "proposed_open": 0,
+      "primary_action": null,
+      "priority": null,
+      "review_decision": null,
+      "ci_state": null,
+      "merge_state": null,
       "id": "pr-52640",
       "kind": "pr",
       "number": 52640,
@@ -386545,6 +386559,15 @@ window.BOARD_INDEX = {
       "is_community": false,
       "mine": false,
       "is_cmdpal": true,
+      "labels": [
+        "Product-Command Palette"
+      ],
+      "assignees": [],
+      "created_at": "2026-12-08T16:53:39Z",
+      "updated_at": "2026-12-08T17:08:55Z",
+      "comments": 1
+    },
+    {
       "track": null,
       "stage": null,
       "owes": "us",
@@ -386555,19 +386578,10 @@ window.BOARD_INDEX = {
       "issue_type": null,
       "proposed_open": 0,
       "primary_action": null,
-      "labels": [
-        "Product-Command Palette"
-      ],
-      "assignees": [],
-      "created_at": "2026-12-08T16:53:39Z",
-      "updated_at": "2026-12-08T17:08:55Z",
-      "comments": 1,
       "priority": null,
       "review_decision": null,
       "ci_state": null,
-      "merge_state": null
-    },
-    {
+      "merge_state": null,
       "id": "pr-52639",
       "kind": "pr",
       "number": 52639,
@@ -386579,16 +386593,6 @@ window.BOARD_INDEX = {
       "is_community": false,
       "mine": false,
       "is_cmdpal": true,
-      "track": null,
-      "stage": null,
-      "owes": "us",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": false,
-      "agent_status": "none",
-      "issue_type": null,
-      "proposed_open": 0,
-      "primary_action": null,
       "labels": [
         "Needs-Author-Feedback",
         "Product-Command Palette"
@@ -386596,12 +386600,8 @@ window.BOARD_INDEX = {
       "assignees": [],
       "created_at": "2026-12-08T16:53:35Z",
       "updated_at": "2026-12-08T17:08:50Z",
-      "comments": 1,
-      "priority": null,
-      "review_decision": null,
-      "ci_state": null,
-      "merge_state": null
+      "comments": 1
     }
   ],
-  "pr_inventory_updated_at": "2026-12-08T17:28:39.8606597+00:00"
+  "pr_inventory_updated_at": "2026-12-08T18:32:15.4912443+00:00"
 };
