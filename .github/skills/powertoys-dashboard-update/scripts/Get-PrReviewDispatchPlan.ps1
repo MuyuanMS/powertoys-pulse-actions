@@ -11,6 +11,7 @@
 [CmdletBinding(DefaultParameterSetName = 'Queue')]
 param(
     [Parameter(Mandatory, ParameterSetName = 'Queue')][string]$QueueJsonPath,
+    [Parameter(Mandatory, ParameterSetName = 'QueueInput')][object]$QueueInput,
     [Parameter(Mandatory, ParameterSetName = 'RunPlan')][string]$RunPlanJsonPath,
     [Parameter(Mandatory)][string]$StateJsonPath,
     [ValidateRange(1, 8)][int]$MaxConcurrency = 6,
@@ -21,11 +22,13 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
+$parkedCount = 0
 if ($PSCmdlet.ParameterSetName -eq 'RunPlan') {
     $runPlan = Get-Content -LiteralPath $RunPlanJsonPath -Raw | ConvertFrom-Json -DateKind String
     if ($null -eq $runPlan.selected_prs) {
         throw 'Expected selected_prs in the saved run plan, including an empty array.'
     }
+    $parkedCount = @($runPlan.parked_prs | Where-Object { $null -ne $_ }).Count
     if (-not $PSBoundParameters.ContainsKey('MaxConcurrency') -and
         $null -ne $runPlan.policy.max_concurrency) {
         $MaxConcurrency = [int]$runPlan.policy.max_concurrency
@@ -40,10 +43,19 @@ if ($PSCmdlet.ParameterSetName -eq 'RunPlan') {
             }
         })
     }
+} elseif ($PSCmdlet.ParameterSetName -eq 'QueueInput') {
+    $queue = $QueueInput
 } else {
     $queue = Get-Content -LiteralPath $QueueJsonPath -Raw | ConvertFrom-Json -DateKind String
 }
 $ledger = Get-Content -LiteralPath $StateJsonPath -Raw | ConvertFrom-Json -DateKind String
+if (-not $PSBoundParameters.ContainsKey('BuildOwnerNumber') -and $null -ne $ledger.build_owner_number) {
+    $savedOwner = 0
+    if (-not [int]::TryParse([string]$ledger.build_owner_number, [ref]$savedOwner) -or $savedOwner -lt 0) {
+        throw 'Expected a nonnegative PR number in build_owner_number; worker/lease IDs are not PR numbers.'
+    }
+    $BuildOwnerNumber = $savedOwner
+}
 if ($null -eq $queue.stale_prs -or $null -eq $ledger.prs) {
     throw 'Expected stale_prs in queue and prs in private ledger, including empty arrays.'
 }
@@ -92,10 +104,17 @@ $seen = @{}
     $action = 'reconcile_resume'
     $rank = 3
     $needsBuild = $false
+    $pendingValidation = $row -and (
+        $row.phase -in @('building', 'needs_validation', 'waiting_validation') -or
+        $row.compilation_pending -eq $true -or
+        $row.current_run_pending_compilation -eq $true -or
+        $row.needs_build_slot -eq $true
+    )
     if ($row -and [string]$row.head_sha -ne [string]$pr.live_head_sha) {
         $action = 'reconcile_updated_head'
         $rank = 1
-    } elseif ($row.phase -eq 'completed_no_action' -and $row.coordinator_no_action_disposition) {
+    } elseif ($row.phase -eq 'completed_no_action' -and $row.coordinator_no_action_disposition -and
+        -not $pendingValidation) {
         $disposition = $row.coordinator_no_action_disposition
         $coveredActivity = [datetimeoffset]::MinValue
         $liveActivity = [datetimeoffset]::MinValue
@@ -137,6 +156,12 @@ $seen = @{}
         }
         $action = 'revalidate_operator_exception'
         $rank = 2
+    } elseif ($pendingValidation -and $row.phase -notin @(
+        'waiting_copilot', 'reviewing_findings', 'finalizing'
+    )) {
+        $action = 'validate'
+        $rank = 1
+        $needsBuild = $true
     } elseif ([string]$pr.work_type -eq 'context_revalidation' -and
         (-not $row -or $row.phase -notin @(
             'waiting_copilot', 'reviewing_findings', 'building', 'finalizing'
@@ -235,12 +260,19 @@ $seen = @{}
 $slots = $MaxConcurrency - $runningIds.Count
 $assignments = [Collections.Generic.List[object]]::new()
 $buildReserved = $BuildOwnerNumber -gt 0 -or @($ledger.prs | Where-Object {
-    $_.worker_status -eq 'running' -and $_.phase -eq 'building'
+    $_.worker_status -eq 'running' -and (
+        $_.phase -in @('building', 'needs_validation', 'waiting_validation') -or
+        $_.holds_build_slot -eq $true
+    )
 }).Count -gt 0
 foreach ($item in @($runnable | Sort-Object rank,
     @{ Expression = { $_.needs_build_slot }; Descending = $true }, number)) {
     if ($item.needs_build_slot -and $buildReserved) {
-        $waits.Add([pscustomobject]@{ number = $item.number; reason = 'build_slot_owned' })
+        $waits.Add([pscustomobject]@{
+            number = $item.number
+            reason = 'build_slot_owned'
+            next_check_at = $Now.AddSeconds($PollSeconds).ToUniversalTime().ToString('o')
+        })
         continue
     }
     if ($assignments.Count -ge $slots) { continue }
@@ -269,8 +301,9 @@ $plan = [pscustomobject]@{
     operator_exception_count = $exceptions.Count
     completed_no_action_assessments = $completedNoAction.ToArray()
     completed_no_action_count = $completedNoAction.Count
+    parked_pr_count = $parkedCount
     next_check_at = if ($nextCheck.Count) { $nextCheck[0].next_check_at } else { $null }
-    complete = $seen.Count -eq 0 -and $runningIds.Count -eq 0 -and $BuildOwnerNumber -eq 0
+    complete = $seen.Count -eq 0 -and $runningIds.Count -eq 0 -and $BuildOwnerNumber -eq 0 -and $parkedCount -eq 0
     exhausted_with_exceptions = $exceptions.Count -gt 0 -and
         $seen.Count -eq ($exceptions.Count + $completedNoAction.Count) -and
         $runningIds.Count -eq 0 -and $BuildOwnerNumber -eq 0

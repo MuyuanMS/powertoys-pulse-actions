@@ -52,6 +52,7 @@ param(
     [int[]]$IssueNumbers,
     [switch]$DrainQueue,
     [string]$CandidatesJsonPath,
+    [string]$StateJsonPath,
     [switch]$AsJson
 )
 
@@ -74,14 +75,14 @@ if ($isDrainMode) {
 }
 
 if ($CandidatesJsonPath) {
-    $inventory = Get-Content (Resolve-Path $CandidatesJsonPath) -Raw | ConvertFrom-Json
+    $inventory = Get-Content (Resolve-Path $CandidatesJsonPath) -Raw | ConvertFrom-Json -DateKind String
 } else {
     $raw = & pwsh -NoProfile -File (Join-Path $PSScriptRoot 'Get-DashboardUpdateCandidates.ps1') `
         -Dashboard $Dashboard -Upstream $Upstream -AsJson
     if ($LASTEXITCODE -ne 0) {
         throw "Dashboard update candidate discovery failed with exit code $LASTEXITCODE."
     }
-    $inventory = ($raw -join "`n") | ConvertFrom-Json
+    $inventory = ($raw -join "`n") | ConvertFrom-Json -DateKind String
 }
 
 $prCandidates = @(
@@ -91,10 +92,14 @@ $prCandidates = @(
     }) |
         Sort-Object `
             @{ Expression = {
-                if ($_.classification -eq 'full_review') { 0 } else { 1 }
-            } }, `
-            @{ Expression = {
-                if ([string]$_.artifact_stage -eq 'review_in_progress') { 0 } else { 1 }
+                if (@($_.reasons) -contains 'new_commits_since_proposed_review' -or
+                    @($_.reasons) -contains 'new_commits_since_artifact_head') { 0 }
+                elseif (@($_.reasons) -contains 'new_discussion_on_reviewed_head' -or
+                    @($_.reasons) -contains 'new_activity_after_author_wait' -or
+                    @($_.reasons) -contains 'new_activity_after_blocker') { 1 }
+                elseif (@($_.reasons) -contains 'missing_artifact' -or
+                    ($_.classification -eq 'full_review' -and -not $_.reasons)) { 2 }
+                else { 3 }
             } }, `
             @{ Expression = {
                 if ($_.live_updated_at) { [datetime]$_.live_updated_at } else { [datetime]::MinValue }
@@ -113,8 +118,22 @@ $issueCandidates = @(
             number
 )
 
-$selectedPrs = @($prCandidates | Select-Object -First $PrBatchSize)
-$deferredPrs = @($prCandidates | Select-Object -Skip $PrBatchSize)
+$parkedPrs = @()
+if ($StateJsonPath -and $PrNumbers.Count -eq 0) {
+    $queue = @{ stale_prs = @($prCandidates | ForEach-Object {
+        @{
+            number = $_.number; live_head_sha = $_.live_head_sha
+            updated_at = $_.live_updated_at; work_type = $_.classification
+        }
+    }) }
+    $reconciled = & (Join-Path $PSScriptRoot 'Get-PrReviewDispatchPlan.ps1') `
+        -QueueInput $queue -StateJsonPath $StateJsonPath -MaxConcurrency $MaxConcurrency
+    $parkedNumbers = @($reconciled.operator_exceptions.number) + @($reconciled.completed_no_action_assessments.number)
+    $parkedPrs = @($prCandidates | Where-Object { $_.number -in $parkedNumbers })
+}
+$actionablePrs = @($prCandidates | Where-Object { $_.number -notin $parkedPrs.number })
+$selectedPrs = @($actionablePrs | Select-Object -First $PrBatchSize)
+$deferredPrs = @($actionablePrs | Select-Object -Skip $PrBatchSize)
 $unusedPrSlots = if ($isDrainMode -or $PrBatchSize -eq [int]::MaxValue) {
     0
 } else {
@@ -177,6 +196,8 @@ $plan = [pscustomobject]@{
     inventory_summary = $inventory.summary
     selected_pr_count = $selectedPrs.Count
     deferred_pr_count = $deferredPrs.Count
+    parked_pr_count = $parkedPrs.Count
+    parked_prs = $parkedPrs
     selected_issue_count = $selectedIssues.Count
     deferred_issue_count = $deferredIssues.Count
     selected_prs = $selectedPrs

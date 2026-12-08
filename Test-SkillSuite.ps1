@@ -192,7 +192,7 @@ foreach ($testName in @('Test-FindingGrounding.ps1', 'Test-ReviewPayloads.ps1', 
 }
 & pwsh -NoProfile -File (Join-Path $skillsRoot 'powertoys-pr-auto-post\tests\Test-AutoPost.ps1')
 if ($LASTEXITCODE -ne 0) { $errors.Add('Independent auto-post regression tests failed.') }
-foreach ($testName in @('Test-SkillContracts.ps1', 'Test-PrReviewDispatch.ps1', 'Test-SkillInstallation.ps1', 'Test-PublicPrArtifact.ps1')) {
+foreach ($testName in @('Test-SkillContracts.ps1', 'Test-PrReviewDispatch.ps1', 'Test-ScheduledPrReconciliation.ps1', 'Test-SkillInstallation.ps1', 'Test-PublicPrArtifact.ps1')) {
   & pwsh -NoProfile -File (Join-Path $skillsRoot "powertoys-dashboard-update\tests\$testName")
   if ($LASTEXITCODE -ne 0) { $errors.Add("Drain reliability regression test failed: $testName") }
 }
