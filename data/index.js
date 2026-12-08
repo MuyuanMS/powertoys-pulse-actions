@@ -386422,6 +386422,18 @@ window.BOARD_INDEX = {
       "review_decision": null,
       "ci_state": null,
       "merge_state": null,
+      "id": "pr-52599",
+      "kind": "pr",
+      "number": 52599,
+      "url": "https://github.com/microsoft/PowerToys/pull/52599",
+      "author": "seifheakal",
+      "state": "open",
+      "is_community": true,
+      "mine": false,
+      "is_cmdpal": false,
+      "assignees": [],
+      "created_at": "2026-12-07T12:38:33Z",
+      "comments": 3,
       "track": "review",
       "stage": "review_ready",
       "owes": "maintainer",
@@ -386429,31 +386441,19 @@ window.BOARD_INDEX = {
       "waiting_since": null,
       "has_artifact": true,
       "agent_status": "review",
+      "title": "[Advanced Paste] Keep dots in transcoded file names",
+      "updated_at": "2026-12-08T02:51:41Z",
+      "is_draft": false,
+      "labels": [
+        "Product-Advanced Paste",
+        "Ready for review"
+      ],
       "proposed_open": 0,
       "primary_action": {
         "type": "approve",
         "label": "Approve"
       },
-      "needs_revalidation": false,
-      "id": "pr-52599",
-      "kind": "pr",
-      "number": 52599,
-      "url": "https://github.com/microsoft/PowerToys/pull/52599",
-      "title": "[Advanced Paste] Keep dots in transcoded file names",
-      "author": "seifheakal",
-      "state": "open",
-      "is_draft": false,
-      "is_community": true,
-      "mine": false,
-      "is_cmdpal": false,
-      "labels": [
-        "Product-Advanced Paste",
-        "Ready for review"
-      ],
-      "assignees": [],
-      "created_at": "2026-12-07T12:38:33Z",
-      "updated_at": "2026-12-07T12:39:01Z",
-      "comments": 3
+      "needs_revalidation": false
     },
     {
       "track": null,
