@@ -385326,6 +385326,18 @@ window.BOARD_INDEX = {
       "review_decision": null,
       "ci_state": null,
       "merge_state": null,
+      "id": "pr-52466",
+      "kind": "pr",
+      "number": 52466,
+      "url": "https://github.com/microsoft/PowerToys/pull/52466",
+      "author": "thomastv",
+      "state": "open",
+      "is_community": true,
+      "mine": false,
+      "is_cmdpal": false,
+      "assignees": [],
+      "created_at": "2026-12-01T18:33:39Z",
+      "comments": 1,
       "track": "review",
       "stage": "awaiting_review_approval",
       "owes": "us",
@@ -385333,31 +385345,19 @@ window.BOARD_INDEX = {
       "waiting_since": null,
       "has_artifact": true,
       "agent_status": "review",
+      "title": "Feature/peek sqlite ux enhancements",
+      "updated_at": "2026-12-08T02:12:48Z",
+      "is_draft": false,
+      "labels": [
+        "Product-Peek",
+        "Ready for review"
+      ],
       "proposed_open": 1,
       "primary_action": {
         "type": "post_review",
         "label": "Post divider Tab-access suggestion"
       },
-      "needs_revalidation": false,
-      "id": "pr-52466",
-      "kind": "pr",
-      "number": 52466,
-      "url": "https://github.com/microsoft/PowerToys/pull/52466",
-      "title": "Feature/peek sqlite ux enhancements",
-      "author": "thomastv",
-      "state": "open",
-      "is_draft": false,
-      "is_community": true,
-      "mine": false,
-      "is_cmdpal": false,
-      "labels": [
-        "Product-Peek",
-        "Ready for review"
-      ],
-      "assignees": [],
-      "created_at": "2026-12-01T18:33:39Z",
-      "updated_at": "2026-12-08T02:12:48Z",
-      "comments": 1
+      "needs_revalidation": false
     },
     {
       "issue_type": null,
