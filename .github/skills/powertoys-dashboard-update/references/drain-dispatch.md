@@ -99,6 +99,19 @@ On cloud wait or build-slot wait, persist state and release the worker.
 Immediately use the slot for another PR. If every remaining PR is waiting,
 confirm a real next wake, not just a promise to resume.
 
+`needs_validation` and `waiting_validation` are validation phases, not generic
+review resumes. Explicit `compilation_pending`, `current_run_pending_compilation`
+or `needs_build_slot` also keeps a historical source-only no-action assessment
+from completing unfinished validation. Preserve the assessment and request
+count; do not request cloud again just to repair a phase.
+
+Persist `build_owner_number` as the owning PR number, separately from
+`build_owner_id` (worker/lease UUID). The dispatcher recovers the numeric field
+unless explicitly overridden with `-BuildOwnerNumber`; it never parses an ID as
+a PR. A build-slot wait includes `next_check_at`: arrange that real read-only
+wake or retain an existing completion observer. This is not a build grant or
+permission to release another owner's lease.
+
 ## Worker handoff
 
 Pass upstream number/head, configured fork and existing lane, private saved

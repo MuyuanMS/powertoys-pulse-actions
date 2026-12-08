@@ -42,6 +42,7 @@ param(
     }),
     [switch]$DrainQueue,
     [string]$QueueJsonPath,
+    [string]$StateJsonPath,
     [switch]$AsJson
 )
 
@@ -66,7 +67,7 @@ if ($isDrainMode) {
 }
 
 if ($QueueJsonPath) {
-    $queueResult = Get-Content (Resolve-Path $QueueJsonPath) -Raw | ConvertFrom-Json
+    $queueResult = Get-Content (Resolve-Path $QueueJsonPath) -Raw | ConvertFrom-Json -DateKind String
 } else {
     $queueScript = Join-Path $PSScriptRoot 'Get-StalePrReviewQueue.ps1'
     $raw = & pwsh -NoProfile -File $queueScript `
@@ -74,7 +75,7 @@ if ($QueueJsonPath) {
     if ($LASTEXITCODE -ne 0) {
         throw "Stale PR review queue discovery failed with exit code $LASTEXITCODE."
     }
-    $queueResult = ($raw -join "`n") | ConvertFrom-Json
+    $queueResult = ($raw -join "`n") | ConvertFrom-Json -DateKind String
 }
 
 $ranked = @(
@@ -83,12 +84,10 @@ $ranked = @(
             @{ Expression = {
                 if (@($_.reasons) -contains 'new_commits_since_proposed_review') { 0 }
                 elseif (@($_.reasons) -contains 'new_commits_since_artifact_head') { 0 }
-                elseif ([string]$_.artifact_stage -eq 'review_in_progress') { 1 }
+                elseif (@($_.reasons) -contains 'new_activity_after_author_wait') { 1 }
+                elseif (@($_.reasons) -contains 'new_activity_after_blocker') { 1 }
+                elseif (@($_.reasons) -contains 'new_discussion_on_reviewed_head') { 1 }
                 elseif (@($_.reasons) -contains 'missing_artifact') { 2 }
-                elseif (@($_.reasons) -contains 'new_activity_after_author_wait') { 3 }
-                elseif (@($_.reasons) -contains 'new_activity_after_blocker') { 3 }
-                elseif (@($_.reasons) -contains 'missing_current_review_action') { 3 }
-                elseif (@($_.reasons) -contains 'new_discussion_on_reviewed_head') { 4 }
                 else { 3 }
             } }, `
             @{ Expression = {
@@ -97,8 +96,16 @@ $ranked = @(
             number
 )
 
-$selected = @($ranked | Select-Object -First $BatchSize)
-$deferred = @($ranked | Select-Object -Skip $BatchSize)
+$parked = @()
+if ($StateJsonPath) {
+    $reconciled = & (Join-Path $PSScriptRoot 'Get-PrReviewDispatchPlan.ps1') `
+        -QueueInput $queueResult -StateJsonPath $StateJsonPath -MaxConcurrency $MaxConcurrency -Now $plannedAt
+    $parkedNumbers = @($reconciled.operator_exceptions.number) + @($reconciled.completed_no_action_assessments.number)
+    $parked = @($ranked | Where-Object { $_.number -in $parkedNumbers })
+}
+$actionable = @($ranked | Where-Object { $_.number -notin $parked.number })
+$selected = @($actionable | Select-Object -First $BatchSize)
+$deferred = @($actionable | Select-Object -Skip $BatchSize)
 $deadlineUtc = if ($RunBudgetMinutes -gt 0) { $plannedAt.AddMinutes($RunBudgetMinutes).ToString('o') } else { $null }
 $workerStopMinutes = if ($RunBudgetMinutes -gt 0) { [Math]::Max(10, $RunBudgetMinutes - 10) } else { $null }
 $publishIntervalMinutes = if ($isDrainMode) { 5 } else { 8 }
@@ -117,6 +124,8 @@ $plan = [pscustomobject]@{
         publish_transition_count = 2
     }
     stale_count = $ranked.Count
+    parked_count = $parked.Count
+    parked_prs = $parked
     selected_count = $selected.Count
     deferred_count = $deferred.Count
     selected_prs = $selected

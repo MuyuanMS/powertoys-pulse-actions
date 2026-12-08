@@ -23,7 +23,8 @@ publication and regenerating after a remote race, never rebasing old indexes.
 ```powershell
 $skill = Join-Path $Dashboard '.github\skills\powertoys-dashboard-update'
 & "$skill\scripts\Get-DashboardUpdateCandidates.ps1" -Dashboard $Dashboard -AsJson
-& "$skill\scripts\Get-DashboardUpdateRunPlan.ps1" -Dashboard $Dashboard -AsJson
+& "$skill\scripts\Get-DashboardUpdateRunPlan.ps1" -Dashboard $Dashboard `
+  -StateJsonPath <reconciled-private-ledger.json> -AsJson
 ```
 
 Save the combined run plan, then dispatch its selected PRs directly:
@@ -38,6 +39,20 @@ No hand-built queue conversion or second PR selection is needed. The dispatcher
 inherits the run plan's concurrency. Give workers its `deadline_utc` and
 `stop_new_work_after_utc`; regenerate those on a new normal tick, not resume
 an expired deadline from the previous tick.
+
+Pass the recovered private ledger to either run planner **before** its batch
+limit is applied (`Get-PrReviewRunPlan.ps1` also accepts `-StateJsonPath`).
+Both use the dispatcher's exact head/activity/evidence checks to put unchanged
+verified exceptions and delivered private no-action assessments in `parked_prs`,
+separately from selected/deferred work. They remain incomplete coverage, not
+clean reviews; pending validation cannot be parked by an old no-action marker.
+Changed heads/discussion reopen them. Explicit `-PrNumbers` reruns bypass this
+parking step. Keep the original discovered queue/context and lifetime request
+history; never rebuild a ledger from the selected 16.
+
+Changed heads and actual new discussion/author activity rank ahead of neutral
+`review_in_progress` cards. A public stage is not proof of privately resumable
+work. Discovery without a ledger remains supported, but is not reconciliation.
 
 Enumerate all eligible open PRs and bugs, not only a recent-time window.
 Recency controls execution priority, never discovery. Classify missing/changed
