@@ -85,7 +85,7 @@ window.BOARD_INDEX = {
     ]
   },
   "counts": {
-    "open_prs": 228,
+    "open_prs": 227,
     "open_issues": 11218,
     "community": 10347,
     "artifacts": 2255
@@ -386582,27 +386582,6 @@ window.BOARD_INDEX = {
       "review_decision": null,
       "ci_state": null,
       "merge_state": null,
-      "id": "pr-52647",
-      "kind": "pr",
-      "number": 52647,
-      "url": "https://github.com/microsoft/PowerToys/pull/52647",
-      "title": "CmdPal: Fix wrong-thread access when showing dock page details",
-      "author": "jiripolasek",
-      "state": "open",
-      "is_draft": false,
-      "is_community": false,
-      "mine": false,
-      "is_cmdpal": true,
-      "labels": [
-        "Product-Command Palette",
-        "Ready for review"
-      ],
-      "assignees": [],
-      "created_at": "2026-12-08T19:07:38Z",
-      "updated_at": "2026-12-08T19:21:26Z",
-      "comments": 0
-    },
-    {
       "id": "pr-52649",
       "kind": "pr",
       "number": 52649,
@@ -386614,16 +386593,6 @@ window.BOARD_INDEX = {
       "is_community": false,
       "mine": false,
       "is_cmdpal": true,
-      "track": null,
-      "stage": null,
-      "owes": "us",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": false,
-      "agent_status": "none",
-      "issue_type": null,
-      "proposed_open": 0,
-      "primary_action": null,
       "labels": [
         "Product-Command Palette",
         "Ready for review"
@@ -386631,12 +386600,8 @@ window.BOARD_INDEX = {
       "assignees": [],
       "created_at": "2026-12-08T20:09:45Z",
       "updated_at": "2026-12-08T20:30:32Z",
-      "comments": 0,
-      "priority": null,
-      "review_decision": null,
-      "ci_state": null,
-      "merge_state": null
+      "comments": 0
     }
   ],
-  "pr_inventory_updated_at": "2026-12-08T20:40:58.4206379+00:00"
+  "pr_inventory_updated_at": "2026-12-08T21:45:33.3948606+00:00"
 };
