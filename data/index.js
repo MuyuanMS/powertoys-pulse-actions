@@ -85,7 +85,7 @@ window.BOARD_INDEX = {
     ]
   },
   "counts": {
-    "open_prs": 230,
+    "open_prs": 229,
     "open_issues": 11218,
     "community": 10345,
     "artifacts": 2257
@@ -5281,7 +5281,7 @@ window.BOARD_INDEX = {
         "Copilot"
       ],
       "created_at": "2026-10-21T23:33:34Z",
-      "updated_at": "2026-12-07T22:09:21Z",
+      "updated_at": "2026-12-08T06:46:52Z",
       "comments": 29
     },
     {
@@ -385724,17 +385724,18 @@ window.BOARD_INDEX = {
       "title": "Environment Variables: per-module sparse package",
       "author": "crutkas",
       "state": "open",
-      "is_draft": true,
+      "is_draft": false,
       "is_community": false,
       "mine": false,
       "is_cmdpal": false,
       "labels": [
+        "Needs-Author-Feedback",
         "Product-Environment Variables"
       ],
       "assignees": [],
       "created_at": "2026-12-03T01:49:41Z",
-      "updated_at": "2026-12-04T18:02:42Z",
-      "comments": 0
+      "updated_at": "2026-12-08T06:51:53Z",
+      "comments": 1
     },
     {
       "track": null,
@@ -385758,17 +385759,18 @@ window.BOARD_INDEX = {
       "title": "Hosts File Editor: per-module sparse package",
       "author": "crutkas",
       "state": "open",
-      "is_draft": true,
+      "is_draft": false,
       "is_community": false,
       "mine": false,
       "is_cmdpal": false,
       "labels": [
+        "Needs-Author-Feedback",
         "Product-Hosts File Editor"
       ],
       "assignees": [],
       "created_at": "2026-12-03T01:48:55Z",
-      "updated_at": "2026-12-04T18:19:03Z",
-      "comments": 0
+      "updated_at": "2026-12-08T06:51:53Z",
+      "comments": 1
     },
     {
       "track": null,
@@ -385792,17 +385794,18 @@ window.BOARD_INDEX = {
       "title": "Per-module sparse identity packages: shared plumbing",
       "author": "crutkas",
       "state": "open",
-      "is_draft": true,
+      "is_draft": false,
       "is_community": false,
       "mine": false,
       "is_cmdpal": false,
       "labels": [
-        "Product-General"
+        "Product-General",
+        "Ready for review"
       ],
       "assignees": [],
       "created_at": "2026-12-03T01:48:26Z",
-      "updated_at": "2026-12-04T09:58:36Z",
-      "comments": 0
+      "updated_at": "2026-12-08T06:51:50Z",
+      "comments": 1
     },
     {
       "track": null,
@@ -385878,51 +385881,18 @@ window.BOARD_INDEX = {
       "title": "Hosts and Environment Variables: Start menu entries that open as administrator",
       "author": "crutkas",
       "state": "open",
-      "is_draft": true,
-      "is_community": false,
-      "mine": false,
-      "is_cmdpal": false,
-      "labels": [
-        "Product-Hosts File Editor",
-        "Product-Environment Variables"
-      ],
-      "assignees": [],
-      "created_at": "2026-12-03T16:08:15Z",
-      "updated_at": "2026-12-05T06:08:59Z",
-      "comments": 0
-    },
-    {
-      "track": null,
-      "stage": null,
-      "owes": "us",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": false,
-      "agent_status": "none",
-      "issue_type": null,
-      "proposed_open": 0,
-      "primary_action": null,
-      "priority": null,
-      "review_decision": null,
-      "ci_state": null,
-      "merge_state": null,
-      "id": "pr-52516",
-      "kind": "pr",
-      "number": 52516,
-      "url": "https://github.com/microsoft/PowerToys/pull/52516",
-      "title": "Revert \"[CI] Use a fixed train version for automatic signed main builds (#52401)\"",
-      "author": "moooyo",
-      "state": "open",
       "is_draft": false,
       "is_community": false,
       "mine": false,
       "is_cmdpal": false,
       "labels": [
+        "Product-Hosts File Editor",
+        "Product-Environment Variables",
         "Ready for review"
       ],
       "assignees": [],
-      "created_at": "2026-12-03T15:51:49Z",
-      "updated_at": "2026-12-07T05:49:13Z",
+      "created_at": "2026-12-03T16:08:15Z",
+      "updated_at": "2026-12-08T06:51:56Z",
       "comments": 1
     },
     {
@@ -386076,18 +386046,6 @@ window.BOARD_INDEX = {
       "review_decision": null,
       "ci_state": null,
       "merge_state": null,
-      "id": "pr-52544",
-      "kind": "pr",
-      "number": 52544,
-      "url": "https://github.com/microsoft/PowerToys/pull/52544",
-      "author": "MuyuanMS",
-      "state": "open",
-      "is_community": false,
-      "mine": true,
-      "is_cmdpal": false,
-      "assignees": [],
-      "created_at": "2026-12-04T10:17:43Z",
-      "comments": 1,
       "track": "review",
       "stage": "review_in_progress",
       "owes": "us",
@@ -386095,18 +386053,30 @@ window.BOARD_INDEX = {
       "waiting_since": null,
       "has_artifact": true,
       "agent_status": "review",
+      "proposed_open": 0,
+      "primary_action": null,
+      "needs_revalidation": true,
+      "id": "pr-52544",
+      "kind": "pr",
+      "number": 52544,
+      "url": "https://github.com/microsoft/PowerToys/pull/52544",
       "title": "[Settings CLI] Apply module enable and disable changes immediately",
-      "updated_at": "2026-12-08T06:53:37Z",
+      "author": "MuyuanMS",
+      "state": "open",
       "is_draft": false,
+      "is_community": false,
+      "mine": true,
+      "is_cmdpal": false,
       "labels": [
         "Product-Settings",
         "Product-File Explorer",
         "Area-CLI",
         "Ready for review"
       ],
-      "proposed_open": 0,
-      "primary_action": null,
-      "needs_revalidation": true
+      "assignees": [],
+      "created_at": "2026-12-04T10:17:43Z",
+      "updated_at": "2026-12-08T07:14:03Z",
+      "comments": 1
     },
     {
       "issue_type": null,
@@ -386715,5 +386685,5 @@ window.BOARD_INDEX = {
       "comments": 4
     }
   ],
-  "pr_inventory_updated_at": "2026-12-08T06:33:08.5938806+00:00"
+  "pr_inventory_updated_at": "2026-12-08T07:36:49.4802641+00:00"
 };
