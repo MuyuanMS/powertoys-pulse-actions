@@ -85,7 +85,7 @@ window.BOARD_INDEX = {
     ]
   },
   "counts": {
-    "open_prs": 234,
+    "open_prs": 235,
     "open_issues": 11218,
     "community": 10347,
     "artifacts": 2255
@@ -385853,7 +385853,7 @@ window.BOARD_INDEX = {
       ],
       "assignees": [],
       "created_at": "2026-12-03T16:08:15Z",
-      "updated_at": "2026-12-09T08:53:25Z",
+      "updated_at": "2026-12-09T13:30:25Z",
       "comments": 1
     },
     {
@@ -386007,18 +386007,6 @@ window.BOARD_INDEX = {
       "review_decision": null,
       "ci_state": null,
       "merge_state": null,
-      "id": "pr-52544",
-      "kind": "pr",
-      "number": 52544,
-      "url": "https://github.com/microsoft/PowerToys/pull/52544",
-      "author": "MuyuanMS",
-      "state": "open",
-      "is_community": false,
-      "mine": true,
-      "is_cmdpal": false,
-      "assignees": [],
-      "created_at": "2026-12-04T10:17:43Z",
-      "comments": 1,
       "track": "review",
       "stage": "review_in_progress",
       "owes": "us",
@@ -386026,18 +386014,30 @@ window.BOARD_INDEX = {
       "waiting_since": null,
       "has_artifact": true,
       "agent_status": "review",
+      "proposed_open": 0,
+      "primary_action": null,
+      "needs_revalidation": true,
+      "id": "pr-52544",
+      "kind": "pr",
+      "number": 52544,
+      "url": "https://github.com/microsoft/PowerToys/pull/52544",
       "title": "[Settings CLI] Apply module enable and disable changes immediately",
-      "updated_at": "2026-12-09T12:59:37Z",
+      "author": "MuyuanMS",
+      "state": "open",
       "is_draft": false,
+      "is_community": false,
+      "mine": true,
+      "is_cmdpal": false,
       "labels": [
         "Product-Settings",
         "Product-File Explorer",
         "Area-CLI",
         "Ready for review"
       ],
-      "proposed_open": 0,
-      "primary_action": null,
-      "needs_revalidation": true
+      "assignees": [],
+      "created_at": "2026-12-04T10:17:43Z",
+      "updated_at": "2026-12-09T12:59:37Z",
+      "comments": 1
     },
     {
       "issue_type": null,
@@ -386846,7 +386846,42 @@ window.BOARD_INDEX = {
       "created_at": "2026-12-09T09:27:49Z",
       "updated_at": "2026-12-09T09:32:56Z",
       "comments": 1
+    },
+    {
+      "id": "pr-52672",
+      "kind": "pr",
+      "number": 52672,
+      "url": "https://github.com/microsoft/PowerToys/pull/52672",
+      "title": "Runner: avoid ~20 s startup stall from WinAppSDK Insights DLL probing PATH",
+      "author": "crutkas",
+      "state": "open",
+      "is_draft": false,
+      "is_community": false,
+      "mine": false,
+      "is_cmdpal": false,
+      "track": null,
+      "stage": null,
+      "owes": "us",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": false,
+      "agent_status": "none",
+      "issue_type": null,
+      "proposed_open": 0,
+      "primary_action": null,
+      "labels": [
+        "Product-General",
+        "Ready for review"
+      ],
+      "assignees": [],
+      "created_at": "2026-12-09T12:56:11Z",
+      "updated_at": "2026-12-09T12:56:34Z",
+      "comments": 1,
+      "priority": null,
+      "review_decision": null,
+      "ci_state": null,
+      "merge_state": null
     }
   ],
-  "pr_inventory_updated_at": "2026-12-09T12:29:06.1224758+00:00"
+  "pr_inventory_updated_at": "2026-12-09T13:32:46.2152930+00:00"
 };
