@@ -2505,8 +2505,8 @@ window.BOARD_INDEX = {
       ],
       "assignees": [],
       "created_at": "2026-11-17T15:14:52Z",
-      "updated_at": "2026-11-30T14:14:53Z",
-      "comments": 7
+      "updated_at": "2026-12-09T13:38:02Z",
+      "comments": 8
     },
     {
       "issue_type": null,
@@ -386848,6 +386848,20 @@ window.BOARD_INDEX = {
       "comments": 1
     },
     {
+      "track": null,
+      "stage": null,
+      "owes": "us",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": false,
+      "agent_status": "none",
+      "issue_type": null,
+      "proposed_open": 0,
+      "primary_action": null,
+      "priority": null,
+      "review_decision": null,
+      "ci_state": null,
+      "merge_state": null,
       "id": "pr-52672",
       "kind": "pr",
       "number": 52672,
@@ -386859,16 +386873,6 @@ window.BOARD_INDEX = {
       "is_community": false,
       "mine": false,
       "is_cmdpal": false,
-      "track": null,
-      "stage": null,
-      "owes": "us",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": false,
-      "agent_status": "none",
-      "issue_type": null,
-      "proposed_open": 0,
-      "primary_action": null,
       "labels": [
         "Product-General",
         "Ready for review"
@@ -386876,12 +386880,8 @@ window.BOARD_INDEX = {
       "assignees": [],
       "created_at": "2026-12-09T12:56:11Z",
       "updated_at": "2026-12-09T12:56:34Z",
-      "comments": 1,
-      "priority": null,
-      "review_decision": null,
-      "ci_state": null,
-      "merge_state": null
+      "comments": 1
     }
   ],
-  "pr_inventory_updated_at": "2026-12-09T13:32:46.2152930+00:00"
+  "pr_inventory_updated_at": "2026-12-09T14:22:58.8069004+00:00"
 };
