@@ -384916,6 +384916,18 @@ window.BOARD_INDEX = {
       "review_decision": null,
       "ci_state": null,
       "merge_state": null,
+      "id": "pr-52443",
+      "kind": "pr",
+      "number": 52443,
+      "url": "https://github.com/microsoft/PowerToys/pull/52443",
+      "author": "khmyznikov",
+      "state": "open",
+      "is_community": false,
+      "mine": false,
+      "is_cmdpal": false,
+      "assignees": [],
+      "created_at": "2026-11-30T18:57:34Z",
+      "comments": 2,
       "track": "review",
       "stage": "review_ready",
       "owes": "us",
@@ -384923,30 +384935,18 @@ window.BOARD_INDEX = {
       "waiting_since": null,
       "has_artifact": true,
       "agent_status": "review",
+      "title": "[CI] Skip builds for docs and repository metadata",
+      "updated_at": "2026-12-08T19:39:48Z",
+      "is_draft": false,
+      "labels": [
+        "Ready for review"
+      ],
       "proposed_open": 0,
       "primary_action": {
         "type": "approve",
         "label": "Approve reviewed PR"
       },
-      "needs_revalidation": false,
-      "id": "pr-52443",
-      "kind": "pr",
-      "number": 52443,
-      "url": "https://github.com/microsoft/PowerToys/pull/52443",
-      "title": "[CI] Skip builds for docs and repository metadata",
-      "author": "khmyznikov",
-      "state": "open",
-      "is_draft": false,
-      "is_community": false,
-      "mine": false,
-      "is_cmdpal": false,
-      "labels": [
-        "Ready for review"
-      ],
-      "assignees": [],
-      "created_at": "2026-11-30T18:57:34Z",
-      "updated_at": "2026-12-08T19:39:48Z",
-      "comments": 2
+      "needs_revalidation": false
     },
     {
       "track": null,
