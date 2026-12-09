@@ -85,7 +85,7 @@ window.BOARD_INDEX = {
     ]
   },
   "counts": {
-    "open_prs": 233,
+    "open_prs": 234,
     "open_issues": 11218,
     "community": 10347,
     "artifacts": 2253
@@ -386805,7 +386805,44 @@ window.BOARD_INDEX = {
       "created_at": "2026-12-09T12:56:11Z",
       "updated_at": "2026-12-09T12:56:34Z",
       "comments": 1
+    },
+    {
+      "id": "pr-52675",
+      "kind": "pr",
+      "number": 52675,
+      "url": "https://github.com/microsoft/PowerToys/pull/52675",
+      "title": "Common.UI: remove WinForms, ControlzEx, and WPF NativeEventWaiter from Common.UI",
+      "author": "moooyo",
+      "state": "open",
+      "is_draft": true,
+      "is_community": false,
+      "mine": false,
+      "is_cmdpal": false,
+      "track": null,
+      "stage": null,
+      "owes": "us",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": false,
+      "agent_status": "none",
+      "issue_type": null,
+      "proposed_open": 0,
+      "primary_action": null,
+      "labels": [
+        "Product-PowerToys Run",
+        "Product-FancyZones",
+        "Product-File Explorer",
+        "Product-Color Picker"
+      ],
+      "assignees": [],
+      "created_at": "2026-12-09T16:02:07Z",
+      "updated_at": "2026-12-09T16:02:31Z",
+      "comments": 0,
+      "priority": null,
+      "review_decision": null,
+      "ci_state": null,
+      "merge_state": null
     }
   ],
-  "pr_inventory_updated_at": "2026-12-09T15:36:28.3887816+00:00"
+  "pr_inventory_updated_at": "2026-12-09T16:45:24.9989053+00:00"
 };
