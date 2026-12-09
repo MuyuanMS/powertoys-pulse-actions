@@ -385323,7 +385323,7 @@ window.BOARD_INDEX = {
       ],
       "assignees": [],
       "created_at": "2026-12-01T18:33:39Z",
-      "updated_at": "2026-12-08T18:08:05Z",
+      "updated_at": "2026-12-09T17:40:23Z",
       "comments": 2
     },
     {
@@ -385760,8 +385760,8 @@ window.BOARD_INDEX = {
       ],
       "assignees": [],
       "created_at": "2026-12-03T01:48:26Z",
-      "updated_at": "2026-12-09T08:39:50Z",
-      "comments": 1
+      "updated_at": "2026-12-09T16:55:27Z",
+      "comments": 2
     },
     {
       "track": null,
@@ -385848,7 +385848,7 @@ window.BOARD_INDEX = {
       ],
       "assignees": [],
       "created_at": "2026-12-03T16:08:15Z",
-      "updated_at": "2026-12-09T13:30:25Z",
+      "updated_at": "2026-12-09T17:47:04Z",
       "comments": 1
     },
     {
@@ -386807,6 +386807,20 @@ window.BOARD_INDEX = {
       "comments": 1
     },
     {
+      "track": null,
+      "stage": null,
+      "owes": "us",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": false,
+      "agent_status": "none",
+      "issue_type": null,
+      "proposed_open": 0,
+      "primary_action": null,
+      "priority": null,
+      "review_decision": null,
+      "ci_state": null,
+      "merge_state": null,
       "id": "pr-52675",
       "kind": "pr",
       "number": 52675,
@@ -386818,16 +386832,6 @@ window.BOARD_INDEX = {
       "is_community": false,
       "mine": false,
       "is_cmdpal": false,
-      "track": null,
-      "stage": null,
-      "owes": "us",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": false,
-      "agent_status": "none",
-      "issue_type": null,
-      "proposed_open": 0,
-      "primary_action": null,
       "labels": [
         "Product-PowerToys Run",
         "Product-FancyZones",
@@ -386837,12 +386841,8 @@ window.BOARD_INDEX = {
       "assignees": [],
       "created_at": "2026-12-09T16:02:07Z",
       "updated_at": "2026-12-09T16:02:31Z",
-      "comments": 0,
-      "priority": null,
-      "review_decision": null,
-      "ci_state": null,
-      "merge_state": null
+      "comments": 0
     }
   ],
-  "pr_inventory_updated_at": "2026-12-09T16:45:24.9989053+00:00"
+  "pr_inventory_updated_at": "2026-12-09T17:49:14.9713805+00:00"
 };
