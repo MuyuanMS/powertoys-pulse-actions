@@ -320,7 +320,7 @@ if (-not (Test-Path $candidateScript) -or -not (Test-Path $updatePlanScript)) {
       })
     } | ConvertTo-Json -Depth 5 | Set-Content (Join-Path $fixtureRoot 'data\items\14.json')
     @{
-      number = 15; kind = 'pr'; stage = 'review_blocked'; head_sha = ('g' * 40)
+      number = 15; kind = 'pr'; stage = 'review_blocked'; head_sha = ('8' * 40)
       source_updated_at = '2026-08-05T00:00:00Z'
       blockers = @(@{
         id = 'manual-access-required'
@@ -345,7 +345,7 @@ if (-not (Test-Path $candidateScript) -or -not (Test-Path $updatePlanScript)) {
       @{ number = 12; title = 'Same head discussion'; url = 'https://example.test/12'; updatedAt = '2026-08-05T00:00:00Z'; headRefOid = ('d' * 40); isDraft = $false; labels = @() }
       @{ number = 13; title = 'Draft'; url = 'https://example.test/13'; updatedAt = '2026-08-05T00:00:00Z'; headRefOid = ('e' * 40); isDraft = $true; labels = @() }
       @{ number = 14; title = 'Copilot still pending'; url = 'https://example.test/14'; updatedAt = '2026-08-05T00:00:00Z'; headRefOid = ('f' * 40); isDraft = $false; labels = @() }
-      @{ number = 15; title = 'Manual access blocker'; url = 'https://example.test/15'; updatedAt = '2026-08-05T00:00:00Z'; headRefOid = ('g' * 40); isDraft = $false; labels = @() }
+      @{ number = 15; title = 'Manual access blocker'; url = 'https://example.test/15'; updatedAt = '2026-08-05T00:00:00Z'; headRefOid = ('8' * 40); isDraft = $false; labels = @() }
     ) | ConvertTo-Json -Depth 5 | Set-Content $pullRequestsPath
     $issuesPath = Join-Path $fixtureRoot 'issues.json'
     @(
@@ -361,7 +361,7 @@ if (-not (Test-Path $candidateScript) -or -not (Test-Path $updatePlanScript)) {
       $errors.Add('Stale PR queue must retain both resumable work and legacy operator exceptions as missing review coverage.')
     }
     $livePrs = Get-Content $pullRequestsPath -Raw | ConvertFrom-Json
-    ($livePrs | Where-Object number -eq 11).headRefOid = ('h' * 40)
+    ($livePrs | Where-Object number -eq 11).headRefOid = ('9' * 40)
     $livePrs | ConvertTo-Json -Depth 5 | Set-Content $pullRequestsPath
     $changedAuthorWaitQueue = & $staleQueueScript -Dashboard $fixtureRoot `
       -PullRequestsJsonPath $pullRequestsPath -AsJson | ConvertFrom-Json
@@ -378,9 +378,8 @@ if (-not (Test-Path $candidateScript) -or -not (Test-Path $updatePlanScript)) {
     } | ConvertTo-Json -Depth 5 | Set-Content (Join-Path $fixtureRoot 'data\items\14.json')
     $completedQueue = & $staleQueueScript -Dashboard $fixtureRoot `
       -PullRequestsJsonPath $pullRequestsPath -AsJson | ConvertFrom-Json
-    if (@($completedQueue.stale_prs | Where-Object {
-        [int]$_.number -eq 14 -and $_.work_type -eq 'readiness_only'
-      }).Count -ne 1) {
+    if (@($completedQueue.stale_prs | Where-Object number -eq 14).Count -ne 0 -or
+        @($completedQueue.assessment_prs | Where-Object number -eq 14).Count -ne 1) {
       $errors.Add('A clean legacy review should need only readiness backfill, not another cloud review.')
     }
     @{

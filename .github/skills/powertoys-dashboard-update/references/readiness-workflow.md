@@ -1,59 +1,71 @@
-# Staged review readiness and local producer trials
+# Independent assessment and cloud-review lanes
 
-Read the PR skill's
-[review-readiness.md](../../powertoys-pr-review/references/review-readiness.md)
-before expensive work. Readiness is distinct from finding correctness, review
-completion, GitHub merge readiness and upstream posting authorization.
+Assessors follow the PR skill's
+[review-readiness.md](../../powertoys-pr-review/references/review-readiness.md).
+Scores are advisory metadata, not permission to request or publish a cloud review.
 
-## One pipeline
+## Two queues, one coordinator and publisher
 
-`Get-PrReadinessQueue.ps1 -Dashboard <canonical> -PullRequestsJsonPath <live.json>`
-consumes the same open-PR discovery snapshot (`number`, `headRefOid`, `updatedAt`,
-`isDraft`, `labels`, optional `state`) as the existing pipeline. It is read-only.
-Intersect with the user's PR scope using `-Numbers`. This standalone helper
-excludes CmdPal unless explicitly included; the normal pipeline includes it.
-The ordinary stale queue includes missing/stale assessments as `readiness_only`.
-The combined dashboard inventory additionally refreshes final volume once per
-normal run; save its bounded plan rather than continually reselecting completed
-volume refreshes. Both planners retain readiness work within the existing
-batch/time budget; do not launch another schedule or double the batch.
+`Get-StalePrReviewQueue.ps1` returns independent `stale_prs` (cloud/context work)
+and `assessment_prs` (missing/stale scores) from the same exhaustive live snapshot.
+Low scores never remove a PR from `stale_prs`. A current valid review missing
+scores belongs only to assessment work; never request another cloud review.
 
-Current artifacts with reviews take `readiness_only`: read the diff/discussion,
-reuse retained current findings and their validation, and assess all four
-dimensions. Others take `readiness_preflight` before cloud requests/builds.
-The first three dimensions cannot be inferred just from the artifact's claims.
-Readiness-only work never consumes another cloud request or build by itself.
-The dispatcher emits `assess_readiness` for both explicit preflight and backfill,
-even after an old completed no-action assessment. Saved active requests and
-undisposed findings resume first; finalizing output retains publication priority.
-An idle validation wait does not prevent a selected source-only assessment.
-Preserve its pending validation flags, commands, receipts and request history;
-assessment alone never clears that wait or authorizes approval. Reconcile missing
-checks before scoring final output as a completed substantive review.
-Retain previous requests/fork state; a held preflight is not a completed review.
+For different assessment scope, supply a saved `Get-PrReadinessQueue.ps1` result
+as `-AssessmentQueueJsonPath` to the PR run planner or dispatcher. The helper
+accepts `-PullRequestsJsonPath` or `-PullRequestsInput`, explicit `-Numbers`, and
+`-IncludeCmdPal`. It excludes CmdPal by default. Assess only live eligible PRs.
+Current scores are complete assessment work, even if low; `-ReassessHolds`
+explicitly reassesses them. `-RefreshVolume` refreshes current final volume.
 
-Valid first-three holds/uncertainty park until head/discussion changes.
-`-ReassessHolds` supports a bounded deliberate retry or a maintainer-provided
-clarification; do not keep retrying every watchdog tick. The ordinary stale
-review queue recognizes valid current readiness holds too. Final artifacts
-remain candidates for lightweight live volume revalidation even if the PR
-head is unchanged, since thread resolution can change independently.
-Passing preflight must still resume substantive review, not park indefinitely.
-Continue it in the same worker invocation when time permits; otherwise save a
-concrete resumable review operation, not a delivered-review disposition.
+Run plans contain independent `selected_prs` and `selected_assessments`; these
+sets need not match. Dispatch `assignments` to cloud-review workers and
+`assessment_assignments` to assessors concurrently. Default assessment capacity
+is two, separate from the review cap. Store assessment state under each row's
+`assessment` (`head_sha`, `source_updated_at`, `phase`, `worker_status`, result
+path); never overwrite review phase, request history or validation state.
+The same PR may be inspected by both lanes; only the publisher mutates data.
+Use `assessment.phase: finalizing` and `result_path` for completed unpublished
+scores; the dispatcher emits `publish_assessment` as a coordinator action,
+without reassigning the assessor. Failed reads may use `phase: waiting`, pinned
+inputs, an evidence-backed external `blocker` and `retry_after`; an unexplained
+waiting flag is runnable repair work. `waiting_assessments` stay tracked outside
+the new-assessment batch limit, so blocked first items do not starve later ones.
 
-Workers return assessments; only the coordinator attaches them using
-`scripts/Set-PrReadiness.ps1` to a separate candidate file. Require
-`Test-DashboardArtifacts.ps1 -RequireReadiness -Numbers <selection>` on newly
-processed candidates, plus the existing finding/literal validation requirements
-for retained/new review comments. Do not rewrite findings merely to add scores.
-No new `hold` action; publish failed scores, evidence and `needed` fields as
-dashboard metadata. Legacy absent scores mean "not assessed".
+When either worker finishes, publish its validated result and immediately take
+the next item in that lane. Waits and real per-PR failures release capacity.
+No assessment-before-request barrier, batch-wide join, green-score gate,
+compilation for scores, extra schedule or second orchestration framework.
+Missing assessment never blocks independently validated cloud-review publication.
+Normal runs bound each lane and share the existing deadline; save the plan so a
+completed volume refresh is not continually selected within that run.
+Missing/stale scores and newly available final volume precede routine refreshes,
+so already-assessed recent PRs cannot starve older missing assessments.
 
-The full object belongs in items; a slim four-score summary belongs in index
-rows. The modified projection, sanitizer and generators preserve both.
-Never put scoring or internal routing in GitHub review/comment bodies.
-Never auto-post or approve because all four are green.
+## Join results without losing newer work
+
+Before each publication, reread the current artifact and live head/discussion.
+Attach only the assessor's field using `Set-PrReadiness.ps1` to a separate
+candidate; never replace the whole artifact with an assessor's old snapshot.
+Preserve review bodies/actions, original review timestamps and request history.
+Post-review assessments must carry `proposal_digest` computed by
+`Get-PrReadinessProposalDigest` on the exact payload actually assessed.
+The attachment helper rejects a stale/missing digest rather than re-signing it.
+An old preflight cannot overwrite an available final review; finish its volume.
+If the head, discussion or proposals changed, reassess only the stale inputs.
+
+Pre-review scores can publish immediately with pending volume. After cloud
+drafting/reuse, queue final volume against its actual proposals and all live
+unresolved automatic roots. A cloud-review result can publish first with absent
+or still-valid preliminary scores; invalidate stale final scores when the
+proposal digest changes, then enqueue assessment. Never discard review findings.
+
+Require `Test-DashboardArtifacts.ps1 -RequireReadiness` for assessment candidates,
+plus normal finding/literal checks for any retained proposals. Cloud-only
+publication uses its own validation; it does not require missing scores.
+The full object belongs in items, a slim summary in indexes. Scores and
+`needed` fields are dashboard metadata, never GitHub comment bodies or a `hold`
+action. Four green scores do not authorize posting, approval or merge.
 
 ## Explicit unpublished skill-source override
 

@@ -42,6 +42,8 @@ param(
     }),
     [switch]$DrainQueue,
     [string]$QueueJsonPath,
+    [string]$AssessmentQueueJsonPath,
+    [ValidateRange(1, 8)][int]$MaxAssessmentConcurrency = 2,
     [string]$StateJsonPath,
     [switch]$AsJson
 )
@@ -79,7 +81,7 @@ if ($QueueJsonPath) {
 }
 
 $ranked = @(
-    @($queueResult.stale_prs) |
+    @($queueResult.stale_prs | Where-Object work_type -ne 'readiness_only') |
         Sort-Object `
             @{ Expression = {
                 if (@($_.reasons) -contains 'new_commits_since_proposed_review') { 0 }
@@ -96,16 +98,33 @@ $ranked = @(
             number
 )
 
+$assessmentQueue = if ($AssessmentQueueJsonPath) {
+    (Get-Content -LiteralPath $AssessmentQueueJsonPath -Raw | ConvertFrom-Json -DateKind String).stale_prs
+} else { $queueResult.assessment_prs }
+$assessmentCandidates = @($assessmentQueue | Where-Object { $null -ne $_ } |
+    Sort-Object @{ Expression = { if ($_.reason -eq 'refresh_live_volume') { 1 } else { 0 } } },
+        @{ Expression = { $_.updated_at }; Descending = $true }, number)
 $parked = @()
+$waiting = @()
+$waitingAssessments = @()
 if ($StateJsonPath) {
     $reconciled = & (Join-Path $PSScriptRoot 'Get-PrReviewDispatchPlan.ps1') `
-        -QueueInput $queueResult -StateJsonPath $StateJsonPath -MaxConcurrency $MaxConcurrency -Now $plannedAt
+        -QueueInput ([pscustomobject]@{stale_prs=@($queueResult.stale_prs);assessment_prs=$assessmentCandidates}) `
+        -StateJsonPath $StateJsonPath -MaxConcurrency $MaxConcurrency `
+        -MaxAssessmentConcurrency $MaxAssessmentConcurrency -Now $plannedAt
     $parkedNumbers = @($reconciled.operator_exceptions.number) + @($reconciled.completed_no_action_assessments.number)
     $parked = @($ranked | Where-Object { $_.number -in $parkedNumbers })
+    $waitingNumbers = @($reconciled.running_numbers) + @($reconciled.waits.number) + @($reconciled.coordinator_actions |
+        Where-Object action -eq 'check_saved_review' | ForEach-Object number)
+    $waiting = @($ranked | Where-Object { $_.number -in $waitingNumbers -and $_.number -notin $parkedNumbers })
+    $waitingAssessments = @($assessmentCandidates | Where-Object number -In $reconciled.assessment_unavailable_numbers)
 }
-$actionable = @($ranked | Where-Object { $_.number -notin $parked.number })
+$actionable = @($ranked | Where-Object { $_.number -notin $parked.number -and $_.number -notin $waiting.number })
 $selected = @($actionable | Select-Object -First $BatchSize)
 $deferred = @($actionable | Select-Object -Skip $BatchSize)
+$actionableAssessments = @($assessmentCandidates | Where-Object number -NotIn $waitingAssessments.number)
+$selectedAssessments = @($actionableAssessments | Select-Object -First $BatchSize)
+$deferredAssessments = @($actionableAssessments | Select-Object -Skip $BatchSize)
 $deadlineUtc = if ($RunBudgetMinutes -gt 0) { $plannedAt.AddMinutes($RunBudgetMinutes).ToString('o') } else { $null }
 $workerStopMinutes = if ($RunBudgetMinutes -gt 0) { [Math]::Max(10, $RunBudgetMinutes - 10) } else { $null }
 $publishIntervalMinutes = if ($isDrainMode) { 5 } else { 8 }
@@ -118,6 +137,7 @@ $plan = [pscustomobject]@{
         drain_mode = $isDrainMode
         batch_size = $BatchSize
         max_concurrency = [Math]::Min($MaxConcurrency, $BatchSize)
+        max_assessment_concurrency = $MaxAssessmentConcurrency
         run_budget_minutes = $RunBudgetMinutes
         worker_stop_minutes = $workerStopMinutes
         publish_interval_minutes = $publishIntervalMinutes
@@ -126,10 +146,17 @@ $plan = [pscustomobject]@{
     stale_count = $ranked.Count
     parked_count = $parked.Count
     parked_prs = $parked
+    waiting_prs = $waiting
+    waiting_count = $waiting.Count
     selected_count = $selected.Count
     deferred_count = $deferred.Count
     selected_prs = $selected
     deferred_prs = $deferred
+    selected_assessments = $selectedAssessments
+    waiting_assessments = $waitingAssessments
+    deferred_assessments = $deferredAssessments
+    selected_assessment_count = $selectedAssessments.Count
+    deferred_assessment_count = $deferredAssessments.Count
 }
 
 if ($AsJson) {

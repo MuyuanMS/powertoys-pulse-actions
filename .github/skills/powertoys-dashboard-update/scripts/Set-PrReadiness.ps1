@@ -13,10 +13,17 @@ if ([IO.Path]::GetFullPath($ArtifactPath) -ieq [IO.Path]::GetFullPath($OutputPat
     throw 'Write a separate candidate artifact; never overwrite the existing artifact in place.'
 }
 if (Test-Path -LiteralPath $OutputPath) { throw 'Output already exists; preserve the previous candidate.' }
+if ($assessment.phase -eq 'preflight' -and ($artifact.stage -eq 'review_ready' -or
+    @($artifact.actions | Where-Object type -in @('post_review', 'request_changes')).Count)) {
+    throw 'A review is already available; finalize volume on the current payload instead of attaching an older preflight.'
+}
 # The assessor supplies evidence and judgments; only deterministic fields are derived here.
 $assessment | Add-Member -NotePropertyName decision -NotePropertyValue (Get-PrReadinessDecision $assessment) -Force
 if ($assessment.phase -eq 'post_review') {
-    $assessment | Add-Member -NotePropertyName proposal_digest -NotePropertyValue (Get-PrReadinessProposalDigest $artifact) -Force
+    $digest = Get-PrReadinessProposalDigest $artifact
+    if (-not $assessment.proposal_digest -or $assessment.proposal_digest -cne $digest) {
+        throw 'Post-review assessment proposal_digest is missing or stale; reassess the current review payload.'
+    }
 }
 $errors = @(Get-PrReadinessErrors -Readiness $assessment -Artifact $artifact)
 if ($errors.Count) { throw ($errors -join "`n") }

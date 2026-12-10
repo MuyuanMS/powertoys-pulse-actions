@@ -95,7 +95,7 @@ try {
         $savedRow = @{
             number = $candidate.number; head_sha = $head; worker_status = 'idle'; phase = 'blocked'
             operator_exception = @{
-                head_sha = $head; source_updated_at = $candidate.updated_at; category = 'external'
+                head_sha = $head; source_updated_at = $candidate.updated_at; lane = 'review'; category = 'external'
                 detail = 'Verified provider failure'; remediation = 'Provider recovery'
                 evidence = @('Saved actual run response'); verified_at = $now.AddMinutes(-1).ToString('o')
             }
@@ -145,10 +145,61 @@ try {
             $plan.selected_prs.number -contains 1 -and $plan.selected_prs.number -contains 2 -and
             $plan.selected_prs.number -contains 9 -and $plan.selected_prs.number -contains 10) 'Changed context and pending validation invalidate parked assessments without refreshing their evidence.'
     }
+    Test-Case 'Waiting first batch cannot starve runnable delta work' {
+        $waitRows = @(foreach ($candidate in $candidates | Select-Object -First 16) {
+            @{number=$candidate.number;head_sha=$head;phase='waiting_validation';worker_status='idle'}
+        })
+        $waitingState = Save-Json 'waiting-batch-state.json' @{prs=$waitRows;build_owner_number=52587}
+        foreach ($kind in @('dashboard','pr')) {
+            $waitingPlan = if ($kind -eq 'dashboard') {
+                & "$scripts\Get-DashboardUpdateRunPlan.ps1" -Dashboard $root `
+                    -CandidatesJsonPath $candidatePath -StateJsonPath $waitingState -PrBatchSize 2 -AsJson | ConvertFrom-Json
+            } else {
+                & "$scripts\Get-PrReviewRunPlan.ps1" -Dashboard $root `
+                    -QueueJsonPath $queuePath -StateJsonPath $waitingState -BatchSize 2 -AsJson | ConvertFrom-Json
+            }
+            Assert-True (($waitingPlan.selected_prs.number -join ',') -eq '50,51' -and
+                $waitingPlan.waiting_prs.Count -eq 16) "$kind plan retains all waits but fills the bounded batch with runnable PRs."
+            $path = Save-Json 'waiting-selection.json' $waitingPlan
+            $actual = & "$scripts\Get-PrReviewDispatchPlan.ps1" -RunPlanJsonPath $path -StateJsonPath $waitingState
+            Assert-True ($actual.assignments.number -contains 50 -and $actual.assignments.number -contains 51 -and
+                $actual.shared_waits[0].affected_numbers.Count -eq 16) 'Refill and source-bound wait tracking survive actual dispatch.'
+        }
+    }
     Test-Case 'Saved numeric build owner and real next wake' {
         $ownerState = @{
             build_owner_number = 52587; build_owner_id = '81c9703e-ba5a-4401-90fb-7e2159d1de65'
             prs = @(@{ number = 52572; head_sha = $head; phase = 'waiting_validation'; worker_status = 'idle' })
+        }
+        Test-Case 'Assessment waits cannot consume the assessment batch' {
+            $assessmentCandidates = @(90..94 | ForEach-Object {
+                @{number=$_;classification='no_action';live_head_sha=$head;live_updated_at=$now.ToString('o');assessment_required=$true}
+            })
+            $assessmentRows = @(90..93 | ForEach-Object {
+                @{number=$_;head_sha=$head;worker_status='idle';phase='queued';assessment=@{
+                    head_sha=$head;source_updated_at=$now.ToString('o');worker_status='idle';phase='waiting'
+                    retry_after=([datetimeoffset]::UtcNow.AddHours(1).ToString('o'))
+                    blocker=@{category='external';detail='Read API rate limit';remediation='Retry after the actual reset';evidence=@('Saved HTTP response')}
+                }}
+            })
+            $assessmentState = Save-Json 'assessment-waits-state.json' @{prs=$assessmentRows}
+            $assessmentInventory = Save-Json 'assessment-waits-inventory.json' @{prs=$assessmentCandidates;issues=@();summary=@{}}
+            $assessmentQueue = Save-Json 'assessment-waits-queue.json' @{
+                stale_prs=@();assessment_prs=@($assessmentCandidates|ForEach-Object {
+                    @{number=$_.number;live_head_sha=$head;updated_at=$_.live_updated_at;work_type='readiness_only'}
+                })
+            }
+            foreach ($kind in @('dashboard','pr')) {
+                $actual = if ($kind -eq 'dashboard') {
+                    & "$scripts\Get-DashboardUpdateRunPlan.ps1" -Dashboard $root -CandidatesJsonPath $assessmentInventory `
+                        -StateJsonPath $assessmentState -PrBatchSize 1 -AsJson | ConvertFrom-Json
+                } else {
+                    & "$scripts\Get-PrReviewRunPlan.ps1" -Dashboard $root -QueueJsonPath $assessmentQueue `
+                        -StateJsonPath $assessmentState -BatchSize 1 -AsJson | ConvertFrom-Json
+                }
+                Assert-True ($actual.selected_assessments[0].number -eq 94 -and
+                    $actual.waiting_assessments.Count -eq 4 -and $actual.selected_prs.Count -eq 0) "$kind independently refills assessment capacity beyond waiting first items."
+            }
         }
         $ownerPath = Save-Json 'owner-state.json' $ownerState
         $ownerQueue = Save-Json 'owner-queue.json' @{
@@ -173,6 +224,20 @@ try {
         $emptyState = Save-Json 'empty-state.json' @{ prs = @() }
         $plan = & "$scripts\Get-PrReviewDispatchPlan.ps1" -RunPlanJsonPath $parkedPlan -StateJsonPath $emptyState
         Assert-True (-not $plan.complete -and $plan.parked_pr_count -eq 1) 'Parking the entire batch cannot manufacture complete delivered coverage.'
+    }
+    Test-Case 'Routine volume refresh cannot starve missing scores' {
+        $inventory = Save-Json 'assessment-priority.json' @{
+            prs=@(
+                @{number=90;classification='no_action';live_head_sha=$head;live_updated_at=$now.ToString('o');
+                    assessment_required=$true;assessment_reason='refresh_live_volume'}
+                @{number=91;classification='no_action';live_head_sha=$head;live_updated_at=$now.AddDays(-2).ToString('o');
+                    assessment_required=$true;assessment_reason='missing_readiness'}
+            )
+            issues=@();summary=@{}
+        }
+        $priority = & "$scripts\Get-DashboardUpdateRunPlan.ps1" -Dashboard $root -CandidatesJsonPath $inventory `
+            -PrBatchSize 1 -AsJson | ConvertFrom-Json
+        Assert-True ($priority.selected_assessments[0].number -eq 91) 'Missing assessment precedes a newer already-assessed review volume refresh.'
     }
     Assert-True ((Get-FileHash (Join-Path $root 'all-state.json')).Hash -eq $stateBefore.Hash) 'Planning must never mutate lifetime request history or private state.'
     if ($failures.Count) { throw ($failures -join "`n") }

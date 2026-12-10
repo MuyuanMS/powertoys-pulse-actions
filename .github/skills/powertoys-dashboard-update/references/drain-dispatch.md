@@ -4,7 +4,7 @@ Read this with the dashboard entry point. Review decisions belong to the PR
 skill; this file defines dispatch, persistence and delivery only.
 Do not load issue workflows, Outlook or project synchronization for this path.
 
-## One owner, one queue, one publisher
+## One owner, two independent queues, one publisher
 
 Recover existing `run_id`, `owner_session_id`, scope, suite revision, workers,
 requests and build owner before starting. Check actual worker/process state;
@@ -16,6 +16,8 @@ explicit non-CmdPal scope, consistently on discovery and final verification.
 Drain mode has no selection limit/deadline; it does not enable issue work.
 Default six active distinct-PR workers, explicit maximum eight; no nested
 workers. Resume idle workers for the same PR only. Idle agents are not capacity.
+Assessment has its own two-worker pool and may use a different PR selection.
+Scores, including hold/needs_context, never stop cloud review.
 
 Run `Get-StalePrReviewQueue.ps1 -Dashboard <canonical-main> -AsJson`.
 Persist a live snapshot and one PRIVATE ledger outside public `data/`:
@@ -60,16 +62,19 @@ heads require repinning; changed discussion requires focused context review.
 On each completion or due check: save results, execute coordinator actions,
 publish newly ready results, execute assignments into free slots, then replan.
 An unchanged queue never justifies idle runnable work.
+Dispatch both `assignments` and `assessment_assignments`; do not serialize the
+two lanes. `-AssessmentQueueJsonPath` optionally supplies a different assessment
+queue. See `readiness-workflow.md` for result joins and per-lane state.
 
 | Planner action | Execute and save |
 | --- | --- |
 | `reconcile_resume`, `recover_request_identity`, `reconcile_fork_head`, `reconcile_missing_review`, `reconcile_updated_head` | Worker recovers the exact existing lane/request, then resumes the PR skill. No blind re-request. |
 | `check_saved_review` | Read-only paginated `Get-CopilotReviewStatus.ps1`; save actual status/IDs/time. Arrived results become `reviewing_findings`. |
 | `process_review`, `investigate_architecture`, `draft_architecture_review`, `finalize_review_limit` | Worker executes the PR skill's assess/exit rules. Move supported output to `building` or `finalizing`, not another generic resume. |
-| `validate` | Run saved focused commands under the single build slot; retain exact-input receipts; then `finalizing` on success. |
+| `validate` | Run only the required focused checks; retain exact-input receipts. Acquire the single build slot only when `needs_build_slot` is true; data-only checks do not wait for a compiler/guest. Then `finalizing`. |
 | `finalize_artifact` | Complete grounding/schema checks, then coordinator publishes and verifies delivery. Do not leave it in finalization after successful publication. |
 | `revalidate_context` | Read new same-head discussion; retain/withdraw the decision or escalate when substantive evidence warrants it. No full loop merely to renew timestamps. |
-| `assess_readiness` | Run the selected source/discussion preflight or reuse the current review for score backfill. No build slot or new cloud request solely for scores; preserve outstanding validation and request history. Passing preflight continues supported review work, not a fabricated completion. |
+| `assess_readiness` | Separate assessment slot: score source/discussion or reuse the current review for final volume. No build slot or new cloud request for scores. Publish scores, including low scores, without altering the cloud lane's state. |
 | `diagnose_cloud_wait` | Diagnose the saved request once; save `review.diagnosed_request_at` equal to its `request.requested_at`, plus evidence and next action. Continue checks or adjudicate an actual external failure. |
 | `repair_blocker_evidence`, `repair_local_prerequisite`, `revalidate_operator_exception`, `publish_terminal_blocker` | Repair local work or verify a PRIVATE exception. The last name is legacy; never publish an operational blocker. |
 | `reconcile_build_owner` | Check the specific owned process/lock; release only when actually finished. Never kill unrelated processes or steal a live lock. |
@@ -91,6 +96,9 @@ build slot blocks compilation only, not readiness assessment, source inspection,
 cloud result processing, drafting or independently validated publication.
 Use the smallest affected checks; reuse verified identical-input receipts.
 Do not require application builds or E2E for every artifact type.
+Record `validation.requires_build_slot: false` only when the actual saved checks
+are source/parser/data-only. A missing compiler is not a barrier to these checks.
+Do not silently remove genuinely required compiled/runtime validation.
 
 Diagnose a non-progressing accepted build/deployment once with its immutable
 source, actual status/jobs and provider response. Keep one saved next check via
@@ -171,13 +179,27 @@ external/review-policy decision remains, independently verify and save:
 
 ```text
 operator_exception:
-  head_sha, source_updated_at, category (external|review_policy),
+  lane: review, head_sha, source_updated_at, category (external|review_policy),
   detail, remediation, evidence[] and verified_at
 ```
 
 The planner parks matching verified exceptions, and revalidates them after
 head/activity changes. It checks shape/freshness, not truth. Exceptions remain
 incomplete coverage; no automatic local-review fallback or fabricated finding.
+Unscoped legacy exceptions must be revalidated, not blindly parked. A validation,
+assessment, publication or deployment failure cannot suppress cloud processing.
+Actual provider refusal to analyze a diff/file count with no substantive review
+is a review-lane exception after bounded diagnosis; retain exact service evidence
+and take the next PR. A warning alongside a substantive Lite review is not one.
+Low scores, request-cap exhaustion with usable findings, no zero-comment rerun,
+missing broad E2E for a source-only claim, and missing review timestamps are not
+reasons to park a supported artifact. Repair ordinary local errors once, preserve
+the result, and refill; never require another permission/grant packet.
+
+On cancellation, set owner/ledger `active: false`, stop the requested schedules
+and owned observers, and disable automatic resume. Preserve private state and
+any genuinely nonterminal lease. Do not recover deliberately stopped watchers
+or invent a new wake. A later run requires explicit operator authorization.
 
 Refresh live scope and reconcile every PR with its actual published artifact.
 Only use `-FailOnStale` when no unfinished PRs/exceptions remain.

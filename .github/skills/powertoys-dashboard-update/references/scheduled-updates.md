@@ -35,6 +35,8 @@ Save the combined run plan, then dispatch its selected PRs directly:
 ```
 
 This input excludes deferred PRs and preserves context/head/activity fields.
+It also dispatches `selected_assessments` in an independent assessment pool;
+the assessment and review selections may differ. Never gate requests on scores.
 No hand-built queue conversion or second PR selection is needed. The dispatcher
 inherits the run plan's concurrency. Give workers its `deadline_utc` and
 `stop_new_work_after_utc`; regenerate those on a new normal tick, not resume
@@ -49,6 +51,11 @@ clean reviews; pending validation cannot be parked by an old no-action marker.
 Changed heads/discussion reopen them. Explicit `-PrNumbers` reruns bypass this
 parking step. Keep the original discovered queue/context and lifetime request
 history; never rebuild a ledger from the selected 16.
+Build-slot and cloud-poll waits move to `waiting_prs` before the new-work batch
+limit, so the same waiting first 16 cannot starve the next runnable PRs. Service
+their due checks alongside selected work; they do not consume new-work slots.
+After either lane finishes or yields, publish its validated result and refill
+that lane immediately. Assessment work is not parked by review-lane exceptions.
 
 Changed heads and actual new discussion/author activity rank ahead of neutral
 `review_in_progress` cards. A public stage is not proof of privately resumable
@@ -83,6 +90,7 @@ and PR worker contract as a drain, with this run's concurrency and deadline.
 Both delta and drain PRs use at most three total cloud requests followed by
 assessment, focused validation and drafting, or grounded architectural exit.
 There is no separate delta-review algorithm or additional convergence gate.
+Scores of any value or missing scores never suppress cloud work.
 Give workers the current UTC deadline, not an expired prior-run cutoff.
 Stop starting requests/builds ten minutes before the normal deadline; persist
 unfinished work and publish completed results. A cloud wait releases capacity
@@ -137,8 +145,8 @@ Regular schedules include all areas. A temporary drain watchdog services only
 the active drain and is stopped at its final reconciled outcome.
 # Readiness integration
 
-Before selecting expensive PR work, use
-[readiness-workflow.md](./readiness-workflow.md) for staged readiness/backfill.
+Use [readiness-workflow.md](./readiness-workflow.md) for independent assessment
+and cloud-review queues, parallel slots and race-safe result joins.
 An explicitly authorized local skill-source trial overrides canonical
 skill-install and helper-path recipes below, but never canonical data targeting
 or publication validation. Keep readiness work inside this run's existing budget.

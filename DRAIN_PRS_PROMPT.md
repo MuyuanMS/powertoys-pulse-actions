@@ -17,6 +17,9 @@ Record its revision and update existing workers at a safe checkpoint.
 
 Load powertoys-dashboard-update and follow its PR-only drain path. Execute
 dispatch, validate and publish artifacts incrementally, and refill freed slots.
+Assessment and cloud review have independent queues and parallel worker pools.
+Low/missing scores never stop cloud review. Reuse valid current reviews for
+scoring only; publish either lane's result and refill after a completion/wait.
 Use powertoys-pr-review for each worker, not inherited old review instructions.
 No issue work, no nested workers, no local-review substitution.
 
@@ -31,4 +34,5 @@ not checkpoint counts. Use -FailOnStale only for a genuinely complete scoped
 drain; report exact private exceptions separately as incomplete coverage.
 Fork review work and authorized artifact publication are allowed.
 No writes to microsoft/PowerToys without separate explicit approval.
+Explicit cancellation wins: do not recreate cancelled schedules or auto-resume.
 ```

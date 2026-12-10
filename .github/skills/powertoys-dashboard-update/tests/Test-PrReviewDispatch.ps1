@@ -80,7 +80,7 @@ try {
         prs = @(@{
             number = 1; head_sha = $head; worker_status = 'idle'
             operator_exception = @{
-                head_sha = $head; category = 'external'; detail = 'Service unavailable'
+                head_sha = $head; lane = 'review'; category = 'external'; detail = 'Service unavailable'
                 remediation = 'Restore service'; evidence = @('Confirmed service response')
                 verified_at = $now.ToString('o'); source_updated_at = $now.ToString('o')
             }
@@ -207,6 +207,10 @@ try {
     $rows[0].round = 0
     $rows[0].phase = 'reviewing_findings'
     $rows[0].architecture = @{ head_sha = $head; status = 'pending' }
+    $rows[0].phase = 'queued'
+    Assert-True ((Plan @($queue[0]) @($rows[0])).assignments[0].action -eq 'reconcile_resume') 'an architecture flag without a returned cloud review cannot create a pre-review exit'
+    $rows[0].phase = 'reviewing_findings'
+    $rows[0].review.submitted = $true
     Assert-True ((Plan @($queue[0]) @($rows[0])).assignments[0].action -eq 'investigate_architecture') 'pending design investigation takes precedence over fixing cloud findings'
     $rows[0].round = 1
     $rows[0].architecture.status = 'changes_required'
@@ -230,6 +234,7 @@ try {
     Assert-True ((Plan @($queue[0]) @($rows[0])).assignments[0].action -eq 'finalize_artifact') 'validated architectural draft can finalize without repeated investigation'
     $rows[0].phase = 'waiting_copilot'
     $rows[0].review.request_pending = $true
+    $rows[0].review.submitted = $false
     Assert-True ((Plan @($queue[0]) @($rows[0])).coordinator_actions[0].action -eq 'check_saved_review') 'existing in-flight response is checked even after architectural early exit'
     $rows[0].review.request_pending = $false
     $rows[0].architecture.status = 'unknown'
@@ -249,15 +254,18 @@ try {
     Assert-True ((Plan @($queue[0]) @($rows[0])).assignments[0].action -eq 'publish_terminal_blocker') 'real external gate is published, not hidden in idle state'
     $queue[0].updated_at = $now.AddHours(-1).ToString('o')
     $rows[0].operator_exception = @{
-        head_sha = $head; category = 'review_policy'
-        detail = 'Cloud allowance exhausted with no supported author defect.'
-        remediation = 'Choose whether an independently completed review is allowed.'
-        evidence = @('Saved final review ID and exact-head disposition dossier')
+        head_sha = $head; lane = 'review'; category = 'external'
+        detail = 'Provider explicitly refuses this diff file count without substantive analysis.'
+        remediation = 'Reduce the diff or restore provider support.'
+        evidence = @('Saved actual provider file-limit refusal and complete review timeline')
         verified_at = $now.ToString('o'); source_updated_at = $queue[0].updated_at
     }
     $plan = Plan @($queue[0]) @($rows[0])
     Assert-True ($plan.assignments.Count -eq 0 -and $plan.operator_exception_count -eq 1) 'verified policy exception does not repeatedly consume a worker'
     Assert-True ($plan.exhausted_with_exceptions -and -not $plan.complete) 'only verified exceptions is explicitly incomplete, never false drain success'
+    $rows[0].operator_exception.Remove('lane')
+    Assert-True ((Plan @($queue[0]) @($rows[0])).assignments[0].action -eq 'revalidate_operator_exception') 'legacy unscoped blocker must be revalidated rather than silently parked'
+    $rows[0].operator_exception.lane = 'review'
     $completedRow.number = 2
     $completedRow.coordinator_no_action_disposition.number = 2
     $completedRow.coordinator_no_action_disposition.source_updated_at = $queue[0].updated_at
@@ -331,8 +339,9 @@ try {
         @{ number = 3; head_sha = $head; worker_status = 'idle'; phase = 'finalizing' }
     )
     $plan = Plan $mixedQueue $mixedRows 6 99
-    Assert-True (($plan.assignments.number -join ',') -eq '3,2,4' -and
-        ($plan.assignments.action -join ',') -eq 'finalize_artifact,assess_readiness,assess_readiness') 'a reserved build slot cannot starve publication, review backfills or new preflight'
+    Assert-True (($plan.assignments.number -join ',') -eq '3,4' -and
+        ($plan.assignments.action -join ',') -eq 'finalize_artifact,reconcile_resume' -and
+        ($plan.assessment_assignments.number -join ',') -eq '2,4') 'assessment and cloud lanes dispatch concurrently despite a reserved build slot'
     Assert-True ($mixedRows[1].compilation_pending -and $mixedRows[1].round -eq 3 -and
         $plan.shared_waits[0].affected_numbers.Count -eq 1) 'assessment routing preserves pending validation and consumed requests'
     $mixedRows[1].phase = 'finalizing'
@@ -343,6 +352,48 @@ try {
     Assert-True (@((Plan $mixedQueue $mixedRows 6 99).assignments | Where-Object {
         $_.number -eq 2 -and $_.action -eq 'process_review'
     }).Count -eq 1) 'backfill routing consumes a submitted cloud result before assessment'
+    $buildRows[0].validation = @{ requires_build_slot = $false }
+    $plan = Plan @($queue[0..2]) $buildRows 6 99
+    Assert-True ($plan.assignments.Count -eq 1 -and $plan.assignments[0].number -eq 1 -and
+        -not $plan.assignments[0].needs_build_slot) 'actual parser/data-only validation is not blocked by an unrelated guest lease'
+    $separateQueue = Join-Path $root 'assessment-only.json'
+    @{ stale_prs = @(@{number=90;live_head_sha=$head},@{number=91;live_head_sha=$head}) } |
+        ConvertTo-Json -Depth 6 | Set-Content $separateQueue
+    @{ prs = @(@{number=1;head_sha=$head;phase='queued';worker_status='running';worker_id='cloud-1'}) } |
+        ConvertTo-Json -Depth 6 | Set-Content (Join-Path $root 'state.json')
+    $parallel = & $planner -QueueInput @{stale_prs=@(@{number=1;live_head_sha=$head})} `
+        -AssessmentQueueJsonPath $separateQueue -StateJsonPath (Join-Path $root 'state.json') `
+        -MaxConcurrency 1 -MaxAssessmentConcurrency 2 -Now $now
+    Assert-True ($parallel.assignments.Count -eq 0 -and $parallel.assessment_assignments.Count -eq 2) 'a full cloud pool cannot consume independent assessment capacity or force identical PR selection'
+    $assessmentRows = @(
+        @{number=90;head_sha=$head;phase='queued';worker_status='idle';assessment=@{
+            head_sha=$head;source_updated_at=$now.ToString('o');phase='finalizing';worker_status='idle';result_path='saved-assessment.json'
+        }}
+        @{number=91;head_sha=$head;phase='queued';worker_status='idle'}
+    )
+    $assessmentInput = @{stale_prs=@();assessment_prs=@(
+        @{number=90;live_head_sha=$head;updated_at=$now.ToString('o')}
+        @{number=91;live_head_sha=$head;updated_at=$now.ToString('o')}
+    )}
+    @{prs=$assessmentRows}|ConvertTo-Json -Depth 12|Set-Content (Join-Path $root 'state.json')
+    $parallel = & $planner -QueueInput $assessmentInput -StateJsonPath (Join-Path $root 'state.json') `
+        -MaxAssessmentConcurrency 1 -Now $now
+    Assert-True ($parallel.coordinator_actions[0].action -eq 'publish_assessment' -and
+        $parallel.assessment_assignments[0].number -eq 91) 'publish a finished assessment and refill its slot without rescoring or waiting for the cloud lane'
+    $assessmentInput.assessment_prs[0].live_head_sha = 'b'*40
+    $parallel = & $planner -QueueInput $assessmentInput -StateJsonPath (Join-Path $root 'state.json') `
+        -MaxAssessmentConcurrency 1 -Now $now
+    Assert-True ($parallel.coordinator_actions.Count -eq 0 -and $parallel.assessment_assignments[0].number -eq 90) 'changed head invalidates only its stale assessment publication'
+    $pendingCloud = @(
+        @{number=1;head_sha=$head;phase='waiting_copilot';worker_status='running';worker_id='saved-poll';
+            request=@{fork_repo='example/fork';fork_pr=1;head_sha=$head;requested_at=$now.AddMinutes(-5).ToString('o')};
+            review=@{checked_at=$now.ToString('o');submitted=$false;request_pending=$true}}
+        @{number=2;head_sha=$head;phase='queued';worker_status='idle'}
+    )
+    $parallel = Plan @(@{number=1;live_head_sha=$head},@{number=2;live_head_sha=$head}) $pendingCloud 1
+    Assert-True ($parallel.running_count -eq 0 -and $parallel.assignments[0].number -eq 2) 'a saved cloud wait releases review capacity even if legacy worker status still says running'
+    @{ prs=@(); active=$false } | ConvertTo-Json | Set-Content (Join-Path $root 'state.json')
+    Assert-Fails { & $planner -QueueInput @{stale_prs=@()} -StateJsonPath (Join-Path $root 'state.json') } 'cancelled'
     Assert-True ((Plan @() @()).complete) 'empty queue with no running workers is complete'
     Assert-True (-not (Plan @() @() 6 99).complete) 'outstanding build ownership must be reconciled before completion'
     Assert-True (Plan @() @($rows[0])).complete 'historical idle row does not prevent completion'

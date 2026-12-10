@@ -120,11 +120,11 @@ try {
     $live=Join-Path $temp 'live.json'
     @(@{number=123;headRefOid=$a.head_sha;updatedAt=$a.source_updated_at;isDraft=$false;labels=@()}) | ConvertTo-Json -Depth 10 -AsArray | Set-Content $live
     $q=& (Join-Path $update 'scripts\Get-PrReadinessQueue.ps1') -Dashboard $temp -PullRequestsJsonPath $live | ConvertFrom-Json
-    Assert ($q.parked_readiness.Count -eq 1 -and $q.stale_prs.Count -eq 0) 'current grounded holds do not relaunch full reviews'
+    Assert ($q.stale_prs.Count -eq 0) 'current low scores are complete assessment work'
     $q=& (Join-Path $update 'scripts\Get-PrReadinessQueue.ps1') -Dashboard $temp -PullRequestsJsonPath $live -ReassessHolds | ConvertFrom-Json
     Assert ($q.stale_prs.Count -eq 1) 'explicit recheck can release parked context work'
     $q=& (Join-Path $update 'scripts\Get-StalePrReviewQueue.ps1') -Dashboard $temp -PullRequestsJsonPath $live -AsJson | ConvertFrom-Json
-    Assert ($q.stale_count -eq 0) 'ordinary stale queue respects valid readiness hold'
+    Assert ($q.stale_count -eq 1 -and $q.stale_prs[0].work_type -eq 'full_review') 'low assessment never suppresses missing cloud review'
     $r.dimensions.architecture.score=4; Set-Decision $r
     $r | ConvertTo-Json -Depth 60 | Set-Content (Join-Path $temp 'assessment.json')
     & (Join-Path $update 'scripts\Set-PrReadiness.ps1') -ArtifactPath $path -AssessmentPath (Join-Path $temp 'assessment.json') -OutputPath (Join-Path $temp 'candidate.json')
@@ -136,14 +136,14 @@ try {
     $a.stage='review_ready'; $a.review_readiness=$null
     $a | ConvertTo-Json -Depth 60 | Set-Content $path
     $q=& (Join-Path $update 'scripts\Get-StalePrReviewQueue.ps1') -Dashboard $temp -PullRequestsJsonPath $live -AsJson | ConvertFrom-Json
-    Assert ($q.stale_count -eq 1 -and $q.stale_prs[0].work_type -eq 'readiness_only') 'current legacy reviews need assessment only, not redundant review'
+    Assert ($q.stale_count -eq 0 -and $q.assessment_prs.Count -eq 1) 'current legacy reviews need only the independent assessment queue'
     $queuePath=Join-Path $temp 'queue.json'
     $q | ConvertTo-Json -Depth 20 | Set-Content $queuePath
     $issuesPath=Join-Path $temp 'issues.json'; '[]' | Set-Content $issuesPath
     $issueQueuePath=Join-Path $temp 'issue-queue.json'; '{"issues":[]}' | Set-Content $issueQueuePath
     $inventory=& (Join-Path $update 'scripts\Get-DashboardUpdateCandidates.ps1') -Dashboard $temp `
         -PullRequestsJsonPath $live -IssuesJsonPath $issuesPath -PrQueueJsonPath $queuePath -IssueQueueJsonPath $issueQueuePath -AsJson | ConvertFrom-Json
-    Assert ($inventory.summary.readiness_only -eq 1) 'normal discovery includes readiness backfill in its existing inventory'
+    Assert ($inventory.prs[0].classification -eq 'no_action' -and $inventory.prs[0].assessment_required) 'normal discovery tracks assessment independently of current cloud review'
     $inventoryPath=Join-Path $temp 'inventory.json'; $inventory | ConvertTo-Json -Depth 20 | Set-Content $inventoryPath
     $statePath=Join-Path $sandbox 'state.json'
     @{
@@ -159,10 +159,11 @@ try {
     $stateHash=(Get-FileHash $statePath).Hash
     $plan=& (Join-Path $update 'scripts\Get-DashboardUpdateRunPlan.ps1') -Dashboard $temp `
         -CandidatesJsonPath $inventoryPath -StateJsonPath $statePath -PrBatchSize 1 -AsJson | ConvertFrom-Json
-    Assert ($plan.selected_pr_count -eq 1 -and $plan.parked_pr_count -eq 0) 'old no-action disposition cannot park missing readiness'
+    Assert ($plan.selected_pr_count -eq 0 -and $plan.selected_assessment_count -eq 1) 'assessment selection does not consume a cloud-review batch slot'
     $planPath=Join-Path $temp 'plan.json'; $plan | ConvertTo-Json -Depth 20 | Set-Content $planPath
     $dispatch=& (Join-Path $update 'scripts\Get-PrReviewDispatchPlan.ps1') -RunPlanJsonPath $planPath -StateJsonPath $statePath
-    Assert ($dispatch.assignments[0].action -eq 'assess_readiness' -and -not $dispatch.assignments[0].needs_build_slot) 'backfill at the request cap needs no request or build slot'
+    Assert ($dispatch.assessment_assignments[0].action -eq 'assess_readiness' -and
+        -not $dispatch.assessment_assignments[0].needs_build_slot) 'independent backfill at the request cap needs no request or build slot'
     Assert ((Get-FileHash $statePath).Hash -eq $stateHash) 'assessment routing preserves lifetime request history'
     $saved=Get-Content $statePath -Raw | ConvertFrom-Json -DateKind String
     $saved.prs[0].phase='waiting_copilot'
@@ -178,14 +179,36 @@ try {
     $q | ConvertTo-Json -Depth 20 | Set-Content $queuePath
     $inventory=& (Join-Path $update 'scripts\Get-DashboardUpdateCandidates.ps1') -Dashboard $temp `
         -PullRequestsJsonPath $live -IssuesJsonPath $issuesPath -PrQueueJsonPath $queuePath -IssueQueueJsonPath $issueQueuePath -AsJson | ConvertFrom-Json
-    Assert ($inventory.prs[0].classification -eq 'readiness_only' -and $inventory.prs[0].reasons -contains 'refresh_live_volume') 'next normal tick rechecks independently resolved automatic threads'
+    Assert ($inventory.prs[0].classification -eq 'no_action' -and $inventory.prs[0].assessment_required) 'next normal tick refreshes volume without queueing cloud review'
     $a.review_readiness.dimensions.architecture.score=2
     $a.review_readiness.dimensions.architecture.needed='Establish agreement for the redesign.'
     Set-Decision $a.review_readiness
     $a | ConvertTo-Json -Depth 60 | Set-Content $path
     $inventory=& (Join-Path $update 'scripts\Get-DashboardUpdateCandidates.ps1') -Dashboard $temp `
         -PullRequestsJsonPath $live -IssuesJsonPath $issuesPath -PrQueueJsonPath $queuePath -IssueQueueJsonPath $issueQueuePath -AsJson | ConvertFrom-Json
-    Assert ($inventory.prs[0].classification -eq 'readiness_hold') 'a current grounded first-three hold cannot become a recurring volume refresh'
+    Assert ($inventory.prs[0].classification -eq 'no_action' -and $inventory.prs[0].assessment_required) 'low final scores do not change cloud-review freshness or stop live volume assessment'
+    $a.review_readiness = New-Assessment
+    Set-Decision $a.review_readiness
+    $a.stage = 'awaiting_review_approval'
+    $a.actions = @(@{type='post_review';review=@{head_sha=$a.head_sha}})
+    $a | ConvertTo-Json -Depth 60 | Set-Content $path
+    $q=& (Join-Path $update 'scripts\Get-StalePrReviewQueue.ps1') -Dashboard $temp -PullRequestsJsonPath $live -AsJson | ConvertFrom-Json
+    Assert ($q.stale_count -eq 0 -and $q.assessment_prs[0].reason -eq 'finalize_volume') 'a cloud draft published after preflight queues final volume without redundant cloud review'
+    $q | ConvertTo-Json -Depth 20 | Set-Content $queuePath
+    $inventory=& (Join-Path $update 'scripts\Get-DashboardUpdateCandidates.ps1') -Dashboard $temp `
+        -PullRequestsJsonPath $live -IssuesJsonPath $issuesPath -PrQueueJsonPath $queuePath -IssueQueueJsonPath $issueQueuePath -AsJson | ConvertFrom-Json
+    Assert ($inventory.prs[0].assessment_required -and $inventory.prs[0].assessment_reason -eq 'finalize_volume') 'delta discovery also finalizes pending volume after an independently published cloud draft'
+    $a.review_readiness = New-Final $a 1 0
+    $assessmentPath = Join-Path $temp 'final-assessment.json'
+    $a.review_readiness | ConvertTo-Json -Depth 60 | Set-Content $assessmentPath
+    $a.proposed_comments[0].body = 'Updated after the assessor read the snapshot'
+    $a | ConvertTo-Json -Depth 60 | Set-Content $path
+    $failure = ''
+    try {
+        & (Join-Path $update 'scripts\Set-PrReadiness.ps1') -ArtifactPath $path `
+            -AssessmentPath $assessmentPath -OutputPath (Join-Path $temp 'stale-join.json')
+    } catch { $failure = $_.Exception.Message }
+    Assert ($failure -match 'proposal_digest.*stale' -and -not (Test-Path (Join-Path $temp 'stale-join.json'))) 'parallel stale assessment cannot be re-signed over newer review bodies'
     Write-Host "Readiness tests passed ($script:assertions assertions)."
 } finally {
     Remove-Item -LiteralPath $sandbox -Recurse -Force

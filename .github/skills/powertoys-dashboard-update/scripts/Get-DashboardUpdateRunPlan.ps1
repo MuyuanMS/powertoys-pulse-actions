@@ -53,6 +53,7 @@ param(
     [switch]$DrainQueue,
     [string]$CandidatesJsonPath,
     [string]$StateJsonPath,
+    [ValidateRange(1, 8)][int]$MaxAssessmentConcurrency = 2,
     [switch]$AsJson
 )
 
@@ -87,7 +88,7 @@ if ($CandidatesJsonPath) {
 
 $prCandidates = @(
     @($inventory.prs | Where-Object {
-        $_.classification -in @('full_review', 'context_revalidation', 'readiness_only') -and
+        $_.classification -in @('full_review', 'context_revalidation') -and
         ($PrNumbers.Count -eq 0 -or [int]$_.number -in $PrNumbers)
     }) |
         Sort-Object `
@@ -119,22 +120,45 @@ $issueCandidates = @(
             number
 )
 
+$assessmentCandidates = @($inventory.prs | Where-Object {
+    ($_.assessment_required -eq $true -or $_.classification -eq 'readiness_only') -and
+    $_.classification -ne 'excluded' -and
+    ($PrNumbers.Count -eq 0 -or [int]$_.number -in $PrNumbers)
+} | Sort-Object @{ Expression = { if ($_.assessment_reason -eq 'refresh_live_volume') { 1 } else { 0 } } },
+    @{ Expression = { $_.live_updated_at }; Descending = $true }, number |
+    ForEach-Object {
+        [pscustomobject]@{
+            number = $_.number; live_head_sha = $_.live_head_sha; updated_at = $_.live_updated_at
+            work_type = if ($_.assessment_work_type) { $_.assessment_work_type } else { 'readiness_only' }
+            reason = $_.assessment_reason
+        }
+    })
 $parkedPrs = @()
+$waitingPrs = @()
+$waitingAssessments = @()
 if ($StateJsonPath -and $PrNumbers.Count -eq 0) {
     $queue = @{ stale_prs = @($prCandidates | ForEach-Object {
         @{
             number = $_.number; live_head_sha = $_.live_head_sha
             updated_at = $_.live_updated_at; work_type = $_.classification
         }
-    }) }
+    }); assessment_prs = $assessmentCandidates }
     $reconciled = & (Join-Path $PSScriptRoot 'Get-PrReviewDispatchPlan.ps1') `
-        -QueueInput $queue -StateJsonPath $StateJsonPath -MaxConcurrency $MaxConcurrency
+        -QueueInput $queue -StateJsonPath $StateJsonPath -MaxConcurrency $MaxConcurrency `
+        -MaxAssessmentConcurrency $MaxAssessmentConcurrency
     $parkedNumbers = @($reconciled.operator_exceptions.number) + @($reconciled.completed_no_action_assessments.number)
     $parkedPrs = @($prCandidates | Where-Object { $_.number -in $parkedNumbers })
+    $waitingNumbers = @($reconciled.running_numbers) + @($reconciled.waits.number) + @($reconciled.coordinator_actions |
+        Where-Object action -eq 'check_saved_review' | ForEach-Object number)
+    $waitingPrs = @($prCandidates | Where-Object { $_.number -in $waitingNumbers -and $_.number -notin $parkedNumbers })
+    $waitingAssessments = @($assessmentCandidates | Where-Object number -In $reconciled.assessment_unavailable_numbers)
 }
-$actionablePrs = @($prCandidates | Where-Object { $_.number -notin $parkedPrs.number })
+$actionablePrs = @($prCandidates | Where-Object { $_.number -notin $parkedPrs.number -and $_.number -notin $waitingPrs.number })
 $selectedPrs = @($actionablePrs | Select-Object -First $PrBatchSize)
 $deferredPrs = @($actionablePrs | Select-Object -Skip $PrBatchSize)
+$actionableAssessments = @($assessmentCandidates | Where-Object number -NotIn $waitingAssessments.number)
+$selectedAssessments = @($actionableAssessments | Select-Object -First $PrBatchSize)
+$deferredAssessments = @($actionableAssessments | Select-Object -Skip $PrBatchSize)
 $unusedPrSlots = if ($isDrainMode -or $PrBatchSize -eq [int]::MaxValue) {
     0
 } else {
@@ -183,6 +207,7 @@ $plan = [pscustomobject]@{
     policy = [pscustomobject]@{
         drain_mode = $isDrainMode
         max_concurrency = $MaxConcurrency
+        max_assessment_concurrency = $MaxAssessmentConcurrency
         run_budget_minutes = $RunBudgetMinutes
         pr_batch_size = $PrBatchSize
         issue_batch_size = $IssueBatchSize
@@ -199,10 +224,17 @@ $plan = [pscustomobject]@{
     deferred_pr_count = $deferredPrs.Count
     parked_pr_count = $parkedPrs.Count
     parked_prs = $parkedPrs
+    waiting_prs = $waitingPrs
+    waiting_pr_count = $waitingPrs.Count
     selected_issue_count = $selectedIssues.Count
     deferred_issue_count = $deferredIssues.Count
     selected_prs = $selectedPrs
     deferred_prs = $deferredPrs
+    selected_assessments = $selectedAssessments
+    waiting_assessments = $waitingAssessments
+    deferred_assessments = $deferredAssessments
+    selected_assessment_count = $selectedAssessments.Count
+    deferred_assessment_count = $deferredAssessments.Count
     selected_issues = $selectedIssues
     deferred_issues = $deferredIssues
 }
