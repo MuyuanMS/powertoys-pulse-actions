@@ -387143,6 +387143,18 @@ window.BOARD_INDEX = {
       "review_decision": null,
       "ci_state": null,
       "merge_state": null,
+      "id": "pr-52635",
+      "kind": "pr",
+      "number": 52635,
+      "url": "https://github.com/microsoft/PowerToys/pull/52635",
+      "author": "JadenV15",
+      "state": "open",
+      "is_community": true,
+      "mine": false,
+      "is_cmdpal": false,
+      "assignees": [],
+      "created_at": "2026-12-08T12:00:52Z",
+      "comments": 3,
       "track": "review",
       "stage": "review_posted",
       "owes": "maintainer",
@@ -387150,6 +387162,15 @@ window.BOARD_INDEX = {
       "waiting_since": null,
       "has_artifact": true,
       "agent_status": "review",
+      "title": "Fix a grammar issue",
+      "updated_at": "2026-12-08T16:39:41Z",
+      "is_draft": false,
+      "labels": [
+        "Product-FancyZones",
+        "Product-Always On Top",
+        "Product-Workspaces",
+        "Ready for review"
+      ],
       "proposed_open": 0,
       "primary_action": null,
       "review_readiness": {
@@ -387166,28 +387187,21 @@ window.BOARD_INDEX = {
           "volume": null
         }
       },
-      "needs_revalidation": false,
-      "id": "pr-52635",
-      "kind": "pr",
-      "number": 52635,
-      "url": "https://github.com/microsoft/PowerToys/pull/52635",
-      "title": "Fix a grammar issue",
-      "author": "JadenV15",
-      "state": "open",
-      "is_draft": false,
-      "is_community": true,
-      "mine": false,
-      "is_cmdpal": false,
-      "labels": [
-        "Product-FancyZones",
-        "Product-Always On Top",
-        "Product-Workspaces",
-        "Ready for review"
-      ],
-      "assignees": [],
-      "created_at": "2026-12-08T12:00:52Z",
-      "updated_at": "2026-12-08T16:39:41Z",
-      "comments": 3
+      "assessment": {
+        "policy": "pr-readiness-v1",
+        "phase": "preflight",
+        "decision": "awaiting_review",
+        "head_sha": "971bdf8e0dcd6cd7df5c169fd98fa982db34b1de",
+        "assessed_at": "2026-12-10T08:02:56.4310800+00:00",
+        "source_updated_at": "2026-12-08T16:39:41Z",
+        "scores": {
+          "feature_behavior": 5,
+          "architecture": 5,
+          "completeness": 5,
+          "volume": null
+        }
+      },
+      "needs_revalidation": false
     },
     {
       "track": null,
