@@ -30,6 +30,7 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
+. (Join-Path $PSScriptRoot '..\..\powertoys-pr-review\scripts\PrReadiness.Common.ps1')
 $Dashboard = (Resolve-Path $Dashboard).Path
 if (Test-Path (Join-Path $Dashboard '.git')) {
     & (Join-Path $PSScriptRoot 'Assert-CanonicalDashboardTarget.ps1') `
@@ -189,6 +190,14 @@ foreach ($pr in $pullRequests) {
     $hasNewerActivity = Test-HasNewerActivity $artifact ([string]$pr.updatedAt)
     $isHoldState = Test-IsHoldState $artifact
     $isTerminalBlocker = Test-IsTerminalBlocker $artifact $liveHead
+    $r = $artifact.review_readiness
+    if ($r -and $r.decision -in @('hold', 'needs_context') -and
+        $artifactHead -eq $liveHead -and -not $hasNewerActivity -and
+        [string]$r.source_updated_at -ceq [string]$pr.updatedAt -and
+        @('feature_behavior', 'architecture', 'completeness' | Where-Object { $r.dimensions.$_.score -lt 4 }).Count -gt 0 -and
+        @(Get-PrReadinessErrors $r $artifact).Count -eq 0) {
+        continue
+    }
     if ($isHoldState -and $artifactHead -eq $liveHead -and -not $hasNewerActivity) {
         continue
     }
@@ -233,6 +242,14 @@ foreach ($pr in $pullRequests) {
         }
     }
 
+    if ($hasApplicableReview -and -not $hasNewerActivity -and (
+        -not $r -or $r.phase -ne 'post_review' -or
+        [string]$r.source_updated_at -cne [string]$pr.updatedAt -or
+        @(Get-PrReadinessErrors $r $artifact).Count -gt 0
+    )) {
+        $reasons.Add('missing_or_stale_readiness')
+    }
+
     if ($reasons.Count -eq 0) {
         continue
     }
@@ -246,7 +263,9 @@ foreach ($pr in $pullRequests) {
         artifact_stage = if ($artifact) { [string]$artifact.stage } else { '' }
         artifact_head_sha = $artifactHead
         proposed_review_head_sha = $reviewHead
-        work_type = if ($reasons -contains 'new_discussion_on_reviewed_head') {
+        work_type = if ($reasons.Count -eq 1 -and $reasons -contains 'missing_or_stale_readiness') {
+            'readiness_only'
+        } elseif ($reasons -contains 'new_discussion_on_reviewed_head') {
             'context_revalidation'
         } else {
             'full_review'

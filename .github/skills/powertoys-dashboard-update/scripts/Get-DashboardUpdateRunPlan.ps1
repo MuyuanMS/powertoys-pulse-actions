@@ -87,7 +87,7 @@ if ($CandidatesJsonPath) {
 
 $prCandidates = @(
     @($inventory.prs | Where-Object {
-        $_.classification -in @('full_review', 'context_revalidation') -and
+        $_.classification -in @('full_review', 'context_revalidation', 'readiness_only') -and
         ($PrNumbers.Count -eq 0 -or [int]$_.number -in $PrNumbers)
     }) |
         Sort-Object `
@@ -99,6 +99,7 @@ $prCandidates = @(
                     @($_.reasons) -contains 'new_activity_after_blocker') { 1 }
                 elseif (@($_.reasons) -contains 'missing_artifact' -or
                     ($_.classification -eq 'full_review' -and -not $_.reasons)) { 2 }
+                elseif (@($_.reasons) -contains 'refresh_live_volume') { 4 }
                 else { 3 }
             } }, `
             @{ Expression = {

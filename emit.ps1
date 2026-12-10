@@ -1011,6 +1011,9 @@ foreach ($it in $src.items) {
   $entry = New-BoardIndexEntry -Item $it -Track $track -Stage $stage -Owes $iowes `
     -PendingAuthor $pendingAuthor -WaitingSince $waitingSince -HasArtifact $hasArtifact `
     -AgentStatus $agentStatus -IssueType $issueType -ProposedOpen $proposedOpen -PrimaryAction $primary -Mirror $mt
+  if ($it.kind -eq 'pr' -and $o.review_readiness) {
+    $entry | Add-Member -NotePropertyName review_readiness -NotePropertyValue (Get-PrReadinessSummary $o -CurrentSourceUpdatedAt $it.updated_at) -Force
+  }
   $indexList.Add($entry)
 
   if (-not $hasArtifact) { continue }

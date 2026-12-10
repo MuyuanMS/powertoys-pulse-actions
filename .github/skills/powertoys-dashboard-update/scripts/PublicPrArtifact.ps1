@@ -1,3 +1,5 @@
+. (Join-Path $PSScriptRoot '..\..\powertoys-pr-review\scripts\PrReadiness.Common.ps1')
+
 function Test-ActionableCompanionBody {
     param([string]$Body)
 
@@ -81,6 +83,9 @@ function ConvertTo-PublicPrArtifact {
     }
     if ([string]$Artifact.stage -match '^(review_blocked|blocked.*|building|waiting_copilot|reviewing_findings|review_iteration_cap_reached)$') {
         $result['stage'] = 'review_in_progress'
+    }
+    if ($Artifact.review_readiness) {
+        $result['review_readiness'] = ConvertTo-PublicPrReadiness $Artifact.review_readiness
     }
     if ($Artifact.freshness) {
         $freshness = [ordered]@{}

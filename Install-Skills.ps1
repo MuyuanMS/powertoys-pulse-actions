@@ -3,7 +3,9 @@ param(
   [string]$Destination = (Join-Path $HOME '.copilot\skills'),
   [switch]$Update,
   [switch]$VerifyOnly,
-  [string]$BackupDirectory
+  [string]$BackupDirectory,
+  [ValidateSet('powertoys-dashboard-update', 'powertoys-pr-review', 'powertoys-issue-to-design', 'powertoys-design-to-pr', 'powertoys-pr-auto-post')]
+  [string[]]$SkillNames
 )
 
 $ErrorActionPreference = 'Stop'
@@ -28,6 +30,7 @@ $skills = @(
   'powertoys-design-to-pr'
   'powertoys-pr-auto-post'
 )
+if ($SkillNames) { $skills = @($SkillNames | Select-Object -Unique) }
 
 foreach ($skill in $skills) {
   $from = Join-Path $source $skill

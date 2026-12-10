@@ -163,6 +163,24 @@ try {
     $pendingHash = Get-ArtifactContentDigest $pendingIndex
     Assert-True ((Get-ArtifactContentDigest (Get-Content $indexPath -Raw | ConvertFrom-Json -DateKind String)) -ceq $pendingHash) 'partial invalid selection does not write a partial batch'
     Assert-True (@(Get-ChildItem $dashboard -Force | Where-Object Name -like '.scoped-generation*').Count -eq 0) 'scratch and lock files are cleaned'
+    $assessment = Get-Content (Join-Path $repository '.github\skills\powertoys-pr-review\assets\readiness-preflight.example.json') -Raw | ConvertFrom-Json -DateKind String
+    $assessment.source_updated_at=$date
+    $assessment.dimensions.architecture.score=2
+    $assessment.dimensions.architecture.needed='Establish agreement for the architectural change.'
+    $assessment | Add-Member decision (Get-PrReadinessDecision $assessment)
+    $candidate.stage='review_in_progress'
+    $candidate | Add-Member review_readiness (ConvertTo-PublicPrReadiness $assessment)
+    Write-Json $candidate $candidatePath
+    & $validator -Dashboard (Join-Path $root 'candidate') -Numbers 100 -RequireReadiness -RequireFindingGrounding -OutputReceiptPath $receiptPath
+    Invoke-Generation | Out-Null
+    $readyIndex=Get-Content $indexPath -Raw | ConvertFrom-Json -DateKind String
+    $readyItem=Get-Content (Join-Path $dashboard 'data\items\100.json') -Raw | ConvertFrom-Json -DateKind String
+    Assert-True ($readyIndex.items[0].review_readiness.decision -eq 'hold' -and
+        $readyIndex.items[0].review_readiness.scores.architecture -eq 2) 'scoped data retains failed score and summary on index'
+    Assert-True ($readyItem.review_readiness.dimensions.architecture.needed -eq $assessment.dimensions.architecture.needed) 'scoped item retains public hold reason and evidence'
+    $candidate.review_readiness.head_sha='b'*40
+    Write-Json $candidate $candidatePath
+    Assert-Fails { & $validator -Dashboard (Join-Path $root 'candidate') -Numbers 100 -RequireReadiness 2>$null } 'validation failed'
     Write-Host "Scoped publication tests passed ($script:assertions assertions)."
 } finally {
     Remove-Item -LiteralPath $root -Recurse -Force

@@ -29,14 +29,20 @@ a PR worker. Detailed review policy belongs only to `powertoys-pr-review`.
    `MuyuanMS/powertoys-pulse-actions`. Fetch/fast-forward; never reset a dirty
    or divergent checkout. Use a separate clean checkout when necessary.
 3. Run `scripts/Assert-CanonicalDashboardTarget.ps1 -Dashboard <checkout>`.
-   From that checkout run `Install-Skills.ps1 -Update`, then
+   Unless explicitly using the local development source override below, from
+   that checkout run `Install-Skills.ps1 -Update`, then
    `Install-Skills.ps1 -VerifyOnly`. Reload the four skill entry points and
    record one source revision for the coordinator and workers.
+
+   For an explicitly requested unpublished skill trial, read
+   [readiness-workflow.md](./references/readiness-workflow.md) **before installing**;
+   verify the requested source instead of overwriting it with canonical skills.
 
 ## Coordinator loop
 
 ```text
 discover live eligible work
+assess selected missing/stale readiness; preflight before expensive reviews
 repeat:
     reconcile worker completions and due saved cloud requests
     persist their actual results
@@ -55,6 +61,11 @@ Compilations share one exclusive build slot.
 Both normal delta and drain PRs use the same worker loop: at most three total
 cloud requests, localized fixes, then validation and drafting, with grounded
 architectural early exit. Selection and deadline differ, not review policy.
+
+Follow [readiness-workflow.md](./references/readiness-workflow.md) for staged
+preflight, artifact backfill, public score evidence, held-candidate scheduling,
+and unpublished local skill-source trials. Four green scores are not
+automatic publication approval.
 
 ## Boundaries
 

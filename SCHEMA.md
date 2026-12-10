@@ -457,3 +457,45 @@ repository under `POWERTOYS_PRIVATE_REVIEW_STATE` (default
 An unfinished review remains `review_in_progress` with no invented findings
 or approval. A review-limit exception does not erase independently validated
 `post_review` drafts and does not count as completed review coverage.
+# Optional PR review readiness (schema 1)
+
+PR artifacts may include `review_readiness`, independent of GitHub CI/merge
+readiness. Legacy absence means **not assessed**, not eligible. The four named
+dimensions are `feature_behavior`, `architecture`, `completeness`, `volume`.
+Each dimension has `score` (integer 1–5), `rationale`, public upstream GitHub
+`evidence` URLs, and `needed` (required below 4). Only preflight volume is
+unscored/null. No weighted average; every scored dimension must be >=4.
+
+The object contains `schema_version: 1`, `policy: "pr-readiness-v1"`,
+`phase: "preflight" | "post_review"`, exact `head_sha`, `assessed_at`,
+`source_updated_at` matching the artifact, `dimensions`, `agreements`,
+`volume`, optional `maintainer_summary`, and derived `decision`.
+Agreements record `maintainer`, public `url`, `evidence` and `scope` array of
+`behavior`/`architecture`.
+
+Preflight `volume` is null, with no proposal digest. Post-review `volume`
+contains `raw_proposed`, `distinct_new`, `existing_unresolved_automatic`,
+`combined`, `proposals` and `existing_comments`. Proposal rows have `id`,
+`decision` (`new`/`duplicate`), `reason` and `duplicate_of` for duplicates.
+Existing-comment rows have unique public `url`, `is_resolved: false` and
+`automation_evidence`. The combined count scores 5/4/3/2/1 for 0–3/4–5/6–10/
+11–20/21+. Atomic groups cannot be partially selected. `proposal_digest`
+binds post-review readiness to all active comments (not posted or withdrawn).
+Foundational incompleteness (1/2) and excess volume require a consolidated
+maintainer summary. This is dashboard evidence, not a postable review body.
+
+Derived decisions: `hold`, `needs_context`, `awaiting_review`, `eligible`,
+`nothing_to_post`. `eligible` is **not publication authorization or a finding
+correctness certification**. Live context/volume must be rechecked before
+separately authorized publication. Retain hold reasons/evidence publicly but
+keep local paths, private traces, worker state and tool failures private.
+Use `Set-PrReadiness.ps1` to attach assessments to separate candidates and
+`Test-PrReadiness.ps1`/`Test-DashboardArtifacts.ps1 -RequireReadiness` to validate.
+Sanitization must never manufacture a passing assessment after payload changes.
+
+Index rows optionally contain a slim `review_readiness` summary with `policy`,
+`phase`, `decision`, `head_sha`, both assessment/source timestamps and `scores`
+keyed by the same four dimensions. Full rationale/evidence stays in the item.
+An invalid retained assessment summarizes as `decision: needs_revalidation`,
+never all-green. Dashboard clients must compare source/head freshness and show
+pending/failed dimensions, not replace absent/null scores with zero or pass.
