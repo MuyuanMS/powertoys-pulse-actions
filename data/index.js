@@ -388679,7 +388679,7 @@ window.BOARD_INDEX = {
       "created_at": "2026-12-09T10:01:42Z",
       "comments": 1,
       "track": "review",
-      "stage": "review_in_progress",
+      "stage": "review_ready",
       "owes": "us",
       "pending_author": false,
       "waiting_since": null,
@@ -388696,7 +388696,10 @@ window.BOARD_INDEX = {
         "0.103"
       ],
       "proposed_open": 0,
-      "primary_action": null,
+      "primary_action": {
+        "type": "approve",
+        "label": "Approve PR"
+      },
       "assessment": {
         "policy": "pr-readiness-v1",
         "decision": "needs_revalidation"
