@@ -387914,15 +387914,38 @@ window.BOARD_INDEX = {
       "review_decision": null,
       "ci_state": null,
       "merge_state": null,
+      "id": "pr-52518",
+      "kind": "pr",
+      "number": 52518,
+      "url": "https://github.com/microsoft/PowerToys/pull/52518",
+      "author": "crutkas",
+      "state": "open",
+      "is_community": false,
+      "mine": false,
+      "is_cmdpal": false,
+      "assignees": [],
+      "created_at": "2026-12-03T16:08:15Z",
+      "comments": 1,
       "track": "review",
-      "stage": "review_in_progress",
-      "owes": "us",
+      "stage": "review_ready",
+      "owes": "maintainer",
       "pending_author": false,
       "waiting_since": null,
       "has_artifact": true,
       "agent_status": "review",
+      "title": "Hosts and Environment Variables: Start menu entries that open as administrator",
+      "updated_at": "2026-12-10T05:20:07Z",
+      "is_draft": false,
+      "labels": [
+        "Product-Hosts File Editor",
+        "Product-Environment Variables",
+        "Ready for review"
+      ],
       "proposed_open": 0,
-      "primary_action": null,
+      "primary_action": {
+        "type": "approve",
+        "label": "Approve PR"
+      },
       "review_readiness": {
         "policy": "pr-readiness-v1",
         "phase": "preflight",
@@ -387937,26 +387960,6 @@ window.BOARD_INDEX = {
           "volume": null
         }
       },
-      "id": "pr-52518",
-      "kind": "pr",
-      "number": 52518,
-      "url": "https://github.com/microsoft/PowerToys/pull/52518",
-      "title": "Hosts and Environment Variables: Start menu entries that open as administrator",
-      "author": "crutkas",
-      "state": "open",
-      "is_draft": false,
-      "is_community": false,
-      "mine": false,
-      "is_cmdpal": false,
-      "labels": [
-        "Product-Hosts File Editor",
-        "Product-Environment Variables",
-        "Ready for review"
-      ],
-      "assignees": [],
-      "created_at": "2026-12-03T16:08:15Z",
-      "updated_at": "2026-12-10T05:20:07Z",
-      "comments": 1,
       "assessment": {
         "policy": "pr-readiness-v1",
         "phase": "preflight",
@@ -387970,7 +387973,8 @@ window.BOARD_INDEX = {
           "completeness": 4,
           "volume": null
         }
-      }
+      },
+      "needs_revalidation": false
     },
     {
       "track": null,
