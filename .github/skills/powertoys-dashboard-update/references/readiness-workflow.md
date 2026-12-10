@@ -23,9 +23,13 @@ reuse retained current findings and their validation, and assess all four
 dimensions. Others take `readiness_preflight` before cloud requests/builds.
 The first three dimensions cannot be inferred just from the artifact's claims.
 Readiness-only work never consumes another cloud request or build by itself.
-The dispatcher emits `assess_readiness` for this work, even after an old
-completed no-action assessment; saved active requests and genuine pending
-validation still resume normally. Reconcile those before scoring final output.
+The dispatcher emits `assess_readiness` for both explicit preflight and backfill,
+even after an old completed no-action assessment. Saved active requests and
+undisposed findings resume first; finalizing output retains publication priority.
+An idle validation wait does not prevent a selected source-only assessment.
+Preserve its pending validation flags, commands, receipts and request history;
+assessment alone never clears that wait or authorizes approval. Reconcile missing
+checks before scoring final output as a completed substantive review.
 Retain previous requests/fork state; a held preflight is not a completed review.
 
 Valid first-three holds/uncertainty park until head/discussion changes.

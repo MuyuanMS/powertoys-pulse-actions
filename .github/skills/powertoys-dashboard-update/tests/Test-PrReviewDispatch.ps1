@@ -316,6 +316,33 @@ try {
     Assert-True ($plan.assignments.Count -eq 1 -and $plan.waits.Count -eq 2) 'only one validation build is assigned'
     $plan = Plan @($queue[0..2]) $buildRows 6 99
     Assert-True ($plan.assignments.Count -eq 0 -and $plan.coordinator_actions[0].action -eq 'reconcile_build_owner') 'build wait with no workers requires owner reconciliation'
+    Assert-True ($plan.shared_waits.Count -eq 1 -and
+        $plan.shared_waits[0].build_owner_number -eq 99 -and
+        ($plan.shared_waits[0].affected_numbers -join ',') -eq '1,2,3') 'one shared build wait reports its affected PRs without inventing independent failures'
+    $mixedQueue = @(
+        @{ number = 1; live_head_sha = $head }
+        @{ number = 2; live_head_sha = $head; work_type = 'readiness_only' }
+        @{ number = 3; live_head_sha = $head }
+        @{ number = 4; live_head_sha = $head; work_type = 'readiness_preflight' }
+    )
+    $mixedRows = @(
+        @{ number = 1; head_sha = $head; worker_status = 'idle'; phase = 'waiting_validation' }
+        @{ number = 2; head_sha = $head; worker_status = 'idle'; phase = 'waiting_validation'; compilation_pending = $true; round = 3 }
+        @{ number = 3; head_sha = $head; worker_status = 'idle'; phase = 'finalizing' }
+    )
+    $plan = Plan $mixedQueue $mixedRows 6 99
+    Assert-True (($plan.assignments.number -join ',') -eq '3,2,4' -and
+        ($plan.assignments.action -join ',') -eq 'finalize_artifact,assess_readiness,assess_readiness') 'a reserved build slot cannot starve publication, review backfills or new preflight'
+    Assert-True ($mixedRows[1].compilation_pending -and $mixedRows[1].round -eq 3 -and
+        $plan.shared_waits[0].affected_numbers.Count -eq 1) 'assessment routing preserves pending validation and consumed requests'
+    $mixedRows[1].phase = 'finalizing'
+    Assert-True ((Plan $mixedQueue $mixedRows 6 99).assignments[1].action -eq 'finalize_artifact') 'readiness selection cannot restart already finalizing output'
+    $mixedRows[1].phase = 'waiting_copilot'
+    $mixedRows[1].request = @{ fork_repo = 'example/fork'; fork_pr = 2; head_sha = $head; requested_at = $now.ToString('o') }
+    $mixedRows[1].review = @{ submitted = $true; head_matches = $true }
+    Assert-True (@((Plan $mixedQueue $mixedRows 6 99).assignments | Where-Object {
+        $_.number -eq 2 -and $_.action -eq 'process_review'
+    }).Count -eq 1) 'backfill routing consumes a submitted cloud result before assessment'
     Assert-True ((Plan @() @()).complete) 'empty queue with no running workers is complete'
     Assert-True (-not (Plan @() @() 6 99).complete) 'outstanding build ownership must be reconciled before completion'
     Assert-True (Plan @() @($rows[0])).complete 'historical idle row does not prevent completion'

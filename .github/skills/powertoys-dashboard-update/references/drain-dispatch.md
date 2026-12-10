@@ -69,6 +69,7 @@ An unchanged queue never justifies idle runnable work.
 | `validate` | Run saved focused commands under the single build slot; retain exact-input receipts; then `finalizing` on success. |
 | `finalize_artifact` | Complete grounding/schema checks, then coordinator publishes and verifies delivery. Do not leave it in finalization after successful publication. |
 | `revalidate_context` | Read new same-head discussion; retain/withdraw the decision or escalate when substantive evidence warrants it. No full loop merely to renew timestamps. |
+| `assess_readiness` | Run the selected source/discussion preflight or reuse the current review for score backfill. No build slot or new cloud request solely for scores; preserve outstanding validation and request history. Passing preflight continues supported review work, not a fabricated completion. |
 | `diagnose_cloud_wait` | Diagnose the saved request once; save `review.diagnosed_request_at` equal to its `request.requested_at`, plus evidence and next action. Continue checks or adjudicate an actual external failure. |
 | `repair_blocker_evidence`, `repair_local_prerequisite`, `revalidate_operator_exception`, `publish_terminal_blocker` | Repair local work or verify a PRIVATE exception. The last name is legacy; never publish an operational blocker. |
 | `reconcile_build_owner` | Check the specific owned process/lock; release only when actually finished. Never kill unrelated processes or steal a live lock. |
@@ -81,6 +82,25 @@ rebuilding solely because a worker/context changed.
 After two passes without a substantive transition, execute the missing command
 or diagnose the exact failure. Do not create more planning/grant packets.
 Ordinary authorized fork/local operations require no per-step permission.
+
+### Keep shared failures from stopping independent progress
+
+The planner's `shared_waits` groups build-slot waits by the one shared cause;
+retain individual waits for exact per-PR next operations. A reserved or stalled
+build slot blocks compilation only, not readiness assessment, source inspection,
+cloud result processing, drafting or independently validated publication.
+Use the smallest affected checks; reuse verified identical-input receipts.
+Do not require application builds or E2E for every artifact type.
+
+Diagnose a non-progressing accepted build/deployment once with its immutable
+source, actual status/jobs and provider response. Keep one saved next check via
+the existing schedule or callback; do not renew watchers indefinitely instead
+of advancing runnable work. Cancellation needs authorization; timeout alone is
+not proof of termination. If an authorized cancellation is rejected, retain the
+lease and private evidence, report one shared infrastructure exception, and
+continue independent work. Never release a genuinely nonterminal guest lease,
+dispatch a replacement or repeatedly reopen the same diagnosed exception.
+An explicitly stopped observer is not a crashed observer to auto-recover.
 
 ## Waiting is a saved request, not a stopped drain
 
@@ -131,6 +151,19 @@ publish completed artifacts immediately, other substantive pending changes
 after two transitions or five minutes. No full generator on unchanged ticks.
 Publication errors retain validated output for retry; do not restart reviews.
 Record the published commit/artifact head after verifying canonical delivery.
+Track review/assessment, required validation, canonical artifact publication and
+live Pulse delivery separately using their actual receipts. A queued deployment
+does not undo a published artifact, and a published artifact is not proof of
+live delivery. Preserve unmatched delivery debt. Report these stages separately
+instead of counting every affected PR as an independent review failure.
+Do not make final delivery wait for every other PR or a second monitoring pass.
+Use status-only lifecycle reconciliation across the complete open-PR inventory;
+review-area selection does not restrict inventory membership.
+
+Three cloud requests is a ceiling, not a target or a terminal blocker. Consume
+the last saved result, adjudicate findings, run the necessary exact-input checks
+and publish supported output. Do not request another review merely to obtain
+zero comments, restart history on a new pass, or park a PR solely at the cap.
 
 Local planning gaps, interrupted runnable builds and unused slots are not
 external exceptions. If all supportable findings are delivered but a real

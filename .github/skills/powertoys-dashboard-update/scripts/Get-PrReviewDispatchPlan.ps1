@@ -114,7 +114,8 @@ $seen = @{}
         $action = 'reconcile_updated_head'
         $rank = 1
     } elseif ($row.phase -eq 'completed_no_action' -and $row.coordinator_no_action_disposition -and
-        -not $pendingValidation -and [string]$pr.work_type -ne 'readiness_only') {
+        -not $pendingValidation -and
+        [string]$pr.work_type -notin @('readiness_only', 'readiness_preflight')) {
         $disposition = $row.coordinator_no_action_disposition
         $coveredActivity = [datetimeoffset]::MinValue
         $liveActivity = [datetimeoffset]::MinValue
@@ -156,18 +157,19 @@ $seen = @{}
         }
         $action = 'revalidate_operator_exception'
         $rank = 2
+    } elseif ([string]$pr.work_type -in @('readiness_only', 'readiness_preflight') -and
+        $row.review.request_pending -ne $true -and
+        (-not $row -or $row.phase -notin @(
+            'waiting_copilot', 'reviewing_findings', 'finalizing'
+        ))) {
+        $action = 'assess_readiness'
+        $rank = 2
     } elseif ($pendingValidation -and $row.phase -notin @(
         'waiting_copilot', 'reviewing_findings', 'finalizing'
     )) {
         $action = 'validate'
         $rank = 1
         $needsBuild = $true
-    } elseif ([string]$pr.work_type -eq 'readiness_only' -and
-        (-not $row -or $row.phase -notin @(
-            'waiting_copilot', 'reviewing_findings', 'building', 'finalizing'
-        ))) {
-        $action = 'assess_readiness'
-        $rank = 2
     } elseif ([string]$pr.work_type -eq 'context_revalidation' -and
         (-not $row -or $row.phase -notin @(
             'waiting_copilot', 'reviewing_findings', 'building', 'finalizing'
@@ -294,6 +296,15 @@ if ($BuildOwnerNumber -gt 0 -and $runningIds.Count -eq 0) {
 }
 $nextCheck = @($waits | Where-Object { $_.next_check_at } |
     Sort-Object next_check_at | Select-Object -First 1)
+$buildWaits = @($waits | Where-Object reason -eq 'build_slot_owned')
+$sharedWaits = @(if ($buildWaits.Count) {
+    [pscustomobject]@{
+        reason = 'build_slot_owned'
+        build_owner_number = $BuildOwnerNumber
+        affected_numbers = @($buildWaits.number)
+        next_check_at = $buildWaits[0].next_check_at
+    }
+})
 $plan = [pscustomobject]@{
     planned_at = $Now.ToUniversalTime().ToString('o')
     stale_count = $seen.Count
@@ -303,6 +314,7 @@ $plan = [pscustomobject]@{
     assignments = $assignments.ToArray()
     coordinator_actions = $coordinatorActions
     waits = $waits.ToArray()
+    shared_waits = $sharedWaits
     operator_exceptions = $exceptions.ToArray()
     operator_exception_count = $exceptions.Count
     completed_no_action_assessments = $completedNoAction.ToArray()
