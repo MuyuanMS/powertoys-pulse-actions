@@ -386418,40 +386418,41 @@ window.BOARD_INDEX = {
       "review_decision": "REVIEW_REQUIRED",
       "ci_state": null,
       "merge_state": "DIRTY",
-      "track": "review",
-      "stage": "review_in_progress",
-      "owes": "us",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": true,
-      "agent_status": "review",
-      "proposed_open": 0,
-      "primary_action": null,
       "id": "pr-52267",
       "kind": "pr",
       "number": 52267,
       "url": "https://github.com/microsoft/PowerToys/pull/52267",
-      "title": "Add shared input-injection helper and migrate Advanced Paste to it",
       "author": "crutkas",
       "state": "open",
-      "is_draft": false,
       "is_community": false,
       "mine": false,
       "is_cmdpal": false,
-      "labels": [
-        "Product-Advanced Paste",
-        "Ready for review"
-      ],
       "assignees": [
         "MuyuanMS"
       ],
       "created_at": "2026-11-21T17:03:03Z",
-      "updated_at": "2026-12-10T10:40:46Z",
       "comments": 1,
+      "track": "review",
+      "stage": "awaiting_author",
+      "owes": "author",
+      "pending_author": true,
+      "waiting_since": "2026-12-02T08:43:07Z",
+      "has_artifact": true,
+      "agent_status": "review",
+      "title": "Add shared input-injection helper and migrate Advanced Paste to it",
+      "updated_at": "2026-12-10T10:40:46Z",
+      "is_draft": false,
+      "labels": [
+        "Product-Advanced Paste",
+        "Ready for review"
+      ],
+      "proposed_open": 0,
+      "primary_action": null,
       "assessment": {
         "policy": "pr-readiness-v1",
         "decision": "needs_revalidation"
-      }
+      },
+      "needs_revalidation": false
     },
     {
       "issue_type": null,
