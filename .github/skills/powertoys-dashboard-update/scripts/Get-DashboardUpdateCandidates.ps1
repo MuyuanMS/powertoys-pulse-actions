@@ -9,8 +9,6 @@
     PR classifications:
       full_review          Missing/changed/incomplete review or legacy blocker.
       context_revalidation Same reviewed head with newer discussion/activity.
-      readiness_only       Current review needing a lightweight assessment.
-      readiness_hold       Current grounded first-three hold/context gap.
       waiting_author       Current author-wait state with no newer activity.
       no_action            Current review and covered activity.
       excluded             Draft PR.
@@ -178,28 +176,22 @@ $prInventory = foreach ($pr in $pullRequests) {
     $currentReadiness = $readiness -and $artifact.head_sha -eq $pr.headRefOid -and
         [string]$readiness.source_updated_at -ceq [string]$pr.updatedAt -and
         @(Get-PrReadinessErrors $readiness $artifact).Count -eq 0
-    $heldReadiness = $currentReadiness -and
-        @('feature_behavior', 'architecture', 'completeness' | Where-Object {
-            $readiness.dimensions.$_.score -lt 4
-        }).Count -gt 0
+    $hasCurrentReview = $artifact.head_sha -eq $pr.headRefOid -and (
+        $artifact.stage -eq 'review_ready' -or
+        @($artifact.actions | Where-Object type -in @('post_review', 'request_changes')).Count
+    )
     $classification = if ($pr.isDraft) {
         'excluded'
-    } elseif ($heldReadiness) {
-        'readiness_hold'
     } elseif ($candidate) {
-        [string]$candidate.work_type
+        if ($candidate.work_type -eq 'readiness_only') { 'no_action' } else { [string]$candidate.work_type }
     } elseif (Test-IsWaitingAuthor $artifact) {
         'waiting_author'
     } elseif (Test-IsTerminalBlocker $artifact ([string]$pr.headRefOid)) {
         'full_review'
-    } elseif ($currentReadiness -and $readiness.phase -eq 'post_review') {
-        'readiness_only'
     } else {
         'no_action'
     }
-    $reasons = if ($classification -eq 'readiness_hold') {
-        @('current_readiness_hold')
-    } elseif ($candidate) {
+    $reasons = if ($candidate) {
         @($candidate.reasons)
     } elseif ($classification -eq 'excluded') {
         @('draft_pr')
@@ -219,6 +211,17 @@ $prInventory = foreach ($pr in $pullRequests) {
         title = [string]$pr.title
         url = [string]$pr.url
         classification = $classification
+        assessment_required = -not $pr.isDraft -and (
+            -not $currentReadiness -or $readiness.phase -eq 'post_review' -or
+            ($hasCurrentReview -and $readiness.phase -ne 'post_review')
+        )
+        assessment_reason = if (-not $readiness) { 'missing_readiness' }
+            elseif (-not $currentReadiness) { 'stale_or_invalid_readiness' }
+            elseif ($readiness.phase -eq 'post_review') { 'refresh_live_volume' }
+            else { 'finalize_volume' }
+        assessment_work_type = if ($classification -in @('full_review', 'waiting_author')) {
+            'readiness_preflight'
+        } else { 'readiness_only' }
         recommended_skill = if ($classification -in @('full_review', 'context_revalidation', 'readiness_only')) {
             'powertoys-pr-review'
         } else {

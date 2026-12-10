@@ -21,11 +21,12 @@ contract and the reference for their current operation. Issue judgments and
 design routing follow the issue path; implementation remains approval-gated.
 Execute selected work, checkpoint unfinished work, and publish validated results
 incrementally. Do not convert a normal tick into an uncapped drain.
-Assess the first three readiness dimensions before expensive PR review; passing
-preflight continues the review in the same run. Reuse current reviews for
-assessment-only backfills, then save all four dimensions with final live volume.
-Park grounded first-three holds until context changes. Green scores never
-authorize posting; use the existing bounded plan, not an additional schedule.
+Run independent assessment and cloud-review queues with parallel worker pools.
+Low, uncertain or missing scores never stop cloud review. Reuse valid current
+reviews for scoring only; save all four dimensions when final volume is known.
+Publish each lane's validated result and refill its slot immediately, including
+after a per-PR wait/failure. Green scores never authorize posting.
+Respect cancelled owners/schedules; do not recreate or resume without permission.
 
 Publish to canonical actions main under existing authorization and verify
 Pulse synchronization through the approved path. Notifications/project sync

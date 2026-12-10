@@ -14,7 +14,9 @@ param(
     [Parameter(Mandatory, ParameterSetName = 'QueueInput')][object]$QueueInput,
     [Parameter(Mandatory, ParameterSetName = 'RunPlan')][string]$RunPlanJsonPath,
     [Parameter(Mandatory)][string]$StateJsonPath,
+    [string]$AssessmentQueueJsonPath,
     [ValidateRange(1, 8)][int]$MaxConcurrency = 6,
+    [ValidateRange(1, 8)][int]$MaxAssessmentConcurrency = 2,
     [ValidateRange(0, 2147483647)][int]$BuildOwnerNumber = 0,
     [ValidateRange(30, 600)][int]$PollSeconds = 120,
     [datetimeoffset]$Now = [datetimeoffset]::UtcNow,
@@ -33,8 +35,15 @@ if ($PSCmdlet.ParameterSetName -eq 'RunPlan') {
         $null -ne $runPlan.policy.max_concurrency) {
         $MaxConcurrency = [int]$runPlan.policy.max_concurrency
     }
+    if (-not $PSBoundParameters.ContainsKey('MaxAssessmentConcurrency') -and
+        $null -ne $runPlan.policy.max_assessment_concurrency) {
+        $MaxAssessmentConcurrency = [int]$runPlan.policy.max_assessment_concurrency
+    }
     $queue = [pscustomobject]@{
-        stale_prs = @($runPlan.selected_prs | ForEach-Object {
+        assessment_prs = @(@($runPlan.selected_assessments) + @($runPlan.waiting_assessments) |
+            Where-Object { $null -ne $_ })
+        stale_prs = @(@($runPlan.selected_prs) + @($runPlan.waiting_prs) |
+            Where-Object { $null -ne $_ } | ForEach-Object {
             [pscustomobject]@{
                 number = $_.number
                 live_head_sha = $_.live_head_sha
@@ -49,6 +58,19 @@ if ($PSCmdlet.ParameterSetName -eq 'RunPlan') {
     $queue = Get-Content -LiteralPath $QueueJsonPath -Raw | ConvertFrom-Json -DateKind String
 }
 $ledger = Get-Content -LiteralPath $StateJsonPath -Raw | ConvertFrom-Json -DateKind String
+if ($ledger.active -eq $false -or $ledger.status -eq 'cancelled_by_operator') {
+    throw 'The drain is cancelled; explicit operator restart is required.'
+}
+if ($AssessmentQueueJsonPath) {
+    $assessmentQueue = Get-Content -LiteralPath $AssessmentQueueJsonPath -Raw | ConvertFrom-Json -DateKind String
+    $assessmentPrs = @($assessmentQueue.stale_prs)
+} else {
+    $assessmentPrs = @($queue.assessment_prs | Where-Object { $null -ne $_ })
+}
+$assessmentPrs += @($queue.stale_prs | Where-Object {
+    $_.work_type -in @('readiness_only', 'readiness_preflight') -and $_.number -notin $assessmentPrs.number
+})
+$reviewPrs = @($queue.stale_prs | Where-Object work_type -ne 'readiness_only')
 if (-not $PSBoundParameters.ContainsKey('BuildOwnerNumber') -and $null -ne $ledger.build_owner_number) {
     $savedOwner = 0
     if (-not [int]::TryParse([string]$ledger.build_owner_number, [ref]$savedOwner) -or $savedOwner -lt 0) {
@@ -75,7 +97,7 @@ foreach ($row in @($ledger.prs)) {
         throw "Invalid architecture status for PR $number; reconcile the private assessment."
     }
     $states[$number] = $row
-    if ($row.worker_status -eq 'running') {
+    if ($row.worker_status -eq 'running' -and $row.phase -ne 'waiting_copilot') {
         if (-not $row.worker_id -or $runningIds.ContainsKey([string]$row.worker_id)) {
             throw "Missing or multiply assigned running worker_id for PR $number."
         }
@@ -85,6 +107,12 @@ foreach ($row in @($ledger.prs)) {
 if ($runningIds.Count -gt $MaxConcurrency) {
     throw "Running workers exceed concurrency cap: $($runningIds.Count) > $MaxConcurrency."
 }
+foreach ($pr in $assessmentPrs) {
+    if ($pr.number -notin $reviewPrs.number -and
+        $states[[int]$pr.number].phase -in @('waiting_copilot', 'reviewing_findings', 'finalizing')) {
+        $reviewPrs += $pr
+    }
+}
 
 $runnable = [Collections.Generic.List[object]]::new()
 $checks = [Collections.Generic.List[object]]::new()
@@ -92,7 +120,7 @@ $waits = [Collections.Generic.List[object]]::new()
 $exceptions = [Collections.Generic.List[object]]::new()
 $completedNoAction = [Collections.Generic.List[object]]::new()
 $seen = @{}
-:prLoop foreach ($pr in @($queue.stale_prs)) {
+:prLoop foreach ($pr in $reviewPrs) {
     $number = [int]$pr.number
     if ($number -le 0 -or $seen.ContainsKey($number) -or
         [string]$pr.live_head_sha -notmatch '^[a-fA-F0-9]{40}$') {
@@ -100,7 +128,7 @@ $seen = @{}
     }
     $seen[$number] = $true
     $row = $states[$number]
-    if ($row -and $row.worker_status -eq 'running') { continue }
+    if ($row -and $row.worker_status -eq 'running' -and $row.phase -ne 'waiting_copilot') { continue }
     $action = 'reconcile_resume'
     $rank = 3
     $needsBuild = $false
@@ -135,12 +163,16 @@ $seen = @{}
         }
         $action = 'revalidate_context'
         $rank = 2
-    } elseif ($row.operator_exception) {
+    } elseif ($row.operator_exception -and -not $pendingValidation -and
+        $row.phase -notin @('waiting_copilot', 'reviewing_findings', 'finalizing') -and
+        $row.review.request_pending -ne $true -and
+        $row.operator_exception.lane -notin @('assessment', 'validation', 'publication', 'delivery')) {
         $exception = $row.operator_exception
         $verifiedAt = [datetimeoffset]::MinValue
         $coveredActivity = [datetimeoffset]::MinValue
         $liveActivity = [datetimeoffset]::MinValue
-        if ([string]$exception.head_sha -eq [string]$pr.live_head_sha -and
+        if ($exception.lane -eq 'review' -and
+            [string]$exception.head_sha -eq [string]$pr.live_head_sha -and
             $exception.category -in @('external', 'review_policy') -and
             -not [string]::IsNullOrWhiteSpace([string]$exception.detail) -and
             -not [string]::IsNullOrWhiteSpace([string]$exception.remediation) -and
@@ -157,19 +189,12 @@ $seen = @{}
         }
         $action = 'revalidate_operator_exception'
         $rank = 2
-    } elseif ([string]$pr.work_type -in @('readiness_only', 'readiness_preflight') -and
-        $row.review.request_pending -ne $true -and
-        (-not $row -or $row.phase -notin @(
-            'waiting_copilot', 'reviewing_findings', 'finalizing'
-        ))) {
-        $action = 'assess_readiness'
-        $rank = 2
     } elseif ($pendingValidation -and $row.phase -notin @(
         'waiting_copilot', 'reviewing_findings', 'finalizing'
     )) {
         $action = 'validate'
         $rank = 1
-        $needsBuild = $true
+        $needsBuild = $row.validation.requires_build_slot -ne $false
     } elseif ([string]$pr.work_type -eq 'context_revalidation' -and
         (-not $row -or $row.phase -notin @(
             'waiting_copilot', 'reviewing_findings', 'building', 'finalizing'
@@ -219,7 +244,7 @@ $seen = @{}
                 }
             }
             'reviewing_findings' { $action = 'process_review'; $rank = 1 }
-            'building' { $action = 'validate'; $rank = 1; $needsBuild = $true }
+            'building' { $action = 'validate'; $rank = 1; $needsBuild = $row.validation.requires_build_slot -ne $false }
             'finalizing' { $action = 'finalize_artifact'; $rank = 0 }
             'blocked' {
                 if (-not $row.blocker.detail -or -not $row.blocker.remediation) {
@@ -240,7 +265,7 @@ $seen = @{}
             $rank = 0
             $needsBuild = $false
         }
-        if ($row.architecture -and $action -in @(
+        if ($row.architecture -and ($row.review.submitted -eq $true -or $row.review.substantive -eq $true) -and $action -in @(
             'process_review', 'reconcile_resume', 'reconcile_missing_review',
             'finalize_review_limit'
         )) {
@@ -269,8 +294,10 @@ $slots = $MaxConcurrency - $runningIds.Count
 $assignments = [Collections.Generic.List[object]]::new()
 $buildReserved = $BuildOwnerNumber -gt 0 -or @($ledger.prs | Where-Object {
     $_.worker_status -eq 'running' -and (
-        $_.phase -in @('building', 'needs_validation', 'waiting_validation') -or
-        $_.holds_build_slot -eq $true
+        $_.holds_build_slot -eq $true -or (
+            $_.phase -in @('building', 'needs_validation', 'waiting_validation') -and
+            $_.validation.requires_build_slot -ne $false
+        )
     )
 }).Count -gt 0
 foreach ($item in @($runnable | Sort-Object rank,
@@ -287,6 +314,64 @@ foreach ($item in @($runnable | Sort-Object rank,
     $assignments.Add($item)
     if ($item.needs_build_slot) { $buildReserved = $true }
 }
+$assessmentAssignments = [Collections.Generic.List[object]]::new()
+$assessmentRunning = @($ledger.prs | Where-Object { $_.assessment.worker_status -eq 'running' })
+if ($assessmentRunning.Count -gt $MaxAssessmentConcurrency) {
+    throw 'Running assessment workers exceed MaxAssessmentConcurrency.'
+}
+$assessmentIds = @{}
+foreach ($row in $assessmentRunning) {
+    $id = [string]$row.assessment.worker_id
+    if (-not $id -or $assessmentIds.ContainsKey($id) -or $runningIds.ContainsKey($id)) {
+        throw 'Missing or multiply assigned assessment worker_id.'
+    }
+    $assessmentIds[$id] = $true
+}
+$assessmentSeen = @{}
+$assessmentWaits = [Collections.Generic.List[object]]::new()
+$assessmentUnavailable = [Collections.Generic.List[int]]::new()
+foreach ($pr in $assessmentPrs) {
+    $number = [int]$pr.number
+    if ($number -le 0 -or $assessmentSeen.ContainsKey($number) -or
+        [string]$pr.live_head_sha -notmatch '^[a-fA-F0-9]{40}$') {
+        throw "Invalid, duplicate or unpinned assessment PR: $number"
+    }
+    $assessmentSeen[$number] = $true
+    $assessment = $states[$number].assessment
+    if ($assessment.worker_status -eq 'running') {
+        $assessmentUnavailable.Add($number)
+        continue
+    }
+    if ($assessment.head_sha -eq $pr.live_head_sha -and
+        $assessment.source_updated_at -eq $pr.updated_at -and
+        $assessment.phase -eq 'finalizing' -and $assessment.result_path) {
+        $checks.Add([pscustomobject]@{
+            number = $number; action = 'publish_assessment'; result_path = $assessment.result_path
+        })
+        $assessmentUnavailable.Add($number)
+        continue
+    }
+    if ($assessment.head_sha -eq $pr.live_head_sha -and
+        $assessment.source_updated_at -eq $pr.updated_at -and
+        $assessment.phase -eq 'waiting' -and $assessment.blocker.category -eq 'external' -and
+        $assessment.blocker.detail -and $assessment.blocker.remediation -and
+        @($assessment.blocker.evidence | Where-Object { $_ }).Count -gt 0 -and $assessment.retry_after -and
+        [datetimeoffset]$assessment.retry_after -gt $Now) {
+        $assessmentWaits.Add([pscustomobject]@{
+            number = $number; reason = 'assessment_retry_not_due'
+            next_check_at = $assessment.retry_after
+        })
+        $assessmentUnavailable.Add($number)
+        continue
+    }
+    if ($assessmentAssignments.Count -lt ($MaxAssessmentConcurrency - $assessmentRunning.Count)) {
+        $assessmentAssignments.Add([pscustomobject]@{
+            number = $number; head_sha = [string]$pr.live_head_sha
+            source_updated_at = [string]$pr.updated_at; action = 'assess_readiness'
+            lane = 'assessment'; needs_build_slot = $false
+        })
+    }
+}
 $coordinatorActions = @($checks.ToArray())
 if ($BuildOwnerNumber -gt 0 -and $runningIds.Count -eq 0) {
     $coordinatorActions += [pscustomobject]@{
@@ -294,7 +379,7 @@ if ($BuildOwnerNumber -gt 0 -and $runningIds.Count -eq 0) {
         action = 'reconcile_build_owner'
     }
 }
-$nextCheck = @($waits | Where-Object { $_.next_check_at } |
+$nextCheck = @(@($waits.ToArray()) + @($assessmentWaits.ToArray()) | Where-Object { $_.next_check_at } |
     Sort-Object next_check_at | Select-Object -First 1)
 $buildWaits = @($waits | Where-Object reason -eq 'build_slot_owned')
 $sharedWaits = @(if ($buildWaits.Count) {
@@ -309,9 +394,16 @@ $plan = [pscustomobject]@{
     planned_at = $Now.ToUniversalTime().ToString('o')
     stale_count = $seen.Count
     running_count = $runningIds.Count
+    running_numbers = @($runningIds.Values)
     available_slots = $slots
     runnable_count = $runnable.Count
     assignments = $assignments.ToArray()
+    assessment_assignments = $assessmentAssignments.ToArray()
+    assessment_count = $assessmentSeen.Count
+    assessment_running_count = $assessmentRunning.Count
+    assessment_available_slots = $MaxAssessmentConcurrency - $assessmentRunning.Count
+    assessment_waits = $assessmentWaits.ToArray()
+    assessment_unavailable_numbers = $assessmentUnavailable.ToArray()
     coordinator_actions = $coordinatorActions
     waits = $waits.ToArray()
     shared_waits = $sharedWaits
@@ -321,9 +413,11 @@ $plan = [pscustomobject]@{
     completed_no_action_count = $completedNoAction.Count
     parked_pr_count = $parkedCount
     next_check_at = if ($nextCheck.Count) { $nextCheck[0].next_check_at } else { $null }
-    complete = $seen.Count -eq 0 -and $runningIds.Count -eq 0 -and $BuildOwnerNumber -eq 0 -and $parkedCount -eq 0
+    complete = $seen.Count -eq 0 -and $assessmentSeen.Count -eq 0 -and
+        $assessmentRunning.Count -eq 0 -and $runningIds.Count -eq 0 -and $BuildOwnerNumber -eq 0 -and $parkedCount -eq 0
     exhausted_with_exceptions = $exceptions.Count -gt 0 -and
         $seen.Count -eq ($exceptions.Count + $completedNoAction.Count) -and
-        $runningIds.Count -eq 0 -and $BuildOwnerNumber -eq 0
+        $runningIds.Count -eq 0 -and $BuildOwnerNumber -eq 0 -and
+        $assessmentSeen.Count -eq 0 -and $assessmentRunning.Count -eq 0
 }
 if ($AsJson) { $plan | ConvertTo-Json -Depth 12 } else { $plan }

@@ -4,6 +4,16 @@ The coordinator alone publishes. Workers return drafts and private evidence.
 Canonical source is `MuyuanMS/powertoys-pulse-actions` `main`, root `data/`.
 Pulse is the user-facing dashboard, not the actions repository's Pages site.
 
+Assessment and cloud-review results publish independently. Missing/low scores
+never block an otherwise validated review artifact; a review still in progress
+never blocks valid preliminary scores. Merge only the finished lane into the
+latest artifact under the sole publisher. Archive stale final assessments if a
+new review changes their proposal digest, remove only that invalid score field,
+and queue reassessment without dropping supported findings/actions.
+Do not wait for both lanes, the whole batch, compilation of unrelated projects
+or live deployment before committing an independently validated artifact.
+Live Pulse delivery is tracked separately and is never inferred from this commit.
+
 ## Prevent upstream cross-references
 
 The no-upstream-write boundary also covers indirect GitHub cross-references.

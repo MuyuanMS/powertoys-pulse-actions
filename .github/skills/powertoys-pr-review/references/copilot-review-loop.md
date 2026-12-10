@@ -66,6 +66,10 @@ If no review has arrived, checkpoint `waiting_copilot`, return the exact
 identity and release the worker/build slot. The coordinator checks at the
 saved interval and resumes arrived results; no status-check re-requests.
 Cloud remains required; a local reviewer is not an automatic substitute.
+Readiness is independent: low, uncertain, missing or unfinished scores never
+stop this request/resume path. A valid current-head review is reused rather
+than requested again to add scores. Return supported drafts without waiting
+for an assessor, and give the assessor their exact proposal payload.
 
 ## Assess the returned round
 
@@ -74,6 +78,11 @@ cursors. Match by review ID rather than a guessed "newer than now" timestamp.
 A startup warning may accompany real comments; inspect the actual result.
 A substantive Lite review is not invalid merely because it is not full-tier.
 A no-analysis timeout is not a clean pass.
+An actual provider refusal to review the diff/file count with no substantive
+analysis can block this PR's cloud lane; save the exact response and release
+the slot to the next PR. A skipped file or startup warning does not invalidate
+substantive review of other files: record the actual coverage gap and determine
+whether it prevents the supported finding/approval, not all publication.
 
 Before first-round fixes, follow `architecture-review.md`: trace intent and
 the pinned upstream mechanism. High comment count is a hint, never a verdict.

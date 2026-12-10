@@ -20,6 +20,16 @@ $loop = Read-Contract 'powertoys-pr-review\references\copilot-review-loop.md'
 $batch = Read-Contract 'powertoys-pr-review\references\batch-parallel.md'
 $build = Read-Contract 'powertoys-pr-review\references\build-and-test.md'
 $migration = Read-Contract 'powertoys-pr-review\references\migration-and-resume.md'
+$readiness = Read-Contract 'powertoys-dashboard-update\references\readiness-workflow.md'
+$scores = Read-Contract 'powertoys-pr-review\references\review-readiness.md'
+Assert-True ($readiness -match 'selected_assessments' -and $readiness -match 'assessment_assignments' -and
+    $readiness -match 'sets need not match') 'assessment and cloud review have executable independent selections and capacity'
+Assert-True ($worker -match 'never stop or delay cloud review' -and
+    $scores -match 'including low, uncertain or absent assessments') 'failed or absent assessment cannot early-stop the cloud lane'
+Assert-True ($normal -match 'before the new-work batch' -and $readiness -match 'waiting_assessments') 'waits cannot consume either new-work batch indefinitely'
+Assert-True ($publication -match 'publish independently' -and $readiness -match 'proposal_digest' -and
+    $readiness -match 'never replace the whole artifact') 'independent results publish promptly with stale-join protection'
+Assert-True ($drain -match 'active: false' -and $drain -match 'Do not recover deliberately stopped watchers') 'explicit cancellation is durable and never silently resurrected'
 
 foreach ($entry in @($dashboard, $worker)) {
     Assert-True (($entry -split '\r?\n').Count -le 120) 'entry points stay compact instead of accumulating execution recipes'

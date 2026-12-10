@@ -41,13 +41,13 @@ a PR worker. Detailed review policy belongs only to `powertoys-pr-review`.
 ## Coordinator loop
 
 ```text
-discover live eligible work
-assess selected missing/stale readiness; preflight before expensive reviews
+discover independent assessment and cloud-review queues from live eligible work
 repeat:
-    reconcile worker completions and due saved cloud requests
+    dispatch parallel assessment workers and cloud-review workers independently
+    reconcile either lane's completions and due saved cloud requests
     persist their actual results
-    publish every newly validated artifact
-    execute dispatch assignments into available slots
+    publish each validated lane result immediately, preserving the other lane
+    on completion or wait, release that slot and take the next PR in that lane
     if only cloud/build waits remain: arrange the next real wake
     refresh live scope before deciding that the run is finished
 until scope is delivered, the normal-run deadline arrives, or only verified exceptions remain
@@ -62,10 +62,10 @@ Both normal delta and drain PRs use the same worker loop: at most three total
 cloud requests, localized fixes, then validation and drafting, with grounded
 architectural early exit. Selection and deadline differ, not review policy.
 
-Follow [readiness-workflow.md](./references/readiness-workflow.md) for staged
-preflight, artifact backfill, public score evidence, held-candidate scheduling,
-and unpublished local skill-source trials. Four green scores are not
-automatic publication approval.
+Follow [readiness-workflow.md](./references/readiness-workflow.md) for independent
+queues and safe result joins. Assessment scores never gate cloud review or its
+artifact publication. Reuse valid current reviews; do not request again for scores.
+Four green scores are not automatic publication approval.
 
 ## Boundaries
 
@@ -89,6 +89,8 @@ automatic publication approval.
   recommend human `approve`; do not require a zero-comment rerun or post approval.
 - A failed PR does not prevent other PRs from delivering. Notifications and
   project synchronization are side effects, not gates for PR review dispatch.
+- Explicit cancellation stops dispatch and automatic resume; never recreate a
+  stopped schedule or drain without a new operator instruction.
 
 ## Report delivered coverage
 

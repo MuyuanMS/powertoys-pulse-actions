@@ -6,6 +6,9 @@ returned review's comments or requesting round two, check whether the upstream
 design can actually deliver the PR's stated outcome. Start this investigation
 earlier if the description, linked issue or source already reveals a concern.
 Apply it to every author type, not only community process reviews.
+An early concern or low architecture score must not suppress the first cloud
+review. Investigate in parallel; the early exit below ends further rounds only
+after a substantive cloud review exists, not the initial request.
 
 ## Signals are not findings
 
@@ -50,7 +53,8 @@ Keep a private `architecture` record beside the per-PR request ledger:
 deduplicated findings, intended outcome, traced paths, counterexample,
 counterevidence, verification results/limitations and next action.
 
-- `pending`: pause new requests and speculative local fixes while investigating.
+- `pending`: pause re-requests and speculative local fixes while investigating,
+  not the first required cloud review.
 - `cleared`: no supported design-level defect remains; continue localized fixes
   within the existing three-total-request allowance. Record why noisy feedback
   did not establish a broader flaw.

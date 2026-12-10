@@ -5,6 +5,22 @@ change. Build and launch `x64/Debug/PowerToys.exe` when application E2E is
 required, not as a prerequisite for every workflow, documentation, script or
 isolated library review. Run commands from the intended worktree directory.
 
+Choose checks from the supported claim, not a universal build checklist.
+Documentation, data, image and manifest changes normally need the relevant
+parser/schema/content checks, not a solution build or application E2E.
+Executable code and literal code suggestions need their smallest affected
+compile/tests; runtime claims need the applicable runtime proof. Required
+packaging/registration behavior still needs its real platform validation.
+Assessment scores never require a build. On a shared host run only permitted
+source/API/hash/parser/data checks; use the authorized isolated guest for
+executable validation. Record `validation.requires_build_slot: false` for an
+actually data-only plan, not to bypass genuine compiled/runtime checks.
+Reassess inherited broad validation waits against this policy once, saving
+what is required and why. Retain the old evidence and truthful limitations.
+Missing unrelated build/E2E proof must not block a source-proven architectural
+finding or already-validated independent proposal; it still prevents any
+approval or runtime claim that genuinely requires that proof.
+
 ## Spectre override (required on machines without Spectre libs)
 
 Set this **before** building:
@@ -114,7 +130,8 @@ The fork build and this gate prove different things:
   clicking the proposed suggestions.
 
 For an approval-ready zero-supported-finding review, create a clean detached worktree at the exact
-upstream `headSha` and run the smallest affected-project build there. For a
+upstream `headSha` and run the smallest applicable checks there (an affected-project
+build for executable-code changes, parser/content checks for data-only changes). For a
 review with apply-ready suggestions, create a second clean worktree at that
 same head, apply every suggestion block verbatim using its exact line range,
 and build the affected project. When suggestions may be accepted separately,

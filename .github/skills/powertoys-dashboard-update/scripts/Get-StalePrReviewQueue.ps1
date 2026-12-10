@@ -64,7 +64,8 @@ function Get-Artifact {
         return $null
     }
 
-    return Get-Content $path -Raw | ConvertFrom-Json -DateKind String
+    try { return Get-Content $path -Raw | ConvertFrom-Json -DateKind String }
+    catch { return $null }
 }
 
 function Test-HasNewerActivity {
@@ -174,7 +175,9 @@ foreach ($pr in $pullRequests) {
     if ($pr.isDraft) {
         continue
     }
-    $labelNames = @($pr.labels | ForEach-Object {
+    if ($pr.state -and $pr.state -ine 'open') { continue }
+    $labels = if ($pr.labels.nodes) { $pr.labels.nodes } else { $pr.labels }
+    $labelNames = @($labels | ForEach-Object {
         if ($_ -is [string]) { $_ } else { [string]$_.name }
     })
     if ($ExcludeCmdPal -and (
@@ -190,14 +193,6 @@ foreach ($pr in $pullRequests) {
     $hasNewerActivity = Test-HasNewerActivity $artifact ([string]$pr.updatedAt)
     $isHoldState = Test-IsHoldState $artifact
     $isTerminalBlocker = Test-IsTerminalBlocker $artifact $liveHead
-    $r = $artifact.review_readiness
-    if ($r -and $r.decision -in @('hold', 'needs_context') -and
-        $artifactHead -eq $liveHead -and -not $hasNewerActivity -and
-        [string]$r.source_updated_at -ceq [string]$pr.updatedAt -and
-        @('feature_behavior', 'architecture', 'completeness' | Where-Object { $r.dimensions.$_.score -lt 4 }).Count -gt 0 -and
-        @(Get-PrReadinessErrors $r $artifact).Count -eq 0) {
-        continue
-    }
     if ($isHoldState -and $artifactHead -eq $liveHead -and -not $hasNewerActivity) {
         continue
     }
@@ -242,14 +237,6 @@ foreach ($pr in $pullRequests) {
         }
     }
 
-    if ($hasApplicableReview -and -not $hasNewerActivity -and (
-        -not $r -or $r.phase -ne 'post_review' -or
-        [string]$r.source_updated_at -cne [string]$pr.updatedAt -or
-        @(Get-PrReadinessErrors $r $artifact).Count -gt 0
-    )) {
-        $reasons.Add('missing_or_stale_readiness')
-    }
-
     if ($reasons.Count -eq 0) {
         continue
     }
@@ -263,9 +250,7 @@ foreach ($pr in $pullRequests) {
         artifact_stage = if ($artifact) { [string]$artifact.stage } else { '' }
         artifact_head_sha = $artifactHead
         proposed_review_head_sha = $reviewHead
-        work_type = if ($reasons.Count -eq 1 -and $reasons -contains 'missing_or_stale_readiness') {
-            'readiness_only'
-        } elseif ($reasons -contains 'new_discussion_on_reviewed_head') {
+        work_type = if ($reasons -contains 'new_discussion_on_reviewed_head') {
             'context_revalidation'
         } else {
             'full_review'
@@ -274,12 +259,17 @@ foreach ($pr in $pullRequests) {
     })
 }
 
+$assessments = & (Join-Path $PSScriptRoot 'Get-PrReadinessQueue.ps1') `
+    -Dashboard $Dashboard -PullRequestsInput $pullRequests -IncludeCmdPal:(-not $ExcludeCmdPal) |
+    ConvertFrom-Json -DateKind String
 $result = [pscustomobject]@{
     generated_at = (Get-Date).ToUniversalTime().ToString('o')
     upstream = $Upstream
     dashboard = $Dashboard
     stale_count = $queue.Count
     stale_prs = $queue.ToArray()
+    assessment_prs = @($assessments.stale_prs)
+    assessment_count = @($assessments.stale_prs).Count
     excluded_cmdpal = $excludedCmdPal.ToArray()
 }
 
@@ -290,6 +280,6 @@ if ($AsJson) {
     Write-Host "Stale PR review queue: $($queue.Count)"
 }
 
-if ($FailOnStale -and $queue.Count -gt 0) {
-    throw "Dashboard has $($queue.Count) applicable PR(s) that still require review or context revalidation."
+if ($FailOnStale -and ($queue.Count -gt 0 -or $result.assessment_count -gt 0)) {
+    throw "Dashboard has $($queue.Count) review/context PR(s) and $($result.assessment_count) assessment PR(s) still pending."
 }

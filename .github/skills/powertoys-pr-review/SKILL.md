@@ -19,15 +19,13 @@ instructions never belong in proposed comments or `review.body_prefix`.
 
 ## Inputs and setup
 
-Read [review-readiness.md](./references/review-readiness.md) on every new or
-resumed PR before expensive work. Assess behavior, architecture and completeness
-first; grounded direction/foundation holds can return without a cloud request.
-Insufficient context is a bounded evidence pass, not an automatic rejection.
-Passing preflight has pending volume. Reuse existing current artifacts for
-readiness-only backfill; do not repeat cloud review/builds solely for scores.
-After drafting/reuse, assess all four dimensions and return `review_readiness`
-with the draft. Readiness eligibility is not comment validity, posting authority
-or merge approval; all existing finding and suggestion safety gates remain.
+For assessment assignments, read [review-readiness.md](./references/review-readiness.md).
+Assessment and cloud review are independent lanes: scores of 1/2, score 3,
+missing scores and pending volume never stop or delay cloud review.
+Reuse a valid current-head review; never repeat cloud review/builds solely for
+scores. Return the review draft without waiting for assessment; supply its exact
+payload to the assessor for final volume. Finding validation, posting authority
+and merge approval remain separate gates.
 
 Inputs: upstream PR number, configured writable fork, saved state (if any),
 suite revision and coordinator-assigned operation/deadline.
@@ -48,7 +46,7 @@ The authoritative transition rules and command recipes are in
 
 ```text
 resume existing fork work; pin the live upstream head
-assess/reuse current preflight; return only on hold/context gap; otherwise continue
+reuse a valid current-head cloud review; otherwise request/resume regardless of scores
 prepare focused validation commands; do not compile before the first request
 consume any saved request before issuing a new one
 for at most three total cloud requests, including preserved history:
@@ -87,7 +85,7 @@ replacement implementation. Never copy unassessed cloud comments.
 
 | Outcome | Required output / next step |
 | --- | --- |
-| Readiness hold / needs context | Three evidence-backed preflight scores with pending volume, specific clarification/foundation needed and consolidated summary when appropriate. No fabricated completed review or upstream action. Coordinator publishes public-safe readiness metadata. |
+| Assessment result | Evidence-backed scores, including hold/needs_context, and pending or final volume. Metadata only: never stops the independent cloud lane or fabricates a completed review. Coordinator publishes and refills the assessment slot. |
 | Readiness backfill | Reuse the current review, return four scores and live volume evidence without another cloud request or build. Preserve drafts and lifetime request history. |
 | Cloud pending | Private saved request and next check; release slot. |
 | Needs validation | Private commands/inputs and findings; coordinator queues the build slot. |

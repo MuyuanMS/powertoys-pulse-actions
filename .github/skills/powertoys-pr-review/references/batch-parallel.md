@@ -33,6 +33,10 @@ If subagents are unavailable, pipeline requests/waits in the coordinator:
 prepare/request ready PRs, process arrived results, serialize validation.
 Do not wait for one PR's entire loop before requesting another ready PR.
 Use one run-level wake mechanism, not a separate schedule for every PR.
+Dashboard assessment workers are a separate pool, not a preliminary batch.
+Their queue may differ and low/missing scores never delay these cloud workers.
+On either lane's completion, publish that validated result and grab the next
+item in that lane. A per-PR wait/failure releases the slot, not the whole batch.
 
 ## Deliver independently
 
