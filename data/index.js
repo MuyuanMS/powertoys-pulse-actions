@@ -389087,6 +389087,18 @@ window.BOARD_INDEX = {
       "review_decision": null,
       "ci_state": null,
       "merge_state": null,
+      "id": "pr-52675",
+      "kind": "pr",
+      "number": 52675,
+      "url": "https://github.com/microsoft/PowerToys/pull/52675",
+      "author": "moooyo",
+      "state": "open",
+      "is_community": false,
+      "mine": false,
+      "is_cmdpal": false,
+      "assignees": [],
+      "created_at": "2026-12-09T16:02:07Z",
+      "comments": 1,
       "track": "review",
       "stage": "review_ready",
       "owes": "us",
@@ -389094,36 +389106,9 @@ window.BOARD_INDEX = {
       "waiting_since": null,
       "has_artifact": true,
       "agent_status": "review",
-      "proposed_open": 0,
-      "primary_action": {
-        "type": "approve",
-        "label": "Approve PR"
-      },
-      "review_readiness": {
-        "policy": "pr-readiness-v1",
-        "phase": "preflight",
-        "decision": "needs_context",
-        "head_sha": "848aadd69c4730ec1ab11ff6b740ae2527e83909",
-        "assessed_at": "2026-12-10T08:02:56.4310800+00:00",
-        "source_updated_at": "2026-12-10T05:40:59Z",
-        "scores": {
-          "feature_behavior": 4,
-          "architecture": 3,
-          "completeness": 4,
-          "volume": null
-        }
-      },
-      "id": "pr-52675",
-      "kind": "pr",
-      "number": 52675,
-      "url": "https://github.com/microsoft/PowerToys/pull/52675",
       "title": "Common.UI: remove WinForms, ControlzEx, and WPF NativeEventWaiter from Common.UI",
-      "author": "moooyo",
-      "state": "open",
+      "updated_at": "2026-12-10T10:15:24Z",
       "is_draft": false,
-      "is_community": false,
-      "mine": false,
-      "is_cmdpal": false,
       "labels": [
         "Needs-Author-Feedback",
         "Product-PowerToys Run",
@@ -389131,23 +389116,14 @@ window.BOARD_INDEX = {
         "Product-File Explorer",
         "Product-Color Picker"
       ],
-      "assignees": [],
-      "created_at": "2026-12-09T16:02:07Z",
-      "updated_at": "2026-12-10T05:40:59Z",
-      "comments": 1,
+      "proposed_open": 0,
+      "primary_action": {
+        "type": "approve",
+        "label": "Approve PR"
+      },
       "assessment": {
         "policy": "pr-readiness-v1",
-        "phase": "preflight",
-        "decision": "needs_context",
-        "head_sha": "848aadd69c4730ec1ab11ff6b740ae2527e83909",
-        "assessed_at": "2026-12-10T08:02:56.4310800+00:00",
-        "source_updated_at": "2026-12-10T05:40:59Z",
-        "scores": {
-          "feature_behavior": 4,
-          "architecture": 3,
-          "completeness": 4,
-          "volume": null
-        }
+        "decision": "needs_revalidation"
       }
     },
     {
