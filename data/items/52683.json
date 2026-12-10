@@ -5,14 +5,37 @@
   "title": "Environment Variables: in-place updates and host-routed system writes for hosted use",
   "url": "https://github.com/microsoft/PowerToys/pull/52683",
   "track": "review",
-  "stage": "review_in_progress",
+  "stage": "awaiting_review_approval",
   "owes": "us",
-  "generated_at": "2026-12-10T08:02:56.4310800+00:00",
-  "evaluated_at": "2026-12-10T08:02:56.4310800+00:00",
+  "pending_author": false,
+  "generated_at": "2026-12-10T09:49:40.7472588+00:00",
+  "evaluated_at": "2026-12-10T09:49:40.7472588+00:00",
   "source_updated_at": "2026-12-10T07:09:02Z",
   "head_sha": "d28466351342b20ccc6bb5118ddef21aa5e641ea",
-  "proposed_comments": [],
-  "actions": [],
+  "proposed_comments": [
+    {
+      "disposition": "proposed",
+      "path": "src/modules/EnvironmentVariables/EnvironmentVariablesUILib/EnvironmentVariablesMainPage.xaml",
+      "side": "RIGHT",
+      "in_diff": true,
+      "kind": "inline",
+      "line": 394,
+      "title": "Adapt the CRUD assertion to the virtualized applied-variable list",
+      "severity": "medium",
+      "id": "applied-crud-virtualization-observation",
+      "body": "### Adapt the CRUD assertion to the virtualized applied-variable list\r\n\r\n**Severity:** `medium`\r\n\r\n**Affected code:**\r\n`src/modules/EnvironmentVariables/EnvironmentVariables.UITests/EditorUi.cs` — `AssertAppliedVariable`, called by `UserVariableCrudUpdatesAppliedVariables`.\r\n\r\n**Problem:**\r\nThis changes the applied-variable list from `ItemsControl` to `ItemsRepeater`, but the unchanged helper still enumerates only the current UIA subtree under `AppliedVariablesScrollViewer`, without scrolling or realizing the target row. A virtualized row need not be present in that subtree. The deletion branch also treats a missing text node as proof that the item was removed, even though an unrealized item produces the same observation.\r\n\r\n**Why it matters:**\r\nThe existing CRUD test can reject a present off-screen row or accept an unrealized row as deleted. The current arm64, x64 Windows 10 and x64 Windows 11 CI runs all fail at the first applied-variable assertion after adding the user variable. Those failures do not by themselves establish that saving or the underlying applied-variable collection is broken.\r\n\r\n**Suggested change:**\r\n1. Make the helper locate the named row through bounded scrolling/realization before comparing its name and value; do not assume waiting on the same subtree materializes additional rows.\r\n2. For deletion, retain the registry assertion and verify absence across the complete list, rather than only the current realized subtree.\r\n3. Keep the virtualized control, and exercise a target beyond the initial realization range so this test no longer depends on the machine's variable count or initial viewport.\r\n\r\n**Verification:**\r\nRun `UserVariableCrudUpdatesAppliedVariables` with enough preceding variables to put the target off-screen. Confirm add/edit assertions find the realized target, deletion is checked across the list, and a deliberately retained off-screen item is not reported as deleted."
+    }
+  ],
+  "actions": [
+    {
+      "type": "post_review",
+      "id": "review-applied-crud-virtualization",
+      "review": {
+        "event": "COMMENT"
+      },
+      "label": "Post the test-compatibility review comment"
+    }
+  ],
   "review_readiness": {
     "schema_version": 1,
     "policy": "pr-readiness-v1",
