@@ -1,161 +1,20 @@
 {
-  "schemaVersion": 5,
   "number": 52267,
   "kind": "pr",
-  "repository": "microsoft/PowerToys",
   "title": "Add shared input-injection helper and migrate Advanced Paste to it",
   "url": "https://github.com/microsoft/PowerToys/pull/52267",
   "track": "review",
-  "stage": "awaiting_author",
-  "owes": "author",
-  "pending_author": true,
-  "waiting_since": "2026-12-02T08:43:07Z",
-  "generated_at": "2026-12-07T18:34:38.779744+00:00",
-  "evaluated_at": "2026-12-07T18:34:38.779744+00:00",
-  "source_updated_at": "2026-12-07T17:28:12Z",
-  "head_sha": "b9f2ad0857bee348c1a3b79ca56998f6c006aeeb",
-  "needs_revalidation": false,
-  "proposed_comments": [
-    {
-      "id": "pr52267-native-timeout-budget",
-      "title": "Limit the final native polling delay",
-      "severity": "medium",
-      "path": "src/common/utils/input_injection.h",
-      "start_line": 106,
-      "line": 107,
-      "side": "RIGHT",
-      "body": "### Limit the final native polling delay\n\n**Severity:** `medium`\n\nLimit the final requested polling delay to the remaining timeout. With a modifier held, a 5ms timeout and 10ms interval currently request 10ms of sleep; a 25ms timeout requests 30ms. The pre-sleep guard does not cap that last delay. Apply the corresponding managed change as a pair, and add native/managed regression cases for an interval larger than the timeout and a non-divisible budget.\n\n```suggestion\n            const auto delay = (std::min)(interval, timeout - waited);\n            api.sleep(delay);\n            waited += delay;\n```",
-      "kind": "inline",
-      "in_diff": true,
-      "confidence": {
-        "score": 96,
-        "rationale": "Direct inspection shows the budget guard precedes an uncapped full-interval sleep; 5ms/10ms and 25ms/10ms requested-delay budgets therefore overshoot."
-      },
-      "selection_group": {
-        "id": "pr52267-timeout-budget-native-managed",
-        "title": "Native and managed timeout-budget clamps",
-        "atomic": true,
-        "position": 1,
-        "total": 2
-      },
-      "disposition": "posted",
-      "status": "posted",
-      "posted_comment_id": 4766827342,
-      "posted_review_id": 6147330891,
-      "posted_comment_url": "https://github.com/microsoft/PowerToys/pull/52267#discussion_r4766827342",
-      "posted_commit_sha": "0629f0014e44541525af62500e245c8220f36fdb"
-    },
-    {
-      "id": "pr52267-managed-timeout-budget",
-      "title": "Limit the final managed polling delay",
-      "severity": "medium",
-      "path": "src/common/ManagedCommon/InputInjection.cs",
-      "start_line": 79,
-      "line": 80,
-      "side": "RIGHT",
-      "body": "### Limit the final managed polling delay\n\n**Severity:** `medium`\n\nKeep the managed helper's requested-delay budget aligned with the native fix. This loop has the same 5ms/10ms and 25ms/10ms overshoot: checking the budget before a full interval does not limit the final sleep. Clamp both the requested sleep and its accumulated delay, and cover both budget shapes in the managed regression tests.\n\n```suggestion\n                var remaining = timeout - waited;\n                var delay = interval < remaining ? interval : remaining;\n                api.Sleep(delay);\n                waited += delay;\n```",
-      "kind": "inline",
-      "in_diff": true,
-      "confidence": {
-        "score": 96,
-        "rationale": "Direct inspection shows the budget guard precedes an uncapped full-interval sleep; 5ms/10ms and 25ms/10ms requested-delay budgets therefore overshoot."
-      },
-      "selection_group": {
-        "id": "pr52267-timeout-budget-native-managed",
-        "title": "Native and managed timeout-budget clamps",
-        "atomic": true,
-        "position": 2,
-        "total": 2
-      },
-      "disposition": "posted",
-      "status": "posted",
-      "posted_comment_id": 4766827366,
-      "posted_review_id": 6147330891,
-      "posted_comment_url": "https://github.com/microsoft/PowerToys/pull/52267#discussion_r4766827366",
-      "posted_commit_sha": "0629f0014e44541525af62500e245c8220f36fdb"
-    }
-  ],
+  "stage": "review_in_progress",
+  "owes": "us",
+  "pending_author": false,
+  "generated_at": "2026-12-10T10:34:26.5522440Z",
+  "evaluated_at": "2026-12-10T10:34:26.5522440Z",
+  "source_updated_at": "2026-12-10T10:33:34Z",
+  "head_sha": "0cf45394890a78523839a9b7d5c2ad978b689e0d",
+  "proposed_comments": [],
   "actions": [],
-  "author_wait_evidence": {
-    "author": "MuyuanMS",
-    "url": "https://github.com/microsoft/PowerToys/pull/52267#discussion_r4766827342",
-    "created_at": "2026-12-02T08:43:07Z",
-    "review_id": 6147330891,
-    "comment_ids": [
-      4766827342,
-      4766827366
-    ],
-    "requested_evidence": "Clamp the native and managed final polling sleeps to the remaining timeout and add oversized/non-divisible-budget regression cases."
-  },
-  "review_readiness": {
-    "schema_version": 1,
-    "policy": "pr-readiness-v1",
-    "phase": "preflight",
-    "head_sha": "b9f2ad0857bee348c1a3b79ca56998f6c006aeeb",
-    "assessed_at": "2026-12-10T08:02:56.4310800+00:00",
-    "source_updated_at": "2026-12-07T17:28:12Z",
-    "decision": "awaiting_review",
-    "maintainer_summary": null,
-    "dimensions": {
-      "feature_behavior": {
-        "score": 4,
-        "rationale": "Both helpers use one tagged chord batch and avoid re-pressing modifiers, matching the stated stuck-modifier correction.",
-        "evidence": [
-          "https://github.com/microsoft/PowerToys/pull/52267",
-          "https://github.com/microsoft/PowerToys/pull/52267/files"
-        ],
-        "needed": null
-      },
-      "architecture": {
-        "score": 4,
-        "rationale": "Native/managed implementations expose replaceable system APIs and mirrored result/options contracts.",
-        "evidence": [
-          "https://github.com/microsoft/PowerToys/pull/52267",
-          "https://github.com/microsoft/PowerToys/pull/52267/files"
-        ],
-        "needed": null
-      },
-      "completeness": {
-        "score": 4,
-        "rationale": "Full native and managed helpers implement cleanup for partially injected batches and migrate Advanced Paste; paired timeout-budget comments remain existing feedback, not a basis for a foundation penalty.",
-        "evidence": [
-          "https://github.com/microsoft/PowerToys/pull/52267",
-          "https://github.com/microsoft/PowerToys/pull/52267/files"
-        ],
-        "needed": null
-      },
-      "volume": {
-        "score": null,
-        "rationale": "Final-review evidence remains pending. Observed inventory: 0 nonduplicate retained draft proposals, 2 confirmed unresolved automatic thread roots, and 0 unresolved roots without attributable automation proof. Submitted-review standalone findings and final validation still need reconciliation; observed counts are not a completed volume assessment.",
-        "evidence": [
-          "https://github.com/microsoft/PowerToys/pull/52267"
-        ],
-        "needed": null
-      }
-    },
-    "agreements": [],
-    "volume": null
-  },
-  "validation": {
-    "line_ending_safety": {
-      "head_sha": "b9f2ad0857bee348c1a3b79ca56998f6c006aeeb",
-      "result": "passed",
-      "checked_comment_ids": [
-        "pr52267-native-timeout-budget",
-        "pr52267-managed-timeout-budget"
-      ],
-      "files": [
-        {
-          "path": "src/common/ManagedCommon/InputInjection.cs",
-          "result": "passed",
-          "line_endings": "lf"
-        },
-        {
-          "path": "src/common/utils/input_injection.h",
-          "result": "passed",
-          "line_endings": "lf"
-        }
-      ]
-    }
+  "freshness": {
+    "queued_at": "2026-12-10T10:34:26.5522440Z",
+    "checkpoint_at": "2026-12-10T10:34:26.5522440Z"
   }
 }
