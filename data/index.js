@@ -387734,15 +387734,37 @@ window.BOARD_INDEX = {
       "review_decision": null,
       "ci_state": null,
       "merge_state": null,
+      "id": "pr-52501",
+      "kind": "pr",
+      "number": 52501,
+      "url": "https://github.com/microsoft/PowerToys/pull/52501",
+      "author": "crutkas",
+      "state": "open",
+      "is_community": false,
+      "mine": false,
+      "is_cmdpal": false,
+      "assignees": [],
+      "created_at": "2026-12-03T01:48:55Z",
+      "comments": 1,
       "track": "review",
-      "stage": "review_in_progress",
-      "owes": "us",
+      "stage": "review_ready",
+      "owes": "maintainer",
       "pending_author": false,
       "waiting_since": null,
       "has_artifact": true,
       "agent_status": "review",
+      "title": "Hosts File Editor: per-module sparse package",
+      "updated_at": "2026-12-10T05:18:55Z",
+      "is_draft": false,
+      "labels": [
+        "Product-Hosts File Editor",
+        "Ready for review"
+      ],
       "proposed_open": 0,
-      "primary_action": null,
+      "primary_action": {
+        "type": "approve",
+        "label": "Approve PR"
+      },
       "review_readiness": {
         "policy": "pr-readiness-v1",
         "phase": "preflight",
@@ -387757,25 +387779,6 @@ window.BOARD_INDEX = {
           "volume": null
         }
       },
-      "id": "pr-52501",
-      "kind": "pr",
-      "number": 52501,
-      "url": "https://github.com/microsoft/PowerToys/pull/52501",
-      "title": "Hosts File Editor: per-module sparse package",
-      "author": "crutkas",
-      "state": "open",
-      "is_draft": false,
-      "is_community": false,
-      "mine": false,
-      "is_cmdpal": false,
-      "labels": [
-        "Product-Hosts File Editor",
-        "Ready for review"
-      ],
-      "assignees": [],
-      "created_at": "2026-12-03T01:48:55Z",
-      "updated_at": "2026-12-10T05:18:55Z",
-      "comments": 1,
       "assessment": {
         "policy": "pr-readiness-v1",
         "phase": "preflight",
@@ -387789,7 +387792,8 @@ window.BOARD_INDEX = {
           "completeness": 4,
           "volume": null
         }
-      }
+      },
+      "needs_revalidation": false
     },
     {
       "issue_type": null,
