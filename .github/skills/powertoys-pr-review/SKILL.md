@@ -26,6 +26,11 @@ Reuse a valid current-head review; never repeat cloud review/builds solely for
 scores. Return the review draft without waiting for assessment; supply its exact
 payload to the assessor for final volume. Finding validation, posting authority
 and merge approval remain separate gates.
+Assessments are separate `data/assessments/<number>.json` records; they do not
+replace or refresh `data/items/<number>.json` reviews. Return each finished
+payload and its own pinned evidence to the coordinator. Do not upload from a
+worker, attach a score-only result to an old review, or count a local return as
+remote delivery.
 
 Inputs: upstream PR number, configured writable fork, saved state (if any),
 suite revision and coordinator-assigned operation/deadline.
@@ -98,6 +103,12 @@ Keep `number`, upstream `head_sha`, `source_updated_at`, consumed requests
 (`round` in legacy ledgers), phase, request identity, evidence/receipt paths,
 and concrete next operation in the private handoff. A worker return is not
 proof of publication; the coordinator acknowledges delivery separately.
+For a review result, include the exact final proposal bundle/digest and existing
+strict review receipts. For an assessment result, include the independent
+public-safe record and discussion/count audit; keep missing final volume null.
+The coordinator validates and uploads each lane with its corresponding scoped
+publisher and verifies the remote files. Missing assessment or an old review's
+missing grounding cannot block the other lane's independently valid result.
 
 ## Permissions and independent use
 

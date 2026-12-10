@@ -457,10 +457,14 @@ repository under `POWERTOYS_PRIVATE_REVIEW_STATE` (default
 An unfinished review remains `review_in_progress` with no invented findings
 or approval. A review-limit exception does not erase independently validated
 `post_review` drafts and does not count as completed review coverage.
-# Optional PR review readiness (schema 1)
+# Independent PR assessment (schema 1)
 
-PR artifacts may include `review_readiness`, independent of GitHub CI/merge
-readiness. Legacy absence means **not assessed**, not eligible. The four named
+The canonical assessment is `data/assessments/<number>.json`, independent of
+`data/items/<number>.json` cloud-review artifacts and GitHub CI/merge readiness.
+It is a flat readiness object with `kind: "pr_assessment"` and a positive integer
+`number`. Legacy embedded `review_readiness` remains a compatibility fallback
+only when no independent record is declared. Absence means **not assessed**,
+not eligible. The four named
 dimensions are `feature_behavior`, `architecture`, `completeness`, `volume`.
 Each dimension has `score` (integer 1–5), `rationale`, public upstream GitHub
 `evidence` URLs, and `needed` (required below 4). Only preflight volume is
@@ -468,7 +472,7 @@ unscored/null. No weighted average; every scored dimension must be >=4.
 
 The object contains `schema_version: 1`, `policy: "pr-readiness-v1"`,
 `phase: "preflight" | "post_review"`, exact `head_sha`, `assessed_at`,
-`source_updated_at` matching the artifact, `dimensions`, `agreements`,
+`source_updated_at` pinning its own assessed PR context, `dimensions`, `agreements`,
 `volume`, optional `maintainer_summary`, and derived `decision`.
 Agreements record `maintainer`, public `url`, `evidence` and `scope` array of
 `behavior`/`architecture`.
@@ -489,13 +493,35 @@ Derived decisions: `hold`, `needs_context`, `awaiting_review`, `eligible`,
 correctness certification**. Live context/volume must be rechecked before
 separately authorized publication. Retain hold reasons/evidence publicly but
 keep local paths, private traces, worker state and tool failures private.
-Use `Set-PrReadiness.ps1` to attach assessments to separate candidates and
-`Test-PrReadiness.ps1`/`Test-DashboardArtifacts.ps1 -RequireReadiness` to validate.
-Sanitization must never manufacture a passing assessment after payload changes.
+Use `Set-PrAssessment.ps1`, `Test-PrAssessment.ps1` and
+`Publish-ScopedAssessmentData.ps1 -Dashboard <canonical-main>` for standalone
+records. A preflight does not require or rewrite a review item. Final volume is
+still bound to the actual same-head proposal payload/digest, counts and atomic
+groups; assessment publication does not certify retained review findings.
+The existing grounded review publisher and all its gates remain unchanged.
+`Set-PrReadiness.ps1` and `-RequireReadiness` remain for legacy embedded
+compatibility. Sanitization must never manufacture a passing assessment.
 
-Index rows optionally contain a slim `review_readiness` summary with `policy`,
+The index optionally declares distinct positive `assessment_numbers`,
+`counts.assessments`, and a slim `assessment` on each corresponding PR row.
+The summary contains `policy`,
 `phase`, `decision`, `head_sha`, both assessment/source timestamps and `scores`
-keyed by the same four dimensions. Full rationale/evidence stays in the item.
+keyed by the same four dimensions. Full rationale/evidence stays in the assessment
+file. `artifact_numbers` and review item metadata are independent and unchanged.
+Assessment-only PR rows need not have a review artifact. Older clients may still
+read legacy `review_readiness`; new clients prefer independent records and must
+not resurrect embedded green scores when a declared sidecar is invalid/missing.
 An invalid retained assessment summarizes as `decision: needs_revalidation`,
 never all-green. Dashboard clients must compare source/head freshness and show
 pending/failed dimensions, not replace absent/null scores with zero or pass.
+Use assessment pins versus live PR context, not the old review's head, timestamp
+or revalidation flag. "Assessment current; review stale" is a valid state and
+must not enable posting/approval/merge controls.
+
+Migration copies validated public fields with their original scores, rationale,
+agreements, pins and timestamps, preserving newer independent records and
+reporting conflicts. Review item bytes and unrelated data remain unchanged.
+Changed review proposals invalidate only their final-volume binding, never
+silently rewrite the assessment or imply a new review. Readiness eligibility,
+safe data publication, review validity, posting authority and merge approval
+are separate decisions.

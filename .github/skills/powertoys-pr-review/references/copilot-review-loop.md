@@ -148,3 +148,9 @@ Use `build-and-test.md` for focused validation and exact suggestion candidates,
 then `drafting-and-posting.md` for the current diff/body format and validators.
 For architectural prose, prove the concern; do not build an invented redesign.
 Return the worker outcome and private receipts; the coordinator publishes.
+Return the literal final review payload and proposal digest, not a score-bearing
+copy of an earlier dashboard item. The coordinator uses the existing grounded
+review publisher for `data/items/` and the separate assessment publisher for
+`data/assessments/`. Preserve the other lane's result and distinguish a saved
+worker return from verified remote delivery. A score-only backfill does not
+spend a cloud request or require revalidation of unchanged retained findings.

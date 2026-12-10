@@ -1116,6 +1116,10 @@ $index['counts']           = Get-BoardIndexCounts -Items $idxItems -ArtifactCoun
 $index['impact']           = $impact
 $index['artifact_numbers'] = $artNums
 $index['items']            = $idxItems
+if ($src.PSObject.Properties['assessment_numbers']) { $index['assessment_numbers'] = @($src.assessment_numbers) }
+$index = [pscustomobject]$index
+$index.counts = [pscustomobject]$index.counts
+Update-PrAssessmentIndex -Index $index -DataPath $outDir
 $indexFiles = ConvertTo-BoardIndexFiles $index
 [System.IO.File]::WriteAllText((Join-Path $outDir 'index.json'), $indexFiles.json, $enc)
 [System.IO.File]::WriteAllText((Join-Path $outDir 'index.js'), $indexFiles.javascript, $enc)

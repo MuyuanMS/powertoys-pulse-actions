@@ -1,7 +1,7 @@
 $ErrorActionPreference = 'Stop'
 $installer = Join-Path $PSScriptRoot '..\..\..\..\Install-Skills.ps1'
 $source = Join-Path $PSScriptRoot '..\..'
-$root = Join-Path ([IO.Path]::GetTempPath()) "powertoys-install-$([guid]::NewGuid().ToString('N'))"
+$root = Join-Path ([IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..\..\..'))) ".install-tests-$([guid]::NewGuid().ToString('N'))"
 $destination = Join-Path $root 'skills'
 $script:assertions = 0
 function Assert-True([bool]$Condition, [string]$Message) {
@@ -50,12 +50,33 @@ try {
         $identity = & $initialize -SourcePath $repository -Destination $subset -ReceiptPath $receipt
         Assert-True ($identity.files.Count -gt 2 -and $identity.review_skill -eq (Join-Path $subset 'powertoys-pr-review')) 'initializer captures complete source and installed roots'
         Assert-True (@($identity.files.path | Select-Object -Unique).Count -eq $identity.files.Count) 'source receipt has exactly one entry per file, not repeated root helpers'
-        Assert-True (@($identity.files | Where-Object { $_.path -match '^powertoys-(pr-review|dashboard-update)\\' }).Count -eq ($identity.files.Count - 4)) 'root helper hashing cannot overwrite the skill-name prefix'
+        $rootHelpers = @('Install-Skills.ps1', 'Publish-ScopedActionData.ps1', 'Emit.Scoped.ps1', 'Sanitize-ActionData.ps1',
+            'Publish-ScopedAssessmentData.ps1', 'Emit.Assessments.ps1')
+        Assert-True (@($identity.files | Where-Object { $_.path -match '^powertoys-(pr-review|dashboard-update)\\' }).Count -eq
+            ($identity.files.Count - $rootHelpers.Count)) 'root helper hashing cannot overwrite the skill-name prefix'
+        foreach ($helperName in $rootHelpers) {
+            $records = @($identity.files | Where-Object path -CEQ $helperName)
+            Assert-True ($records.Count -eq 1 -and $records[0].sha256 -ceq
+                (Get-FileHash -LiteralPath (Join-Path $repository $helperName)).Hash.ToLowerInvariant()) "one correct root helper digest: $helperName"
+        }
         & $initialize -SourcePath $repository -Destination $subset -ReceiptPath $receipt | Out-Null
         $saved = Get-Content -LiteralPath $receipt -Raw | ConvertFrom-Json
         $saved.files[0].sha256 = 'tampered'
         $saved | ConvertTo-Json -Depth 10 | Set-Content -LiteralPath $receipt
         Assert-Fails { & $initialize -SourcePath $repository -Destination $subset -ReceiptPath $receipt } 'changed since'
+        $sourceCopy = Join-Path $root 'source'
+        $copySkills = Join-Path $sourceCopy '.github\skills'
+        New-Item -ItemType Directory -Path $copySkills -Force | Out-Null
+        foreach ($skillName in $names) {
+            Copy-Item -LiteralPath (Join-Path $source $skillName) -Destination (Join-Path $copySkills $skillName) -Recurse
+        }
+        foreach ($helperName in $rootHelpers) {
+            Copy-Item -LiteralPath (Join-Path $repository $helperName) -Destination (Join-Path $sourceCopy $helperName)
+        }
+        $copyReceipt = Join-Path $root 'copy-receipt.json'
+        & $initialize -SourcePath $sourceCopy -Destination $subset -ReceiptPath $copyReceipt | Out-Null
+        Add-Content -LiteralPath (Join-Path $sourceCopy 'Emit.Assessments.ps1') '# Changed isolated source publication helper'
+        Assert-Fails { & $initialize -SourcePath $sourceCopy -Destination $subset -ReceiptPath $copyReceipt } 'changed since'
     } finally { $env:POWERTOYS_SKILL_SOURCE_PATH = $oldSource }
     Write-Host "Skill installation tests passed ($script:assertions assertions)."
 } finally {

@@ -78,6 +78,15 @@ try {
   foreach ($number in @(100,101,900)) {
     [IO.File]::WriteAllBytes((Join-Path $root "data\items\$number.json"), [byte[]]@(0,255,13,10,5))
   }
+  $assessment = Get-Content -LiteralPath (Join-Path $repository '.github\skills\powertoys-pr-review\assets\readiness-preflight.example.json') -Raw |
+    ConvertFrom-Json -DateKind String
+  $assessment.source_updated_at = '2026-11-30T00:00:00Z'
+  $assessment | Add-Member decision (Get-PrReadinessDecision $assessment)
+  $assessment = ConvertTo-PublicPrAssessment $assessment -Number 100
+  $assessmentDirectory = Join-Path $root 'data\assessments'
+  New-Item -ItemType Directory -Path $assessmentDirectory | Out-Null
+  $assessment | ConvertTo-Json -Depth 60 | Set-Content -LiteralPath (Join-Path $assessmentDirectory '100.json')
+  $assessmentHash = (Get-FileHash -LiteralPath (Join-Path $assessmentDirectory '100.json')).Hash
   $artifacts = @{}
   foreach ($path in (Get-ChildItem (Join-Path $root 'data\items')).FullName) { $artifacts[$path]=(Get-FileHash $path).Hash }
   $draft = New-Pr 200; $draft.isDraft=$true
@@ -97,6 +106,9 @@ try {
   Assert-True ($after.items.Count -eq 4 -and ($after.artifact_numbers -join ',') -eq '100,900') 'closed artifacts leave active manifest, not the historical files'
   Assert-True ($after.counts.open_prs -eq 3 -and $after.counts.open_issues -eq 1 -and $after.counts.artifacts -eq 2) 'inventory and manifest counts agree'
   $row = $after.items | Where-Object number -eq 100
+  Assert-True ($row.assessment.decision -eq 'awaiting_review' -and $after.counts.assessments -eq 1 -and
+    $after.assessment_numbers[0] -eq 100) 'status reads independent preflight despite unreadable review bytes'
+  Assert-True ((Get-FileHash -LiteralPath (Join-Path $assessmentDirectory '100.json')).Hash -ceq $assessmentHash) 'status preserves sidecar bytes'
   Assert-True ($row.title -eq 'Live PR 100' -and $row.comments -eq 4 -and $row.state -eq 'open') 'surviving PR display metadata refreshed'
   Assert-True ($row.stage -eq 'draft' -and $row.proposed_open -eq 1 -and $row.primary_action.type -eq 'post_review' -and $row.custom -eq 'retain' -and $row.ci_state -eq 'passed' -and $row.review_decision -eq 'CHANGES_REQUESTED' -and $row.merge_state -eq 'DIRTY') 'review fields and unqueried readiness snapshots preserved'
   foreach ($number in @(200,201)) {
@@ -116,6 +128,7 @@ try {
   $snapshot.items[0].comments.totalCount=5
   $snapshot.items[0].updatedAt='2026-12-01T00:00:30Z'
   $metadata = Invoke-PrStatusGeneration -Dashboard $root -Snapshot $snapshot
+  Assert-True ((Read-Index).items[0].assessment.decision -eq 'needs_revalidation') 'live context refresh invalidates only the assessment summary'
   Assert-True ($metadata.changed -and (Read-Index).items[0].comments -eq 5) 'metadata-only change writes even without insertion/removal'
   $js = Get-Content (Join-Path $root 'data\index.js') -Raw
   $jsIndex = ($js -replace '^window\.BOARD_INDEX = ', '' -replace ';$', '') | ConvertFrom-Json -DateKind String

@@ -9,7 +9,7 @@ param(
     [switch]$RefreshVolume
 )
 $ErrorActionPreference = 'Stop'
-. (Join-Path $PSScriptRoot '..\..\powertoys-pr-review\scripts\PrReadiness.Common.ps1')
+. (Join-Path $PSScriptRoot 'PrAssessment.Common.ps1')
 if (Test-Path -LiteralPath (Join-Path $Dashboard '.git')) {
     & (Join-Path $PSScriptRoot 'Assert-CanonicalDashboardTarget.ps1') -Dashboard $Dashboard | Out-Null
 }
@@ -31,15 +31,17 @@ foreach ($pr in $live) {
     $artifact = try {
         if (Test-Path -LiteralPath $path) { Get-Content -LiteralPath $path -Raw | ConvertFrom-Json -DateKind String }
     } catch { $null }
-    $r = $artifact.review_readiness
+    $invalidAssessment = $false
+    $r = try { Get-PreferredPrAssessment -DataPath (Join-Path $Dashboard 'data') -Number $pr.number -ReviewArtifact $artifact }
+        catch { $invalidAssessment = $true; $null }
     $same = $artifact -and $artifact.head_sha -ieq $pr.headRefOid
-    $current = $same -and $r -and $r.source_updated_at -ceq $pr.updatedAt -and
-        @(Get-PrReadinessErrors $r $artifact).Count -eq 0
-    $hasReview = $same -and ($artifact.stage -eq 'review_ready' -or
+    $current = -not $invalidAssessment -and $r -and $r.number -eq $pr.number -and
+        @(Get-PrAssessmentErrors $r -ReviewArtifact $artifact -LiveMetadata $pr).Count -eq 0
+    $hasReview = $same -and $artifact.source_updated_at -ceq $pr.updatedAt -and ($artifact.stage -eq 'review_ready' -or
         @($artifact.actions | Where-Object type -in @('post_review', 'request_changes')).Count)
     if ($current -and -not $ReassessHolds -and
         -not ($RefreshVolume -and $r.phase -eq 'post_review') -and
-        -not ($hasReview -and $r.phase -ne 'post_review')) {
+        -not ($hasReview -and $r.phase -ne 'post_review' -and $r.decision -eq 'awaiting_review')) {
         continue
     }
     $row = [pscustomobject]@{

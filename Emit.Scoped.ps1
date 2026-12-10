@@ -1,6 +1,7 @@
 #requires -Version 7.5
 . (Join-Path $PSScriptRoot '.github\skills\powertoys-dashboard-update\scripts\ArtifactValidationReceipt.ps1')
 . (Join-Path $PSScriptRoot '.github\skills\powertoys-dashboard-update\scripts\PublicPrArtifact.ps1')
+. (Join-Path $PSScriptRoot '.github\skills\powertoys-dashboard-update\scripts\PrAssessment.Common.ps1')
 
 function Invoke-ScopedActionDataGeneration {
     [CmdletBinding()]
@@ -145,6 +146,24 @@ function Invoke-ScopedActionDataGeneration {
                 $row | Add-Member -NotePropertyName review_readiness -NotePropertyValue (Get-PrReadinessSummary $artifact) -Force
             } else {
                 $row.PSObject.Properties.Remove('review_readiness')
+            }
+            $independentPath = Join-Path $data "assessments\$number.json"
+            if (Test-Path -LiteralPath $independentPath) {
+                try {
+                    $independent = Get-Content -LiteralPath $independentPath -Raw | ConvertFrom-Json -DateKind String
+                    if ($independent.number -ne $number) { throw 'Assessment number mismatch.' }
+                    $summary = Get-PrAssessmentSummary $independent -ReviewArtifact $artifact `
+                        -CurrentHeadSha $live.headRefOid -CurrentSourceUpdatedAt $live.updatedAt
+                } catch { $summary = [pscustomobject]@{ policy = 'pr-readiness-v1'; decision = 'needs_revalidation' } }
+                $row | Add-Member -NotePropertyName assessment -NotePropertyValue $summary -Force
+            } elseif ($number -in @($index.assessment_numbers)) {
+                $row | Add-Member -NotePropertyName assessment -NotePropertyValue ([pscustomobject]@{
+                    policy = 'pr-readiness-v1'; decision = 'needs_revalidation'
+                }) -Force
+            } elseif ($artifact.review_readiness) {
+                $row | Add-Member -NotePropertyName assessment -NotePropertyValue (Get-PrReadinessSummary $artifact) -Force
+            } else {
+                $row.PSObject.Properties.Remove('assessment')
             }
             if ($artifact.PSObject.Properties['needs_revalidation']) {
                 $row | Add-Member -NotePropertyName needs_revalidation -NotePropertyValue ([bool]$artifact.needs_revalidation) -Force

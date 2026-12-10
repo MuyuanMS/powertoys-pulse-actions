@@ -192,7 +192,7 @@ foreach ($testName in @('Test-FindingGrounding.ps1', 'Test-ReviewPayloads.ps1', 
 }
 & pwsh -NoProfile -File (Join-Path $skillsRoot 'powertoys-pr-auto-post\tests\Test-AutoPost.ps1')
 if ($LASTEXITCODE -ne 0) { $errors.Add('Independent auto-post regression tests failed.') }
-foreach ($testName in @('Test-SkillContracts.ps1', 'Test-PrReviewDispatch.ps1', 'Test-ScheduledPrReconciliation.ps1', 'Test-SkillInstallation.ps1', 'Test-PublicPrArtifact.ps1', 'Test-NoUpstreamReferences.ps1')) {
+foreach ($testName in @('Test-SkillContracts.ps1', 'Test-PrReviewDispatch.ps1', 'Test-ScheduledPrReconciliation.ps1', 'Test-SkillInstallation.ps1', 'Test-PublicPrArtifact.ps1', 'Test-NoUpstreamReferences.ps1', 'Test-PrAssessment.ps1')) {
   & pwsh -NoProfile -File (Join-Path $skillsRoot "powertoys-dashboard-update\tests\$testName")
   if ($LASTEXITCODE -ne 0) { $errors.Add("Drain reliability regression test failed: $testName") }
 }
@@ -206,7 +206,11 @@ if (-not (Test-Path $targetGuard)) {
   $errors.Add("Missing canonical dashboard target guard: $targetGuard")
 } else {
   try {
-    & $targetGuard -Dashboard $PSScriptRoot | Out-Null
+    $rightTarget = Join-Path ([System.IO.Path]::GetTempPath()) "powertoys-canonical-target-$PID"
+    New-Item -ItemType Directory -Force -Path $rightTarget | Out-Null
+    & git -C $rightTarget init --quiet --initial-branch main
+    & git -C $rightTarget remote add origin https://github.com/MuyuanMS/powertoys-pulse-actions.git
+    & $targetGuard -Dashboard $rightTarget | Out-Null
     $wrongTarget = Join-Path ([System.IO.Path]::GetTempPath()) "powertoys-wrong-target-$PID"
     $wrongBranch = Join-Path ([System.IO.Path]::GetTempPath()) "powertoys-wrong-branch-$PID"
     New-Item -ItemType Directory -Force -Path $wrongTarget | Out-Null
@@ -234,6 +238,9 @@ if (-not (Test-Path $targetGuard)) {
   } catch {
     $errors.Add("Canonical dashboard target validation failed: $($_.Exception.Message)")
   } finally {
+    if ($rightTarget) {
+      Remove-Item $rightTarget -Recurse -Force -ErrorAction SilentlyContinue
+    }
     if ($wrongTarget) {
       Remove-Item $wrongTarget -Recurse -Force -ErrorAction SilentlyContinue
     }
@@ -247,7 +254,9 @@ if (-not (Test-Path $runPlanScript)) {
   $errors.Add("Missing bounded PR run planner: $runPlanScript")
 } else {
   $fixturePath = Join-Path ([System.IO.Path]::GetTempPath()) "powertoys-run-plan-$PID.json"
+  $planDashboard = Join-Path ([System.IO.Path]::GetTempPath()) "powertoys-run-plan-dashboard-$PID"
   try {
+    New-Item -ItemType Directory -Force -Path $planDashboard | Out-Null
     @{
       stale_prs = @(
         @{ number = 1; artifact_stage = ''; updated_at = '2026-08-01T00:00:00Z'; reasons = @('missing_artifact') }
@@ -258,7 +267,7 @@ if (-not (Test-Path $runPlanScript)) {
         @{ number = 6; artifact_stage = 'review_ready'; updated_at = '2026-08-06T00:00:00Z'; reasons = @('new_discussion_on_reviewed_head'); work_type = 'context_revalidation' }
       )
     } | ConvertTo-Json -Depth 5 | Set-Content $fixturePath
-    $plan = & $runPlanScript -Dashboard $PSScriptRoot -QueueJsonPath $fixturePath `
+    $plan = & $runPlanScript -Dashboard $planDashboard -QueueJsonPath $fixturePath `
       -BatchSize 3 -MaxConcurrency 2 -RunBudgetMinutes 45 -AsJson |
       ConvertFrom-Json
     if ($plan.selected_count -ne 3 -or $plan.deferred_count -ne 3) {
@@ -275,7 +284,7 @@ if (-not (Test-Path $runPlanScript)) {
       $errors.Add('Bounded PR run planner did not prioritize new discussion after changed heads and before neutral backlog.')
     }
 
-    $drainPlan = & $runPlanScript -Dashboard $PSScriptRoot -QueueJsonPath $fixturePath `
+    $drainPlan = & $runPlanScript -Dashboard $planDashboard -QueueJsonPath $fixturePath `
       -DrainQueue -AsJson |
       ConvertFrom-Json
     if ($drainPlan.selected_count -ne 6 -or $drainPlan.deferred_count -ne 0) {
@@ -292,6 +301,7 @@ if (-not (Test-Path $runPlanScript)) {
     $errors.Add("Bounded PR run planner validation failed: $($_.Exception.Message)")
   } finally {
     Remove-Item $fixturePath -Force -ErrorAction SilentlyContinue
+    Remove-Item $planDashboard -Recurse -Force -ErrorAction SilentlyContinue
   }
 }
 

@@ -66,6 +66,11 @@ Follow [readiness-workflow.md](./references/readiness-workflow.md) for independe
 queues and safe result joins. Assessment scores never gate cloud review or its
 artifact publication. Reuse valid current reviews; do not request again for scores.
 Four green scores are not automatic publication approval.
+Publish assessments through `Test-PrAssessment.ps1` and
+`Publish-ScopedAssessmentData.ps1` to `data/assessments/`, not by rewriting
+review items. Publish review drafts through the existing strict review path.
+Verify each lane's remote files separately; one successful upload does not
+acknowledge the other. See `publication.md` for the scoped inputs and receipts.
 
 ## Boundaries
 

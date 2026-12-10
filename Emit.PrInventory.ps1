@@ -122,6 +122,7 @@ function Invoke-PrInventoryGeneration {
   try {
     $lock = [IO.File]::Open($lockPath, [IO.FileMode]::CreateNew, [IO.FileAccess]::Write, [IO.FileShare]::None)
     $index.items = @($index.items) + $newRows.ToArray()
+    Update-PrAssessmentIndex -Index $index -DataPath (Join-Path $Dashboard 'data') -Numbers $Numbers
     $delta = Get-BoardIndexCounts -Items $newRows -ArtifactCount 0
     $index.counts.open_prs = [int]$index.counts.open_prs + $delta.open_prs
     $index.counts.community = [int]$index.counts.community + $delta.community

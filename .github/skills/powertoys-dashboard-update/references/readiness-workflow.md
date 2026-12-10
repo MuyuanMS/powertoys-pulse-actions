@@ -42,17 +42,33 @@ completed volume refresh is not continually selected within that run.
 Missing/stale scores and newly available final volume precede routine refreshes,
 so already-assessed recent PRs cannot starve older missing assessments.
 
-## Join results without losing newer work
+## Publish separate records without losing newer work
 
-Before each publication, reread the current artifact and live head/discussion.
-Attach only the assessor's field using `Set-PrReadiness.ps1` to a separate
-candidate; never replace the whole artifact with an assessor's old snapshot.
-Preserve review bodies/actions, original review timestamps and request history.
-Post-review assessments must carry `proposal_digest` computed by
-`Get-PrReadinessProposalDigest` on the exact payload actually assessed.
-The attachment helper rejects a stale/missing digest rather than re-signing it.
-An old preflight cannot overwrite an available final review; finish its volume.
-If the head, discussion or proposals changed, reassess only the stale inputs.
+The lanes have separate public records, not just separate worker queues:
+
+- Reviews remain in `data/items/<number>.json`.
+- Assessments belong in `data/assessments/<number>.json`, a flat public
+  `pr-readiness-v1` object plus `kind: pr_assessment` and `number`.
+- The index declares `assessment_numbers` and puts the slim score projection
+  in each PR row's `assessment`; `artifact_numbers` still describes review/issue
+  items only.
+
+Before publication, reread the live head/discussion and latest independent
+assessment. Use `Set-PrAssessment.ps1` to produce a separate candidate, then
+`Test-PrAssessment.ps1` and `Publish-ScopedAssessmentData.ps1` with explicit
+`-Dashboard`, selected numbers and pinned live metadata. Preflight assessments
+do not read, republish or recertify retained review findings. Missing private
+grounding for an unchanged old review is not an assessment publication failure.
+A current assessment can coexist with a stale review head or timestamp.
+
+Post-review assessments still require the actual matching-head review payload,
+its `proposal_digest`, complete discussion evidence and atomic proposal groups.
+Never manufacture final volume, copy a digest from another bundle or refresh
+review validation by changing assessment metadata. An old preflight cannot
+replace a newer final assessment. Changed head/context requires reassessment;
+changed proposals invalidate final volume without erasing the other record.
+Keep worker/request history, review bodies/actions and review evidence timestamps
+untouched.
 
 Pre-review scores can publish immediately with pending volume. After cloud
 drafting/reuse, queue final volume against its actual proposals and all live
@@ -60,12 +76,21 @@ unresolved automatic roots. A cloud-review result can publish first with absent
 or still-valid preliminary scores; invalidate stale final scores when the
 proposal digest changes, then enqueue assessment. Never discard review findings.
 
-Require `Test-DashboardArtifacts.ps1 -RequireReadiness` for assessment candidates,
-plus normal finding/literal checks for any retained proposals. Cloud-only
-publication uses its own validation; it does not require missing scores.
-The full object belongs in items, a slim summary in indexes. Scores and
-`needed` fields are dashboard metadata, never GitHub comment bodies or a `hold`
-action. Four green scores do not authorize posting, approval or merge.
+Review publication continues to use `Test-DashboardArtifacts.ps1`, strict
+finding/literal checks and `Publish-ScopedActionData.ps1`; it neither requires
+scores nor overwrites independent assessments. `-RequireReadiness` remains the
+compatibility check for explicitly validating a legacy embedded assessment,
+not the gate for publishing a standalone assessment. Scores and `needed` fields
+are dashboard metadata, never GitHub comment bodies or a `hold` action. Four
+green scores do not authorize posting, approval or merge.
+
+Legacy embedded `review_readiness` remains a read-only fallback when no
+independent record is declared. Migrate by copying validated public scores and
+their original pins/timestamps, never by rewriting the old review. Preserve
+newer sidecars and report conflicts. Refresh live metadata before publishing
+current records; retain stale evidence under its real identity, not a fresh
+timestamp. An invalid/missing declared sidecar is unavailable, not permission
+to display an older green embedded assessment.
 
 ## Explicit unpublished skill-source override
 
@@ -92,11 +117,12 @@ outside the data checkout. It sets process-local `POWERTOYS_SKILL_SOURCE_PATH`;
 repeat initialization in fresh shells rather than assuming environment persists.
 
 During the trial use `$ReviewSkill`/`$UpdateSkill` for every modified helper,
-including attachment, queueing, validation and checkpoints. Do not run canonical
+including assessment creation, queueing, validation and checkpoints. Do not run canonical
 `Install-Skills.ps1 -Update`, which would replace the trial with old main.
 Use the trial source's `Publish-ScopedActionData.ps1 -Dashboard <canonical>`
-for selected existing PR rows, with all normal live-metadata and validation
-receipts. Full `emit.ps1` intentionally requires its own checkout to be main;
+for reviews and `Publish-ScopedAssessmentData.ps1 -Dashboard <canonical>` for
+assessments, each with its own normal live-metadata and validation receipts.
+Full `emit.ps1` intentionally requires its own checkout to be main;
 do not run it from this feature checkout or use old canonical code that drops
 the new field. The independent auto-post skill is not changed by this trial.
 

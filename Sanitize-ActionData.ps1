@@ -7,6 +7,7 @@ param(
 $ErrorActionPreference = 'Stop'
 $jsonOptions = if ($PreserveJsonDateStrings) { @{ DateKind = 'String' } } else { @{} }
 . (Join-Path $PSScriptRoot '.github\skills\powertoys-dashboard-update\scripts\PublicPrArtifact.ps1')
+. (Join-Path $PSScriptRoot '.github\skills\powertoys-dashboard-update\scripts\PrAssessment.Common.ps1')
 $downgradedPrs = [System.Collections.Generic.HashSet[int]]::new()
 $proposedCommentCounts = @{}
 $dashboardRoot = Split-Path -Parent (Resolve-Path $DataPath).Path
@@ -255,6 +256,19 @@ if (-not (Test-Path $itemsPath)) {
   throw "Action-data items directory not found: $itemsPath"
 }
 
+$assessmentsPath = Join-Path $DataPath 'assessments'
+if (Test-Path -LiteralPath $assessmentsPath) {
+  foreach ($path in Get-ChildItem -LiteralPath $assessmentsPath -Filter '*.json' -File) {
+    $r = Get-Content -LiteralPath $path.FullName -Raw | ConvertFrom-Json -DateKind String
+    if ($r.kind -cne 'pr_assessment' -or [string]$r.number -cne $path.BaseName -or
+        $r.number -le 0 -or
+        (Get-ArtifactContentDigest $r) -cne (Get-ArtifactContentDigest (ConvertTo-PublicPrAssessment $r -Number $r.number)) -or
+        ($r | ConvertTo-Json -Depth 60 -Compress) -match '(?i)[a-z]:\\\\|\\\\\\\\[^\\]|(?:token|secret|password)\s*[=:]') {
+      throw "Independent assessment is not canonical public data: $($path.Name)."
+    }
+  }
+}
+
 $encoding = [System.Text.UTF8Encoding]::new($false)
 $count = 0
 $publicPrStages = @{}
@@ -289,7 +303,7 @@ foreach ($path in Get-ChildItem $itemsPath -Filter '*.json') {
   $count++
 }
 
-if ($downgradedPrs.Count -gt 0 -or $proposedCommentCounts.Count -gt 0) {
+if ($downgradedPrs.Count -gt 0 -or $proposedCommentCounts.Count -gt 0 -or (Test-Path -LiteralPath $assessmentsPath)) {
   $indexPath = Join-Path $DataPath 'index.json'
   if (Test-Path $indexPath) {
     $index = Get-Content $indexPath -Raw | ConvertFrom-Json @jsonOptions
@@ -330,6 +344,7 @@ if ($downgradedPrs.Count -gt 0 -or $proposedCommentCounts.Count -gt 0) {
         }
       }
     }
+    Update-PrAssessmentIndex -Index $index -DataPath $DataPath
     $indexJson = $index | ConvertTo-Json -Depth 30
     [System.IO.File]::WriteAllText($indexPath, $indexJson, $encoding)
     $indexJsPath = Join-Path $DataPath 'index.js'

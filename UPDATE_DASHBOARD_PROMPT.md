@@ -26,6 +26,10 @@ Low, uncertain or missing scores never stop cloud review. Reuse valid current
 reviews for scoring only; save all four dimensions when final volume is known.
 Publish each lane's validated result and refill its slot immediately, including
 after a per-PR wait/failure. Green scores never authorize posting.
+Assessments use data/assessments and the independent assessment validator/scoped
+publisher; reviews keep data/items and the existing strict review publisher.
+Keep each lane's pins, validation and remote-delivery acknowledgment separate.
+Never rewrite an old review merely to upload scores.
 Respect cancelled owners/schedules; do not recreate or resume without permission.
 
 Publish to canonical actions main under existing authorization and verify

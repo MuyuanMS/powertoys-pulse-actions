@@ -1,0 +1,200 @@
+. (Join-Path $PSScriptRoot '..\..\powertoys-pr-review\scripts\PrReadiness.Common.ps1')
+. (Join-Path $PSScriptRoot 'ArtifactValidationReceipt.ps1')
+
+function ConvertTo-PublicPrAssessment {
+    param([Parameter(Mandatory)]$Assessment, [Parameter(Mandatory)][int]$Number)
+    $result = ConvertTo-PublicPrReadiness $Assessment
+    $result | Add-Member -NotePropertyName number -NotePropertyValue $Number
+    $result | Add-Member -NotePropertyName kind -NotePropertyValue 'pr_assessment'
+    return $result
+}
+
+function ConvertFrom-LegacyPrReadiness {
+    param([Parameter(Mandatory)]$Readiness, [Parameter(Mandatory)][int]$Number)
+    $r = ConvertTo-PublicPrAssessment $Readiness -Number $Number
+    $normalizations = @(
+        foreach ($name in $script:PrReadinessDimensions) {
+            $needed = $r.dimensions.$name.needed
+            if ($needed -isnot [Array]) { continue }
+            if (@($needed | Where-Object { $_ -isnot [string] }).Count) {
+                throw "Legacy dimensions.$name.needed contains a non-string array entry."
+            }
+            $text = if ($needed.Count) { $needed -join "`n" } else { $null }
+            $r.dimensions.$name.needed = $text
+            [pscustomobject]@{ field = "dimensions.$name.needed"; original = $needed; normalized = $text }
+        }
+    )
+    [pscustomobject]@{ assessment = $r; normalizations = $normalizations }
+}
+
+function Get-PrAssessmentErrors {
+    param([Parameter(Mandatory)]$Assessment, $ReviewArtifact, $LiveMetadata)
+    $r = $Assessment
+    if (($r.number -isnot [int] -and $r.number -isnot [long]) -or $r.number -le 0 -or $r.kind -cne 'pr_assessment') {
+        'Assessment requires a positive integer number and kind pr_assessment.'
+    }
+    if (($r.schema_version -isnot [int] -and $r.schema_version -isnot [long]) -or $r.schema_version -ne 1) {
+        'Assessment schema_version must be integer 1.'
+    }
+    foreach ($name in $script:PrReadinessDimensions) {
+        $dimension = $r.dimensions.$name
+        if ($dimension.rationale -isnot [string] -or
+            ($null -ne $dimension.needed -and $dimension.needed -isnot [string])) {
+            "Assessment $name rationale/needed must be public strings."
+        }
+    }
+    if ($null -ne $r.maintainer_summary -and $r.maintainer_summary -isnot [string]) {
+        'Assessment maintainer_summary must be a public string or null.'
+    }
+    $public = ConvertTo-PublicPrAssessment $r -Number $r.number
+    if ((Get-ArtifactContentDigest $r) -cne (Get-ArtifactContentDigest $public)) {
+        'Assessment is not canonical public data; sanitize and validate before publication.'
+    }
+    # Preflight has no dependency on review artifacts, finding receipts or grounding.
+    $context = [pscustomobject]@{
+        head_sha = $r.head_sha; source_updated_at = $r.source_updated_at; proposed_comments = @()
+    }
+    if ($r.phase -eq 'post_review') {
+        if (-not $ReviewArtifact -or $ReviewArtifact.kind -cne 'pr' -or
+            $ReviewArtifact.number -ne $r.number -or $ReviewArtifact.head_sha -cne $r.head_sha -or
+            $ReviewArtifact.proposed_comments -isnot [Array]) {
+            'Post-review assessment requires the actual matching-head review proposal payload.'
+        } else {
+            $context.proposed_comments = @($ReviewArtifact.proposed_comments)
+        }
+    }
+    Get-PrReadinessErrors -Readiness $r -Artifact $context
+    if ($LiveMetadata) {
+        $date = [datetimeoffset]::MinValue
+        if ($LiveMetadata.number -ne $r.number -or $LiveMetadata.isDraft -isnot [bool] -or $LiveMetadata.isDraft -or
+            ($LiveMetadata.state -and $LiveMetadata.state -ine 'open') -or
+            [string]$LiveMetadata.headRefOid -cne [string]$r.head_sha -or
+            [string]$LiveMetadata.updatedAt -cne [string]$r.source_updated_at -or
+            -not [datetimeoffset]::TryParse([string]$LiveMetadata.updatedAt, [ref]$date)) {
+            'Assessment does not match pinned eligible live head/context.'
+        }
+    }
+}
+
+function Get-PrAssessmentSummary {
+    param([Parameter(Mandatory)]$Assessment, $ReviewArtifact, [string]$CurrentHeadSha, [string]$CurrentSourceUpdatedAt)
+    if (@(Get-PrAssessmentErrors $Assessment -ReviewArtifact $ReviewArtifact).Count -or
+        ($CurrentHeadSha -and $Assessment.head_sha -cne $CurrentHeadSha) -or
+        ($CurrentSourceUpdatedAt -and $Assessment.source_updated_at -cne $CurrentSourceUpdatedAt)) {
+        return [pscustomobject]@{ policy = 'pr-readiness-v1'; decision = 'needs_revalidation' }
+    }
+    $context = [pscustomobject]@{
+        head_sha = $Assessment.head_sha; source_updated_at = $Assessment.source_updated_at
+        proposed_comments = @($ReviewArtifact.proposed_comments); review_readiness = $Assessment
+    }
+    Get-PrReadinessSummary $context
+}
+
+function Get-PreferredPrAssessment {
+    param([Parameter(Mandatory)][string]$DataPath, [Parameter(Mandatory)][int]$Number, $ReviewArtifact)
+    $path = Join-Path $DataPath "assessments\$Number.json"
+    if (Test-Path -LiteralPath $path) {
+        # A corrupt sidecar must not silently resurrect a legacy assessment.
+        return Get-Content -LiteralPath $path -Raw | ConvertFrom-Json -DateKind String
+    }
+    $indexPath = Join-Path $DataPath 'index.json'
+    if (Test-Path -LiteralPath $indexPath) {
+        $index = Get-Content -LiteralPath $indexPath -Raw | ConvertFrom-Json -DateKind String
+        if ($Number -in @($index.assessment_numbers)) { throw "Declared independent assessment $Number is missing." }
+    }
+    if ($ReviewArtifact.review_readiness) {
+        $errors = @(Get-PrReadinessErrors $ReviewArtifact.review_readiness $ReviewArtifact)
+        if ($errors.Count) { throw ($errors -join '; ') }
+        return (ConvertFrom-LegacyPrReadiness $ReviewArtifact.review_readiness -Number $Number).assessment
+    }
+}
+
+function Assert-PrAssessmentManifest {
+    param([Parameter(Mandatory)]$Index, [Parameter(Mandatory)][string]$DataPath)
+    if (-not $Index.PSObject.Properties['assessment_numbers']) {
+        if ($Index.counts.PSObject.Properties['assessments'] -and $Index.counts.assessments -ne 0) {
+            throw 'Assessment count requires an assessment_numbers manifest.'
+        }
+        return
+    }
+    if ($Index.assessment_numbers -isnot [Array]) { throw 'assessment_numbers must be an array.' }
+    $seen = [Collections.Generic.HashSet[int]]::new()
+    foreach ($number in $Index.assessment_numbers) {
+        if (($number -isnot [int] -and $number -isnot [long]) -or $number -le 0 -or
+            $number -gt [int]::MaxValue -or -not $seen.Add([int]$number)) {
+            throw 'assessment_numbers must contain distinct positive integers.'
+        }
+        $rows = @($Index.items | Where-Object { $_.number -eq $number -and $_.kind -ceq 'pr' })
+        if ($rows.Count -ne 1 -or -not (Test-Path -LiteralPath (Join-Path $DataPath "assessments\$number.json"))) {
+            throw "Assessment manifest $number requires one existing PR row and sidecar."
+        }
+    }
+    if (($Index.counts.assessments -isnot [int] -and $Index.counts.assessments -isnot [long]) -or
+        $Index.counts.assessments -ne $seen.Count) { throw 'Assessment manifest/count mismatch.' }
+}
+
+function Assert-PrAssessmentReplacement {
+    param([Parameter(Mandatory)]$Candidate, [Parameter(Mandatory)]$Existing)
+    if ((Get-ArtifactContentDigest $Candidate) -ceq (Get-ArtifactContentDigest $Existing)) { return }
+    $oldDate = [datetimeoffset]::MinValue
+    $newDate = [datetimeoffset]::MinValue
+    if (-not [datetimeoffset]::TryParse([string]$Existing.assessed_at, [ref]$oldDate) -or
+        -not [datetimeoffset]::TryParse([string]$Candidate.assessed_at, [ref]$newDate) -or $newDate -le $oldDate) {
+        throw 'Refusing older or conflicting assessment overwrite.'
+    }
+    $oldSource = [datetimeoffset]::MinValue
+    $newSource = [datetimeoffset]::MinValue
+    if (-not [datetimeoffset]::TryParse([string]$Existing.source_updated_at, [ref]$oldSource) -or
+        -not [datetimeoffset]::TryParse([string]$Candidate.source_updated_at, [ref]$newSource) -or $newSource -lt $oldSource) {
+        throw 'Refusing assessment overwrite from an older source context.'
+    }
+
+    if ($Existing.phase -eq 'post_review' -and $Candidate.phase -eq 'preflight' -and
+        $Existing.head_sha -ceq $Candidate.head_sha -and
+        $Existing.source_updated_at -ceq $Candidate.source_updated_at) {
+        throw 'Cannot replace a current final assessment with preflight.'
+    }
+}
+
+function Update-PrAssessmentIndex {
+    param([Parameter(Mandatory)]$Index, [Parameter(Mandatory)][string]$DataPath, [int[]]$Numbers)
+    foreach ($row in @($Index.items | Where-Object { $_.kind -eq 'pr' -and (-not $Numbers -or $_.number -in $Numbers) })) {
+        $number = [int]$row.number
+        $sidecarPath = Join-Path $DataPath "assessments\$number.json"
+        $reviewPath = Join-Path $DataPath "items\$number.json"
+        try {
+            $r = $null
+            $review = $null
+            if ($number -in @($Index.assessment_numbers) -and -not (Test-Path -LiteralPath $sidecarPath)) {
+                throw 'Declared independent assessment is missing.'
+            }
+            if (Test-Path -LiteralPath $sidecarPath) {
+                $r = Get-Content -LiteralPath $sidecarPath -Raw | ConvertFrom-Json -DateKind String
+            }
+            if ((-not $r -or $r.phase -eq 'post_review') -and (Test-Path -LiteralPath $reviewPath)) {
+                $review = Get-Content -LiteralPath $reviewPath -Raw | ConvertFrom-Json -DateKind String
+            }
+            if (-not $r -and $review.review_readiness) {
+                $errors = @(Get-PrReadinessErrors $review.review_readiness $review)
+                if ($errors.Count) { throw ($errors -join '; ') }
+                $r = (ConvertFrom-LegacyPrReadiness $review.review_readiness -Number $number).assessment
+            }
+            $summary = if ($r) {
+                if ($r.number -ne $number) { throw 'Assessment filename/number mismatch.' }
+                Get-PrAssessmentSummary $r -ReviewArtifact $review -CurrentHeadSha $row.head_sha -CurrentSourceUpdatedAt $row.updated_at
+            }
+        } catch { $summary = [pscustomobject]@{ policy = 'pr-readiness-v1'; decision = 'needs_revalidation' } }
+        if ($summary) { $row | Add-Member -NotePropertyName assessment -NotePropertyValue $summary -Force }
+        else { $row.PSObject.Properties.Remove('assessment') }
+    }
+    $manifest = @(
+        foreach ($row in @($Index.items | Where-Object kind -EQ 'pr')) {
+            if ($row.number -in @($Index.assessment_numbers) -or
+                (Test-Path -LiteralPath (Join-Path $DataPath "assessments\$($row.number).json"))) { [int]$row.number }
+        }
+    )
+    if ($manifest.Count -or $Index.PSObject.Properties['assessment_numbers']) {
+        $Index | Add-Member -NotePropertyName assessment_numbers -NotePropertyValue $manifest -Force
+        $Index.counts | Add-Member -NotePropertyName assessments -NotePropertyValue $manifest.Count -Force
+    }
+}

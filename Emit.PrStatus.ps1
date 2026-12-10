@@ -146,6 +146,7 @@ function Invoke-PrStatusGeneration {
   foreach ($name in $counts.Keys) {
     $index.counts | Add-Member -NotePropertyName $name -NotePropertyValue $counts[$name] -Force
   }
+  Update-PrAssessmentIndex -Index $index -DataPath (Join-Path $Dashboard 'data')
   # Normalize projected PowerShell values before comparing the serialized feed.
   $index = $index | ConvertTo-Json -Depth 60 | ConvertFrom-Json -DateKind String
   $changed = $before -cne (Get-ArtifactContentDigest $index)

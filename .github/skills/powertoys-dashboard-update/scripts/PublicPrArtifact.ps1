@@ -85,7 +85,10 @@ function ConvertTo-PublicPrArtifact {
         $result['stage'] = 'review_in_progress'
     }
     if ($Artifact.review_readiness) {
-        $result['review_readiness'] = ConvertTo-PublicPrReadiness $Artifact.review_readiness
+        $readiness = ConvertTo-PublicPrReadiness $Artifact.review_readiness
+        if (@(Get-PrReadinessErrors $readiness $Artifact).Count -eq 0) {
+            $result['review_readiness'] = $readiness
+        }
     }
     if ($Artifact.freshness) {
         $freshness = [ordered]@{}

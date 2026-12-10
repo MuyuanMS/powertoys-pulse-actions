@@ -84,30 +84,29 @@ split batches or pack unrelated issues together to evade the cap.
 
 ## Artifact handoff
 
-Return the assessment privately to the coordinator. It attaches a public-safe
-`review_readiness` object to `data/items/<number>.json` with
-`Set-PrReadiness.ps1`; see the example in `assets/readiness-preflight.example.json`
-and the root `SCHEMA.md`. All evidence in that field must be public upstream
-GitHub links; retain private paths, raw traces and operator notes privately.
+Return the assessment privately to the coordinator. It publishes a separate
+`data/assessments/<number>.json`: the public-safe readiness object plus
+`kind: pr_assessment` and `number`. See the readiness object in
+`assets/readiness-preflight.example.json` and the root `SCHEMA.md`. All public
+evidence must be upstream GitHub links; retain private paths, raw traces and
+operator notes privately. This record has its own head/context/assessment
+timestamps and can be current while the old review is stale or unavailable.
 The assessor supplies `proposal_digest` using `Get-PrReadinessProposalDigest`
 on the actual reviewed payload. The helper verifies that binding, derives the
 decision, and refuses stale joins. It does not invent scores or verify truth.
 
-For preflight-only work the candidate uses `track: review`,
-`stage: review_in_progress`, current `head_sha`/`source_updated_at`, the three
-required timestamps, `proposed_comments: []`, `actions: []`, and `owes: us`.
-Do not set `pending_author` unless a real maintainer author request supports it.
-The readiness phase distinguishes this metadata from completed review artifacts.
-Never replace existing findings just to attach scores; a changed-head review
-must preserve obsolete work privately and repin instead of relabeling it.
+Preflight-only work needs no synthetic review item, empty review actions or
+review validation receipt. It cannot change author-wait status or count as a
+completed cloud review. Never replace existing findings just to upload scores.
+A changed head requires reassessment under the new pin, not relabeling evidence.
 
 ```powershell
 # Coordinator; separate candidates, not an in-place mutation.
-& "$UpdateSkill\scripts\Set-PrReadiness.ps1" `
-  -ArtifactPath <candidate.json> -AssessmentPath <readiness.json> `
-  -OutputPath <new-candidate.json>
-& "$ReviewSkill\scripts\Test-PrReadiness.ps1" `
-  -ArtifactPath <new-candidate.json> -RequireReadiness
+& "$UpdateSkill\scripts\Set-PrAssessment.ps1" `
+  -Number <number> -AssessmentPath <readiness.json> `
+  -OutputPath <candidate-data\assessments\number.json>
+# Test-PrAssessment.ps1 validates standalone candidates. For final volume,
+# also supply the actual matching-head review artifact, not invented proposals.
 ```
 
 `decision` is derived: `hold` for first-three 1/2 or excessive final volume,
@@ -127,12 +126,16 @@ comments without a disposition also count; only posted/withdrawn are excluded.
 
 ## Incremental adoption
 
-Legacy artifacts without `review_readiness` remain readable; display
-"Not assessed", never all-green. Backfill selected current artifacts using
+Legacy embedded `review_readiness` remains readable only when no standalone
+assessment is declared. Absence means "Not assessed", never all-green. A
+declared but invalid/missing standalone record must not fall back to older
+green scores. Backfill selected current assessments using
 `Get-PrReadinessQueue.ps1` and context/volume revalidation without requesting
-another cloud review or rebuilding solely for scores. For selected fresh
-readiness work use `-RequireReadiness` on the artifact validator. An assessment
-alone never upgrades old finding validation receipts or author approval.
+another cloud review or rebuilding solely for scores. Use the independent
+assessment validator/publisher; `-RequireReadiness` on review validators remains
+available for legacy embedded compatibility, not a requirement to recertify
+unmodified old findings. Migration preserves original pins and timestamps,
+does not overwrite newer records and never upgrades review receipts or approval.
 
 Reevaluate first-three holds when head/discussion changes or explicitly
 requested. Reconcile unresolved automatic volume on existing final artifacts

@@ -6,10 +6,11 @@ Pulse is the user-facing dashboard, not the actions repository's Pages site.
 
 Assessment and cloud-review results publish independently. Missing/low scores
 never block an otherwise validated review artifact; a review still in progress
-never blocks valid preliminary scores. Merge only the finished lane into the
-latest artifact under the sole publisher. Archive stale final assessments if a
-new review changes their proposal digest, remove only that invalid score field,
-and queue reassessment without dropping supported findings/actions.
+never blocks valid preliminary scores. Reviews publish to `data/items/`;
+assessments publish to `data/assessments/` through their own scoped validator
+and publisher. Join only their index projections, not their payloads. A changed
+review proposal digest makes final volume stale; preserve the assessment under
+its actual pins and queue reassessment without dropping findings/actions.
 Do not wait for both lanes, the whole batch, compilation of unrelated projects
 or live deployment before committing an independently validated artifact.
 Live Pulse delivery is tracked separately and is never inferred from this commit.
@@ -112,6 +113,11 @@ issue generation are not artifact publication. If a validated PR lacks an index
 row, use the bounded PR inventory insertion below first; never weaken the scoped
 gate or run a whole-feed refresh merely to insert one PR.
 
+This command publishes **review items**, not assessment-only updates.
+Do not attach fresh scores to an old review merely to make them visible. Its
+existing grounding, head, public-content and literal-suggestion gates remain
+mandatory even when an independent assessment already exists.
+
 Inputs:
 
 - `-Numbers`: the explicit authorized, processed selection. No implicit discovery.
@@ -191,6 +197,37 @@ Do not run the full sanitizer or a whole-feed validator afterward in a restricte
 scope: those enumerate unrelated files. The scoped command already runs both
 public gates for the selected artifacts. Continue the canonical commit and Pulse
 delivery steps below, staging only the returned `changed_files`.
+
+### Scoped independent assessment publication
+
+Use `Publish-ScopedAssessmentData.ps1 -Dashboard <canonical-main>` with explicit
+`-Numbers`, `-CandidateDataPath`, `-LiveMetadataPath` and
+`-ValidationReceiptPath`. Candidates are `assessments/<number>.json` files in
+the candidate data directory. Validate them using `Test-PrAssessment.ps1` and
+keep the receipt private. Use `-ValidateOnly` before writing. The assessment
+validator replaces neither review grounding nor authorization to post.
+
+Only the selected assessment files, their index `assessment` summaries,
+`assessment_numbers` and matching count may change. Review item bytes,
+`artifact_numbers`, review timestamps/actions and unrelated rows stay unchanged.
+Both index projections must agree. Stale input, a conflicting newer assessment,
+invalid public evidence, an unbound final proposal digest or a publication race
+fails closed. Preflight scores require no review artifact or retained-finding
+grounding. Final volume requires the actual matching-head proposal bundle and
+the complete discussion audit; pending evidence stays preflight/null.
+
+For migration, export validated embedded `review_readiness` without changing
+the original review files. Preserve every score, rationale, agreement and
+assessment timestamp, prefer a newer valid independent record, and report
+conflicts rather than overwriting them. Fresh private assessments can use the
+same independent path even when an old review is stale or lacks private
+grounding. Verify their own current live pins and source/discussion evidence;
+never claim this migration revalidates the old review.
+
+Commit/push only the publisher's returned selected files and both indexes.
+Verify remote assessment blobs, manifest membership and unchanged review blobs.
+Assessment eligibility, publication safety, review validity, human posting
+authority and merge approval remain distinct.
 
 #### PR lifecycle reconciliation
 

@@ -15,16 +15,17 @@ if ($Update) { & $installer -Destination $Destination -Update -SkillNames $names
 $head = & git -C $source rev-parse HEAD
 if ($LASTEXITCODE -ne 0) { throw 'Skill source must have a recoverable git revision.' }
 $files = @()
-foreach ($name in $names) {
-    $root = Join-Path $source ".github\skills\$name"
+foreach ($skillName in $names) {
+    $root = Join-Path $source ".github\skills\$skillName"
     foreach ($file in Get-ChildItem -LiteralPath $root -Recurse -File | Sort-Object FullName) {
         $files += [pscustomobject]@{
-            path = "$name\$([IO.Path]::GetRelativePath($root, $file.FullName))"
+            path = "$skillName\$([IO.Path]::GetRelativePath($root, $file.FullName))"
             sha256 = (Get-FileHash -LiteralPath $file.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
         }
     }
 }
-foreach ($helper in @('Install-Skills.ps1', 'Publish-ScopedActionData.ps1', 'Emit.Scoped.ps1', 'Sanitize-ActionData.ps1')) {
+foreach ($helper in @('Install-Skills.ps1', 'Publish-ScopedActionData.ps1', 'Emit.Scoped.ps1', 'Sanitize-ActionData.ps1',
+    'Publish-ScopedAssessmentData.ps1', 'Emit.Assessments.ps1')) {
     $files += [pscustomobject]@{
         path = $helper
         sha256 = (Get-FileHash -LiteralPath (Join-Path $source $helper) -Algorithm SHA256).Hash.ToLowerInvariant()

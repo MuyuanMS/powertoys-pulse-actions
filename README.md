@@ -86,6 +86,28 @@ inserts only missing selected PR metadata, without fetching the backlog, touchin
 item files, or claiming review completion. Then use the scoped publisher above.
 Focused tests: `pwsh -NoProfile -File .\tests\Test-PrInventory.ps1`.
 
+## Publish assessments independently
+
+PR readiness lives in `data/assessments/<number>.json`, separate from cloud
+review items. Each file retains its own head, discussion timestamp, evidence,
+four scores and decision. The index declares `assessment_numbers` and projects
+each PR's score summary in `assessment`; old embedded `review_readiness` is a
+read-only compatibility fallback.
+
+Use `Set-PrAssessment.ps1` to prepare a public candidate,
+`Test-PrAssessment.ps1` to validate it, and
+`Publish-ScopedAssessmentData.ps1 -Dashboard <canonical-main>` to publish only
+explicitly selected assessments and matching indexes. See the
+[independent publication contract](./.github/skills/powertoys-dashboard-update/references/publication.md#scoped-independent-assessment-publication)
+for pinned live metadata and private receipts. Preflight publication does not
+revalidate or rewrite old review findings; final volume still binds to the
+actual matching-head proposal bundle and complete feedback evidence.
+
+A current assessment can coexist with a stale review. Scores never refresh
+review evidence or authorize posting, approval or merge. Migration preserves
+original assessment pins/timestamps and every review item byte. Updating this
+data does not deploy Pulse; its independent reader must also be released.
+
 ## Refresh PR status without running reviews
 
 From a clean canonical `main` checkout, run:

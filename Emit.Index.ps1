@@ -1,3 +1,5 @@
+. (Join-Path $PSScriptRoot '.github\skills\powertoys-dashboard-update\scripts\PrAssessment.Common.ps1')
+
 function Convert-LiveItem {
   param($Raw, [string]$Kind, $Previous, [int]$CommentCount, $Readiness, [Parameter(Mandatory)][string]$Maintainer)
   $labels = @($Raw.labels | ForEach-Object { $_.name })

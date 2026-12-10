@@ -58,6 +58,15 @@ try {
   $script:baseline = @{}
   foreach ($path in @(Get-ChildItem (Join-Path $dashboard 'data') -Recurse -File).FullName) { $script:baseline[$path]=(Get-FileHash -LiteralPath $path).Hash }
   $first = New-Snapshot
+  $assessment = Get-Content -LiteralPath (Join-Path $repository '.github\skills\powertoys-pr-review\assets\readiness-preflight.example.json') -Raw |
+    ConvertFrom-Json -DateKind String
+  $assessment.source_updated_at = $first.updatedAt
+  $assessment | Add-Member decision (Get-PrReadinessDecision $assessment)
+  $assessment = ConvertTo-PublicPrAssessment $assessment -Number 100
+  $assessmentDirectory = Join-Path $dashboard 'data\assessments'
+  New-Item -ItemType Directory -Path $assessmentDirectory | Out-Null
+  Write-Json $assessment (Join-Path $assessmentDirectory '100.json')
+  $assessmentHash = (Get-FileHash -LiteralPath (Join-Path $assessmentDirectory '100.json')).Hash
   $second = New-Snapshot 101
   $second.author.login='maintainer';$second.authorAssociation='MEMBER'
   $second | Add-Member -NotePropertyName ci_state -NotePropertyValue 'passed'
@@ -70,6 +79,9 @@ try {
   Assert-True ($result.changed_files.Count -eq 2) 'inventory writes only the two index files'
   $after = Get-Content $indexPath -Raw | ConvertFrom-Json -DateKind String
   $row = $after.items[2]
+  Assert-True ($row.assessment.decision -eq 'awaiting_review' -and $after.counts.assessments -eq 1 -and
+    $after.assessment_numbers[0] -eq 100) 'new inventory row discovers its independent assessment without inventing review content'
+  Assert-True ((Get-FileHash -LiteralPath (Join-Path $assessmentDirectory '100.json')).Hash -ceq $assessmentHash) 'inventory preserves independent assessment bytes'
   Assert-True ($row.id -eq 'pr-100' -and $row.kind -eq 'pr' -and $row.author -eq 'contributor' -and $row.url -eq $first.url -and $row.is_community -and -not $row.mine) 'row uses the shared live source identity/classification'
   Assert-True ($row.comments -eq 3 -and $row.labels[0] -eq 'Product-FancyZones' -and $row.assignees[0] -eq 'reviewer' -and $row.created_at -ceq $first.createdAt -and $row.updated_at -ceq $first.updatedAt) 'complete source fields are preserved; reviews are not discussion comments'
   Assert-True (-not $row.has_artifact -and $row.agent_status -eq 'none' -and $null -eq $row.track -and $null -eq $row.stage -and $null -eq $row.primary_action -and $row.proposed_open -eq 0 -and -not $row.pending_author -and $row.owes -eq 'us') 'inventory alone never fabricates review completion or actions'
