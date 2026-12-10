@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "policy": "pr-readiness-v1",
+  "phase": "preflight",
+  "head_sha": "33e2bc3be75c48075132a50e689ec4c3439161a7",
+  "assessed_at": "2026-12-10T08:02:56.4310800+00:00",
+  "source_updated_at": "2026-12-08T07:55:21Z",
+  "decision": "needs_context",
+  "dimensions": {
+    "feature_behavior": {
+      "score": 4,
+      "rationale": "The current Part 1 implements the established request for deterministic, non-AI Advanced Paste transformations. Source shows an initially disabled PowerScripts module, policy-governed consumer enablement, explicit script trust, typed parameters and clipboard-compatible discovery rather than replacement of existing paste formats. Default isolation now fails closed on unsupported Windows hosts. Broader consumer integrations are explicitly future work; neither those plans nor the PR's size are readiness defects. This is established-intent alignment, not a claim of maintainer acceptance of every new capability.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/issues/32995",
+        "https://github.com/microsoft/PowerToys/pull/52541",
+        "https://github.com/microsoft/PowerToys/blob/33e2bc3be75c48075132a50e689ec4c3439161a7/src/modules/PowerScripts/PowerScripts.Core/ModuleState.cs",
+        "https://github.com/microsoft/PowerToys/blob/33e2bc3be75c48075132a50e689ec4c3439161a7/src/modules/AdvancedPaste/AdvancedPaste/Services/PowerScriptsService.cs",
+        "https://github.com/microsoft/PowerToys/blob/33e2bc3be75c48075132a50e689ec4c3439161a7/src/modules/PowerScripts/PowerScripts.Core/Security/MxcPolicyResolver.cs"
+      ],
+      "needed": null
+    },
+    "architecture": {
+      "score": 3,
+      "rationale": "The implementation establishes a real headless Client/process-protocol/Host/Core ownership split, centralized admission and policy checks, reusable owner-bound Hosts, and separate Windows and managed-Linux execution paths. A specific architectural boundary remains unclear in the attributable public record: managed Linux deliberately reuses mutable guest state and a writable workspace root across approved scripts, while Windows supports approved post-exit host actions outside containment. SECURITY-DESIGN calls its hybrid a selected security-review decision, but the reviewed discussion does not identify a maintainer decision covering these current trust semantics. The predecessor's GPO-only acceptance does not establish that scope. This is bounded missing decision context, not a demonstrated architectural defect or a penalty for a new module.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/blob/33e2bc3be75c48075132a50e689ec4c3439161a7/src/modules/PowerScripts/DESIGN.md",
+        "https://github.com/microsoft/PowerToys/blob/33e2bc3be75c48075132a50e689ec4c3439161a7/src/modules/PowerScripts/SECURITY-DESIGN.md",
+        "https://github.com/microsoft/PowerToys/blob/33e2bc3be75c48075132a50e689ec4c3439161a7/src/modules/PowerScripts/PowerScripts.Core/Security/MxcLinuxSession.cs",
+        "https://github.com/microsoft/PowerToys/blob/33e2bc3be75c48075132a50e689ec4c3439161a7/src/modules/PowerScripts/PowerScripts.Core/Security/HostActionInvocation.cs",
+        "https://github.com/microsoft/PowerToys/pull/49034#pullrequestreview-4625997954"
+      ],
+      "needed": "Identify the applicable maintainer design decision, or clarify the intended current contract, for mutually trusted scripts sharing persistent Linux guest state/workspaces and for approved post-exit host actions crossing back to Windows. Establish whether the security-review decision claimed in SECURITY-DESIGN covers those exact Part 1 boundaries; execution receipts or generic approval are not substitutes."
+    },
+    "completeness": {
+      "score": 4,
+      "rationale": "The scoped outcome is implemented rather than scaffolded: discovery and descriptor validation feed exact-content trust, execution and output validation; Advanced Paste has applicability filtering, parameter collection, transforms and guarded paste delivery; management, runtime policy, Runner registration, self-contained packaging and diagnostic exclusions are connected. Regression source covers the relevant admission, Unicode, cancellation and adapter paths, without being treated as an execution receipt. Future consumer adapters are outside this Part 1 scope. The remaining LocalCLI shutdown assertion is localized and does not establish missing foundations. No deduction is made for absent build/test receipts.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/blob/33e2bc3be75c48075132a50e689ec4c3439161a7/src/modules/PowerScripts/PowerScripts.Host/Program.cs",
+        "https://github.com/microsoft/PowerToys/blob/33e2bc3be75c48075132a50e689ec4c3439161a7/src/modules/AdvancedPaste/AdvancedPaste/Helpers/PowerScriptPasteIntent.cs",
+        "https://github.com/microsoft/PowerToys/blob/33e2bc3be75c48075132a50e689ec4c3439161a7/src/runner/main.cpp",
+        "https://github.com/microsoft/PowerToys/blob/33e2bc3be75c48075132a50e689ec4c3439161a7/installer/PowerToysSetupVNext/PowerScripts.Installer.targets",
+        "https://github.com/microsoft/PowerToys/blob/33e2bc3be75c48075132a50e689ec4c3439161a7/tools/BugReportTool/BugReportTool/ReportSanitizer.cpp"
+      ],
+      "needed": null
+    },
+    "volume": {
+      "score": null,
+      "rationale": "Final-review evidence remains pending. Observed inventory: 0 nonduplicate retained draft proposals, 0 confirmed unresolved automatic thread roots, and 0 unresolved roots without attributable automation proof. Submitted-review standalone findings and final validation still need reconciliation; observed counts are not a completed volume assessment.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/pull/52541"
+      ],
+      "needed": null
+    }
+  },
+  "agreements": [],
+  "volume": null,
+  "number": 52541,
+  "kind": "pr_assessment"
+}

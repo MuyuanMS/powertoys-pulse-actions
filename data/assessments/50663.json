@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "policy": "pr-readiness-v1",
+  "phase": "preflight",
+  "head_sha": "fbf633bdfdcc3a8724000aa2fdd8e8c753ffc110",
+  "assessed_at": "2026-12-10T08:02:56.4310800+00:00",
+  "source_updated_at": "2026-11-30T17:20:05Z",
+  "decision": "needs_context",
+  "dimensions": {
+    "feature_behavior": {
+      "score": 3,
+      "rationale": "The linked request establishes demand for SyncToy-like copying, but its maintainer discussion does not establish the scope of this particular Robocopy UI. Current code includes Simple/Advanced jobs, destructive-operation warnings, and optional AI planning; selecting an AI provider also changes Advanced Paste's active provider. The PR discussion contains pipeline troubleshooting rather than a scoped product decision. AI plans require explicit acceptance and a separate Run action, so this is not evidence of automatic destructive execution or an inherently unacceptable feature. Applicability of the historical direction to the expanded behavior remains unclear.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/issues/26#issuecomment-561504565",
+        "https://github.com/microsoft/PowerToys/pull/50663",
+        "https://github.com/microsoft/PowerToys/blob/fbf633bdfdcc3a8724000aa2fdd8e8c753ffc110/src/modules/RobocopyUI/RobocopyUI.UI/RobocopyUIXAML/HomePage.xaml.cs",
+        "https://github.com/microsoft/PowerToys/blob/fbf633bdfdcc3a8724000aa2fdd8e8c753ffc110/src/modules/RobocopyUI/RobocopyUI.UI/RobocopyUIXAML/AICommandDialog.xaml.cs",
+        "https://github.com/microsoft/PowerToys/blob/fbf633bdfdcc3a8724000aa2fdd8e8c753ffc110/src/modules/RobocopyUI/RobocopyUI.UI/Services/AI/AIProviderResolver.cs"
+      ],
+      "needed": "Identify a scoped maintainer decision covering Robocopy UI's current Simple/Advanced and optional AI behavior, particularly whether selecting a provider should also change Advanced Paste's active provider; clarify whether the historical SyncToy request is intended to cover this scope."
+    },
+    "architecture": {
+      "score": 3,
+      "rationale": "The native module interface, named-event launch, WinUI application, settings/GPO and installer integration follow recognizable PowerToys module boundaries. However, the change also introduces module-specific AI adapters tied to Advanced Paste's settings and credential naming, upgrades shared Foundry Local from 0.3.0 to 2.0.1, and changes shared initialization/model acquisition for existing consumers. No substantive architectural agreement for these cross-module boundaries appears in the PR or linked request. This is a specific scope/ownership uncertainty, not a finding that a major-version upgrade or a new module necessarily requires redesign.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/pull/50663/files",
+        "https://github.com/microsoft/PowerToys/blob/fbf633bdfdcc3a8724000aa2fdd8e8c753ffc110/src/modules/RobocopyUI/RobocopyUIModuleInterface/dllmain.cpp",
+        "https://github.com/microsoft/PowerToys/blob/fbf633bdfdcc3a8724000aa2fdd8e8c753ffc110/src/modules/RobocopyUI/RobocopyUI.UI/Services/AI/AICredentialsReader.cs",
+        "https://github.com/microsoft/PowerToys/blob/fbf633bdfdcc3a8724000aa2fdd8e8c753ffc110/src/modules/RobocopyUI/RobocopyUI.UI/Services/AI/AIProviderResolver.cs",
+        "https://github.com/microsoft/PowerToys/blob/fbf633bdfdcc3a8724000aa2fdd8e8c753ffc110/src/common/LanguageModelProvider/FoundryLocal/FoundryClient.cs",
+        "https://github.com/microsoft/PowerToys/blob/fbf633bdfdcc3a8724000aa2fdd8e8c753ffc110/Directory.Packages.props"
+      ],
+      "needed": "Establish the intended ownership boundary for shared AI configuration/credentials versus Robocopy-specific adapters, and whether the shared Foundry 2 migration and changed model-download/service lifecycle are agreed parts of this PR or separately owned prerequisites."
+    },
+    "completeness": {
+      "score": 4,
+      "rationale": "The core is implemented rather than scaffold: job state connects Simple/Advanced/AI inputs to a common renderer, explicit execution captures output and exit status, job save/load exists, and deterministic destructive-switch warnings are present. Runner registration, module launch, settings, GPO, Quick Access, solution projects, package identity, signing and installer entries are included. Focused source tests cover Simple-job transformations, rendering and exit-code mapping. Existing settings-file and launch-lifecycle concerns are bounded reviewable issues, not evidence that the feature's foundations are absent. Documentation/localization polish and validation remain unfinished; no build/test success or complete review is asserted.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/blob/fbf633bdfdcc3a8724000aa2fdd8e8c753ffc110/src/modules/RobocopyUI/RobocopyUI.UI/Models/RobocopyJob.cs",
+        "https://github.com/microsoft/PowerToys/blob/fbf633bdfdcc3a8724000aa2fdd8e8c753ffc110/src/modules/RobocopyUI/RobocopyUI.UI/RobocopyUIXAML/HomePage.xaml.cs",
+        "https://github.com/microsoft/PowerToys/blob/fbf633bdfdcc3a8724000aa2fdd8e8c753ffc110/src/modules/RobocopyUI/Tests/RobocopyUI.UnitTests/SimpleCopyTaskTests.cs",
+        "https://github.com/microsoft/PowerToys/blob/fbf633bdfdcc3a8724000aa2fdd8e8c753ffc110/src/modules/RobocopyUI/Tests/RobocopyUI.UnitTests/RobocopyExecutionHelperTests.cs",
+        "https://github.com/microsoft/PowerToys/blob/fbf633bdfdcc3a8724000aa2fdd8e8c753ffc110/installer/PowerToysSetupVNext/RobocopyUI.wxs",
+        "https://github.com/microsoft/PowerToys/pull/50663/files"
+      ],
+      "needed": "No substantial missing foundation was established in this preflight. Continue ordinary localized source review and, only in a separately authorized phase, exact-upstream final validation; resolve documentation/localization and integration details without treating unchecked checklists or historical CI reports as proof of current failure."
+    },
+    "volume": {
+      "score": null,
+      "rationale": "Final-review evidence remains pending. Observed inventory: 2 nonduplicate retained draft proposals, 0 confirmed unresolved automatic thread roots, and 0 unresolved roots without attributable automation proof. Submitted-review standalone findings and final validation still need reconciliation; observed counts are not a completed volume assessment.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/pull/50663"
+      ],
+      "needed": null
+    }
+  },
+  "agreements": [],
+  "volume": null,
+  "number": 50663,
+  "kind": "pr_assessment"
+}

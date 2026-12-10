@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "policy": "pr-readiness-v1",
+  "phase": "preflight",
+  "head_sha": "f2306680280e7ca576effa0c51a3ce9447459169",
+  "assessed_at": "2026-12-10T08:02:56.4310800+00:00",
+  "source_updated_at": "2026-11-12T02:55:48Z",
+  "decision": "awaiting_review",
+  "dimensions": {
+    "feature_behavior": {
+      "score": 4,
+      "rationale": "Within established test-infrastructure intent, with bounded runner-selection details for normal review. The base already enables the MSTest MTP runner, TRX reporting and a managed MSBuild Test pass; this layer selects SDK-native MTP for dotnet test, removes the compatibility property, narrows the subsequent VSTest pass and restores the UI-harness unit project to managed execution. The 958-file aggregate includes the parent MSTest upgrade and assertion/analyzer migration, not 958 independent product changes. Cancellation, OS guards and serial/parallel declarations are substantive test-execution considerations rather than proof of a new product direction. No end-user behavior redesign or explicit contrary decision was found. The limited parent CmdPal statement is not approval of the repository-wide runner change; neither AI-generated descriptions nor /azp run establish agreement.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/blob/1b4dfc1a68f84ee5ea95f596119f53b7220e9055/Directory.Build.props#L26-L41",
+        "https://github.com/microsoft/PowerToys/blob/f2306680280e7ca576effa0c51a3ce9447459169/Directory.Build.props#L26-L41",
+        "https://github.com/microsoft/PowerToys/blob/f2306680280e7ca576effa0c51a3ce9447459169/global.json",
+        "https://github.com/microsoft/PowerToys/pull/52064#pullrequestreview-5858422287",
+        "https://github.com/microsoft/PowerToys/pull/52080#issuecomment-6813002316"
+      ],
+      "needed": null
+    },
+    "architecture": {
+      "score": 4,
+      "rationale": "Uses the established managed-MTP/native-VSTest architecture rather than replacing the CI host or introducing a new testing foundation. The actual CI job chooses Build;Test when runTests is true, builds PowerToys.slnx through VSBuild, publishes the managed TRX files and retains a separate native VSTest task. Root properties already owned MTP activation and ARM64/UI exclusions. The change to SDK-native dotnet test is coherent with the already-pinned .NET 10 SDK and existing managed executable test projects. The inherited MSTest 4 package/API migration and manual WinUI host adjustment need ordinary review but do not by themselves establish an unagreed material redesign. Public discussion contains no broad architectural sign-off; this score rests on existing source architecture, not silence or the parent CmdPal approval.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/blob/1b4dfc1a68f84ee5ea95f596119f53b7220e9055/Directory.Build.props#L26-L41",
+        "https://github.com/microsoft/PowerToys/blob/1b4dfc1a68f84ee5ea95f596119f53b7220e9055/global.json",
+        "https://github.com/microsoft/PowerToys/blob/f2306680280e7ca576effa0c51a3ce9447459169/.pipelines/v2/templates/job-build-project.yml#L164-L167",
+        "https://github.com/microsoft/PowerToys/blob/f2306680280e7ca576effa0c51a3ce9447459169/.pipelines/v2/templates/job-build-project.yml#L362-L382",
+        "https://github.com/microsoft/PowerToys/blob/f2306680280e7ca576effa0c51a3ce9447459169/.pipelines/v2/templates/job-build-project.yml#L496-L530",
+        "https://github.com/microsoft/PowerToys/blob/f2306680280e7ca576effa0c51a3ce9447459169/src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.ManualTests/Microsoft.CmdPal.UI.ManualTests.csproj"
+      ],
+      "needed": null
+    },
+    "completeness": {
+      "score": 4,
+      "rationale": "Core configuration, CI integration, managed project hosting and developer commands are present, not merely scaffold. The solution includes UITestAutomation.Next.UnitTests; its executable MSTest project now escapes the overly broad UI-name exclusion while actual UI/manual exclusions remain. Native execution and TRX publication remain wired. Documentation covers managed/native separation, apphost selection, physical layout and empty-selection behavior. A bounded source discrepancy remains: the explicit 16-DLL native list omits the solution-enrolled tools/CliShim.UnitTests native DynamicLibrary project, which the former broad UnitTest DLL glob could select. This is a localized selection issue for ordinary review, not missing migration foundations. Claimed executions in the AI-generated PR description were not independently verified; unavailable private exact-upstream final-validation receipts neither prove success nor alone justify a low completeness score.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/blob/f2306680280e7ca576effa0c51a3ce9447459169/PowerToys.slnx#L61-L64",
+        "https://github.com/microsoft/PowerToys/blob/f2306680280e7ca576effa0c51a3ce9447459169/src/common/UITestAutomation.Next.UnitTests/UITestAutomation.Next.UnitTests.csproj",
+        "https://github.com/microsoft/PowerToys/blob/f2306680280e7ca576effa0c51a3ce9447459169/Directory.Build.props#L26-L41",
+        "https://github.com/microsoft/PowerToys/blob/f2306680280e7ca576effa0c51a3ce9447459169/.pipelines/v2/templates/job-build-project.yml#L496-L530",
+        "https://github.com/microsoft/PowerToys/blob/f2306680280e7ca576effa0c51a3ce9447459169/PowerToys.slnx#L1463-L1464",
+        "https://github.com/microsoft/PowerToys/blob/f2306680280e7ca576effa0c51a3ce9447459169/tools/CliShim.UnitTests/CliShim.UnitTests.vcxproj#L3-L18",
+        "https://github.com/microsoft/PowerToys/blob/f2306680280e7ca576effa0c51a3ce9447459169/doc/devdocs/development/guidelines.md"
+      ],
+      "needed": "During ordinary review, reconcile the explicit native DLL selection with the solution-enrolled CliShim.UnitTests project; do not treat the description's 'all 16' claim as a verified inventory. A supported final review and exact-upstream final-validation evidence remain pending, without constituting a foundational readiness hold."
+    },
+    "volume": {
+      "score": null,
+      "rationale": "Final-review evidence remains pending. Observed inventory: 0 nonduplicate retained draft proposals, 0 confirmed unresolved automatic thread roots, and 0 unresolved roots without attributable automation proof. Submitted-review standalone findings and final validation still need reconciliation; observed counts are not a completed volume assessment.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/pull/52080"
+      ],
+      "needed": null
+    }
+  },
+  "agreements": [
+    {
+      "maintainer": "zadjii-msft",
+      "url": "https://github.com/microsoft/PowerToys/pull/52064#pullrequestreview-5858422287",
+      "scope": [
+        "behavior"
+      ],
+      "evidence": "At parent commit 0a62eb3509e5a1f9acd2d17c1f54ce888758b7b4, this MEMBER-attributed COMMENTED review says: 'CmdPal is ✅ by me but I'll hold the actual approve until someone else signs off on the rest'. This records only the explicitly scoped parent CmdPal acceptance; it is not overall approval, architectural approval, or agreement to the five-file SDK-native follow-up. The account is a User; manual-versus-assisted authorship is not independently established."
+    }
+  ],
+  "volume": null,
+  "number": 52080,
+  "kind": "pr_assessment"
+}

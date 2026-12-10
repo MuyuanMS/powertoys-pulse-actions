@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "policy": "pr-readiness-v1",
+  "phase": "preflight",
+  "head_sha": "fbb6c88b00db39fc7919c64159a1566a61dbc9b3",
+  "assessed_at": "2026-12-10T08:02:56.4310800+00:00",
+  "source_updated_at": "2026-06-05T18:21:53Z",
+  "decision": "needs_context",
+  "maintainer_summary": "Consolidated triage: 0 nonduplicate retained draft proposals plus 22 confirmed unresolved automatic roots; 0 additional unresolved roots have unestablished automation provenance. Reconcile this inventory and any standalone review findings before selecting complete atomic groups. Old automatic claims are discussion topics, not established defects or merge blockers. Retained draft topics: Align the sparse-package external location and manifest paths; Keep the CopyAsUNC package version in step with PowerToys; Free the clipboard buffer if transfer fails.",
+  "dimensions": {
+    "feature_behavior": {
+      "score": 5,
+      "rationale": "The mapped-drive-to-UNC clipboard outcome has explicit product support from crutkas, and niels9001 agreed to placing it under File Explorer Add-ons. The current Settings shell-integration toggle, mapped-network-drive visibility check, WNetGetUniversalNameW resolution and clipboard implementation implement that scope. Ordinary Copy as path does not establish that mapped drive letters are converted to UNC. The later shared-host proposal is not evidence that the underlying feature was rejected.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/issues/35507",
+        "https://github.com/microsoft/PowerToys/issues/35507#issuecomment-2427018121",
+        "https://github.com/microsoft/PowerToys/issues/35507#issuecomment-4027391845",
+        "https://github.com/microsoft/PowerToys/blob/fbb6c88b00db39fc7919c64159a1566a61dbc9b3/src/modules/CopyAsUNC/CopyAsUNCContextMenu/dllmain.cpp",
+        "https://github.com/microsoft/PowerToys/blob/fbb6c88b00db39fc7919c64159a1566a61dbc9b3/src/settings-ui/Settings.UI/SettingsXAML/Views/PowerPreviewPage.xaml"
+      ],
+      "needed": null
+    },
+    "architecture": {
+      "score": 3,
+      "rationale": "The implementation follows an existing FileLocksmith-style runner module, shared settings library and per-feature sparse-package Explorer command; this is not inherently an unagreed repository-wide redesign. However, LegendaryBlair explicitly questioned this package-per-verb approach and proposed a shared shell-extension host with legacy-menu support. The earlier product/UI agreement does not settle that architectural choice, and the recovered discussion contains no decision accepting the shared host or allowing this PR to proceed independently. This is a specific decision gap, not rejection based on size or novelty.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/pull/46056#issuecomment-4470709493",
+        "https://github.com/microsoft/PowerToys/issues/35507#issuecomment-4027391845",
+        "https://github.com/microsoft/PowerToys/blob/fbb6c88b00db39fc7919c64159a1566a61dbc9b3/src/modules/CopyAsUNC/CopyAsUNCExt/PowerToysModule.cpp",
+        "https://github.com/microsoft/PowerToys/blob/fbb6c88b00db39fc7919c64159a1566a61dbc9b3/src/modules/FileLocksmith/FileLocksmithExt/PowerToysModule.cpp",
+        "https://github.com/microsoft/PowerToys/blob/fbb6c88b00db39fc7919c64159a1566a61dbc9b3/src/modules/FileLocksmith/FileLocksmithContextMenu/AppxManifest.xml"
+      ],
+      "needed": "A maintainer decision on whether Copy as UNC may use the existing per-feature sparse-package pattern or must wait for a shared shell-extension host, including whether a legacy Windows 10/extended-menu handler is required for this feature. The shared-host proposal alone is not an accepted architectural requirement."
+    },
+    "completeness": {
+      "score": 4,
+      "rationale": "The core command is implemented rather than scaffolded: COM export/manifest registration, mapped-drive resolution, clipboard write, settings refresh and GPO reads, runner loading, Settings IPC/UI/resources, solution projects, installer generation/cleanup and signing entries are present. Remaining source-supported gaps are bounded review work: package external-root/executable alignment, omission from release manifest versioning, administrative policy templates and managed-toggle presentation, clipboard failure handling, and focused coverage. Replies claiming several fixes are not substitutes for the pinned source. These gaps do not establish that substantial feature foundations are absent, and no execution success is claimed.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/pull/46056/files",
+        "https://github.com/microsoft/PowerToys/blob/fbb6c88b00db39fc7919c64159a1566a61dbc9b3/src/modules/CopyAsUNC/CopyAsUNCContextMenu/dllmain.cpp",
+        "https://github.com/microsoft/PowerToys/blob/fbb6c88b00db39fc7919c64159a1566a61dbc9b3/src/modules/CopyAsUNC/CopyAsUNCLib/Settings.cpp",
+        "https://github.com/microsoft/PowerToys/blob/fbb6c88b00db39fc7919c64159a1566a61dbc9b3/src/modules/CopyAsUNC/CopyAsUNCContextMenu/AppxManifest.xml",
+        "https://github.com/microsoft/PowerToys/blob/fbb6c88b00db39fc7919c64159a1566a61dbc9b3/.pipelines/versionSetting.ps1",
+        "https://github.com/microsoft/PowerToys/pull/46056#discussion_r3238889614",
+        "https://github.com/microsoft/PowerToys/pull/46056#discussion_r3238889642"
+      ],
+      "needed": null
+    },
+    "volume": {
+      "score": null,
+      "rationale": "Final-review evidence remains pending. Observed inventory: 0 nonduplicate retained draft proposals, 22 confirmed unresolved automatic thread roots, and 0 unresolved roots without attributable automation proof. Submitted-review standalone findings and final validation still need reconciliation; observed counts are not a completed volume assessment.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/pull/46056"
+      ],
+      "needed": null
+    }
+  },
+  "agreements": [
+    {
+      "maintainer": "crutkas",
+      "url": "https://github.com/microsoft/PowerToys/issues/35507#issuecomment-2427018121",
+      "scope": [
+        "behavior"
+      ],
+      "evidence": "Called the requested Copy as UNC outcome a cool and neat idea and a big 'heck yeah' for inclusion in PowerToys; explicitly had not inspected the then-unlicensed source. This supports the product outcome, not the current implementation architecture."
+    },
+    {
+      "maintainer": "niels9001",
+      "url": "https://github.com/microsoft/PowerToys/issues/35507#issuecomment-4027391845",
+      "scope": [
+        "behavior"
+      ],
+      "evidence": "Replied 'Yep agreed, that would be nice if we can combine it with that!' to placing the feature under File Explorer Add-ons. This covers UI/product placement, not per-verb MSIX versus a shared host."
+    }
+  ],
+  "volume": null,
+  "number": 46056,
+  "kind": "pr_assessment"
+}

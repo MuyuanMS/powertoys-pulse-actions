@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "policy": "pr-readiness-v1",
+  "phase": "preflight",
+  "head_sha": "2d1f256497149639001a8f99923f21875f238bba",
+  "assessed_at": "2026-12-10T08:02:56.4310800+00:00",
+  "source_updated_at": "2026-12-06T20:10:32Z",
+  "decision": "needs_context",
+  "dimensions": {
+    "feature_behavior": {
+      "score": 3,
+      "rationale": "The ordered-tap implementation and preservation of hand-written sequences follow the reviewed intent. However, the current head also changes DSC error/write semantics and generalizes Bug Report Tool sanitization and fail-closed behavior beyond sequence mappings. A maintainer explicitly asked whether this extra hardening should be split; the author's detailed keep/move proposal remains unanswered and unimplemented. Applicability of agreement to the current broader behavior is therefore specifically unclear, not rejected merely because the feature is new.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/pull/52130#issuecomment-7214489941",
+        "https://github.com/microsoft/PowerToys/pull/52130#pullrequestreview-6175293790",
+        "https://github.com/microsoft/PowerToys/pull/52130#issuecomment-7427267420",
+        "https://github.com/microsoft/PowerToys/blob/2d1f256497149639001a8f99923f21875f238bba/src/dsc/v3/PowerToys.DSC/Models/FunctionData/ProfileFunctionData.cs#L152-L328",
+        "https://github.com/microsoft/PowerToys/blob/2d1f256497149639001a8f99923f21875f238bba/tools/BugReportTool/BugReportTool/ReportPrivateData.cpp#L723-L808"
+      ],
+      "needed": "Maintainer confirmation of the proposed keep/split boundary for the additional Bug Report Tool and DSC behavior, including which previously requested sequence-preservation and diagnostic-redaction protections must remain in this PR. If a split is chosen, reassess the resulting head."
+    },
+    "architecture": {
+      "score": 4,
+      "rationale": "The implementation extends the existing Keyboard Manager configuration, hook dispatch and SendInput abstractions rather than replacing them. The separate sequence table, tagged tap batch and hook-thread-owned press records implement concrete reviewer directions; finished snapshots, short mapping-table locks and generation-checked rollback are present in source. Bug Report Tool extraction and DSC integration remain within their existing components. The unresolved behavioral scope decision is not evidence that these established component boundaries require redesign.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/pull/52130#discussion_r4675762500",
+        "https://github.com/microsoft/PowerToys/pull/52130#issuecomment-7214489941",
+        "https://github.com/microsoft/PowerToys/pull/52130#pullrequestreview-6129137955",
+        "https://github.com/microsoft/PowerToys/blob/2d1f256497149639001a8f99923f21875f238bba/src/modules/keyboardmanager/KeyboardManagerEngineLibrary/State.cpp#L44-L142",
+        "https://github.com/microsoft/PowerToys/blob/2d1f256497149639001a8f99923f21875f238bba/src/modules/keyboardmanager/KeyboardManagerEngineLibrary/KeyboardEventHandlers.cpp#L873-L1050"
+      ],
+      "needed": null
+    },
+    "completeness": {
+      "score": 4,
+      "rationale": "A usable JSON-configured feature is implemented: strict sequence parsing and persistence, once-per-press ordered injection, reload/release bookkeeping, shortcut isolation, injection-failure handling, editor/DSC preservation, diagnostic redaction, documentation and regression-test source. The current head also contains unconditional Case 5 re-send tagging and scan-code-mismatch regressions, independently supporting the response to the latest inline finding. Editor authoring UI, delays and chord elements are explicitly outside this increment; their absence does not make the implemented engine/settings outcome scaffold. Test source and author-reported runs are not independent execution receipts.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/pull/52130",
+        "https://github.com/microsoft/PowerToys/pull/52130#discussion_r4807306125",
+        "https://github.com/microsoft/PowerToys/blob/2d1f256497149639001a8f99923f21875f238bba/src/modules/keyboardmanager/common/MappingConfiguration.cpp",
+        "https://github.com/microsoft/PowerToys/blob/2d1f256497149639001a8f99923f21875f238bba/src/modules/keyboardmanager/KeyboardManagerEngineLibrary/KeyboardEventHandlers.cpp#L2912-L3042",
+        "https://github.com/microsoft/PowerToys/blob/2d1f256497149639001a8f99923f21875f238bba/src/modules/keyboardmanager/KeyboardManagerEngineTest/SingleKeyRemappingTests.cpp",
+        "https://github.com/microsoft/PowerToys/blob/2d1f256497149639001a8f99923f21875f238bba/tools/BugReportTool/BugReportTool.UnitTests/ReportPrivateDataTests.cpp",
+        "https://github.com/microsoft/PowerToys/blob/2d1f256497149639001a8f99923f21875f238bba/doc/dsc/profile-resource.md"
+      ],
+      "needed": null
+    },
+    "volume": {
+      "score": null,
+      "rationale": "Final-review evidence remains pending. Observed inventory: 0 nonduplicate retained draft proposals, 0 confirmed unresolved automatic thread roots, and 0 unresolved roots without attributable automation proof. Submitted-review standalone findings and final validation still need reconciliation; observed counts are not a completed volume assessment.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/pull/52130"
+      ],
+      "needed": null
+    }
+  },
+  "agreements": [
+    {
+      "maintainer": "moooyo",
+      "url": "https://github.com/microsoft/PowerToys/pull/52130#discussion_r4675762500",
+      "scope": [
+        "architecture"
+      ],
+      "evidence": "Specifically requests off-hook parsing, hook-thread publication of a finished sequence snapshot, hook-thread-owned press bookkeeping and preservation of in-flight records. Current State and dispatch source implement these boundaries; this is not approval of unrelated hardening."
+    },
+    {
+      "maintainer": "moooyo",
+      "url": "https://github.com/microsoft/PowerToys/pull/52130#issuecomment-7214489941",
+      "scope": [
+        "behavior",
+        "architecture"
+      ],
+      "evidence": "Explicitly acknowledges that the separate sequence table and tagged tap batch address ownership and tap-ordering cases, and requests editor/DSC preservation of hand-written sequences without requiring sequence-authoring support. This scoped direction does not settle the later keep/split question or constitute merge approval."
+    }
+  ],
+  "volume": null,
+  "number": 52130,
+  "kind": "pr_assessment"
+}

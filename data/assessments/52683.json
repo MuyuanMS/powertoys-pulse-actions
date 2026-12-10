@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "policy": "pr-readiness-v1",
+  "phase": "preflight",
+  "head_sha": "d28466351342b20ccc6bb5118ddef21aa5e641ea",
+  "assessed_at": "2026-12-10T08:02:56.4310800+00:00",
+  "source_updated_at": "2026-12-10T07:09:02Z",
+  "decision": "needs_context",
+  "maintainer_summary": "The performance and host-write implementation is present and reviewable. The bounded context gap is the newly public constructor's transfer of module/global policy evaluation to the host, not general opposition to hosting. Resolve that policy ownership contract before treating the first three dimensions as passing; no current scoped maintainer decision was found.",
+  "dimensions": {
+    "feature_behavior": {
+      "score": 3,
+      "rationale": "In-place refresh and opt-in host-routed system writes fit the established embeddable editor: default elevation behavior, validation, profile user scope and change notification remain implemented. The current head additionally exposes a constructor accepting the host's isDisabledByPolicy boolean instead of evaluating EnvironmentVariablesPolicy.IsDisabled(). The hosting contract says the library reads the module/global policies and loads or writes nothing when disabled. It is unclear whether transferring that policy responsibility to arbitrary hosts is intended; the ordinary constructor still performs the existing check. This uncertainty concerns that concrete policy-contract change, not the performance work, novelty or an unchecked communication box.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/pull/52683",
+        "https://github.com/microsoft/PowerToys/pull/52148",
+        "https://github.com/microsoft/PowerToys/blob/da63b0b6b38fbc34c354bc9ec483ba347501c890/doc/devdocs/modules/environmentvariables.md#L83",
+        "https://github.com/microsoft/PowerToys/blob/d28466351342b20ccc6bb5118ddef21aa5e641ea/src/modules/EnvironmentVariables/EnvironmentVariablesUILib/ViewModels/MainViewModel.cs",
+        "https://github.com/microsoft/PowerToys/blob/d28466351342b20ccc6bb5118ddef21aa5e641ea/doc/devdocs/modules/environmentvariables.md",
+        "https://github.com/microsoft/PowerToys/blob/d28466351342b20ccc6bb5118ddef21aa5e641ea/src/modules/EnvironmentVariables/EnvironmentVariablesUILib/Helpers/EnvironmentVariablesHelper.cs"
+      ],
+      "needed": "Clarify with a scoped maintainer decision whether hosted callers may replace the library's module/global Group Policy evaluation. If policy must remain mandatory, retain that evaluation for the new public constructor; if delegation is intended, document the host obligation and demonstrate disabled-policy behavior for that entry point."
+    },
+    "architecture": {
+      "score": 3,
+      "rationale": "Collection reconciliation, observable row updates and the default interface members remain within the existing MVVM/helper architecture. Publishing the previously internal environment/registry abstractions also follows the existing injection seams rather than introducing a new subsystem. However, the new public environment-plus-policy constructor changes who owns policy enforcement, whereas the accepted hosting contract locates it in the library. Existing approval of making the library hostable does not establish approval of this policy-boundary change.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/pull/52148",
+        "https://github.com/microsoft/PowerToys/blob/da63b0b6b38fbc34c354bc9ec483ba347501c890/doc/devdocs/modules/environmentvariables.md#L83",
+        "https://github.com/microsoft/PowerToys/blob/d28466351342b20ccc6bb5118ddef21aa5e641ea/src/modules/EnvironmentVariables/EnvironmentVariablesUILib/ViewModels/MainViewModel.cs",
+        "https://github.com/microsoft/PowerToys/blob/d28466351342b20ccc6bb5118ddef21aa5e641ea/src/modules/EnvironmentVariables/EnvironmentVariablesUILib/Helpers/IElevationHelper.cs",
+        "https://github.com/microsoft/PowerToys/blob/d28466351342b20ccc6bb5118ddef21aa5e641ea/doc/devdocs/modules/environmentvariables.md"
+      ],
+      "needed": "Establish whether the public hosting API delegates policy ownership or must combine the host's decision with the built-in policy reader, and align the constructor contract and hosting documentation with that decision."
+    },
+    "completeness": {
+      "score": 4,
+      "rationale": "The core implementation is present across registry rereads, default/applied collection reconciliation, row-value notifications, UI bindings and virtualization, capability-driven system editing, and host write routing. Focused tests cover retained row instances, changed values, host writes and the default elevation gate, with existing assertions updated for stable identity. The policy contract needs resolution and hosting documentation needs alignment, but this is not missing core scaffolding. UI virtualization behavior, host write failure/deletion paths and the newly public constructor still need normal exact-tree review/validation; the PR's reported test and benchmark results were not independently rerun.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/pull/52683/files",
+        "https://github.com/microsoft/PowerToys/blob/d28466351342b20ccc6bb5118ddef21aa5e641ea/src/modules/EnvironmentVariables/EnvironmentVariablesUILib.Tests/ViewModels/MainViewModelTests.cs",
+        "https://github.com/microsoft/PowerToys/blob/d28466351342b20ccc6bb5118ddef21aa5e641ea/src/modules/EnvironmentVariables/EnvironmentVariablesUILib/EnvironmentVariablesMainPage.xaml",
+        "https://github.com/microsoft/PowerToys/blob/d28466351342b20ccc6bb5118ddef21aa5e641ea/src/modules/EnvironmentVariables/EnvironmentVariablesUILib/Models/Variable.cs"
+      ],
+      "needed": null
+    },
+    "volume": {
+      "score": null,
+      "rationale": "Final-review evidence remains pending. Observed inventory: 0 nonduplicate retained draft proposals, 0 confirmed unresolved automatic thread roots, and 0 unresolved roots without attributable automation proof. Submitted-review standalone findings and final validation still need reconciliation; observed counts are not a completed volume assessment.",
+      "evidence": [],
+      "needed": null
+    }
+  },
+  "agreements": [],
+  "volume": null,
+  "number": 52683,
+  "kind": "pr_assessment"
+}
