@@ -85,11 +85,11 @@ window.BOARD_INDEX = {
     ]
   },
   "counts": {
-    "open_prs": 227,
+    "open_prs": 225,
     "open_issues": 11218,
     "community": 10345,
-    "artifacts": 2262,
-    "assessments": 114
+    "artifacts": 2260,
+    "assessments": 112
   },
   "impact": {
     "as_of": "2026-11-21T15:52:25.2381377+08:00",
@@ -2356,8 +2356,6 @@ window.BOARD_INDEX = {
     52518,
     52572,
     52619,
-    52666,
-    52672,
     52675,
     52682,
     52683
@@ -388612,114 +388610,6 @@ window.BOARD_INDEX = {
       "proposed_open": 0,
       "primary_action": {
         "type": "approve",
-        "label": "Approve"
-      },
-      "needs_revalidation": false,
-      "id": "pr-52666",
-      "kind": "pr",
-      "number": 52666,
-      "url": "https://github.com/microsoft/PowerToys/pull/52666",
-      "title": "[Keyboard Manager] Prevent duplicate WinUI 3 editor instances and disable editing when service is down",
-      "author": "moooyo",
-      "state": "open",
-      "is_draft": false,
-      "is_community": false,
-      "mine": false,
-      "is_cmdpal": false,
-      "labels": [
-        "Needs-Author-Feedback",
-        "Product-Keyboard Manager",
-        "0.103"
-      ],
-      "assignees": [],
-      "created_at": "2026-12-09T10:01:33Z",
-      "updated_at": "2026-12-10T11:05:15Z",
-      "comments": 2,
-      "assessment": {
-        "policy": "pr-readiness-v1",
-        "decision": "needs_revalidation"
-      }
-    },
-    {
-      "issue_type": null,
-      "priority": null,
-      "review_decision": null,
-      "ci_state": null,
-      "merge_state": null,
-      "track": "review",
-      "stage": "review_posted",
-      "owes": "maintainer",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": true,
-      "agent_status": "review",
-      "proposed_open": 0,
-      "primary_action": null,
-      "review_readiness": {
-        "policy": "pr-readiness-v1",
-        "phase": "preflight",
-        "decision": "awaiting_review",
-        "head_sha": "0c657b506122b84ae40a2939822dd0ed31d1a122",
-        "assessed_at": "2026-12-10T08:02:56.4310800+00:00",
-        "source_updated_at": "2026-12-10T00:47:59Z",
-        "scores": {
-          "feature_behavior": 5,
-          "architecture": 5,
-          "completeness": 4,
-          "volume": null
-        }
-      },
-      "needs_revalidation": false,
-      "id": "pr-52672",
-      "kind": "pr",
-      "number": 52672,
-      "url": "https://github.com/microsoft/PowerToys/pull/52672",
-      "title": "Runner: avoid ~20 s startup stall from WinAppSDK Insights DLL probing PATH",
-      "author": "crutkas",
-      "state": "open",
-      "is_draft": false,
-      "is_community": false,
-      "mine": false,
-      "is_cmdpal": false,
-      "labels": [
-        "Product-General",
-        "Ready for review"
-      ],
-      "assignees": [],
-      "created_at": "2026-12-09T12:56:11Z",
-      "updated_at": "2026-12-10T00:47:59Z",
-      "comments": 2,
-      "assessment": {
-        "policy": "pr-readiness-v1",
-        "phase": "preflight",
-        "decision": "awaiting_review",
-        "head_sha": "0c657b506122b84ae40a2939822dd0ed31d1a122",
-        "assessed_at": "2026-12-10T08:02:56.4310800+00:00",
-        "source_updated_at": "2026-12-10T00:47:59Z",
-        "scores": {
-          "feature_behavior": 5,
-          "architecture": 5,
-          "completeness": 4,
-          "volume": null
-        }
-      }
-    },
-    {
-      "issue_type": null,
-      "priority": null,
-      "review_decision": null,
-      "ci_state": null,
-      "merge_state": null,
-      "track": "review",
-      "stage": "review_ready",
-      "owes": "us",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": true,
-      "agent_status": "review",
-      "proposed_open": 0,
-      "primary_action": {
-        "type": "approve",
         "label": "Approve PR"
       },
       "id": "pr-52675",
@@ -388936,6 +388826,17 @@ window.BOARD_INDEX = {
       }
     },
     {
+      "id": "pr-52699",
+      "kind": "pr",
+      "number": 52699,
+      "url": "https://github.com/microsoft/PowerToys/pull/52699",
+      "title": "[Keyboard Manager] Add alphabetical sorting to Keyboard Manager Editor",
+      "author": "niels9001",
+      "state": "open",
+      "is_draft": false,
+      "is_community": false,
+      "mine": false,
+      "is_cmdpal": false,
       "track": null,
       "stage": null,
       "owes": "us",
@@ -388946,29 +388847,18 @@ window.BOARD_INDEX = {
       "issue_type": null,
       "proposed_open": 0,
       "primary_action": null,
+      "labels": [
+        "Needs-Author-Feedback",
+        "Product-Keyboard Manager"
+      ],
+      "assignees": [],
+      "created_at": "2026-12-10T16:17:54Z",
+      "updated_at": "2026-12-10T16:25:30Z",
+      "comments": 1,
       "priority": null,
       "review_decision": null,
       "ci_state": null,
-      "merge_state": null,
-      "id": "pr-52691",
-      "kind": "pr",
-      "number": 52691,
-      "url": "https://github.com/microsoft/PowerToys/pull/52691",
-      "title": "[AdvancedPaste] Remove leftover XES versioning and restore native VERSIONINFO",
-      "author": "moooyo",
-      "state": "open",
-      "is_draft": false,
-      "is_community": false,
-      "mine": false,
-      "is_cmdpal": false,
-      "labels": [
-        "Product-Advanced Paste",
-        "Ready for review"
-      ],
-      "assignees": [],
-      "created_at": "2026-12-10T11:37:23Z",
-      "updated_at": "2026-12-10T13:56:08Z",
-      "comments": 1
+      "merge_state": null
     }
   ],
   "assessment_numbers": [
@@ -389080,12 +388970,10 @@ window.BOARD_INDEX = {
     52599,
     52619,
     52635,
-    52666,
-    52672,
     52675,
     52684,
     52683,
     52682
   ],
-  "pr_inventory_updated_at": "2026-12-10T15:21:54.4027336+00:00"
+  "pr_inventory_updated_at": "2026-12-10T16:25:59.9639971+00:00"
 };
