@@ -41,6 +41,12 @@ nor success. A changed fork head requires identity reconciliation.
 
 Only request a genuinely new round after reconciling actual requests used:
 
+Creating a fork PR can request Copilot automatically. Reconcile that native
+timeline event before a manual request, even if `requested_reviewers` is empty.
+The requester paginates the fork timeline and rejects an uncounted or unanswered
+request before POST. Resume the accepted request with its actual event timestamp;
+do not replace it with a later guessed timestamp or spend another attempt.
+
 ```powershell
 $request = .\scripts\Request-CopilotReview.ps1 -ForkRepo <fork-repo> `
   -PRNumber <fork-pr> -RequestsUsed <reconciled-count> -TimeoutMinutes 0
