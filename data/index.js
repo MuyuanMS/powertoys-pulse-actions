@@ -386483,12 +386483,12 @@ window.BOARD_INDEX = {
       "mine": false,
       "is_cmdpal": true,
       "labels": [
-        "Product-Command Palette",
-        "Ready for review"
+        "Needs-Author-Feedback",
+        "Product-Command Palette"
       ],
       "assignees": [],
       "created_at": "2026-12-08T16:53:35Z",
-      "updated_at": "2026-12-08T19:12:23Z",
+      "updated_at": "2026-12-10T00:06:07Z",
       "comments": 1
     },
     {
@@ -386843,5 +386843,5 @@ window.BOARD_INDEX = {
       "comments": 0
     }
   ],
-  "pr_inventory_updated_at": "2026-12-09T23:06:54.5190984+00:00"
+  "pr_inventory_updated_at": "2026-12-10T00:10:42.3568714+00:00"
 };
