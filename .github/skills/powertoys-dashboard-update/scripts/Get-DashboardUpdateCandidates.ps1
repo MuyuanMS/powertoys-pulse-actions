@@ -9,6 +9,8 @@
     PR classifications:
       full_review          Missing/changed/incomplete review or legacy blocker.
       context_revalidation Same reviewed head with newer discussion/activity.
+      readiness_only       Current review needing a lightweight assessment.
+      readiness_hold       Current grounded first-three hold/context gap.
       waiting_author       Current author-wait state with no newer activity.
       no_action            Current review and covered activity.
       excluded             Draft PR.
@@ -35,6 +37,7 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
+. (Join-Path $PSScriptRoot '..\..\powertoys-pr-review\scripts\PrReadiness.Common.ps1')
 $Dashboard = (Resolve-Path $Dashboard).Path
 if (Test-Path (Join-Path $Dashboard '.git')) {
     & (Join-Path $PSScriptRoot 'Assert-CanonicalDashboardTarget.ps1') `
@@ -44,7 +47,7 @@ $itemsPath = Join-Path $Dashboard 'data\items'
 
 function Read-JsonFile {
     param([Parameter(Mandatory)][string]$Path)
-    return Get-Content (Resolve-Path $Path) -Raw | ConvertFrom-Json
+    return Get-Content (Resolve-Path $Path) -Raw | ConvertFrom-Json -DateKind String
 }
 
 function Invoke-GhJson {
@@ -53,7 +56,7 @@ function Invoke-GhJson {
     if ($LASTEXITCODE -ne 0) {
         throw "gh $($Arguments -join ' ') failed."
     }
-    return ($raw -join "`n") | ConvertFrom-Json
+    return ($raw -join "`n") | ConvertFrom-Json -DateKind String
 }
 
 function Get-Artifact {
@@ -63,7 +66,7 @@ function Get-Artifact {
         return $null
     }
     try {
-        return Get-Content $path -Raw | ConvertFrom-Json
+        return Get-Content $path -Raw | ConvertFrom-Json -DateKind String
     } catch {
         return $null
     }
@@ -171,18 +174,32 @@ $prInventory = foreach ($pr in $pullRequests) {
     $number = [int]$pr.number
     $artifact = Get-Artifact $number
     $candidate = $prQueueByNumber[$number]
+    $readiness = $artifact.review_readiness
+    $currentReadiness = $readiness -and $artifact.head_sha -eq $pr.headRefOid -and
+        [string]$readiness.source_updated_at -ceq [string]$pr.updatedAt -and
+        @(Get-PrReadinessErrors $readiness $artifact).Count -eq 0
+    $heldReadiness = $currentReadiness -and
+        @('feature_behavior', 'architecture', 'completeness' | Where-Object {
+            $readiness.dimensions.$_.score -lt 4
+        }).Count -gt 0
     $classification = if ($pr.isDraft) {
         'excluded'
+    } elseif ($heldReadiness) {
+        'readiness_hold'
     } elseif ($candidate) {
         [string]$candidate.work_type
     } elseif (Test-IsWaitingAuthor $artifact) {
         'waiting_author'
     } elseif (Test-IsTerminalBlocker $artifact ([string]$pr.headRefOid)) {
         'full_review'
+    } elseif ($currentReadiness -and $readiness.phase -eq 'post_review') {
+        'readiness_only'
     } else {
         'no_action'
     }
-    $reasons = if ($candidate) {
+    $reasons = if ($classification -eq 'readiness_hold') {
+        @('current_readiness_hold')
+    } elseif ($candidate) {
         @($candidate.reasons)
     } elseif ($classification -eq 'excluded') {
         @('draft_pr')
@@ -190,6 +207,8 @@ $prInventory = foreach ($pr in $pullRequests) {
         @('current_author_wait')
     } elseif ($classification -eq 'full_review') {
         @('missing_current_review_action')
+    } elseif ($classification -eq 'readiness_only') {
+        @('refresh_live_volume')
     } else {
         @('review_head_and_activity_are_current')
     }
@@ -200,7 +219,7 @@ $prInventory = foreach ($pr in $pullRequests) {
         title = [string]$pr.title
         url = [string]$pr.url
         classification = $classification
-        recommended_skill = if ($classification -in @('full_review', 'context_revalidation')) {
+        recommended_skill = if ($classification -in @('full_review', 'context_revalidation', 'readiness_only')) {
             'powertoys-pr-review'
         } else {
             $null
@@ -277,7 +296,7 @@ $issueInventory = foreach ($issue in $issues) {
 $all = @($prInventory) + @($issueInventory)
 $summary = [ordered]@{}
 foreach ($classification in @(
-    'full_review', 'context_revalidation', 'issue_revalidation',
+    'full_review', 'context_revalidation', 'readiness_only', 'readiness_hold', 'issue_revalidation',
     'waiting_author', 'blocked', 'no_action', 'excluded'
 )) {
     $summary[$classification] = @($all | Where-Object classification -eq $classification).Count

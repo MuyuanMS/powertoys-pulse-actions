@@ -135,3 +135,10 @@ Always state whether any upstream write occurred.
 
 Regular schedules include all areas. A temporary drain watchdog services only
 the active drain and is stopped at its final reconciled outcome.
+# Readiness integration
+
+Before selecting expensive PR work, use
+[readiness-workflow.md](./readiness-workflow.md) for staged readiness/backfill.
+An explicitly authorized local skill-source trial overrides canonical
+skill-install and helper-path recipes below, but never canonical data targeting
+or publication validation. Keep readiness work inside this run's existing budget.

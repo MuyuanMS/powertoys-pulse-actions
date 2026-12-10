@@ -141,6 +141,11 @@ function Invoke-ScopedActionDataGeneration {
             foreach ($name in $values.Keys) {
                 $row | Add-Member -NotePropertyName $name -NotePropertyValue $values[$name] -Force
             }
+            if ($artifact.review_readiness) {
+                $row | Add-Member -NotePropertyName review_readiness -NotePropertyValue (Get-PrReadinessSummary $artifact) -Force
+            } else {
+                $row.PSObject.Properties.Remove('review_readiness')
+            }
             if ($artifact.PSObject.Properties['needs_revalidation']) {
                 $row | Add-Member -NotePropertyName needs_revalidation -NotePropertyValue ([bool]$artifact.needs_revalidation) -Force
             } else {

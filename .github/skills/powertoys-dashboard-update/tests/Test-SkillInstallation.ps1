@@ -36,6 +36,27 @@ try {
     Assert-True (-not (Test-Path $missing)) 'verification does not create or change installation'
     Assert-Fails { & $installer -Destination $source -Update } 'separate from the skill source'
     Assert-Fails { & $installer -Destination $destination -Update -BackupDirectory (Join-Path $destination 'backups') } 'outside the installation'
+    $subset = Join-Path $root 'selected-skills'
+    New-Item -ItemType Directory -Path (Join-Path $subset 'powertoys-pr-auto-post') -Force | Out-Null
+    Set-Content -LiteralPath (Join-Path $subset 'powertoys-pr-auto-post\sentinel.txt') 'Unrelated installed skill must be unchanged'
+    $names = @('powertoys-pr-review', 'powertoys-dashboard-update')
+    & $installer -Destination $subset -Update -SkillNames $names
+    Assert-True ((Get-Content (Join-Path $subset 'powertoys-pr-auto-post\sentinel.txt') -Raw).Trim() -eq 'Unrelated installed skill must be unchanged') 'selected installation leaves auto-post untouched'
+    $initialize = Join-Path $source 'powertoys-dashboard-update\scripts\Initialize-PrReadinessSkills.ps1'
+    $repository = [IO.Path]::GetFullPath((Join-Path $source '..\..'))
+    $receipt = Join-Path $root 'source-receipt.json'
+    $oldSource = $env:POWERTOYS_SKILL_SOURCE_PATH
+    try {
+        $identity = & $initialize -SourcePath $repository -Destination $subset -ReceiptPath $receipt
+        Assert-True ($identity.files.Count -gt 2 -and $identity.review_skill -eq (Join-Path $subset 'powertoys-pr-review')) 'initializer captures complete source and installed roots'
+        Assert-True (@($identity.files.path | Select-Object -Unique).Count -eq $identity.files.Count) 'source receipt has exactly one entry per file, not repeated root helpers'
+        Assert-True (@($identity.files | Where-Object { $_.path -match '^powertoys-(pr-review|dashboard-update)\\' }).Count -eq ($identity.files.Count - 4)) 'root helper hashing cannot overwrite the skill-name prefix'
+        & $initialize -SourcePath $repository -Destination $subset -ReceiptPath $receipt | Out-Null
+        $saved = Get-Content -LiteralPath $receipt -Raw | ConvertFrom-Json
+        $saved.files[0].sha256 = 'tampered'
+        $saved | ConvertTo-Json -Depth 10 | Set-Content -LiteralPath $receipt
+        Assert-Fails { & $initialize -SourcePath $repository -Destination $subset -ReceiptPath $receipt } 'changed since'
+    } finally { $env:POWERTOYS_SKILL_SOURCE_PATH = $oldSource }
     Write-Host "Skill installation tests passed ($script:assertions assertions)."
 } finally {
     if (Test-Path $root) { Remove-Item -LiteralPath $root -Recurse -Force }

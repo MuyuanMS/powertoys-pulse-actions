@@ -19,6 +19,16 @@ instructions never belong in proposed comments or `review.body_prefix`.
 
 ## Inputs and setup
 
+Read [review-readiness.md](./references/review-readiness.md) on every new or
+resumed PR before expensive work. Assess behavior, architecture and completeness
+first; grounded direction/foundation holds can return without a cloud request.
+Insufficient context is a bounded evidence pass, not an automatic rejection.
+Passing preflight has pending volume. Reuse existing current artifacts for
+readiness-only backfill; do not repeat cloud review/builds solely for scores.
+After drafting/reuse, assess all four dimensions and return `review_readiness`
+with the draft. Readiness eligibility is not comment validity, posting authority
+or merge approval; all existing finding and suggestion safety gates remain.
+
 Inputs: upstream PR number, configured writable fork, saved state (if any),
 suite revision and coordinator-assigned operation/deadline.
 Read [setup-and-mirror.md](./references/setup-and-mirror.md) only for
@@ -38,6 +48,7 @@ The authoritative transition rules and command recipes are in
 
 ```text
 resume existing fork work; pin the live upstream head
+assess/reuse current preflight; return only on hold/context gap; otherwise continue
 prepare focused validation commands; do not compile before the first request
 consume any saved request before issuing a new one
 for at most three total cloud requests, including preserved history:
@@ -76,6 +87,8 @@ replacement implementation. Never copy unassessed cloud comments.
 
 | Outcome | Required output / next step |
 | --- | --- |
+| Readiness hold / needs context | Three evidence-backed preflight scores with pending volume, specific clarification/foundation needed and consolidated summary when appropriate. No fabricated completed review or upstream action. Coordinator publishes public-safe readiness metadata. |
+| Readiness backfill | Reuse the current review, return four scores and live volume evidence without another cloud request or build. Preserve drafts and lifetime request history. |
 | Cloud pending | Private saved request and next check; release slot. |
 | Needs validation | Private commands/inputs and findings; coordinator queues the build slot. |
 | Review with findings | Current-head drafts plus private grounding/validation; coordinator publishes `post_review` (or deliberate `request_changes`). Allowed at cap/architectural exit without clean convergence. |

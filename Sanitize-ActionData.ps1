@@ -258,6 +258,8 @@ if (-not (Test-Path $itemsPath)) {
 $encoding = [System.Text.UTF8Encoding]::new($false)
 $count = 0
 $publicPrStages = @{}
+$publicPrReadiness = @{}
+$publicPrArtifacts = @{}
 foreach ($path in Get-ChildItem $itemsPath -Filter '*.json') {
   $artifact = Get-Content $path.FullName -Raw | ConvertFrom-Json @jsonOptions
   if ($artifact.kind -eq 'pr') {
@@ -280,6 +282,7 @@ foreach ($path in Get-ChildItem $itemsPath -Filter '*.json') {
     ).Count
   }
   $publicArtifact = Convert-PublicValue (ConvertTo-PublicPrArtifact $artifact)
+  if ($artifact.kind -eq 'pr') { $publicPrArtifacts[[int]$artifact.number] = $publicArtifact }
   if ($artifact.kind -eq 'pr') { $publicPrStages[[int]$artifact.number] = $publicArtifact.stage }
   $json = $publicArtifact | ConvertTo-Json -Depth 30
   [System.IO.File]::WriteAllText($path.FullName, $json, $encoding)
@@ -292,6 +295,14 @@ if ($downgradedPrs.Count -gt 0 -or $proposedCommentCounts.Count -gt 0) {
     $index = Get-Content $indexPath -Raw | ConvertFrom-Json @jsonOptions
     foreach ($row in @($index.items | Where-Object { $_.kind -eq 'pr' })) {
       $number = [int]$row.number
+      if ($publicPrArtifacts[$number]) {
+        $publicPrReadiness[$number] = Get-PrReadinessSummary $publicPrArtifacts[$number] -CurrentSourceUpdatedAt $row.updated_at
+      }
+      if ($publicPrReadiness[$number]) {
+        $row | Add-Member -NotePropertyName review_readiness -NotePropertyValue $publicPrReadiness[$number] -Force
+      } else {
+        $row.PSObject.Properties.Remove('review_readiness')
+      }
       if ($publicPrStages.ContainsKey($number)) {
         $row.stage = $publicPrStages[$number]
       }

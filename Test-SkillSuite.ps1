@@ -186,7 +186,7 @@ foreach ($script in $scripts) {
   }
 }
 
-foreach ($testName in @('Test-FindingGrounding.ps1', 'Test-ReviewPayloads.ps1', 'Test-CopilotReviewDiscovery.ps1', 'Test-UpstreamPrReviewGate.ps1')) {
+foreach ($testName in @('Test-FindingGrounding.ps1', 'Test-ReviewPayloads.ps1', 'Test-CopilotReviewDiscovery.ps1', 'Test-UpstreamPrReviewGate.ps1', 'Test-PrReadiness.ps1')) {
   & pwsh -NoProfile -File (Join-Path $skillsRoot "powertoys-pr-review\tests\$testName")
   if ($LASTEXITCODE -ne 0) { $errors.Add("Review regression test failed: $testName") }
 }
@@ -271,8 +271,8 @@ if (-not (Test-Path $runPlanScript)) {
     if (@($plan.selected_prs)[0].number -ne 3) {
       $errors.Add('Bounded PR run planner did not prioritize changed-head review work.')
     }
-    if (@($plan.deferred_prs)[-1].number -ne 6) {
-      $errors.Add('Bounded PR run planner did not defer same-head context revalidation behind full reviews.')
+    if (@($plan.selected_prs)[2].number -ne 6) {
+      $errors.Add('Bounded PR run planner did not prioritize new discussion after changed heads and before neutral backlog.')
     }
 
     $drainPlan = & $runPlanScript -Dashboard $PSScriptRoot -QueueJsonPath $fixturePath `
@@ -378,8 +378,10 @@ if (-not (Test-Path $candidateScript) -or -not (Test-Path $updatePlanScript)) {
     } | ConvertTo-Json -Depth 5 | Set-Content (Join-Path $fixtureRoot 'data\items\14.json')
     $completedQueue = & $staleQueueScript -Dashboard $fixtureRoot `
       -PullRequestsJsonPath $pullRequestsPath -AsJson | ConvertFrom-Json
-    if (@($completedQueue.stale_prs | Where-Object { [int]$_.number -eq 14 }).Count -ne 0) {
-      $errors.Add('Stale PR queue did not clear a resumed Copilot wait after a clean review result.')
+    if (@($completedQueue.stale_prs | Where-Object {
+        [int]$_.number -eq 14 -and $_.work_type -eq 'readiness_only'
+      }).Count -ne 1) {
+      $errors.Add('A clean legacy review should need only readiness backfill, not another cloud review.')
     }
     @{
       number = 14; kind = 'pr'; stage = 'review_blocked'; head_sha = ('f' * 40)

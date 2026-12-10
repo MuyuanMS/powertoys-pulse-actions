@@ -8,6 +8,7 @@ param(
   [switch]$RequireDetailedDesign,
   [switch]$RequireIssueContext,
   [switch]$RequireFindingGrounding,
+  [switch]$RequireReadiness,
   [string]$GroundingPath,
   [string]$SourceRepository,
   [string]$OutputReceiptPath
@@ -179,6 +180,14 @@ foreach ($path in @($paths)) {
   Require-Date $artifact.evaluated_at 'evaluated_at' $prefix
   Require-Date $artifact.source_updated_at 'source_updated_at' $prefix
   if ($artifact.kind -eq 'pr') {
+    if ($RequireReadiness -and -not $artifact.review_readiness) {
+      $errors.Add("$prefix missing review_readiness")
+    }
+    if ($artifact.review_readiness) {
+      foreach ($reason in @(Get-PrReadinessErrors -Readiness $artifact.review_readiness -Artifact $artifact)) {
+        $errors.Add("$prefix $reason")
+      }
+    }
     foreach ($reason in @(Get-PublicPrReviewContentErrors $artifact)) {
       $errors.Add($reason)
     }

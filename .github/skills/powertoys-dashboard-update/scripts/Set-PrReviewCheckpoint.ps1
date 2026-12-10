@@ -77,7 +77,7 @@ $itemsPath = Join-Path $Dashboard 'data\items'
 New-Item -ItemType Directory -Force -Path $itemsPath | Out-Null
 $artifactPath = Join-Path $itemsPath "$Number.json"
 $existing = if (Test-Path $artifactPath) {
-    Get-Content $artifactPath -Raw | ConvertFrom-Json
+    Get-Content $artifactPath -Raw | ConvertFrom-Json -DateKind String
 } else {
     $null
 }
@@ -147,6 +147,13 @@ $artifact = [ordered]@{
         }
         checkpoint_at = $now
     }
+}
+
+if ($sameHead -and $existing.review_readiness -and
+    [string]$existing.source_updated_at -ceq $SourceUpdatedAt -and
+    $existing.review_readiness.phase -eq 'preflight' -and
+    @(Get-PrReadinessErrors $existing.review_readiness ([pscustomobject]$artifact)).Count -eq 0) {
+    $artifact['review_readiness'] = $existing.review_readiness
 }
 
 if ($ForkPr -gt 0) {

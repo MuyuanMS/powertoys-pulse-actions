@@ -114,7 +114,7 @@ $seen = @{}
         $action = 'reconcile_updated_head'
         $rank = 1
     } elseif ($row.phase -eq 'completed_no_action' -and $row.coordinator_no_action_disposition -and
-        -not $pendingValidation) {
+        -not $pendingValidation -and [string]$pr.work_type -ne 'readiness_only') {
         $disposition = $row.coordinator_no_action_disposition
         $coveredActivity = [datetimeoffset]::MinValue
         $liveActivity = [datetimeoffset]::MinValue
@@ -162,6 +162,12 @@ $seen = @{}
         $action = 'validate'
         $rank = 1
         $needsBuild = $true
+    } elseif ([string]$pr.work_type -eq 'readiness_only' -and
+        (-not $row -or $row.phase -notin @(
+            'waiting_copilot', 'reviewing_findings', 'building', 'finalizing'
+        ))) {
+        $action = 'assess_readiness'
+        $rank = 2
     } elseif ([string]$pr.work_type -eq 'context_revalidation' -and
         (-not $row -or $row.phase -notin @(
             'waiting_copilot', 'reviewing_findings', 'building', 'finalizing'
