@@ -384198,6 +384198,18 @@ window.BOARD_INDEX = {
       "review_decision": "REVIEW_REQUIRED",
       "ci_state": null,
       "merge_state": "BLOCKED",
+      "id": "pr-52283",
+      "kind": "pr",
+      "number": 52283,
+      "url": "https://github.com/microsoft/PowerToys/pull/52283",
+      "author": "furious",
+      "state": "open",
+      "is_community": true,
+      "mine": false,
+      "is_cmdpal": false,
+      "assignees": [],
+      "created_at": "2026-11-22T15:32:37Z",
+      "comments": 10,
       "track": "review",
       "stage": "review_ready",
       "owes": "us",
@@ -384205,6 +384217,13 @@ window.BOARD_INDEX = {
       "waiting_since": null,
       "has_artifact": true,
       "agent_status": "review",
+      "title": "Mouse Utils: Add Scroll Acceleration",
+      "updated_at": "2026-12-07T09:02:07Z",
+      "is_draft": false,
+      "labels": [
+        "Product-Mouse Utilities",
+        "Ready for review"
+      ],
       "proposed_open": 0,
       "primary_action": {
         "type": "approve",
@@ -384212,38 +384231,19 @@ window.BOARD_INDEX = {
       },
       "review_readiness": {
         "policy": "pr-readiness-v1",
-        "phase": "preflight",
+        "phase": "post_review",
         "decision": "needs_context",
         "head_sha": "49f2de6ad3112ee9c30fc13fc795622ea46bbb86",
-        "assessed_at": "2026-12-10T03:15:24.5031733+00:00",
+        "assessed_at": "2026-12-10T07:32:54.4383239Z",
         "source_updated_at": "2026-12-07T09:02:07Z",
         "scores": {
           "feature_behavior": 3,
           "architecture": 4,
           "completeness": 4,
-          "volume": null
+          "volume": 5
         }
       },
-      "needs_revalidation": false,
-      "id": "pr-52283",
-      "kind": "pr",
-      "number": 52283,
-      "url": "https://github.com/microsoft/PowerToys/pull/52283",
-      "title": "Mouse Utils: Add Scroll Acceleration",
-      "author": "furious",
-      "state": "open",
-      "is_draft": false,
-      "is_community": true,
-      "mine": false,
-      "is_cmdpal": false,
-      "labels": [
-        "Product-Mouse Utilities",
-        "Ready for review"
-      ],
-      "assignees": [],
-      "created_at": "2026-11-22T15:32:37Z",
-      "updated_at": "2026-12-07T09:02:07Z",
-      "comments": 10
+      "needs_revalidation": false
     },
     {
       "issue_type": null,
@@ -384923,6 +384923,18 @@ window.BOARD_INDEX = {
       "review_decision": null,
       "ci_state": null,
       "merge_state": null,
+      "id": "pr-52443",
+      "kind": "pr",
+      "number": 52443,
+      "url": "https://github.com/microsoft/PowerToys/pull/52443",
+      "author": "khmyznikov",
+      "state": "open",
+      "is_community": false,
+      "mine": false,
+      "is_cmdpal": false,
+      "assignees": [],
+      "created_at": "2026-11-30T18:57:34Z",
+      "comments": 2,
       "track": "review",
       "stage": "review_ready",
       "owes": "us",
@@ -384930,6 +384942,12 @@ window.BOARD_INDEX = {
       "waiting_since": null,
       "has_artifact": true,
       "agent_status": "review",
+      "title": "[CI] Skip builds for docs and repository metadata",
+      "updated_at": "2026-12-08T19:39:48Z",
+      "is_draft": false,
+      "labels": [
+        "Ready for review"
+      ],
       "proposed_open": 0,
       "primary_action": {
         "type": "approve",
@@ -384937,37 +384955,19 @@ window.BOARD_INDEX = {
       },
       "review_readiness": {
         "policy": "pr-readiness-v1",
-        "phase": "preflight",
+        "phase": "post_review",
         "decision": "needs_context",
         "head_sha": "b1fe0ce8625eba6d7f0e9c35eb29e941cbdc66f1",
-        "assessed_at": "2026-12-10T03:15:24.5031733+00:00",
+        "assessed_at": "2026-12-10T07:32:54.3545449Z",
         "source_updated_at": "2026-12-08T19:39:48Z",
         "scores": {
           "feature_behavior": 4,
           "architecture": 3,
           "completeness": 4,
-          "volume": null
+          "volume": 5
         }
       },
-      "needs_revalidation": false,
-      "id": "pr-52443",
-      "kind": "pr",
-      "number": 52443,
-      "url": "https://github.com/microsoft/PowerToys/pull/52443",
-      "title": "[CI] Skip builds for docs and repository metadata",
-      "author": "khmyznikov",
-      "state": "open",
-      "is_draft": false,
-      "is_community": false,
-      "mine": false,
-      "is_cmdpal": false,
-      "labels": [
-        "Ready for review"
-      ],
-      "assignees": [],
-      "created_at": "2026-11-30T18:57:34Z",
-      "updated_at": "2026-12-08T19:39:48Z",
-      "comments": 2
+      "needs_revalidation": false
     },
     {
       "track": null,
@@ -386783,16 +386783,16 @@ window.BOARD_INDEX = {
       "primary_action": null,
       "review_readiness": {
         "policy": "pr-readiness-v1",
-        "phase": "preflight",
-        "decision": "awaiting_review",
+        "phase": "post_review",
+        "decision": "nothing_to_post",
         "head_sha": "f4408f3277f6f04aae85a7d947a8703026e6f9d1",
-        "assessed_at": "2026-12-10T06:59:19Z",
+        "assessed_at": "2026-12-10T07:31:46.2510077Z",
         "source_updated_at": "2026-12-10T06:04:10Z",
         "scores": {
           "feature_behavior": 4,
           "architecture": 5,
           "completeness": 4,
-          "volume": null
+          "volume": 5
         }
       }
     },
