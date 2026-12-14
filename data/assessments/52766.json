@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "policy": "pr-readiness-v1",
+  "phase": "preflight",
+  "head_sha": "d030e78dcdee7f80467896129d6bb1307611464b",
+  "assessed_at": "2026-12-14T03:13:20.2914339+00:00",
+  "source_updated_at": "2026-12-12T20:29:19Z",
+  "decision": "awaiting_review",
+  "maintainer_summary": null,
+  "dimensions": {
+    "feature_behavior": {
+      "score": 4,
+      "rationale": "The four-file migration retains the existing notification states, recovery commands, localized warning text, escaped display values and confirmation actions. Existing view-model code reports shortcut failures per operation and clears the current notice on dismissal. Compiled binding makes a later failure visible again after dismissal: a disclosed, localized notification-lifetime change, not a new product workflow. The discussion explicitly requests acceptance of that difference; neither the author's AI-generated evidence nor the automated review is treated as maintainer agreement.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/pull/52766#issuecomment-7657900812",
+        "https://github.com/microsoft/PowerToys/blob/d030e78dcdee7f80467896129d6bb1307611464b/src/modules/Workspaces/WorkspacesEditor.WinUI/ViewModels/MainViewModel.cs#L278-L373",
+        "https://github.com/microsoft/PowerToys/blob/d030e78dcdee7f80467896129d6bb1307611464b/src/modules/Workspaces/WorkspacesEditor.WinUI/Views/MainWindow.xaml#L69-L109"
+      ],
+      "needed": "During normal review, explicitly accept recurrence after dismissing an earlier shortcut warning, or choose the discussion's strict-parity alternative. No prior agreement is asserted."
+    },
+    "architecture": {
+      "score": 5,
+      "rationale": "This uses the module's established typed ViewModel/x:Bind architecture rather than introducing a new ownership or messaging boundary. The editor keeps its existing observable MainViewModel and recovery commands; initialization assigns the typed source before explicitly updating bindings. The launcher retains one request per warning, existing request validation, escaped display properties and run-choice gating. Request has setters, but the traced production path fully populates it before window creation and does not mutate or replace it afterward, supporting OneTime binding without claiming the model type is intrinsically immutable.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/blob/d030e78dcdee7f80467896129d6bb1307611464b/src/modules/Workspaces/WorkspacesEditor.WinUI/Views/MainPage.xaml#L61-L106",
+        "https://github.com/microsoft/PowerToys/blob/d030e78dcdee7f80467896129d6bb1307611464b/src/modules/Workspaces/WorkspacesEditor.WinUI/Views/MainWindow.xaml.cs#L82-L95",
+        "https://github.com/microsoft/PowerToys/blob/d030e78dcdee7f80467896129d6bb1307611464b/src/modules/Workspaces/WorkspacesLauncherUI.WinUI/ViewModels/MainViewModel.cs#L136-L250",
+        "https://github.com/microsoft/PowerToys/blob/d030e78dcdee7f80467896129d6bb1307611464b/src/modules/Workspaces/WorkspacesLauncherUI.WinUI/Views/SignatureWarningWindow.xaml.cs#L33-L108",
+        "https://github.com/microsoft/PowerToys/blob/d030e78dcdee7f80467896129d6bb1307611464b/src/modules/Workspaces/WorkspacesLauncherUI.WinUI/Models/SignatureWarningRequest.cs"
+      ],
+      "needed": null
+    },
+    "completeness": {
+      "score": 4,
+      "rationale": "The core migration and integration are present: all seven editor and thirty launcher source bindings are converted, typed sources and constructor-time binding updates are implemented, and the intentionally retained template/ElementName bindings remain intact. Recovery commands, property-change notifications, accessibility names/help text, escaped warning values and existing confirmation lifecycle are connected rather than scaffolded. Remaining review work is bounded to the disclosed dismissal/recurrence semantics and presentation-level interaction checks; it does not establish missing product foundations. Compilation or a clean automated review alone is not taken as proof of those interactions.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/pull/52766/files",
+        "https://github.com/microsoft/PowerToys/blob/d030e78dcdee7f80467896129d6bb1307611464b/src/modules/Workspaces/WorkspacesEditor.WinUI/ViewModels/MainViewModel.cs#L717-L780",
+        "https://github.com/microsoft/PowerToys/blob/d030e78dcdee7f80467896129d6bb1307611464b/src/modules/Workspaces/WorkspacesLauncherUI.WinUI/Views/SignatureWarningWindow.xaml",
+        "https://github.com/microsoft/PowerToys/pull/52766#issuecomment-7657900812"
+      ],
+      "needed": null
+    },
+    "volume": {
+      "score": null,
+      "rationale": "Pending an eligible final matching-head review/proposal artifact and its complete proposal inventory. The current-head substantive automated review already exists and is reusable; it is not missing. The live discussion contains no review threads, one automated no-findings overview and an automated intake notice, but those observations do not constitute a validated final proposal bundle or justify a final zero-volume score.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/pull/52766#pullrequestreview-6315252172",
+        "https://github.com/microsoft/PowerToys/pull/52766#issuecomment-7657925514"
+      ],
+      "needed": null
+    }
+  },
+  "agreements": [],
+  "volume": null,
+  "number": 52766,
+  "kind": "pr_assessment"
+}
