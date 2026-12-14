@@ -2,56 +2,75 @@
   "schema_version": 1,
   "policy": "pr-readiness-v1",
   "phase": "preflight",
-  "head_sha": "febe499b242dacb591f91d8a94c5a4d8d0859721",
-  "assessed_at": "2026-12-10T08:02:56.4310800+00:00",
-  "source_updated_at": "2026-12-09T17:53:25Z",
-  "decision": "awaiting_review",
+  "head_sha": "0da9fa46c773bed30abb87d7f37d85e2761782a5",
+  "assessed_at": "2026-12-14T02:18:13.9861926+00:00",
+  "source_updated_at": "2026-12-11T17:25:19Z",
+  "decision": "needs_context",
   "maintainer_summary": null,
   "dimensions": {
     "feature_behavior": {
-      "score": 4,
-      "rationale": "Opposite-edge resizing has substantive member review; current configurable Ctrl/Shift/Disabled choices address the discussed IME conflict rather than proving the old Shift-only proposal unchanged.",
+      "score": 3,
+      "rationale": "The opposite-edge gesture has a concrete oversized-window use case and scoped support in discussion. The current head implements Ctrl/Shift/Disabled selection, but defaults both new and legacy configurations to Ctrl. foxmsft requested a default-off GUI option because of shortcut conflicts; MuyuanMS's earlier-head approval discusses the original Alt+Shift behavior and does not settle the subsequent default-on Ctrl policy. The author's confirmation that configuration was added establishes implementation, not agreement on that default. Clarification is needed on this narrow behavior decision, not on the feature's size or novelty.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/pull/52315",
-        "https://github.com/microsoft/PowerToys/pull/52315/files"
+        "https://github.com/microsoft/PowerToys/issues/52314",
+        "https://github.com/microsoft/PowerToys/pull/52315#issuecomment-7192074224",
+        "https://github.com/microsoft/PowerToys/pull/52315#pullrequestreview-6235275554",
+        "https://github.com/microsoft/PowerToys/pull/52315#issuecomment-7593173764",
+        "https://github.com/microsoft/PowerToys/blob/0da9fa46c773bed30abb87d7f37d85e2761782a5/src/settings-ui/Settings.UI.Library/GrabAndMoveProperties.cs#L11-L20",
+        "https://github.com/microsoft/PowerToys/blob/0da9fa46c773bed30abb87d7f37d85e2761782a5/src/modules/GrabAndMove/GrabAndMove/main.cpp#L2394-L2433"
       ],
-      "needed": null
+      "needed": "Maintainer confirmation that default-on Ctrl, including legacy configurations, is acceptable despite the default-off request, or alignment with the requested default-off behavior. This is assessment context only, not a cloud-review gate."
     },
     "architecture": {
       "score": 4,
-      "rationale": "Extends the existing Grab And Move gesture state and settings model.",
+      "rationale": "The current implementation extends the existing SettingsSnapshot, settings watcher, modifier-session and pending/active interaction pipeline rather than introducing a parallel hook or window-update subsystem. It snapshots opposite-edge mode at mouse-down, maps the existing resize handle to its opposite, and reuses the established resize/clamp/update path. Managed settings use the existing typed property, view-model IPC notification and XAML binding mechanisms. Input replay and modifier conflict handling remain bounded review details within that architecture; no material redesign requiring separate architectural agreement is evident.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/pull/52315",
-        "https://github.com/microsoft/PowerToys/pull/52315/files"
+        "https://github.com/microsoft/PowerToys/blob/0da9fa46c773bed30abb87d7f37d85e2761782a5/src/modules/GrabAndMove/GrabAndMove/main.cpp#L738-L820",
+        "https://github.com/microsoft/PowerToys/blob/0da9fa46c773bed30abb87d7f37d85e2761782a5/src/modules/GrabAndMove/GrabAndMove/main.cpp#L2064-L2110",
+        "https://github.com/microsoft/PowerToys/blob/0da9fa46c773bed30abb87d7f37d85e2761782a5/src/modules/GrabAndMove/GrabAndMove/main.cpp#L3115-L3220",
+        "https://github.com/microsoft/PowerToys/blob/0da9fa46c773bed30abb87d7f37d85e2761782a5/src/settings-ui/Settings.UI/ViewModels/GrabAndMoveViewModel.cs#L109-L129"
       ],
       "needed": null
     },
     "completeness": {
       "score": 4,
-      "rationale": "Native gesture code, persisted selection, Settings UI, localization and geometry/UI test sources are present; old approval does not recertify every later revision.",
+      "rationale": "All eight changed files were inspected. The core opposite-handle mapping and inverted deltas, gesture-mode persistence, release-position update, resize-enable guard, settings persistence/hot reload, Ctrl/Shift/Disabled UI, localized resource entries and developer documentation are present. Added source tests cover settings compatibility/IPC, both buttons and modifier orders, early modifier release, selection reload, disabling, Win activation and exclusions. These are source-level coverage observations, not executed-test or merge-readiness claims. Remaining behavior/default and interaction-validation questions are localized; the feature is not scaffold or missing a substantial integration foundation.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/pull/52315",
-        "https://github.com/microsoft/PowerToys/pull/52315/files"
+        "https://github.com/microsoft/PowerToys/pull/52315/files",
+        "https://github.com/microsoft/PowerToys/blob/0da9fa46c773bed30abb87d7f37d85e2761782a5/src/modules/GrabAndMove/Tests/GrabAndMove.UITests/GrabAndMoveTests.cs",
+        "https://github.com/microsoft/PowerToys/blob/0da9fa46c773bed30abb87d7f37d85e2761782a5/src/settings-ui/Settings.UI.UnitTests/ViewModelTests/GrabAndMove.cs",
+        "https://github.com/microsoft/PowerToys/blob/0da9fa46c773bed30abb87d7f37d85e2761782a5/src/settings-ui/Settings.UI/SettingsXAML/Views/GrabAndMovePage.xaml",
+        "https://github.com/microsoft/PowerToys/blob/0da9fa46c773bed30abb87d7f37d85e2761782a5/doc/devdocs/modules/grabandmove.md"
       ],
       "needed": null
     },
     "volume": {
       "score": null,
-      "rationale": "Final-review evidence remains pending. Observed inventory: 0 nonduplicate retained draft proposals, 0 confirmed unresolved automatic thread roots, and 0 unresolved roots without attributable automation proof. Submitted-review standalone findings and final validation still need reconciliation; observed counts are not a completed volume assessment.",
+      "rationale": "Pending an eligible completed review and its validated proposal bundle at this exact head. Complete live upstream discussion was inspected, including the resolved earlier automated inline root, both top-level reviews and all issue comments; none supplies a substantive completed cloud review at the current head. Older-head review results cannot establish current-head proposals or final volume. No zero-finding, final-count or approval claim is made.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/pull/52315"
+        "https://github.com/microsoft/PowerToys/pull/52315",
+        "https://github.com/microsoft/PowerToys/pull/52315#discussion_r4765887362",
+        "https://github.com/microsoft/PowerToys/pull/52315#pullrequestreview-6235275554"
       ],
       "needed": null
     }
   },
   "agreements": [
     {
+      "maintainer": "foxmsft",
+      "url": "https://github.com/microsoft/PowerToys/pull/52315#issuecomment-7192074224",
+      "scope": [
+        "behavior"
+      ],
+      "evidence": "Requested a configurable, default-off GUI option after observing Alt+Shift language switching. This supports that limited behavior direction, not the current default-on Ctrl selection."
+    },
+    {
       "maintainer": "MuyuanMS",
       "url": "https://github.com/microsoft/PowerToys/pull/52315#pullrequestreview-6235275554",
       "scope": [
-        "architecture"
+        "behavior"
       ],
-      "evidence": "Implementation LGTM with an explicit IME/modifier caveat. This does not certify the current revised modifier default or exact-tree execution."
+      "evidence": "Approved the earlier d713b28ae06782ccda22d9b4103538d24a541494 implementation while acknowledging Alt+Shift IME conflicts and the existing Win alternative. Historical scoped support for the feature; not a current-head review or agreement on the subsequently added Ctrl default."
     }
   ],
   "volume": null,
