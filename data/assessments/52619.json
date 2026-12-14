@@ -3,41 +3,53 @@
   "policy": "pr-readiness-v1",
   "phase": "preflight",
   "head_sha": "b7cc39219b086bcfdb1c8ff4265698c586524781",
-  "assessed_at": "2026-12-10T08:02:56.4310800+00:00",
-  "source_updated_at": "2026-12-09T01:57:01Z",
+  "assessed_at": "2026-12-14T02:23:57.9525195+00:00",
+  "source_updated_at": "2026-12-13T21:26:36Z",
   "decision": "needs_context",
   "maintainer_summary": null,
   "dimensions": {
     "feature_behavior": {
       "score": 3,
-      "rationale": "The opt-in touch/touchpad gesture scope has positive demo feedback, but that enthusiasm does not settle exact gesture/default and coexistence behavior.",
+      "rationale": "The current opt-in implementation provides modifier-held one-finger movement and two-finger pinch resizing. The latest substantive discussion changes the context: foxmsft reports that single-finger movement does not work on Surface Laptop 7 and proposes two-finger drag resizing; the author accepts contributions but explains why pinch avoids accidental scroll-resizes and proposes offering both modes. The linked alternative branch implements selectable drag/pinch behavior, but it is not this PR head. Exact supported devices and the chosen gesture/default contract therefore remain unsettled, rather than rejected.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/pull/52619",
-        "https://github.com/microsoft/PowerToys/pull/52619/files"
+        "https://github.com/microsoft/PowerToys/pull/52619#issuecomment-7656713981",
+        "https://github.com/microsoft/PowerToys/pull/52619#issuecomment-7657099553",
+        "https://github.com/microsoft/PowerToys/pull/52619#issuecomment-7680678994",
+        "https://github.com/microsoft/PowerToys/blob/b7cc39219b086bcfdb1c8ff4265698c586524781/src/modules/GrabAndMove/GrabAndMove/TouchpadMove.h#L3-L22",
+        "https://github.com/microsoft/PowerToys/blob/3521c4ba052990af3816436e9cc4d1567e4ab1a3/src/modules/GrabAndMove/GrabAndMove/TouchMove.h#L29-L35"
       ],
-      "needed": "Confirm the supported touch/touchpad gesture contract, activation defaults and input registration/cancellation coexistence with existing mouse and system gestures."
+      "needed": "Settle the supported touchpad/device contract and whether two-finger resize means pinch, nearest-handle drag, or a selectable mode, including defaults; identify which linked-branch changes are intended for this PR."
     },
     "architecture": {
       "score": 3,
-      "rationale": "New input-source detection and separate touch/touchpad state machines materially extend hook/input ownership; the bounded pass does not establish registration/coexistence guarantees.",
+      "rationale": "The device state machines delegate window operations to the existing interaction core, with existing target exclusions and modifier/game-mode gates retained. However, the current architecture additionally owns background precision-touchpad HID reports and captures touchscreen input in a topmost full-desktop window; it also changes the shared mouse-resize overlay, update timeout and target size-move notifications. The source documents intentional first-contact loss when stepping aside for excluded targets or pens. The available discussion concerns gesture choices and demonstrations, not acceptance of these cross-application input-ownership and shared resize contracts. Their intended compatibility boundaries need context; size and novelty themselves are not penalties.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/pull/52619",
-        "https://github.com/microsoft/PowerToys/pull/52619/files"
+        "https://github.com/microsoft/PowerToys/blob/b7cc39219b086bcfdb1c8ff4265698c586524781/src/modules/GrabAndMove/GrabAndMove/InputSource.cpp#L149-L194",
+        "https://github.com/microsoft/PowerToys/blob/b7cc39219b086bcfdb1c8ff4265698c586524781/src/modules/GrabAndMove/GrabAndMove/TouchMove.h#L11-L26",
+        "https://github.com/microsoft/PowerToys/blob/b7cc39219b086bcfdb1c8ff4265698c586524781/src/modules/GrabAndMove/GrabAndMove/main.cpp#L2038-L2183",
+        "https://github.com/microsoft/PowerToys/blob/b7cc39219b086bcfdb1c8ff4265698c586524781/src/modules/GrabAndMove/GrabAndMove/main.cpp#L3063-L3108",
+        "https://github.com/microsoft/PowerToys/pull/52619#issuecomment-7657099553",
+        "https://github.com/microsoft/PowerToys/pull/52619#issuecomment-7680678994"
       ],
-      "needed": "Confirm the supported touch/touchpad gesture contract, activation defaults and input registration/cancellation coexistence with existing mouse and system gestures."
+      "needed": "Clarify the intended input-ownership/coexistence contract, including excluded-window and pen first-contact behavior, simultaneous mouse/touchpad use and cancellation, and confirm whether shared mouse-resize lifecycle/overlay changes belong in this extension."
     },
     "completeness": {
       "score": 4,
-      "rationale": "Native gesture implementation, project entries, persisted defaults and Settings UI are present rather than scaffold.",
+      "rationale": "The full 14-file diff contains implemented touch and touchpad move/pinch state machines, HID parsing, shared geometry math, native project integration, modifier/target integration, pointer cancellation and finger-lift handling, opt-in persisted defaults, live settings notifications, bound Settings controls and localized strings. This is an end-to-end implementation rather than scaffold. No tests or developer-documentation updates accompany these paths, and the reported Surface Laptop 7 gap and alternative gesture implementation remain to be reconciled; those are bounded reviewable integration/coverage details, not evidence that the core is missing.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/pull/52619",
-        "https://github.com/microsoft/PowerToys/pull/52619/files"
+        "https://github.com/microsoft/PowerToys/pull/52619/files",
+        "https://github.com/microsoft/PowerToys/blob/b7cc39219b086bcfdb1c8ff4265698c586524781/src/modules/GrabAndMove/GrabAndMove/TouchMove.cpp",
+        "https://github.com/microsoft/PowerToys/blob/b7cc39219b086bcfdb1c8ff4265698c586524781/src/modules/GrabAndMove/GrabAndMove/TouchpadMove.cpp",
+        "https://github.com/microsoft/PowerToys/blob/b7cc39219b086bcfdb1c8ff4265698c586524781/src/settings-ui/Settings.UI.Library/GrabAndMoveProperties.cs",
+        "https://github.com/microsoft/PowerToys/blob/b7cc39219b086bcfdb1c8ff4265698c586524781/src/settings-ui/Settings.UI/ViewModels/GrabAndMoveViewModel.cs",
+        "https://github.com/microsoft/PowerToys/blob/b7cc39219b086bcfdb1c8ff4265698c586524781/src/settings-ui/Settings.UI/SettingsXAML/Views/GrabAndMovePage.xaml",
+        "https://github.com/microsoft/PowerToys/pull/52619#issuecomment-7656713981"
       ],
       "needed": null
     },
     "volume": {
       "score": null,
-      "rationale": "Final-review evidence remains pending. Observed inventory: 0 nonduplicate retained draft proposals, 0 confirmed unresolved automatic thread roots, and 0 unresolved roots without attributable automation proof. Submitted-review standalone findings and final validation still need reconciliation; observed counts are not a completed volume assessment.",
+      "rationale": "Pending an eligible completed current-head review and its actual proposal payload. The current review artifact remains in progress with no saved proposals; the complete live discussion has no submitted reviews or review threads. These observations do not constitute a completed zero-finding review or a final volume score.",
       "evidence": [
         "https://github.com/microsoft/PowerToys/pull/52619"
       ],

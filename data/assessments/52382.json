@@ -3,43 +3,52 @@
   "policy": "pr-readiness-v1",
   "phase": "preflight",
   "head_sha": "8521c40d6ac95cea2e28a5e3fc012bd4ebe78474",
-  "assessed_at": "2026-12-10T08:02:56.4310800+00:00",
-  "source_updated_at": "2026-11-26T18:28:01Z",
+  "assessed_at": "2026-12-14T02:25:10.0136375+00:00",
+  "source_updated_at": "2026-12-11T20:49:20Z",
   "decision": "awaiting_review",
   "maintainer_summary": null,
   "dimensions": {
     "feature_behavior": {
       "score": 5,
-      "rationale": "Clipboard copy should keep working under contention with unchanged copied values.",
+      "rationale": "Restores the established copy-text outcome under clipboard contention without changing copied strings or success/error handling. The existing Calculator writer already avoids the post-write OLE flush; the current diff applies that mechanism to the other plugin copy actions. Reporter feedback about Clipboard History is relevant validation context, not evidence of a conflicting product direction.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/pull/52382",
-        "https://github.com/microsoft/PowerToys/pull/52382/files"
+        "https://github.com/microsoft/PowerToys/issues/50603",
+        "https://github.com/microsoft/PowerToys/issues/43483",
+        "https://github.com/microsoft/PowerToys/blob/8521c40d6ac95cea2e28a5e3fc012bd4ebe78474/src/modules/launcher/Plugins/Microsoft.Plugin.Indexer/ContextMenuLoader.cs#L65-L82",
+        "https://github.com/microsoft/PowerToys/pull/52382#issuecomment-7634417787"
       ],
       "needed": null
     },
     "architecture": {
       "score": 5,
-      "rationale": "Reuses the existing retrying ClipboardHelper across plugins rather than duplicating clipboard mechanisms.",
+      "rationale": "Reuses the existing merged Calculator clipboard implementation in Wox.Infrastructure. The native write/retry/ownership implementation is unchanged; only namespace, visibility and API documentation change. All ten consumer projects and Wox.Test already reference Wox.Infrastructure, so there is no new dependency, service or architectural redesign. The prior Calculator acceptance is scoped precedent, not blanket maintainer agreement on every current callsite.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/pull/52382",
-        "https://github.com/microsoft/PowerToys/pull/52382/files"
+        "https://github.com/microsoft/PowerToys/pull/51197",
+        "https://github.com/microsoft/PowerToys/blob/8521c40d6ac95cea2e28a5e3fc012bd4ebe78474/src/modules/launcher/Wox.Infrastructure/ClipboardHelper.cs",
+        "https://github.com/microsoft/PowerToys/blob/8521c40d6ac95cea2e28a5e3fc012bd4ebe78474/src/modules/launcher/Plugins/Microsoft.Plugin.Indexer/Microsoft.Plugin.Indexer.csproj",
+        "https://github.com/microsoft/PowerToys/blob/8521c40d6ac95cea2e28a5e3fc012bd4ebe78474/src/modules/launcher/Wox.Test/Wox.Test.csproj"
       ],
       "needed": null
     },
     "completeness": {
-      "score": 5,
-      "rationale": "All listed plugin callsites and helper accessibility/test namespace changes are included.",
+      "score": 4,
+      "rationale": "Core integration is present across all ten named plugins, including removal of the three separately failing Clear calls. The moved tests retain Unicode/empty text, persistence, contention recovery, lock-failure preservation and post-write OLE-failure coverage. The remaining gap is localized scenario validation: the public sandbox report explicitly did not test a real remote session, and the later Clipboard History-enabled question remains unanswered. The separately reported Unit Converter double copy predates this change and is not missing foundation for this scoped fix.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/pull/52382",
-        "https://github.com/microsoft/PowerToys/pull/52382/files"
+        "https://github.com/microsoft/PowerToys/pull/52382/files",
+        "https://github.com/microsoft/PowerToys/blob/8521c40d6ac95cea2e28a5e3fc012bd4ebe78474/src/modules/launcher/Wox.Test/ClipboardHelperTests.cs",
+        "https://github.com/microsoft/PowerToys/pull/52382#issuecomment-7200494881",
+        "https://github.com/microsoft/PowerToys/pull/52382#issuecomment-7634417787",
+        "https://github.com/microsoft/PowerToys/issues/52386"
       ],
       "needed": null
     },
     "volume": {
       "score": null,
-      "rationale": "Final-review evidence remains pending. Observed inventory: 0 nonduplicate retained draft proposals, 0 confirmed unresolved automatic thread roots, and 0 unresolved roots without attributable automation proof. Submitted-review standalone findings and final validation still need reconciliation; observed counts are not a completed volume assessment.",
+      "rationale": "Pending an eligible completed current-head review and its exact final proposal bundle. The saved artifact remains review_in_progress, not a completed zero-finding review. All current upstream discussion pages were read, including the empty approval body and the later Clipboard History question; neither the approval nor an absence of inline threads establishes final proposal volume.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/pull/52382"
+        "https://github.com/microsoft/PowerToys/pull/52382",
+        "https://github.com/microsoft/PowerToys/pull/52382#pullrequestreview-6302522913",
+        "https://github.com/microsoft/PowerToys/pull/52382#issuecomment-7634417787"
       ],
       "needed": null
     }

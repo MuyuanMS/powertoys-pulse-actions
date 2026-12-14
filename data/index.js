@@ -2442,16 +2442,16 @@ window.BOARD_INDEX = {
       "comments": 6,
       "assessment": {
         "policy": "pr-readiness-v1",
-        "phase": "preflight",
-        "decision": "awaiting_review",
+        "phase": "post_review",
+        "decision": "eligible",
         "head_sha": "fe7395a6b19efafd0134c115bc7312396791143a",
-        "assessed_at": "2026-12-10T08:02:56.4310800+00:00",
+        "assessed_at": "2026-12-14T02:26:56.9798107Z",
         "source_updated_at": "2026-11-23T22:14:54Z",
         "scores": {
           "feature_behavior": 5,
           "architecture": 5,
           "completeness": 4,
-          "volume": null
+          "volume": 5
         }
       }
     },
@@ -385384,7 +385384,17 @@ window.BOARD_INDEX = {
       "comments": 2,
       "assessment": {
         "policy": "pr-readiness-v1",
-        "decision": "needs_revalidation"
+        "phase": "preflight",
+        "decision": "awaiting_review",
+        "head_sha": "8521c40d6ac95cea2e28a5e3fc012bd4ebe78474",
+        "assessed_at": "2026-12-14T02:25:10.0136375+00:00",
+        "source_updated_at": "2026-12-11T20:49:20Z",
+        "scores": {
+          "feature_behavior": 5,
+          "architecture": 5,
+          "completeness": 4,
+          "volume": null
+        }
       }
     },
     {
@@ -385837,16 +385847,16 @@ window.BOARD_INDEX = {
       "comments": 1,
       "assessment": {
         "policy": "pr-readiness-v1",
-        "phase": "preflight",
-        "decision": "awaiting_review",
+        "phase": "post_review",
+        "decision": "eligible",
         "head_sha": "043dce0d86b1224999a528f66a45676652464583",
-        "assessed_at": "2026-12-10T08:02:56.4310800+00:00",
+        "assessed_at": "2026-12-14T02:26:57.4375218Z",
         "source_updated_at": "2026-11-23T04:31:58Z",
         "scores": {
           "feature_behavior": 4,
           "architecture": 4,
           "completeness": 4,
-          "volume": null
+          "volume": 4
         }
       }
     },
@@ -387666,7 +387676,17 @@ window.BOARD_INDEX = {
       "comments": 9,
       "assessment": {
         "policy": "pr-readiness-v1",
-        "decision": "needs_revalidation"
+        "phase": "preflight",
+        "decision": "needs_context",
+        "head_sha": "b7cc39219b086bcfdb1c8ff4265698c586524781",
+        "assessed_at": "2026-12-14T02:23:57.9525195+00:00",
+        "source_updated_at": "2026-12-13T21:26:36Z",
+        "scores": {
+          "feature_behavior": 3,
+          "architecture": 3,
+          "completeness": 4,
+          "volume": null
+        }
       }
     },
     {
