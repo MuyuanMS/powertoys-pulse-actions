@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "policy": "pr-readiness-v1",
+  "phase": "preflight",
+  "head_sha": "d12a9ecaf6ca116be684c22ea7b66d18d6d5ee59",
+  "assessed_at": "2026-12-14T02:40:05.5287517+00:00",
+  "source_updated_at": "2026-12-11T13:55:03Z",
+  "decision": "awaiting_review",
+  "maintainer_summary": null,
+  "dimensions": {
+    "feature_behavior": {
+      "score": 5,
+      "rationale": "Restores the existing Space-only activation contract for a newly opened Explorer window, corroborated by the tracked report and collaborator reproduction. A cached negative now triggers the existing full eligibility check only for a foreground CabinetWClass window; it does not replace eligibility with the class-name test. Desktop, Peek, custom shortcuts and successful cached checks retain their existing paths. This is established behavior restoration, not a new activation feature or a claim of maintainer approval of this patch.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/issues/42533#issuecomment-3416506326",
+        "https://github.com/microsoft/PowerToys/issues/42533#issuecomment-6456497911",
+        "https://github.com/microsoft/PowerToys/blob/d12a9ecaf6ca116be684c22ea7b66d18d6d5ee59/src/modules/peek/peek/dllmain.cpp#L628-L685",
+        "https://github.com/microsoft/PowerToys/blob/d12a9ecaf6ca116be684c22ea7b66d18d6d5ee59/src/modules/peek/Peek.UI/PeekXAML/MainWindow.xaml.cs#L212-L227"
+      ],
+      "needed": null
+    },
+    "architecture": {
+      "score": 5,
+      "rationale": "Preserves the foreground-hook/debounce/cache architecture and existing ShellWindows-based eligibility authority. The keypress fallback reuses the same eligibility function already used for custom shortcuts and hook failure, then updates the existing atomic cache. There is no new event subscription, process, dependency, settings contract or alternative shell-selection implementation. The additional synchronous eligibility call and focus/cache races remain bounded normal-review considerations, not evidence of an unagreed redesign.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/blob/d12a9ecaf6ca116be684c22ea7b66d18d6d5ee59/src/modules/peek/peek/dllmain.cpp#L190-L239",
+        "https://github.com/microsoft/PowerToys/blob/d12a9ecaf6ca116be684c22ea7b66d18d6d5ee59/src/modules/peek/peek/dllmain.cpp#L324-L431",
+        "https://github.com/microsoft/PowerToys/blob/d12a9ecaf6ca116be684c22ea7b66d18d6d5ee59/src/modules/peek/peek/dllmain.cpp#L628-L655"
+      ],
+      "needed": null
+    },
+    "completeness": {
+      "score": 4,
+      "rationale": "The complete diff implements both the foreground class guard and the cache-miss retry inside the existing hotkey activation path, including storing the result and continuing through the existing invocation event. The existing viewer event handler and no-selected-item guard remain in place, including the typing/rename protection relevant to the linked discussion. The PR reports a before/after ARM64 Explorer reproduction, but adds no automated regression test; delayed registration, unrelated windows and rapid focus changes remain localized validation details. Core integration is present; this source assessment is not independent runtime verification.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/pull/52726",
+        "https://github.com/microsoft/PowerToys/pull/52726/files",
+        "https://github.com/microsoft/PowerToys/blob/d12a9ecaf6ca116be684c22ea7b66d18d6d5ee59/src/modules/peek/peek/dllmain.cpp#L628-L694",
+        "https://github.com/microsoft/PowerToys/blob/d12a9ecaf6ca116be684c22ea7b66d18d6d5ee59/src/modules/peek/Peek.UI/PeekXAML/App.xaml.cs#L235-L259",
+        "https://github.com/microsoft/PowerToys/blob/d12a9ecaf6ca116be684c22ea7b66d18d6d5ee59/src/modules/peek/Peek.UI/PeekXAML/MainWindow.xaml.cs#L212-L227",
+        "https://github.com/microsoft/PowerToys/issues/42565#issuecomment-4274290692"
+      ],
+      "needed": null
+    },
+    "volume": {
+      "score": null,
+      "rationale": "Pending a completed substantive matching-head review and its validated proposal bundle. The complete current upstream discussion contains no submitted reviews or review threads and only an Azure Pipelines authorization notice, which is not an actionable finding. An empty upstream inventory is not evidence of zero final review findings; no final volume or clean-review conclusion is claimed.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/pull/52726"
+      ],
+      "needed": null
+    }
+  },
+  "agreements": [],
+  "volume": null,
+  "number": 52726,
+  "kind": "pr_assessment"
+}
