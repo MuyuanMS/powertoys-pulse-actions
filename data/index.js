@@ -2995,6 +2995,18 @@ window.BOARD_INDEX = {
       "review_decision": "REVIEW_REQUIRED",
       "ci_state": null,
       "merge_state": "DIRTY",
+      "id": "pr-52098",
+      "kind": "pr",
+      "number": 52098,
+      "url": "https://github.com/microsoft/PowerToys/pull/52098",
+      "author": "khmyznikov",
+      "state": "open",
+      "is_community": false,
+      "mine": false,
+      "is_cmdpal": false,
+      "assignees": [],
+      "created_at": "2026-11-12T17:34:35Z",
+      "comments": 2,
       "track": "review",
       "stage": "review_ready",
       "owes": "maintainer",
@@ -3002,8 +3014,18 @@ window.BOARD_INDEX = {
       "waiting_since": null,
       "has_artifact": true,
       "agent_status": "review",
+      "title": "[UI Tests] Stabilize Mouse Without Borders Sandbox tests",
+      "updated_at": "2026-11-12T19:34:55Z",
+      "is_draft": false,
+      "labels": [
+        "Product-Mouse Without Borders",
+        "Ready for review"
+      ],
       "proposed_open": 0,
-      "primary_action": null,
+      "primary_action": {
+        "type": "approve",
+        "label": "Approve reviewed PR"
+      },
       "review_readiness": {
         "policy": "pr-readiness-v1",
         "phase": "preflight",
@@ -3018,26 +3040,6 @@ window.BOARD_INDEX = {
           "volume": null
         }
       },
-      "needs_revalidation": false,
-      "id": "pr-52098",
-      "kind": "pr",
-      "number": 52098,
-      "url": "https://github.com/microsoft/PowerToys/pull/52098",
-      "title": "[UI Tests] Stabilize Mouse Without Borders Sandbox tests",
-      "author": "khmyznikov",
-      "state": "open",
-      "is_draft": false,
-      "is_community": false,
-      "mine": false,
-      "is_cmdpal": false,
-      "labels": [
-        "Product-Mouse Without Borders",
-        "Ready for review"
-      ],
-      "assignees": [],
-      "created_at": "2026-11-12T17:34:35Z",
-      "updated_at": "2026-11-12T19:34:55Z",
-      "comments": 2,
       "assessment": {
         "policy": "pr-readiness-v1",
         "phase": "post_review",
@@ -3051,7 +3053,8 @@ window.BOARD_INDEX = {
           "completeness": 4,
           "volume": 5
         }
-      }
+      },
+      "needs_revalidation": false
     },
     {
       "issue_type": null,
@@ -6238,6 +6241,18 @@ window.BOARD_INDEX = {
       "review_decision": "REVIEW_REQUIRED",
       "ci_state": null,
       "merge_state": "DIRTY",
+      "id": "pr-51292",
+      "kind": "pr",
+      "number": 51292,
+      "url": "https://github.com/microsoft/PowerToys/pull/51292",
+      "author": "LegendaryBlair",
+      "state": "open",
+      "is_community": false,
+      "mine": false,
+      "is_cmdpal": false,
+      "assignees": [],
+      "created_at": "2026-10-14T06:04:44Z",
+      "comments": 1,
       "track": "review",
       "stage": "review_ready",
       "owes": "us",
@@ -6245,8 +6260,22 @@ window.BOARD_INDEX = {
       "waiting_since": null,
       "has_artifact": true,
       "agent_status": "review",
+      "title": "fix(common): publish native general settings atomically",
+      "updated_at": "2026-10-15T05:13:40Z",
+      "is_draft": false,
+      "labels": [
+        "Product-PowerToys Run",
+        "Product-PowerRename",
+        "Product-Image Resizer",
+        "Product-File Locksmith",
+        "Product-New+",
+        "Ready for review"
+      ],
       "proposed_open": 0,
-      "primary_action": null,
+      "primary_action": {
+        "type": "approve",
+        "label": "Approve reviewed PR"
+      },
       "review_readiness": {
         "policy": "pr-readiness-v1",
         "phase": "preflight",
@@ -6261,30 +6290,6 @@ window.BOARD_INDEX = {
           "volume": null
         }
       },
-      "needs_revalidation": false,
-      "id": "pr-51292",
-      "kind": "pr",
-      "number": 51292,
-      "url": "https://github.com/microsoft/PowerToys/pull/51292",
-      "title": "fix(common): publish native general settings atomically",
-      "author": "LegendaryBlair",
-      "state": "open",
-      "is_draft": false,
-      "is_community": false,
-      "mine": false,
-      "is_cmdpal": false,
-      "labels": [
-        "Product-PowerToys Run",
-        "Product-PowerRename",
-        "Product-Image Resizer",
-        "Product-File Locksmith",
-        "Product-New+",
-        "Ready for review"
-      ],
-      "assignees": [],
-      "created_at": "2026-10-14T06:04:44Z",
-      "updated_at": "2026-10-15T05:13:40Z",
-      "comments": 1,
       "assessment": {
         "policy": "pr-readiness-v1",
         "phase": "post_review",
@@ -6298,7 +6303,8 @@ window.BOARD_INDEX = {
           "completeness": 4,
           "volume": 5
         }
-      }
+      },
+      "needs_revalidation": false
     },
     {
       "track": null,
