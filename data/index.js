@@ -6646,11 +6646,21 @@ window.BOARD_INDEX = {
         "type": "post_review",
         "label": "Review one inline comment"
       },
+      "needs_revalidation": false,
       "assessment": {
         "policy": "pr-readiness-v1",
-        "decision": "needs_revalidation"
-      },
-      "needs_revalidation": false
+        "phase": "post_review",
+        "decision": "eligible",
+        "head_sha": "467d806047fbe29cbb1200d7a5af89b07d4cd699",
+        "assessed_at": "2026-12-14T02:07:16.5400053+00:00",
+        "source_updated_at": "2026-12-11T16:43:09Z",
+        "scores": {
+          "feature_behavior": 5,
+          "architecture": 5,
+          "completeness": 5,
+          "volume": 5
+        }
+      }
     },
     {
       "issue_type": null,
@@ -6755,7 +6765,17 @@ window.BOARD_INDEX = {
       },
       "assessment": {
         "policy": "pr-readiness-v1",
-        "decision": "needs_revalidation"
+        "phase": "post_review",
+        "decision": "eligible",
+        "head_sha": "2370631820222b55595a60da3aaa2e0bdb47227e",
+        "assessed_at": "2026-12-14T02:07:38.6404113Z",
+        "source_updated_at": "2026-12-11T23:06:22Z",
+        "scores": {
+          "feature_behavior": 4,
+          "architecture": 4,
+          "completeness": 4,
+          "volume": 5
+        }
       }
     },
     {

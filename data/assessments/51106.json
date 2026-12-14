@@ -1,51 +1,79 @@
 {
   "schema_version": 1,
   "policy": "pr-readiness-v1",
-  "phase": "preflight",
+  "phase": "post_review",
   "head_sha": "2370631820222b55595a60da3aaa2e0bdb47227e",
-  "assessed_at": "2026-12-10T08:02:56.4310800+00:00",
-  "source_updated_at": "2026-10-12T02:38:23Z",
-  "decision": "awaiting_review",
+  "assessed_at": "2026-12-14T02:07:38.6404113Z",
+  "source_updated_at": "2026-12-11T23:06:22Z",
+  "decision": "eligible",
+  "proposal_digest": "1cdc2b037cdeea9e81dfd3d48f3e615d5f65d332d4fbad6d6917b68ab13b2a35",
   "maintainer_summary": null,
   "dimensions": {
     "feature_behavior": {
       "score": 4,
-      "rationale": "Repeatable startup measurements and stage events fit established performance diagnostics.",
+      "rationale": "Repeatable startup diagnostics preserve runner startup order and align with existing performance measurement work. Stage logging and an explicitly invoked harness add bounded diagnostic behavior, not an automatic product service; the takeover is documented. Related benchmark usage supports scope, not an inferred maintainer approval.",
       "evidence": [
         "https://github.com/microsoft/PowerToys/pull/51106",
-        "https://github.com/microsoft/PowerToys/pull/51106/files"
+        "https://github.com/microsoft/PowerToys/pull/49891",
+        "https://github.com/microsoft/PowerToys/blob/2370631820222b55595a60da3aaa2e0bdb47227e/src/runner/main.cpp"
       ],
       "needed": null
     },
     "architecture": {
       "score": 4,
-      "rationale": "Uses a separate diagnostic provider and explicit opt-in measurement scripts, not an automatic new product service.",
+      "rationale": "Uses runner TraceLogging integration with a separate non-telemetry performance provider, an opt-in WPR profile and standalone measurement/comparison scripts. No startup scheduling redesign, dependency foundation or new always-running service is introduced.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/pull/51106",
-        "https://github.com/microsoft/PowerToys/pull/51106/files"
+        "https://github.com/microsoft/PowerToys/blob/2370631820222b55595a60da3aaa2e0bdb47227e/src/runner/trace.cpp",
+        "https://github.com/microsoft/PowerToys/blob/2370631820222b55595a60da3aaa2e0bdb47227e/tools/performance/PowerToys.Performance.wprp",
+        "https://github.com/microsoft/PowerToys/blob/2370631820222b55595a60da3aaa2e0bdb47227e/doc/devdocs/core/runner.md"
       ],
       "needed": null
     },
     "completeness": {
       "score": 4,
-      "rationale": "Runner stages/provider, comparison/measurement tools, recording profile and documentation are implemented; takeover/restore proposals still need exact-tree validation.",
+      "rationale": "All five stage markers, eight measurement scenarios, sample aggregation/comparison, WPR profile and usage documentation are implemented. Elevation/session safeguards and prior serialization/comparison feedback are present. The retained two-edit restore-path correction is a localized gap, not missing core functionality. This assessment does not claim new runtime validation.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/pull/51106",
-        "https://github.com/microsoft/PowerToys/pull/51106/files"
+        "https://github.com/microsoft/PowerToys/blob/2370631820222b55595a60da3aaa2e0bdb47227e/tools/performance/Measure-StartupPerformance.ps1",
+        "https://github.com/microsoft/PowerToys/blob/2370631820222b55595a60da3aaa2e0bdb47227e/tools/performance/Compare-StartupPerformance.ps1",
+        "https://github.com/microsoft/PowerToys/blob/2370631820222b55595a60da3aaa2e0bdb47227e/tools/performance/README.md",
+        "https://github.com/microsoft/PowerToys/pull/51106#discussion_r4228462565",
+        "https://github.com/microsoft/PowerToys/pull/51106#discussion_r4228462840"
       ],
       "needed": null
     },
     "volume": {
-      "score": null,
-      "rationale": "Final-review evidence remains pending. Observed inventory: 2 nonduplicate retained draft proposals, 0 confirmed unresolved automatic thread roots, and 0 unresolved roots without attributable automation proof. Submitted-review standalone findings and final validation still need reconciliation; observed counts are not a completed volume assessment.",
+      "score": 5,
+      "rationale": "The actual matching-head review has two new inline edit members in one wholly-new atomic correction; both count. Complete paginated discussion contains four resolved roots, five submitted reviews and two process notices: no unresolved automatic roots or independent standalone findings. Combined final volume is 2.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/pull/51106"
+        "https://github.com/microsoft/PowerToys/pull/51106",
+        "https://github.com/microsoft/PowerToys/pull/51106#pullrequestreview-5462767175",
+        "https://github.com/microsoft/PowerToys/blob/2370631820222b55595a60da3aaa2e0bdb47227e/tools/performance/Measure-StartupPerformance.ps1"
       ],
       "needed": null
     }
   },
   "agreements": [],
-  "volume": null,
+  "volume": {
+    "raw_proposed": 2,
+    "distinct_new": 2,
+    "existing_unresolved_automatic": 0,
+    "combined": 2,
+    "proposals": [
+      {
+        "id": "restore-reparse-component-guard-helper",
+        "decision": "new",
+        "reason": "Adds the missing stable reparse-point destination guard. Complete current discussion addresses elevation, session filtering, lifecycle serialization and comparison shape, not junction redirection. Required atomic member 1/2 is a separate edit, not a duplicate of its call site.",
+        "duplicate_of": null
+      },
+      {
+        "id": "restore-reparse-component-guard-call",
+        "decision": "new",
+        "reason": "Invokes the guard before destination hash/copy inside the existing failure-count path. No matching existing request; required atomic member 2/2 is counted separately and cannot be selected without the helper.",
+        "duplicate_of": null
+      }
+    ],
+    "existing_comments": []
+  },
   "number": 51106,
   "kind": "pr_assessment"
 }
