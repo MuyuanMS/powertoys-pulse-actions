@@ -6684,6 +6684,18 @@ window.BOARD_INDEX = {
       "review_decision": "REVIEW_REQUIRED",
       "ci_state": null,
       "merge_state": "DIRTY",
+      "id": "pr-51128",
+      "kind": "pr",
+      "number": 51128,
+      "url": "https://github.com/microsoft/PowerToys/pull/51128",
+      "author": "niels9001",
+      "state": "open",
+      "is_community": false,
+      "mine": false,
+      "is_cmdpal": false,
+      "assignees": [],
+      "created_at": "2026-10-08T18:31:17Z",
+      "comments": 5,
       "track": "review",
       "stage": "review_ready",
       "owes": "us",
@@ -6691,8 +6703,18 @@ window.BOARD_INDEX = {
       "waiting_since": null,
       "has_artifact": true,
       "agent_status": "review",
+      "title": "Mouse Jump settings: render preview from Windows wallpaper with acrylic taskbar",
+      "updated_at": "2026-10-12T18:45:57Z",
+      "is_draft": false,
+      "labels": [
+        "Product-Settings",
+        "Ready for review"
+      ],
       "proposed_open": 0,
-      "primary_action": null,
+      "primary_action": {
+        "type": "approve",
+        "label": "Approve PR"
+      },
       "review_readiness": {
         "policy": "pr-readiness-v1",
         "phase": "preflight",
@@ -6707,26 +6729,6 @@ window.BOARD_INDEX = {
           "volume": null
         }
       },
-      "needs_revalidation": false,
-      "id": "pr-51128",
-      "kind": "pr",
-      "number": 51128,
-      "url": "https://github.com/microsoft/PowerToys/pull/51128",
-      "title": "Mouse Jump settings: render preview from Windows wallpaper with acrylic taskbar",
-      "author": "niels9001",
-      "state": "open",
-      "is_draft": false,
-      "is_community": false,
-      "mine": false,
-      "is_cmdpal": false,
-      "labels": [
-        "Product-Settings",
-        "Ready for review"
-      ],
-      "assignees": [],
-      "created_at": "2026-10-08T18:31:17Z",
-      "updated_at": "2026-10-12T18:45:57Z",
-      "comments": 5,
       "assessment": {
         "policy": "pr-readiness-v1",
         "phase": "post_review",
@@ -6740,7 +6742,8 @@ window.BOARD_INDEX = {
           "completeness": 4,
           "volume": 5
         }
-      }
+      },
+      "needs_revalidation": false
     },
     {
       "issue_type": null,
