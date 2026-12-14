@@ -85,11 +85,11 @@ window.BOARD_INDEX = {
     ]
   },
   "counts": {
-    "open_prs": 240,
+    "open_prs": 239,
     "open_issues": 11218,
     "community": 10344,
-    "artifacts": 2248,
-    "assessments": 124
+    "artifacts": 2247,
+    "assessments": 123
   },
   "impact": {
     "as_of": "2026-11-21T15:52:25.2381377+08:00",
@@ -148,7 +148,6 @@ window.BOARD_INDEX = {
     51383,
     51381,
     51380,
-    51292,
     51162,
     51153,
     51149,
@@ -6234,77 +6233,6 @@ window.BOARD_INDEX = {
       "created_at": "2026-10-16T06:42:05Z",
       "updated_at": "2026-10-16T06:49:15Z",
       "comments": 0
-    },
-    {
-      "issue_type": null,
-      "priority": null,
-      "review_decision": "REVIEW_REQUIRED",
-      "ci_state": null,
-      "merge_state": "DIRTY",
-      "track": "review",
-      "stage": "review_ready",
-      "owes": "us",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": true,
-      "agent_status": "review",
-      "proposed_open": 0,
-      "primary_action": {
-        "type": "approve",
-        "label": "Approve reviewed PR"
-      },
-      "review_readiness": {
-        "policy": "pr-readiness-v1",
-        "phase": "preflight",
-        "decision": "awaiting_review",
-        "head_sha": "b880f4beb215b64aca7dcb9eb1660e645db42ab5",
-        "assessed_at": "2026-12-10T08:02:56.4310800+00:00",
-        "source_updated_at": "2026-10-15T05:13:40Z",
-        "scores": {
-          "feature_behavior": 5,
-          "architecture": 4,
-          "completeness": 4,
-          "volume": null
-        }
-      },
-      "needs_revalidation": false,
-      "id": "pr-51292",
-      "kind": "pr",
-      "number": 51292,
-      "url": "https://github.com/microsoft/PowerToys/pull/51292",
-      "title": "fix(common): publish native general settings atomically",
-      "author": "LegendaryBlair",
-      "state": "open",
-      "is_draft": false,
-      "is_community": false,
-      "mine": false,
-      "is_cmdpal": false,
-      "labels": [
-        "Product-PowerToys Run",
-        "Product-PowerRename",
-        "Product-Image Resizer",
-        "Product-File Locksmith",
-        "Product-New+",
-        "Ready for review"
-      ],
-      "assignees": [],
-      "created_at": "2026-10-14T06:04:44Z",
-      "updated_at": "2026-10-15T05:13:40Z",
-      "comments": 1,
-      "assessment": {
-        "policy": "pr-readiness-v1",
-        "phase": "post_review",
-        "decision": "nothing_to_post",
-        "head_sha": "b880f4beb215b64aca7dcb9eb1660e645db42ab5",
-        "assessed_at": "2026-12-14T01:11:47.7342285Z",
-        "source_updated_at": "2026-10-15T05:13:40Z",
-        "scores": {
-          "feature_behavior": 5,
-          "architecture": 4,
-          "completeness": 4,
-          "volume": 5
-        }
-      }
     },
     {
       "track": null,
@@ -389418,7 +389346,6 @@ window.BOARD_INDEX = {
       }
     }
   ],
-  "pr_inventory_updated_at": "2026-12-14T03:40:54.1975896+00:00",
   "assessment_numbers": [
     52257,
     52256,
@@ -389455,7 +389382,6 @@ window.BOARD_INDEX = {
     51404,
     51392,
     51383,
-    51292,
     51162,
     51153,
     51149,
@@ -389544,5 +389470,6 @@ window.BOARD_INDEX = {
     52718,
     52700,
     52795
-  ]
+  ],
+  "pr_inventory_updated_at": "2026-12-14T06:49:52.8991725+00:00"
 };
