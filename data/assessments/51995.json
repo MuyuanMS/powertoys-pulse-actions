@@ -2,42 +2,49 @@
   "schema_version": 1,
   "policy": "pr-readiness-v1",
   "phase": "preflight",
-  "head_sha": "4bf276d156ac5251acb12f3376207969e9b337e4",
-  "assessed_at": "2026-12-10T08:02:56.4310800+00:00",
-  "source_updated_at": "2026-11-24T06:11:16Z",
+  "head_sha": "a3d8a6b5c7fe26b4157de3ee08dda195778932ce",
+  "assessed_at": "2026-12-14T01:49:43.9232376+00:00",
+  "source_updated_at": "2026-12-11T06:51:35Z",
   "decision": "awaiting_review",
   "maintainer_summary": null,
   "dimensions": {
     "feature_behavior": {
       "score": 4,
-      "rationale": "Shared animated borders are a bounded visual refinement of existing AlwaysOnTop and Grab And Move indicators.",
+      "rationale": "Refines existing Always On Top and Grab and Move border indicators rather than introducing a new workflow: existing settings feed the renderer, GaM retains its wash/info overlay, and both modules retain legacy rendering fallback. Halo/highlight and the brief system-preference-aware fade are bounded visual changes.",
       "evidence": [
         "https://github.com/microsoft/PowerToys/pull/51995",
-        "https://github.com/microsoft/PowerToys/pull/51995/files"
+        "https://github.com/microsoft/PowerToys/blob/a3d8a6b5c7fe26b4157de3ee08dda195778932ce/src/modules/alwaysontop/AlwaysOnTop/WindowBorder.cpp",
+        "https://github.com/microsoft/PowerToys/blob/a3d8a6b5c7fe26b4157de3ee08dda195778932ce/src/modules/GrabAndMove/GrabAndMove/main.cpp",
+        "https://github.com/microsoft/PowerToys/blob/a3d8a6b5c7fe26b4157de3ee08dda195778932ce/src/common/WindowBorder/CompositionBorder.cpp"
       ],
       "needed": null
     },
     "architecture": {
       "score": 4,
-      "rationale": "Factors border geometry/Composition rendering into a reusable native helper while keeping module integration points.",
+      "rationale": "Shares pure geometry and an HWND-based Composition helper compiled into the existing native modules. Module owners retain window lifecycle/settings responsibility, creation can return null for fallback, and no new service, IPC contract or deployment binary is added. Dispatcher/compositor lifetime remains a bounded implementation review detail.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/pull/51995",
-        "https://github.com/microsoft/PowerToys/pull/51995/files"
+        "https://github.com/microsoft/PowerToys/blob/a3d8a6b5c7fe26b4157de3ee08dda195778932ce/src/common/WindowBorder/BorderGeometry.h",
+        "https://github.com/microsoft/PowerToys/blob/a3d8a6b5c7fe26b4157de3ee08dda195778932ce/src/common/WindowBorder/CompositionBorder.h",
+        "https://github.com/microsoft/PowerToys/blob/a3d8a6b5c7fe26b4157de3ee08dda195778932ce/src/modules/alwaysontop/AlwaysOnTop/AlwaysOnTop.vcxproj",
+        "https://github.com/microsoft/PowerToys/blob/a3d8a6b5c7fe26b4157de3ee08dda195778932ce/src/modules/GrabAndMove/GrabAndMove/GrabAndMove.vcxproj"
       ],
       "needed": null
     },
     "completeness": {
       "score": 4,
-      "rationale": "Renderer, geometry, both module project/callsite integrations and geometry/UI test changes are present.",
+      "rationale": "The renderer, layout math, both module initialization/update/hide/cleanup paths, project registrations, eleven geometry test cases and halo-aware AoT UI sampling are present. Error-recovery details and remaining runtime/platform coverage are localized review and validation work, not missing core foundations; this is not build or runtime sign-off.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/pull/51995",
-        "https://github.com/microsoft/PowerToys/pull/51995/files"
+        "https://github.com/microsoft/PowerToys/blob/a3d8a6b5c7fe26b4157de3ee08dda195778932ce/src/common/WindowBorder/CompositionBorder.cpp",
+        "https://github.com/microsoft/PowerToys/blob/a3d8a6b5c7fe26b4157de3ee08dda195778932ce/src/common/UnitTests-CommonUtils/WindowBorderGeometry.Tests.cpp",
+        "https://github.com/microsoft/PowerToys/blob/a3d8a6b5c7fe26b4157de3ee08dda195778932ce/src/common/UnitTests-CommonUtils/UnitTests-CommonUtils.vcxproj",
+        "https://github.com/microsoft/PowerToys/blob/a3d8a6b5c7fe26b4157de3ee08dda195778932ce/src/modules/alwaysontop/Tests/AlwaysOnTop.UITests/AlwaysOnTopTests.cs",
+        "https://github.com/microsoft/PowerToys/blob/a3d8a6b5c7fe26b4157de3ee08dda195778932ce/src/modules/GrabAndMove/GrabAndMove/main.cpp"
       ],
       "needed": null
     },
     "volume": {
       "score": null,
-      "rationale": "Final-review evidence remains pending. Observed inventory: 0 nonduplicate retained draft proposals, 0 confirmed unresolved automatic thread roots, and 0 unresolved roots without attributable automation proof. Submitted-review standalone findings and final validation still need reconciliation; observed counts are not a completed volume assessment.",
+      "rationale": "Pending an actual validated matching-head review proposal payload and its proposal/group reconciliation against complete live discussion. The available neutral pending review item does not establish a completed review or final feedback volume.",
       "evidence": [
         "https://github.com/microsoft/PowerToys/pull/51995"
       ],

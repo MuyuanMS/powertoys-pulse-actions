@@ -3521,7 +3521,17 @@ window.BOARD_INDEX = {
       "primary_action": null,
       "assessment": {
         "policy": "pr-readiness-v1",
-        "decision": "needs_revalidation"
+        "phase": "preflight",
+        "decision": "awaiting_review",
+        "head_sha": "a3d8a6b5c7fe26b4157de3ee08dda195778932ce",
+        "assessed_at": "2026-12-14T01:49:43.9232376+00:00",
+        "source_updated_at": "2026-12-11T06:51:35Z",
+        "scores": {
+          "feature_behavior": 4,
+          "architecture": 4,
+          "completeness": 4,
+          "volume": null
+        }
       }
     },
     {
@@ -3564,7 +3574,17 @@ window.BOARD_INDEX = {
       "primary_action": null,
       "assessment": {
         "policy": "pr-readiness-v1",
-        "decision": "needs_revalidation"
+        "phase": "preflight",
+        "decision": "awaiting_review",
+        "head_sha": "526de5254952b382a3f1f1d8770c68bb0a3f193a",
+        "assessed_at": "2026-12-14T01:49:28.9124950+00:00",
+        "source_updated_at": "2026-12-13T18:07:51Z",
+        "scores": {
+          "feature_behavior": 4,
+          "architecture": 4,
+          "completeness": 4,
+          "volume": null
+        }
       }
     },
     {
