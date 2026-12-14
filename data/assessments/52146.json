@@ -2,42 +2,49 @@
   "schema_version": 1,
   "policy": "pr-readiness-v1",
   "phase": "preflight",
-  "head_sha": "5f352d0f109f3aecf9465e3a0aeada52c2fd5604",
-  "assessed_at": "2026-12-10T08:02:56.4310800+00:00",
-  "source_updated_at": "2026-12-07T21:35:54Z",
+  "head_sha": "b2431217b0b30699d6722d430b8557dfb9a01b66",
+  "assessed_at": "2026-12-14T01:56:18.4524017+00:00",
+  "source_updated_at": "2026-12-13T14:09:00Z",
   "decision": "awaiting_review",
   "maintainer_summary": null,
   "dimensions": {
     "feature_behavior": {
       "score": 5,
-      "rationale": "Member discussion explicitly agrees to confirmation with SID-based stronger service-account warnings and Cancel-first behavior.",
+      "rationale": "The agreed confirmation and opt-out are implemented with Cancel first, full owner-SID comparison, confirmation for unknown owners, and the explicitly agreed shared service-account warning scope. The current Entra cases retain exact identity comparison.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/pull/52146",
-        "https://github.com/microsoft/PowerToys/pull/52146/files"
+        "https://github.com/microsoft/PowerToys/pull/52146#issuecomment-7186814058",
+        "https://github.com/microsoft/PowerToys/issues/21807#issuecomment-6711473683",
+        "https://github.com/microsoft/PowerToys/blob/b2431217b0b30699d6722d430b8557dfb9a01b66/src/modules/FileLocksmith/FileLocksmithUI/Helpers/ProcessOwner.cs",
+        "https://github.com/microsoft/PowerToys/blob/b2431217b0b30699d6722d430b8557dfb9a01b66/src/modules/FileLocksmith/FileLocksmithUI/FileLocksmithXAML/Views/MainPage.xaml.cs"
       ],
       "needed": null
     },
     "architecture": {
       "score": 4,
-      "rationale": "Extends the existing File Locksmith owner interop, module settings and Settings/DSC adapters.",
+      "rationale": "Extends existing native owner data, WinRT results, WinUI view/viewmodel and module-owned settings rather than introducing a new subsystem. The accepted File Locksmith adapter integrates CLI and the established DSC function-data extension point; interface changes remain bounded review details.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/pull/52146",
-        "https://github.com/microsoft/PowerToys/pull/52146/files"
+        "https://github.com/microsoft/PowerToys/pull/52146#issuecomment-7186814058",
+        "https://github.com/microsoft/PowerToys/blob/b2431217b0b30699d6722d430b8557dfb9a01b66/src/modules/FileLocksmith/FileLocksmithLibInterop/ProcessResult.idl",
+        "https://github.com/microsoft/PowerToys/blob/b2431217b0b30699d6722d430b8557dfb9a01b66/src/settings-ui/Settings.UI.Library/FileLocksmithSettingsAdapter.cs",
+        "https://github.com/microsoft/PowerToys/blob/b2431217b0b30699d6722d430b8557dfb9a01b66/src/dsc/v3/PowerToys.DSC/Models/FunctionData/FileLocksmithSettingsFunctionData.cs"
       ],
       "needed": null
     },
     "completeness": {
       "score": 4,
-      "rationale": "Owner SID propagation, dialog, live setting reads, CLI/DSC handling and regression sources are present; author fixed replies do not resolve the two remaining threads.",
+      "rationale": "Core confirmation, SID propagation, fail-safe live preference reads, Settings/native persistence, CLI/DSC integration, localized strings, documentation and regression sources are present. Current code retains per-module read-failure isolation, the Entra assertion correction and Win11 menu registration integration. Remaining verification is bounded normal review, not missing foundations.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/pull/52146",
-        "https://github.com/microsoft/PowerToys/pull/52146/files"
+        "https://github.com/microsoft/PowerToys/blob/b2431217b0b30699d6722d430b8557dfb9a01b66/src/modules/FileLocksmith/FileLocksmithExt/PowerToysModule.cpp",
+        "https://github.com/microsoft/PowerToys/blob/b2431217b0b30699d6722d430b8557dfb9a01b66/src/modules/FileLocksmith/Tests/FileLocksmithUI.UnitTests/ProcessOwnerTests.cs",
+        "https://github.com/microsoft/PowerToys/blob/b2431217b0b30699d6722d430b8557dfb9a01b66/src/settings-ui/Settings.UI.Library/Utilities/GetSettingCommandLineCommand.cs",
+        "https://github.com/microsoft/PowerToys/blob/b2431217b0b30699d6722d430b8557dfb9a01b66/src/modules/FileLocksmith/Tests/FileLocksmith.UITests/FileLocksmithProcessListTests.cs",
+        "https://github.com/microsoft/PowerToys/pull/52146#pullrequestreview-6302511235"
       ],
       "needed": null
     },
     "volume": {
       "score": null,
-      "rationale": "Final-review evidence remains pending. Observed inventory: 0 nonduplicate retained draft proposals, 0 confirmed unresolved automatic thread roots, and 2 unresolved roots without attributable automation proof. Submitted-review standalone findings and final validation still need reconciliation; observed counts are not a completed volume assessment.",
+      "rationale": "Pending the final matching-head proposed-review payload and its proposal/group reconciliation with live discussion roots; no final feedback-volume score is assigned.",
       "evidence": [
         "https://github.com/microsoft/PowerToys/pull/52146"
       ],
@@ -46,12 +53,29 @@
   },
   "agreements": [
     {
-      "maintainer": "moooyo",
-      "url": "https://github.com/microsoft/PowerToys/pull/52146#issuecomment-7186814058",
+      "maintainer": "htcfreek",
+      "url": "https://github.com/microsoft/PowerToys/issues/21807#issuecomment-6711473683",
       "scope": [
         "behavior"
       ],
-      "evidence": "Accepts confirmation and a stronger warning for SYSTEM, LOCAL SERVICE, NETWORK SERVICE and NT SERVICE accounts, with shared SID classification; other identities retain regular confirmation. Keeps the configuration adapter in scope, not a blanket ABI approval."
+      "evidence": "Explicitly welcomes the confirmation contribution and accepts the setting in the same PR, answering the preceding dialog/setting proposal."
+    },
+    {
+      "maintainer": "moooyo",
+      "url": "https://github.com/microsoft/PowerToys/pull/52146#issuecomment-7186814058",
+      "scope": [
+        "behavior",
+        "architecture"
+      ],
+      "evidence": "Accepts the outlined fix plan, fixes stronger-warning scope to SYSTEM/LOCAL SERVICE/NETWORK SERVICE/NT SERVICE with shared SID classification, and expressly retains the module-file adapter in this PR. Architectural agreement is limited to this integration, not blanket interop approval."
+    },
+    {
+      "maintainer": "moooyo",
+      "url": "https://github.com/microsoft/PowerToys/pull/52146#pullrequestreview-6211745922",
+      "scope": [
+        "behavior"
+      ],
+      "evidence": "Accepts failure on corrupt-file DSC set and Cancel-first focus without keyboard-scroll tab stop for now; requires per-module get isolation in this PR."
     }
   ],
   "volume": null,

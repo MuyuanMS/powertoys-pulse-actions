@@ -2,49 +2,66 @@
   "schema_version": 1,
   "policy": "pr-readiness-v1",
   "phase": "preflight",
-  "head_sha": "e0df25f2979d45d1e45c2004775cedf6997d69f8",
-  "assessed_at": "2026-12-10T08:02:56.4310800+00:00",
-  "source_updated_at": "2026-12-03T06:37:01Z",
+  "head_sha": "4b6d9e31ad391ce2f30ef1b29600804795fbb1f8",
+  "assessed_at": "2026-12-14T01:56:01.5726066+00:00",
+  "source_updated_at": "2026-12-14T00:09:20Z",
   "decision": "awaiting_review",
   "maintainer_summary": null,
   "dimensions": {
     "feature_behavior": {
       "score": 5,
-      "rationale": "Moves long auto-copy work out of the hook and avoids restoring modifiers from stale physical-state snapshots.",
+      "rationale": "Restores responsive hotkey copy/paste without re-pressing modifiers from stale key-state snapshots. Current source includes generic modifiers, preserves input-target checks, and permits non-copy ShowUI without a foreground target; the previously requested edge cases are addressed.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/pull/52252",
-        "https://github.com/microsoft/PowerToys/pull/52252/files"
+        "https://github.com/microsoft/PowerToys/issues/50127",
+        "https://github.com/microsoft/PowerToys/pull/52252#pullrequestreview-6278373209",
+        "https://github.com/microsoft/PowerToys/blob/4b6d9e31ad391ce2f30ef1b29600804795fbb1f8/src/modules/AdvancedPaste/AdvancedPasteModuleInterface/dllmain.cpp",
+        "https://github.com/microsoft/PowerToys/blob/4b6d9e31ad391ce2f30ef1b29600804795fbb1f8/src/modules/AdvancedPaste/AdvancedPasteModuleInterface/HotkeyWork.h"
       ],
       "needed": null
     },
     "architecture": {
       "score": 4,
-      "rationale": "An owned cancellable worker replaces detached blocking work within the existing module interface.",
+      "rationale": "An owned cancellable worker with a bounded queue and repeat coalescing moves blocking work off the hook while retaining module/process-manager boundaries. Disable joins work before stopping the process manager; this follows the explicitly supported off-hook direction with bounded implementation decisions.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/pull/52252",
-        "https://github.com/microsoft/PowerToys/pull/52252/files"
+        "https://github.com/microsoft/PowerToys/pull/52252#pullrequestreview-6278373209",
+        "https://github.com/microsoft/PowerToys/blob/4b6d9e31ad391ce2f30ef1b29600804795fbb1f8/src/modules/AdvancedPaste/AdvancedPasteModuleInterface/HotkeyWork.h",
+        "https://github.com/microsoft/PowerToys/blob/4b6d9e31ad391ce2f30ef1b29600804795fbb1f8/src/modules/AdvancedPaste/AdvancedPasteModuleInterface/dllmain.cpp"
       ],
       "needed": null
     },
     "completeness": {
       "score": 4,
-      "rationale": "Worker ownership, enable/disable state, focus/clipboard checks, solution/project entries and test sources are present.",
+      "rationale": "Core action routing, worker ownership and cancellation, focus/modifier/clipboard guards, external ShowUI integration, solution/project entries, developer documentation and eleven focused test methods are present. The three prior edge-case requests are implemented; live input/focus integration remains a localized verification consideration rather than a missing foundation.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/pull/52252",
-        "https://github.com/microsoft/PowerToys/pull/52252/files"
+        "https://github.com/microsoft/PowerToys/blob/4b6d9e31ad391ce2f30ef1b29600804795fbb1f8/src/modules/AdvancedPaste/AdvancedPasteModuleInterface.UnitTests/HotkeyWorkTests.cpp",
+        "https://github.com/microsoft/PowerToys/blob/4b6d9e31ad391ce2f30ef1b29600804795fbb1f8/PowerToys.slnx",
+        "https://github.com/microsoft/PowerToys/blob/4b6d9e31ad391ce2f30ef1b29600804795fbb1f8/doc/devdocs/modules/advancedpaste.md",
+        "https://github.com/microsoft/PowerToys/pull/52252#discussion_r4883889683",
+        "https://github.com/microsoft/PowerToys/pull/52252#discussion_r4883889636",
+        "https://github.com/microsoft/PowerToys/pull/52252#discussion_r4883889658"
       ],
       "needed": null
     },
     "volume": {
       "score": null,
-      "rationale": "Final-review evidence remains pending. Observed inventory: 0 nonduplicate retained draft proposals, 0 confirmed unresolved automatic thread roots, and 0 unresolved roots without attributable automation proof. Submitted-review standalone findings and final validation still need reconciliation; observed counts are not a completed volume assessment.",
+      "rationale": "Pending an actual completed matching-head review proposal payload. The complete current discussion, including standalone review bodies and explicitly relayed automatic feedback, has been audited, but that inventory alone cannot establish the final proposed-comment count or duplicate/group decisions.",
       "evidence": [
         "https://github.com/microsoft/PowerToys/pull/52252"
       ],
       "needed": null
     }
   },
-  "agreements": [],
+  "agreements": [
+    {
+      "maintainer": "moooyo",
+      "url": "https://github.com/microsoft/PowerToys/pull/52252#pullrequestreview-6278373209",
+      "scope": [
+        "behavior",
+        "architecture"
+      ],
+      "evidence": "Explicitly supports moving auto-copy/paste off the keyboard hook and removing modifier re-injection. This direction remains in the current implementation; the three accompanying edge-case requests now have matching source corrections and resolved threads. The agreement is historical, not a relabeled current-head review."
+    }
+  ],
   "volume": null,
   "number": 52252,
   "kind": "pr_assessment"
