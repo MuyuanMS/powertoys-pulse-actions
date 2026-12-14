@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "policy": "pr-readiness-v1",
+  "phase": "preflight",
+  "head_sha": "5dbc4efee08915f09a269d6ee2db11c929ece5e4",
+  "assessed_at": "2026-12-14T02:46:13.5998095+00:00",
+  "source_updated_at": "2026-12-12T14:24:58Z",
+  "decision": "hold",
+  "maintainer_summary": "The implementation is substantive, but adopting the shared native renderer for both SVG paths needs an explicit architectural decision, and the intended preview/input compatibility boundary needs clarification. This assessment does not establish a product defect or merge readiness.",
+  "dimensions": {
+    "feature_behavior": {
+      "score": 3,
+      "rationale": "Removing per-thumbnail browser startup directly addresses #34491, and the changed tests preserve aspect ratio, transparency and Inkscape namespace handling. However, the preview also changes from a browser-hosted SVG document to a static PictureBox, and formerly accepted HTML-wrapped SVG inputs are now explicitly rejected by the thumbnail tests. The public discussion does not establish whether those compatibility boundaries are intended product scope. This is an unresolved behavior decision, not a demonstrated rendering defect or a penalty for changing renderer.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/issues/34491",
+        "https://github.com/microsoft/PowerToys/blob/166f1ea31c01e825ffdf6fc790072bd3e0107937/src/modules/previewpane/SvgPreviewHandler/SvgPreviewControl.cs",
+        "https://github.com/microsoft/PowerToys/blob/5dbc4efee08915f09a269d6ee2db11c929ece5e4/src/modules/previewpane/SvgPreviewHandler/SvgPreviewControl.cs",
+        "https://github.com/microsoft/PowerToys/blob/166f1ea31c01e825ffdf6fc790072bd3e0107937/src/modules/previewpane/UnitTests-SvgThumbnailProvider/SvgThumbnailProviderTests.cs",
+        "https://github.com/microsoft/PowerToys/blob/5dbc4efee08915f09a269d6ee2db11c929ece5e4/src/modules/previewpane/UnitTests-SvgThumbnailProvider/SvgThumbnailProviderTests.cs"
+      ],
+      "needed": "Clarify the supported-content boundary for static SVG previews and HTML-wrapped inputs, with scoped maintainer direction or compatibility evidence showing that established supported scenarios remain covered. This assessment does not assert that HTML-wrapped documents are a required SVG format."
+    },
+    "architecture": {
+      "score": 2,
+      "rationale": "This replaces both WebView2 rendering paths with a shared native-backed renderer: FilePreviewCommon now depends on Cimbalino.Resvg 0.3.0, SvgImage owns the native document and writes GDI bitmap memory directly, and both handlers consume that layer. This materially changes renderer ownership, native dependency distribution and the preview's execution model, rather than merely optimizing the existing browser path. The author explicitly says no work has been agreed; the linked resvg/toolchain proposal is also the author's request for direction, not maintainer approval. Consuming prebuilt NuGet assets avoids the earlier proposed Rust toolchain, so absence of Rust build setup is not treated as a defect.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/pull/52741",
+        "https://github.com/microsoft/PowerToys/issues/34491#issuecomment-7523858066",
+        "https://github.com/microsoft/PowerToys/blob/5dbc4efee08915f09a269d6ee2db11c929ece5e4/Directory.Packages.props",
+        "https://github.com/microsoft/PowerToys/blob/5dbc4efee08915f09a269d6ee2db11c929ece5e4/src/common/FilePreviewCommon/FilePreviewCommon.csproj",
+        "https://github.com/microsoft/PowerToys/blob/5dbc4efee08915f09a269d6ee2db11c929ece5e4/src/common/FilePreviewCommon/SvgImage.cs",
+        "https://github.com/microsoft/PowerToys/blob/5dbc4efee08915f09a269d6ee2db11c929ece5e4/src/modules/previewpane/SvgThumbnailProvider/SvgThumbnailProvider.csproj"
+      ],
+      "needed": "Obtain a scoped maintainer decision accepting native resvg rendering for both thumbnails and previews, the Cimbalino.Resvg distribution/maintenance dependency and its shared FilePreviewCommon placement, including the official dependency-feed and native-asset servicing approach. Alternatively narrow or revise the integration to an accepted boundary. This is an assessment hold, not a claim that the design is technically invalid."
+    },
+    "completeness": {
+      "score": 4,
+      "rationale": "The core implementation is present end to end: shared load/render/disposal, thumbnail entry-point wiring and browser-profile cleanup removal, preview resize/DPI rendering and unload cleanup, settings-driven backgrounds, dependency and signing declarations, notices, managed pixel/invalid-input tests and a native no-browser-profile integration assertion. The existing installer generator harvests DLLs from the application outputs, so lack of a new hand-written Product.wxs entry does not establish missing packaging. Remaining dependency-feed availability, architecture-specific native output and installed behavior require ordinary validation; no substantial missing implementation foundation is established by this source-only assessment. Reported passing tests and benchmarks are author evidence, not independently reproduced results.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/blob/5dbc4efee08915f09a269d6ee2db11c929ece5e4/src/common/FilePreviewCommon/SvgImage.cs",
+        "https://github.com/microsoft/PowerToys/blob/5dbc4efee08915f09a269d6ee2db11c929ece5e4/src/modules/previewpane/SvgPreviewHandler/SvgPreviewControl.cs",
+        "https://github.com/microsoft/PowerToys/blob/5dbc4efee08915f09a269d6ee2db11c929ece5e4/src/modules/previewpane/UnitTests-SvgThumbnailProvider/SvgThumbnailProviderTests.cs",
+        "https://github.com/microsoft/PowerToys/blob/5dbc4efee08915f09a269d6ee2db11c929ece5e4/src/common/UnitTests-CommonUtils/ThumbnailProvider.Tests.cpp",
+        "https://github.com/microsoft/PowerToys/blob/5dbc4efee08915f09a269d6ee2db11c929ece5e4/.pipelines/ESRPSigning_core.json",
+        "https://github.com/microsoft/PowerToys/blob/5dbc4efee08915f09a269d6ee2db11c929ece5e4/installer/PowerToysSetupVNext/generateAllFileComponents.ps1",
+        "https://github.com/microsoft/PowerToys/blob/5dbc4efee08915f09a269d6ee2db11c929ece5e4/NOTICE.md"
+      ],
+      "needed": null
+    },
+    "volume": {
+      "score": null,
+      "rationale": "No completed substantive matching-head review and validated proposal payload are available. All current upstream review-thread, submitted-review and issue-comment pages were inspected; pipeline authorization and telemetry checklist notices are not review findings. That discussion inventory cannot establish the number of future distinct proposals, so final feedback volume remains pending rather than zero.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/pull/52741",
+        "https://github.com/microsoft/PowerToys/pull/52741#issuecomment-7634191560",
+        "https://github.com/microsoft/PowerToys/pull/52741#issuecomment-7634196735"
+      ],
+      "needed": null
+    }
+  },
+  "agreements": [],
+  "volume": null,
+  "number": 52741,
+  "kind": "pr_assessment"
+}
