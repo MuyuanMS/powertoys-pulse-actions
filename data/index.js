@@ -7614,16 +7614,16 @@ window.BOARD_INDEX = {
       "comments": 5,
       "assessment": {
         "policy": "pr-readiness-v1",
-        "phase": "preflight",
+        "phase": "post_review",
         "decision": "needs_context",
         "head_sha": "9a056252598d760e84699d5fa9f10ba49979c833",
-        "assessed_at": "2026-12-10T08:02:56.4310800+00:00",
+        "assessed_at": "2026-12-14T03:58:49.5132313Z",
         "source_updated_at": "2026-12-07T08:58:23Z",
         "scores": {
           "feature_behavior": 4,
           "architecture": 3,
           "completeness": 4,
-          "volume": null
+          "volume": 2
         }
       }
     },
