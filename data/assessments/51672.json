@@ -2,42 +2,56 @@
   "schema_version": 1,
   "policy": "pr-readiness-v1",
   "phase": "preflight",
-  "head_sha": "c32c658db822c28d391d2e11f30d47d2ee3054a5",
-  "assessed_at": "2026-12-10T08:02:56.4310800+00:00",
-  "source_updated_at": "2026-11-30T06:32:51Z",
-  "decision": "needs_context",
+  "head_sha": "50a309241fd741b4c5b6cf0a200b73a3878375f5",
+  "assessed_at": "2026-12-14T01:45:17.073708+00:00",
+  "source_updated_at": "2026-12-13T18:20:29Z",
+  "decision": "awaiting_review",
   "maintainer_summary": null,
   "dimensions": {
     "feature_behavior": {
       "score": 5,
-      "rationale": "The shell-style Quick Access transition has explicit positive member discussion, without implying review completion.",
+      "rationale": "Shell-style Quick Access placement, animation and dismissal implement the scoped enhancement in #46174 and the maintainer-supported DesktopFlyouts direction. The current host retains navigation and module/settings actions; this agreement does not imply every edge case is verified.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/pull/51672",
-        "https://github.com/microsoft/PowerToys/pull/51672/files"
+        "https://github.com/microsoft/PowerToys/issues/46174",
+        "https://github.com/microsoft/PowerToys/pull/51672#issuecomment-6793288346",
+        "https://github.com/microsoft/PowerToys/pull/51672#issuecomment-7641332254",
+        "https://github.com/microsoft/PowerToys/blob/50a309241fd741b4c5b6cf0a200b73a3878375f5/src/settings-ui/QuickAccess.UI/QuickAccessXAML/Flyout/QuickAccessFlyout.xaml",
+        "https://github.com/microsoft/PowerToys/blob/50a309241fd741b4c5b6cf0a200b73a3878375f5/src/settings-ui/QuickAccess.UI/Services/QuickAccessFlyoutHost.cs"
       ],
       "needed": null
     },
     "architecture": {
-      "score": 3,
-      "rationale": "Replacing the window with DesktopFlyouts plus a new native/managed visibility protocol changes lifecycle ownership; prior library-version feedback does not settle the current state contract.",
+      "score": 4,
+      "rationale": "The dedicated UI-thread host owns flyout lifecycle and disposal while the coordinator retains the existing IPC/settings boundary. Runner stores latest desired visibility in a state event plus a change signal; the host observes actual DesktopFlyouts transitions and generation-checks deferred reopen. These current-head contracts resolve the earlier lifecycle-ownership uncertainty, leaving bounded integration review rather than an unexplained redesign.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/pull/51672",
-        "https://github.com/microsoft/PowerToys/pull/51672/files"
+        "https://github.com/microsoft/PowerToys/pull/51672#issuecomment-7641332254",
+        "https://github.com/microsoft/PowerToys/pull/51672#discussion_r4903133191",
+        "https://github.com/microsoft/PowerToys/pull/51672#discussion_r4903133597",
+        "https://github.com/microsoft/PowerToys/blob/50a309241fd741b4c5b6cf0a200b73a3878375f5/src/runner/quick_access_host.cpp",
+        "https://github.com/microsoft/PowerToys/blob/50a309241fd741b4c5b6cf0a200b73a3878375f5/src/settings-ui/QuickAccess.UI/Services/QuickAccessFlyoutHost.cs",
+        "https://github.com/microsoft/PowerToys/blob/50a309241fd741b4c5b6cf0a200b73a3878375f5/src/settings-ui/QuickAccess.UI/Services/QuickAccessFlyoutState.cs",
+        "https://github.com/microsoft/PowerToys/blob/50a309241fd741b4c5b6cf0a200b73a3878375f5/src/settings-ui/QuickAccess.UI/Services/QuickAccessCoordinator.cs"
       ],
-      "needed": "Confirm current library/version and visibility/dismissal ownership across runner events, focus, animation preferences and managed flyout lifecycle."
+      "needed": null
     },
     "completeness": {
       "score": 4,
-      "rationale": "Flyout host/state, runner/tray integration, signing/package declarations and state test sources are present.",
+      "rationale": "The core replacement includes app startup/exit, navigation, settings reload, Runner/tray visibility integration, dependency attribution and third-party signing. The current head updates the Workspaces visibility-event caller and adds transition/order and signing-policy tests. Coverage concentrates on the state/IPC layer rather than every real host/library and tray interaction; that is a localized integration consideration, not a missing implementation foundation.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/pull/51672",
-        "https://github.com/microsoft/PowerToys/pull/51672/files"
+        "https://github.com/microsoft/PowerToys/blob/50a309241fd741b4c5b6cf0a200b73a3878375f5/src/settings-ui/QuickAccess.UI/QuickAccessXAML/App.xaml.cs",
+        "https://github.com/microsoft/PowerToys/blob/50a309241fd741b4c5b6cf0a200b73a3878375f5/src/settings-ui/QuickAccess.UI/PowerToys.QuickAccess.csproj",
+        "https://github.com/microsoft/PowerToys/blob/50a309241fd741b4c5b6cf0a200b73a3878375f5/src/runner/tray_icon.cpp",
+        "https://github.com/microsoft/PowerToys/blob/50a309241fd741b4c5b6cf0a200b73a3878375f5/src/modules/Workspaces/Tests/Workspaces.UITests/WorkspaceSettingsTests.cs",
+        "https://github.com/microsoft/PowerToys/blob/50a309241fd741b4c5b6cf0a200b73a3878375f5/src/settings-ui/Settings.UI.UnitTests/QuickAccessFlyoutStateTests.cs",
+        "https://github.com/microsoft/PowerToys/blob/50a309241fd741b4c5b6cf0a200b73a3878375f5/.pipelines/tests/winmdSigningPolicy.Tests.ps1",
+        "https://github.com/microsoft/PowerToys/blob/50a309241fd741b4c5b6cf0a200b73a3878375f5/.pipelines/ESRPSigning_core.json",
+        "https://github.com/microsoft/PowerToys/blob/50a309241fd741b4c5b6cf0a200b73a3878375f5/NOTICE.md"
       ],
       "needed": null
     },
     "volume": {
       "score": null,
-      "rationale": "Final-review evidence remains pending. Observed inventory: 0 nonduplicate retained draft proposals, 4 confirmed unresolved automatic thread roots, and 0 unresolved roots without attributable automation proof. Submitted-review standalone findings and final validation still need reconciliation; observed counts are not a completed volume assessment.",
+      "rationale": "Pending an actual matching-head review proposal payload and its proposal/discussion/group reconciliation. The current review record is neutral pending metadata, not a completed zero-finding review; resolved discussion threads alone cannot establish final feedback volume.",
       "evidence": [
         "https://github.com/microsoft/PowerToys/pull/51672"
       ],
@@ -51,7 +65,15 @@
       "scope": [
         "behavior"
       ],
-      "evidence": "Supports the shell-style flyout outcome subject to addressing useful feedback. Does not approve every later DesktopFlyouts version or native visibility protocol."
+      "evidence": "Member supports the shell-style flyout outcome subject to addressing useful feedback. Scope is product direction, not blanket architectural or current-head approval."
+    },
+    {
+      "maintainer": "niels9001",
+      "url": "https://github.com/microsoft/PowerToys/pull/51672#issuecomment-7641332254",
+      "scope": [
+        "behavior"
+      ],
+      "evidence": "Member explicitly acknowledges DesktopFlyouts 4.0.0 ARM64 support and integrates the host/settings/tray changes while asking for remaining lifecycle and animation concerns to be addressed. This supports continuing the scoped direction, not unconditional merge approval."
     }
   ],
   "volume": null,
