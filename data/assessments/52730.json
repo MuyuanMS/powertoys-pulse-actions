@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "policy": "pr-readiness-v1",
+  "phase": "preflight",
+  "head_sha": "5bb5eae483ebd654ae46f275bb939b50d4a637b7",
+  "assessed_at": "2026-12-14T02:44:09.4002157+00:00",
+  "source_updated_at": "2026-12-13T17:06:54Z",
+  "decision": "hold",
+  "maintainer_summary": "Resolve the behavior decision around explicit Restart as administrator before treating the elevation preference as an unconditional token mandate. Preserve a usable Settings path for enabling administrator mode; the existing update/installer reports do not establish agreement to remove one-session elevation.",
+  "dimensions": {
+    "feature_behavior": {
+      "score": 2,
+      "rationale": "The update fixes address established reports, but run_elevated=false now forces de-elevation on every startup, including an explicit Settings restart as administrator. Settings still sends restart_elevation without enabling the persistent setting; its --restartedElevated child is sent back to non-elevated execution by the new decision function. The Always run as administrator checkbox itself is disabled while non-elevated. This materially removes the existing one-session administrator path, beyond repairing installer/updater token inheritance. The complete PR discussion contains only automated intake, and the linked historical fixes do not establish agreement for that policy change.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/issues/36377",
+        "https://github.com/microsoft/PowerToys/blob/5bb5eae483ebd654ae46f275bb939b50d4a637b7/src/runner/elevation_decision.h#L27-L35",
+        "https://github.com/microsoft/PowerToys/blob/5bb5eae483ebd654ae46f275bb939b50d4a637b7/src/runner/settings_window.cpp#L280-L305",
+        "https://github.com/microsoft/PowerToys/blob/5bb5eae483ebd654ae46f275bb939b50d4a637b7/src/runner/restart_elevated.cpp#L47-L56",
+        "https://github.com/microsoft/PowerToys/blob/5bb5eae483ebd654ae46f275bb939b50d4a637b7/src/settings-ui/Settings.UI/ViewModels/GeneralViewModel.cs#L1177-L1185",
+        "https://github.com/microsoft/PowerToys/blob/5bb5eae483ebd654ae46f275bb939b50d4a637b7/src/settings-ui/Settings.UI/SettingsXAML/Views/GeneralPage.xaml#L166-L173",
+        "https://github.com/microsoft/PowerToys/blob/a35304a9d6793f1f1ce02f0dbe28d5d86d8f3c26/src/runner/main.cpp#L638-L655",
+        "https://github.com/microsoft/PowerToys/pull/52730"
+      ],
+      "needed": "Preserve explicit one-session elevation and an accessible path to enabling Always run as administrator, for example by distinguishing deliberate elevation from automatic installer/update launches. Alternatively obtain a scoped maintainer decision for removing the existing behavior and supply the corresponding Settings interaction/migration design. Verify the setting-off Restart as administrator path and subsequent persistent-setting toggle."
+    },
+    "architecture": {
+      "score": 4,
+      "rationale": "The implementation retains the existing runner restart scheduler, shared elevation helpers, settings/task repair and MSI custom-action boundaries. The constexpr decision helper is local runner policy, and the updater reuses the established shell-launch helper rather than introducing a new elevation service or task architecture. The immediate restart/mutex handoff and fallback are bounded lifecycle decisions for normal review; no broad architectural redesign or new architectural approval is inferred.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/blob/5bb5eae483ebd654ae46f275bb939b50d4a637b7/src/runner/main.cpp#L646-L674",
+        "https://github.com/microsoft/PowerToys/blob/5bb5eae483ebd654ae46f275bb939b50d4a637b7/src/runner/restart_elevated.cpp#L1-L60",
+        "https://github.com/microsoft/PowerToys/blob/5bb5eae483ebd654ae46f275bb939b50d4a637b7/src/common/utils/elevation.h#L310-L478",
+        "https://github.com/microsoft/PowerToys/blob/5bb5eae483ebd654ae46f275bb939b50d4a637b7/src/Update/PowerToys.Update.cpp#L312-L347",
+        "https://github.com/microsoft/PowerToys/blob/5bb5eae483ebd654ae46f275bb939b50d4a637b7/installer/PowerToysSetupVNext/Product.wxs#L130-L137"
+      ],
+      "needed": null
+    },
+    "completeness": {
+      "score": 4,
+      "rationale": "The core implementation is present across the actual integration points: upgrade task preservation, retaining and repairing the saved elevation preference, updater and installer launches, both restart origins and loop guards, launch-failure cancellation/fallback, and decision tests wired into the runner test project. The explicit-elevation interaction needs correction and transition/upgrade scenarios still need validation, but these are localized reviewable gaps rather than missing foundations or scaffold. The PR distinguishes decision tests and stacked-branch live checks from the full-product MSI/update checks still outstanding; those reports are not treated as exact-head end-to-end proof.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/pull/52730",
+        "https://github.com/microsoft/PowerToys/blob/5bb5eae483ebd654ae46f275bb939b50d4a637b7/src/runner/general_settings.cpp#L500-L532",
+        "https://github.com/microsoft/PowerToys/blob/5bb5eae483ebd654ae46f275bb939b50d4a637b7/src/runner/main.cpp#L617-L710",
+        "https://github.com/microsoft/PowerToys/blob/5bb5eae483ebd654ae46f275bb939b50d4a637b7/src/runner/UnitTests/ElevationDecisionTests.cpp#L14-L53",
+        "https://github.com/microsoft/PowerToys/blob/5bb5eae483ebd654ae46f275bb939b50d4a637b7/src/runner/UnitTests/UnitTests-Runner.vcxproj#L50-L72",
+        "https://github.com/microsoft/PowerToys/blob/5bb5eae483ebd654ae46f275bb939b50d4a637b7/src/Update/PowerToys.Update.cpp#L420-L432",
+        "https://github.com/microsoft/PowerToys/blob/5bb5eae483ebd654ae46f275bb939b50d4a637b7/installer/PowerToysSetupCustomActionsVNext/CustomAction.cpp#L210-L228"
+      ],
+      "needed": null
+    },
+    "volume": {
+      "score": null,
+      "rationale": "Pending a substantive completed matching-head review and its validated proposal bundle. The complete current upstream inventory has no submitted reviews or review threads; its sole issue comment is explicitly automated intake, not an independent finding. The absence of existing findings is not a completed zero-finding review or final volume.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/pull/52730#issuecomment-7627242853"
+      ],
+      "needed": null
+    }
+  },
+  "agreements": [],
+  "volume": null,
+  "number": 52730,
+  "kind": "pr_assessment"
+}

@@ -89,7 +89,7 @@ window.BOARD_INDEX = {
     "open_issues": 11218,
     "community": 10344,
     "artifacts": 2248,
-    "assessments": 106
+    "assessments": 107
   },
   "impact": {
     "as_of": "2026-11-21T15:52:25.2381377+08:00",
@@ -5977,7 +5977,7 @@ window.BOARD_INDEX = {
         "phase": "preflight",
         "decision": "awaiting_review",
         "head_sha": "8e544067a68aefbcecb87e117a2f5bb0dcf2818d",
-        "assessed_at": "2026-12-10T08:02:56.4310800+00:00",
+        "assessed_at": "2026-12-14T02:46:48.8894270Z",
         "source_updated_at": "2026-11-10T07:29:04Z",
         "scores": {
           "feature_behavior": 5,
@@ -387554,11 +387554,21 @@ window.BOARD_INDEX = {
       ],
       "proposed_open": 0,
       "primary_action": null,
+      "needs_revalidation": false,
       "assessment": {
         "policy": "pr-readiness-v1",
-        "decision": "needs_revalidation"
-      },
-      "needs_revalidation": false
+        "phase": "preflight",
+        "decision": "awaiting_review",
+        "head_sha": "d5dd8088ba4b9fe075e863015832f1eacaa139c1",
+        "assessed_at": "2026-12-14T02:46:49.1736974Z",
+        "source_updated_at": "2026-12-11T07:54:46Z",
+        "scores": {
+          "feature_behavior": 5,
+          "architecture": 5,
+          "completeness": 5,
+          "volume": null
+        }
+      }
     },
     {
       "track": null,
@@ -388657,7 +388667,21 @@ window.BOARD_INDEX = {
       "priority": null,
       "review_decision": null,
       "ci_state": null,
-      "merge_state": null
+      "merge_state": null,
+      "assessment": {
+        "policy": "pr-readiness-v1",
+        "phase": "preflight",
+        "decision": "hold",
+        "head_sha": "5bb5eae483ebd654ae46f275bb939b50d4a637b7",
+        "assessed_at": "2026-12-14T02:44:09.4002157+00:00",
+        "source_updated_at": "2026-12-13T17:06:54Z",
+        "scores": {
+          "feature_behavior": 2,
+          "architecture": 4,
+          "completeness": 4,
+          "volume": null
+        }
+      }
     },
     {
       "id": "pr-52727",
@@ -389219,6 +389243,7 @@ window.BOARD_INDEX = {
     52718,
     52720,
     52721,
-    52726
+    52726,
+    52730
   ]
 };
