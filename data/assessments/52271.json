@@ -2,49 +2,63 @@
   "schema_version": 1,
   "policy": "pr-readiness-v1",
   "phase": "preflight",
-  "head_sha": "20e98723f2fd410132cf992a48776daaa7c316d6",
-  "assessed_at": "2026-12-10T08:02:56.4310800+00:00",
-  "source_updated_at": "2026-12-07T17:37:43Z",
+  "head_sha": "8abbf74ff2fd44e1e03380c75eab11465303c62e",
+  "assessed_at": "2026-12-14T02:00:37.5961219+00:00",
+  "source_updated_at": "2026-12-10T10:39:20Z",
   "decision": "awaiting_review",
   "maintainer_summary": null,
   "dimensions": {
     "feature_behavior": {
       "score": 4,
-      "rationale": "Preserves auto-copy intent with WM_COPY followed by a Ctrl+C fallback and cancellation checks.",
+      "rationale": "The migration preserves established WM_COPY-then-tagged-Ctrl+C auto-copy behavior, captured target validation, best-effort unchanged-clipboard outcome and no modifier restoration. Explicit target and cancellable modifier waits implement the scoped keyboard-safety direction in issue #52255; the final deadline check and deferred diagnostics are bounded implementation differences.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/pull/52271",
-        "https://github.com/microsoft/PowerToys/pull/52271/files"
+        "https://github.com/microsoft/PowerToys/pull/52271/files",
+        "https://github.com/microsoft/PowerToys/issues/52255",
+        "https://github.com/microsoft/PowerToys/blob/8abbf74ff2fd44e1e03380c75eab11465303c62e/src/modules/AdvancedPaste/AdvancedPasteModuleInterface/dllmain.cpp"
       ],
       "needed": null
     },
     "architecture": {
       "score": 4,
-      "rationale": "Extracts a Win32/API-injectable helper and reuses the shared input chord abstraction outside hook threads.",
+      "rationale": "A header-only Win32 helper beside input_injection reuses the established chord abstraction and injectable system API. Advanced Paste retains its existing worker and owns logging, cancellation and target checks. This is the shared-copy-helper layer explicitly scoped in issue #52255, not a new dispatcher or hook redesign.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/pull/52271",
+        "https://github.com/microsoft/PowerToys/issues/52255",
+        "https://github.com/microsoft/PowerToys/blob/8abbf74ff2fd44e1e03380c75eab11465303c62e/src/common/utils/copy_selection.h",
         "https://github.com/microsoft/PowerToys/pull/52271/files"
       ],
       "needed": null
     },
     "completeness": {
       "score": 4,
-      "rationale": "The complete helper includes bounded attempts, focus target lookup, clipboard observation and cancellation; Advanced Paste migration and focused test sources are present.",
+      "rationale": "The current diff contains the helper, production Advanced Paste migration, project/filter integration and focused fake-based tests for WM_COPY, fallback, partial sends, retries, captured targets, cancellation and held modifiers. Core implementation is present; remaining timeout-edge details are localized review work. CmdPal and ZoomIt exclusions are explained by their different call paths, not missing foundations. This source assessment does not certify execution of tests.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/pull/52271",
+        "https://github.com/microsoft/PowerToys/blob/8abbf74ff2fd44e1e03380c75eab11465303c62e/src/common/UnitTests-CommonUtils/CopySelection.Tests.cpp",
+        "https://github.com/microsoft/PowerToys/blob/8abbf74ff2fd44e1e03380c75eab11465303c62e/src/common/utils/copy_selection.h",
         "https://github.com/microsoft/PowerToys/pull/52271/files"
       ],
       "needed": null
     },
     "volume": {
       "score": null,
-      "rationale": "Final-review evidence remains pending. Observed inventory: 1 nonduplicate retained draft proposals, 0 confirmed unresolved automatic thread roots, and 0 unresolved roots without attributable automation proof. Submitted-review standalone findings and final validation still need reconciliation; observed counts are not a completed volume assessment.",
+      "rationale": "Final volume is pending an eligible supported review/proposal payload for this head. The current record is a neutral review-in-progress checkpoint, not a zero-finding completed review; the retained proposed review belongs to an older head and is not rebound. Complete live pagination found no review threads or submitted reviews and only an automated intake notice, but that inventory alone cannot establish final review volume.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/pull/52271"
+        "https://github.com/microsoft/PowerToys/pull/52271",
+        "https://github.com/microsoft/PowerToys/pull/52271#issuecomment-7123768948"
       ],
       "needed": null
     }
   },
-  "agreements": [],
+  "agreements": [
+    {
+      "maintainer": "crutkas",
+      "url": "https://github.com/microsoft/PowerToys/issues/52255",
+      "scope": [
+        "behavior",
+        "architecture"
+      ],
+      "evidence": "The maintainer-authored proposal explicitly plans a shared copy-selection helper as step 4, using bounded safe input injection and moving hotkey work off the hook. This supports that scoped layer, not a claim that every implementation detail has been approved."
+    }
+  ],
   "volume": null,
   "number": 52271,
   "kind": "pr_assessment"
