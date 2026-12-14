@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "policy": "pr-readiness-v1",
+  "phase": "preflight",
+  "head_sha": "b76af332ace72ef7e95a66fac6d432e32f26a333",
+  "assessed_at": "2026-12-14T03:24:12.0411026+00:00",
+  "source_updated_at": "2026-12-14T02:10:06Z",
+  "decision": "awaiting_review",
+  "maintainer_summary": null,
+  "dimensions": {
+    "feature_behavior": {
+      "score": 5,
+      "rationale": "Restores the established TransparentWindow contract: overlays show without taking foreground and an interrupted dismissal must not hide a reopened window. The linked report describes both failures; Quick Accent and Color Picker already depend on foreground retention, while Shortcut Guide explicitly activates itself. Suppressing activation only during chrome refresh preserves that intentional exception; this is not a new product interaction requiring inferred approval.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/issues/52794",
+        "https://github.com/microsoft/PowerToys/blob/a35304a9d6793f1f1ce02f0dbe28d5d86d8f3c26/src/common/Common.UI.Controls/Window/TransparentWindow/TransparentWindow.cs#L17-L55",
+        "https://github.com/microsoft/PowerToys/blob/b76af332ace72ef7e95a66fac6d432e32f26a333/src/modules/poweraccent/PowerAccent.UI/PowerAccentXAML/MainWindow.xaml.cs#L130-L180",
+        "https://github.com/microsoft/PowerToys/blob/b76af332ace72ef7e95a66fac6d432e32f26a333/src/modules/ShortcutGuide/ShortcutGuide.Ui/ShortcutGuideXAML/OverlayWindow.xaml.cs#L400-L450"
+      ],
+      "needed": null
+    },
+    "architecture": {
+      "score": 5,
+      "rationale": "Keeps the existing shared WindowEx host, Win32 chrome boundary, dispatcher-owned window mutations, content-owned animations and HidingEventArgs deferrals. The native frame refresh follows the NOACTIVATE pattern already used by full-bleed hardening; a request generation guards the existing queued show/hide path and deferred continuation without replacing consumer ownership, public APIs or the cloak/reveal protocol.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/blob/a35304a9d6793f1f1ce02f0dbe28d5d86d8f3c26/src/common/Common.UI.Controls/Window/TransparentWindow/TransparentWindow.cs#L133-L166",
+        "https://github.com/microsoft/PowerToys/blob/b76af332ace72ef7e95a66fac6d432e32f26a333/src/common/Common.UI.Controls/Window/TransparentWindow/TransparentWindow.cs#L119-L181",
+        "https://github.com/microsoft/PowerToys/blob/b76af332ace72ef7e95a66fac6d432e32f26a333/src/common/Common.UI.Controls/Window/TransparentWindow/TransparentWindow.cs#L234-L307",
+        "https://github.com/microsoft/PowerToys/blob/b76af332ace72ef7e95a66fac6d432e32f26a333/src/common/Common.UI.Controls/Controls/TransientSurface/TransientSurface.xaml.cs#L301-L336"
+      ],
+      "needed": null
+    },
+    "completeness": {
+      "score": 4,
+      "rationale": "Both reported outcomes are implemented at their shared integration point: nonactivating frame refresh, superseded show/hide rejection, dispatcher-rechecked deferral completion and dismissal activation reset. Existing toast/surface, Color Picker, cloaked Quick Accent and explicitly activated Shortcut Guide callers remain connected. Focused regression tests for rapid reopen, off-thread deferral completion and caller focus behavior are absent and validation steps are not recorded; these are bounded reviewable coverage gaps, not missing core functionality or integration foundations.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/pull/52795",
+        "https://github.com/microsoft/PowerToys/pull/52795/files",
+        "https://github.com/microsoft/PowerToys/blob/b76af332ace72ef7e95a66fac6d432e32f26a333/src/common/Common.UI.Controls/Window/TransparentWindow/TransparentWindow.cs#L234-L307",
+        "https://github.com/microsoft/PowerToys/blob/b76af332ace72ef7e95a66fac6d432e32f26a333/src/modules/cmdpal/Microsoft.CmdPal.UI/ToastWindow.xaml.cs#L45-L103",
+        "https://github.com/microsoft/PowerToys/blob/b76af332ace72ef7e95a66fac6d432e32f26a333/src/modules/colorPicker/ColorPickerUI/Helpers/ZoomWindowHelper.cs#L183-L214"
+      ],
+      "needed": null
+    },
+    "volume": {
+      "score": null,
+      "rationale": "Pending an actual matching-head reviewed proposal payload and final duplicate adjudication. Live review threads, submitted reviews and issue comments were fully inventoried, but an empty current discussion cannot establish zero final proposed findings.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/pull/52795"
+      ],
+      "needed": null
+    }
+  },
+  "agreements": [],
+  "volume": null,
+  "number": 52795,
+  "kind": "pr_assessment"
+}
