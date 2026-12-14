@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "policy": "pr-readiness-v1",
+  "phase": "preflight",
+  "head_sha": "26a01caec0eaf1cd0946de2b09cfe4567f7f97ac",
+  "assessed_at": "2026-12-14T02:29:31.5352554+00:00",
+  "source_updated_at": "2026-12-10T17:24:48Z",
+  "decision": "awaiting_review",
+  "maintainer_summary": null,
+  "dimensions": {
+    "feature_behavior": {
+      "score": 5,
+      "rationale": "The change adds a consent-gated startup snapshot to close the explicitly described module-enabled cohort gap, without changing enable/disable decisions. Maintainer chatasweetie explicitly accepted the new event for the pipeline flow. Payload semantics distinguish loaded reported state, disabled unloaded modules and unknown enabled-but-unloaded modules, rather than claiming successful child-process launch or user interaction.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/pull/52700",
+        "https://github.com/microsoft/PowerToys/pull/52700#issuecomment-7594415168",
+        "https://github.com/microsoft/PowerToys/blob/26a01caec0eaf1cd0946de2b09cfe4567f7f97ac/src/runner/trace.cpp",
+        "https://github.com/microsoft/PowerToys/blob/26a01caec0eaf1cd0946de2b09cfe4567f7f97ac/DATA_AND_PRIVACY.md"
+      ],
+      "needed": null
+    },
+    "architecture": {
+      "score": 4,
+      "rationale": "Uses the existing Runner startup plan, fixed known-module catalog, loaded-module map and TraceBase diagnostics provider. Snapshot collection neither loads missing modules nor introduces a parallel settings/policy resolver; startup resolution remains in ModuleRegistration and plan_startup_modules. The author requests Runner scrutiny, and data-event acceptance is not architectural approval, but this is an extension within the existing architecture rather than an unagreed redesign.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/blob/26a01caec0eaf1cd0946de2b09cfe4567f7f97ac/src/runner/module_registration.h",
+        "https://github.com/microsoft/PowerToys/blob/26a01caec0eaf1cd0946de2b09cfe4567f7f97ac/src/runner/powertoy_module.cpp",
+        "https://github.com/microsoft/PowerToys/blob/26a01caec0eaf1cd0946de2b09cfe4567f7f97ac/src/runner/general_settings.cpp",
+        "https://github.com/microsoft/PowerToys/blob/26a01caec0eaf1cd0946de2b09cfe4567f7f97ac/src/common/Telemetry/TraceBase.h",
+        "https://github.com/microsoft/PowerToys/pull/52700#issuecomment-7593294505"
+      ],
+      "needed": null
+    },
+    "completeness": {
+      "score": 5,
+      "rationale": "The core path is present end to end: Runner calls the snapshot after startup enable attempts; all catalog modules are represented using reported loaded state or resolved false/null; diagnostics opt-out returns before collection; version and schema accompany the event. Privacy documentation describes the emitted semantics. Three tests in the existing Runner test target cover catalog-only keys, no extra loading, reported state, saved preferences and GPO overrides. This is a source-based completeness assessment, not a claim that builds, runtime emission or the downstream pipeline were verified.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/blob/26a01caec0eaf1cd0946de2b09cfe4567f7f97ac/src/runner/main.cpp",
+        "https://github.com/microsoft/PowerToys/blob/26a01caec0eaf1cd0946de2b09cfe4567f7f97ac/src/runner/general_settings.cpp",
+        "https://github.com/microsoft/PowerToys/blob/26a01caec0eaf1cd0946de2b09cfe4567f7f97ac/src/runner/powertoy_module.cpp",
+        "https://github.com/microsoft/PowerToys/blob/26a01caec0eaf1cd0946de2b09cfe4567f7f97ac/src/runner/trace.cpp",
+        "https://github.com/microsoft/PowerToys/blob/26a01caec0eaf1cd0946de2b09cfe4567f7f97ac/src/runner/UnitTests/ModuleLoadingTests.cpp",
+        "https://github.com/microsoft/PowerToys/blob/26a01caec0eaf1cd0946de2b09cfe4567f7f97ac/src/runner/UnitTests/UnitTests-Runner.vcxproj",
+        "https://github.com/microsoft/PowerToys/blob/26a01caec0eaf1cd0946de2b09cfe4567f7f97ac/DATA_AND_PRIVACY.md"
+      ],
+      "needed": null
+    },
+    "volume": {
+      "score": null,
+      "rationale": "Pending a substantive completed matching-head review and its actual adjudicated proposal payload. The fully paginated original discussion currently has no review threads or submitted reviews; its two automated issue comments are process/intake notices, not findings. This observation does not establish a final zero-comment volume.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/pull/52700"
+      ],
+      "needed": null
+    }
+  },
+  "agreements": [
+    {
+      "maintainer": "chatasweetie",
+      "url": "https://github.com/microsoft/PowerToys/pull/52700#issuecomment-7594415168",
+      "scope": [
+        "behavior"
+      ],
+      "evidence": "The new Runner_ModuleStateSnapshot looks good, I will add it to the pipeline flow. Acceptance covers the telemetry event/data direction only; it is not Runner implementation or architectural approval."
+    }
+  ],
+  "volume": null,
+  "number": 52700,
+  "kind": "pr_assessment"
+}
