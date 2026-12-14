@@ -113,15 +113,25 @@ function Get-PrReadinessErrors {
             $v.combined -ne ($v.distinct_new + $v.existing_unresolved_automatic)) {
             'Readiness volume counts do not match decisions and existing comments.'
         }
-        $urls = @()
+        $identities = @{}
         foreach ($comment in @($v.existing_comments)) {
             if ([string]$comment.url -notmatch '^https://github\.com/microsoft/PowerToys/pull/\d+#(?:discussion_r|pullrequestreview-|issuecomment-)\d+$' -or
                 $comment.is_resolved -ne $false -or
                 [string]::IsNullOrWhiteSpace([string]$comment.automation_evidence)) {
                 'Existing automatic comments require a public URL, is_resolved=false and automation evidence.'
             }
-            if ($comment.url -in $urls) { 'Duplicate existing-comment URL in volume count.' }
-            $urls += $comment.url
+            $findingId = [string]$comment.finding_id
+            if ($null -ne $comment.finding_id -and
+                ($comment.finding_id -isnot [string] -or $findingId -notmatch '^[a-zA-Z0-9._:-]{1,128}$' -or
+                    [string]$comment.url -notmatch '#pullrequestreview-\d+$')) {
+                'Existing finding_id requires a stable identifier for an independent standalone-review finding.'
+            }
+            $url = [string]$comment.url
+            if ($identities.ContainsKey($url) -and
+                (-not $findingId -or '' -in $identities[$url] -or $findingId -in $identities[$url])) {
+                'Duplicate existing-comment URL in volume count.'
+            }
+            $identities[$url] = @($identities[$url]) + @($findingId)
         }
         $expected = if ($v.combined -le 3) { 5 } elseif ($v.combined -le 5) { 4 } elseif ($v.combined -le 10) { 3 } elseif ($v.combined -le 20) { 2 } else { 1 }
         if ($r.dimensions.volume.score -ne $expected) { 'Readiness volume score does not follow count thresholds.' }
@@ -186,7 +196,9 @@ function ConvertTo-PublicPrReadiness {
                 [pscustomobject]@{ id = $_.id; decision = $_.decision; reason = $_.reason; duplicate_of = $_.duplicate_of }
             })
             existing_comments = @($v.existing_comments | ForEach-Object {
-                [pscustomobject]@{ url = $_.url; is_resolved = $_.is_resolved; automation_evidence = $_.automation_evidence }
+                $entry = [ordered]@{ url = $_.url; is_resolved = $_.is_resolved; automation_evidence = $_.automation_evidence }
+                if ($null -ne $_.finding_id) { $entry.finding_id = $_.finding_id }
+                [pscustomobject]$entry
             })
         }
     }

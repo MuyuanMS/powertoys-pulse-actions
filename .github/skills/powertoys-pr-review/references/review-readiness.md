@@ -120,6 +120,9 @@ For post-review, replace `volume` with counts, one `proposals` entry per saved
 proposed comment (`id`, `decision: new|duplicate`, `reason`, `duplicate_of` for
 duplicates), and `existing_comments` entries (`url`, `is_resolved: false`,
 `automation_evidence`). Set the volume dimension's score using the table.
+If separate independent findings share a submitted review's only real permalink,
+give each entry a distinct stable `finding_id`. Do not invent URLs, mix a
+whole-review entry with its individual findings, or split an inline root.
 Changes to bodies, lines, disposition, IDs or group metadata invalidate
 `proposal_digest` and require a new post-review assessment. Active legacy
 comments without a disposition also count; only posted/withdrawn are excluded.

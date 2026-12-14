@@ -73,6 +73,25 @@ try {
     Assert ($r.decision -eq 'eligible' -and @(Get-PrReadinessErrors $r $a).Count -eq 0) 'combined existing and proposed count'
     $r.volume.existing_comments[1].url=$r.volume.existing_comments[0].url
     Assert (@(Get-PrReadinessErrors $r $a) -match 'Duplicate existing') 'do not count the same posted root twice'
+    $r = New-Final $a 2 2
+    foreach ($comment in $r.volume.existing_comments) {
+        $comment.url = 'https://github.com/microsoft/PowerToys/pull/123#pullrequestreview-100'
+    }
+    $r.volume.existing_comments[0].finding_id = 'first-independent-finding'
+    $r.volume.existing_comments[1].finding_id = 'second-independent-finding'
+    Assert (@(Get-PrReadinessErrors $r $a).Count -eq 0) 'independent standalone findings may share their real review permalink'
+    $public = ConvertTo-PublicPrReadiness $r
+    Assert ($public.volume.existing_comments[1].finding_id -eq 'second-independent-finding') 'public projection preserves standalone finding identity'
+    Assert (@(Get-PrReadinessErrors (Copy-Value $public) $a).Count -eq 0) 'shared-permalink identities survive public JSON round trip'
+    $r.volume.existing_comments[1].finding_id = 'invalid finding identity'
+    Assert (@(Get-PrReadinessErrors $r $a) -match 'finding_id') 'malformed standalone identities are rejected'
+    $r.volume.existing_comments[1].finding_id = 'first-independent-finding'
+    Assert (@(Get-PrReadinessErrors $r $a) -match 'Duplicate existing') 'one standalone finding cannot be counted twice'
+    $r.volume.existing_comments[1].Remove('finding_id')
+    Assert (@(Get-PrReadinessErrors $r $a) -match 'Duplicate existing') 'whole-review and per-finding counting cannot overlap'
+    $r = New-Final $a 2 2
+    $r.volume.existing_comments[0].finding_id = 'split-inline-root'
+    Assert (@(Get-PrReadinessErrors $r $a) -match 'finding_id') 'inline root comments cannot be split into extra counted findings'
     $r = New-Final $a 2 0
     $a.proposed_comments[0].body='Changed after evaluation'
     Assert (@(Get-PrReadinessErrors $r $a) -match 'proposal_digest') 'changed body invalidates final assessment'

@@ -108,7 +108,21 @@ try {
     Assert ((Get-ArtifactContentDigest $after.items[-1]) -ceq (Get-ArtifactContentDigest $unselected)) 'unselected index row untouched'
     Assert ((Invoke-Publish $numbers -Receipt).changed_files.Count -eq 0) 'repeated publication is a byte-level no-op'
     $queue = & (Join-Path $scripts 'Get-PrReadinessQueue.ps1') -Dashboard $dashboard -PullRequestsJsonPath $metadataPath | ConvertFrom-Json
-    Assert ($queue.stale_prs.Count -eq 0) 'independent preflight remains current despite stale or ungrounded review'
+    Assert ($queue.stale_prs.Count -eq 40 -and
+        ($queue.stale_prs.number -join ',') -ceq ((1000..1039) -join ',') -and
+        @($queue.stale_prs | Where-Object { $_.work_type -ne 'readiness_only' -or $_.reason -ne 'finalize_volume' }).Count -eq 0) `
+        'current context assessments finalize available review volume without requeueing stale reviews'
+    $currentAssessmentPath = Join-Path $dashboard 'data\assessments\1000.json'
+    $currentAssessment = Get-Content $currentAssessmentPath -Raw | ConvertFrom-Json -DateKind String
+    $held = Copy-Value $currentAssessment
+    $held.dimensions.architecture.score = 2
+    $held.decision = Get-PrReadinessDecision $held
+    Write-Json $held $currentAssessmentPath
+    $heldQueue = & (Join-Path $scripts 'Get-PrReadinessQueue.ps1') -Dashboard $dashboard `
+        -PullRequestsJsonPath $metadataPath -Numbers @(1000) | ConvertFrom-Json
+    Assert ($heldQueue.stale_prs.Count -eq 1 -and $heldQueue.stale_prs[0].reason -eq 'finalize_volume' -and
+        $heldQueue.stale_prs[0].work_type -eq 'readiness_only') 'a hold does not suppress available final-volume work'
+    Write-Json $currentAssessment $currentAssessmentPath
     $queue = & (Join-Path $scripts 'Get-PrReadinessQueue.ps1') -Dashboard $dashboard -PullRequestsJsonPath $metadataPath -ReassessHolds | ConvertFrom-Json
     Assert ($queue.stale_prs.Count -eq 50) 'explicit reassessment still schedules independent lane'
     Assert-Fails { & (Join-Path $scripts 'Test-DashboardArtifacts.ps1') -Dashboard $dashboard -Numbers 1000 -RequireFindingGrounding 2>$null } 'validation failed'

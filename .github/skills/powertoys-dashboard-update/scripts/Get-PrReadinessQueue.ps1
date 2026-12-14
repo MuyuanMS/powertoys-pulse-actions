@@ -41,7 +41,7 @@ foreach ($pr in $live) {
         @($artifact.actions | Where-Object type -in @('post_review', 'request_changes')).Count)
     if ($current -and -not $ReassessHolds -and
         -not ($RefreshVolume -and $r.phase -eq 'post_review') -and
-        -not ($hasReview -and $r.phase -ne 'post_review' -and $r.decision -eq 'awaiting_review')) {
+        -not ($hasReview -and $r.phase -ne 'post_review')) {
         continue
     }
     $row = [pscustomobject]@{

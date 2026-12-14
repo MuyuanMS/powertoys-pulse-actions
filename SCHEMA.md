@@ -481,8 +481,13 @@ Preflight `volume` is null, with no proposal digest. Post-review `volume`
 contains `raw_proposed`, `distinct_new`, `existing_unresolved_automatic`,
 `combined`, `proposals` and `existing_comments`. Proposal rows have `id`,
 `decision` (`new`/`duplicate`), `reason` and `duplicate_of` for duplicates.
-Existing-comment rows have unique public `url`, `is_resolved: false` and
-`automation_evidence`. The combined count scores 5/4/3/2/1 for 0–3/4–5/6–10/
+Existing-comment rows have public `url`, `is_resolved: false` and
+`automation_evidence`. URLs must be unique except for independent standalone
+findings sharing one submitted review permalink: each such row must have a
+distinct stable `finding_id` (1–128 ASCII letters, digits, `.`, `_`, `:`, `-`).
+Do not mix whole-review and per-finding entries, invent permalinks, or split
+inline roots into extra findings. Keep per-finding adjudication evidence.
+The combined count scores 5/4/3/2/1 for 0–3/4–5/6–10/
 11–20/21+. Atomic groups cannot be partially selected. `proposal_digest`
 binds post-review readiness to all active comments (not posted or withdrawn).
 Foundational incompleteness (1/2) and excess volume require a consolidated
