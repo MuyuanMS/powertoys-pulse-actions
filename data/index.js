@@ -85,11 +85,11 @@ window.BOARD_INDEX = {
     ]
   },
   "counts": {
-    "open_prs": 239,
+    "open_prs": 238,
     "open_issues": 11218,
     "community": 10344,
-    "artifacts": 2247,
-    "assessments": 123
+    "artifacts": 2246,
+    "assessments": 122
   },
   "impact": {
     "as_of": "2026-11-21T15:52:25.2381377+08:00",
@@ -117,7 +117,6 @@ window.BOARD_INDEX = {
     51974,
     51973,
     51972,
-    51954,
     51946,
     51939,
     51920,
@@ -3722,60 +3721,6 @@ window.BOARD_INDEX = {
       "created_at": "2026-11-07T02:57:47Z",
       "updated_at": "2026-11-07T02:58:05Z",
       "comments": 1
-    },
-    {
-      "track": "review",
-      "stage": "awaiting_review_approval",
-      "owes": "us",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": true,
-      "agent_status": "review",
-      "issue_type": null,
-      "proposed_open": 3,
-      "primary_action": {
-        "type": "post_review",
-        "label": "Post grounded privacy and diagnostics review"
-      },
-      "priority": null,
-      "review_decision": "REVIEW_REQUIRED",
-      "ci_state": null,
-      "merge_state": "BLOCKED",
-      "id": "pr-51954",
-      "kind": "pr",
-      "number": 51954,
-      "url": "https://github.com/microsoft/PowerToys/pull/51954",
-      "title": "fix(bugreport): redact Mouse Without Borders pairing keys",
-      "author": "LegendaryBlair",
-      "state": "open",
-      "is_draft": false,
-      "is_community": false,
-      "mine": false,
-      "is_cmdpal": false,
-      "labels": [
-        "Product-Mouse Without Borders",
-        "DO NOT MERGE",
-        "Product-General",
-        "Ready for review"
-      ],
-      "assignees": [],
-      "created_at": "2026-11-06T06:46:25Z",
-      "updated_at": "2026-11-20T09:40:04Z",
-      "comments": 10,
-      "assessment": {
-        "policy": "pr-readiness-v1",
-        "phase": "post_review",
-        "decision": "eligible",
-        "head_sha": "22d2b5bf2a3a5700c55189735cd81d451e886668",
-        "assessed_at": "2026-12-14T02:02:13.4068590Z",
-        "source_updated_at": "2026-11-20T09:40:04Z",
-        "scores": {
-          "feature_behavior": 5,
-          "architecture": 4,
-          "completeness": 4,
-          "volume": 5
-        }
-      }
     },
     {
       "track": "review",
@@ -389364,7 +389309,6 @@ window.BOARD_INDEX = {
     52040,
     51995,
     51982,
-    51954,
     51946,
     51939,
     51918,
@@ -389471,5 +389415,5 @@ window.BOARD_INDEX = {
     52700,
     52795
   ],
-  "pr_inventory_updated_at": "2026-12-14T06:49:52.8991725+00:00"
+  "pr_inventory_updated_at": "2026-12-14T07:53:35.7268579+00:00"
 };
