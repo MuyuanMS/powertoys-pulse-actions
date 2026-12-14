@@ -5822,7 +5822,7 @@ window.BOARD_INDEX = {
         "phase": "preflight",
         "decision": "needs_context",
         "head_sha": "d0affe7eea086d94e673fc0fd03ffc73ce4e399b",
-        "assessed_at": "2026-12-10T08:02:56.4310800+00:00",
+        "assessed_at": "2026-12-14T03:48:35.4645762Z",
         "source_updated_at": "2026-11-23T12:41:59Z",
         "scores": {
           "feature_behavior": 3,
