@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "policy": "pr-readiness-v1",
+  "phase": "preflight",
+  "head_sha": "3b064dbad7653a4a12be33c3b7c969de9b592d76",
+  "assessed_at": "2026-12-14T03:18:17.6819024+00:00",
+  "source_updated_at": "2026-12-12T19:00:53Z",
+  "decision": "awaiting_review",
+  "maintainer_summary": null,
+  "dimensions": {
+    "feature_behavior": {
+      "score": 5,
+      "rationale": "Preserves the established Color Picker settings behavior rather than adding a feature: the toggle still writes ShowColorName through the same view model, the format list still observes the existing collection, and the dialog still uses its current ColorFormatModel.IsValid. The constructor assigns both ViewModel and DataContext before InitializeComponent. The substantive author discussion explicitly targets parity and explains retaining the copy-format ComboBox and editor text bindings to avoid changing selection recovery and stored multiline values. Those existing paths remain unchanged in the complete diff; no new product agreement is needed for this preservation scope.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/pull/52767#issuecomment-7657905291",
+        "https://github.com/microsoft/PowerToys/blob/3b064dbad7653a4a12be33c3b7c969de9b592d76/src/settings-ui/Settings.UI/SettingsXAML/Views/ColorPickerPage.xaml.cs#L28-L39",
+        "https://github.com/microsoft/PowerToys/blob/3b064dbad7653a4a12be33c3b7c969de9b592d76/src/settings-ui/Settings.UI/ViewModels/ColorPickerViewModel.cs#L242-L258"
+      ],
+      "needed": null
+    },
+    "architecture": {
+      "score": 5,
+      "rationale": "Uses the existing Settings MVVM and compiled-binding architecture. The same page already binds other toggles and selections through ViewModel with x:Bind; the collection remains a get-only ObservableCollection, making OneWay ItemsSource appropriate without a replacement collection owner. The dialog binding explicitly casts its replaceable DataContext to the existing notifying model, following the typed DataContext validity pattern already used by Environment Variables AddProfileDialog. It preserves the Color Picker dialog's existing TwoWay validity contract rather than copying the analogue's OneWay mode. No service, persistence, lifecycle owner, or architectural redesign is introduced.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/blob/3b064dbad7653a4a12be33c3b7c969de9b592d76/src/settings-ui/Settings.UI/SettingsXAML/Views/ColorPickerPage.xaml#L24-L86",
+        "https://github.com/microsoft/PowerToys/blob/3b064dbad7653a4a12be33c3b7c969de9b592d76/src/settings-ui/Settings.UI/SettingsXAML/Views/ColorPickerPage.xaml#L133-L212",
+        "https://github.com/microsoft/PowerToys/blob/3b064dbad7653a4a12be33c3b7c969de9b592d76/src/modules/EnvironmentVariables/EnvironmentVariablesUILib/EnvironmentVariablesMainPage.xaml#L579-L587",
+        "https://github.com/microsoft/PowerToys/blob/3b064dbad7653a4a12be33c3b7c969de9b592d76/src/settings-ui/Settings.UI.Library/ColorFormatModel.cs#L149-L185"
+      ],
+      "needed": null
+    },
+    "completeness": {
+      "score": 5,
+      "rationale": "The declared binding-conversion outcome and its integration are present, not scaffold: all three intended consumers are wired to existing implemented properties. The ShowColorName setter retains settings notification; ColorFormats retains initialization, observable updates, add/delete/reorder and persistence; add/edit replace the dialog DataContext and SetValidity updates the notifying IsValid property, with the existing save/update/cancel handlers retained. The substantive discussion addresses first-open population, toggling, validity changes, repeated dialog swaps, cancel, rename/delete, stale copy-format recovery and multiline values. Its build/UI results are author-reported, not independently rerun evidence or merge approval. No missing foundational integration is apparent from the complete diff and source; compiler/runtime verification remains the separate review lane.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/pull/52767/files",
+        "https://github.com/microsoft/PowerToys/pull/52767#issuecomment-7657905291",
+        "https://github.com/microsoft/PowerToys/blob/3b064dbad7653a4a12be33c3b7c969de9b592d76/src/settings-ui/Settings.UI/SettingsXAML/Views/ColorPickerPage.xaml.cs#L117-L181",
+        "https://github.com/microsoft/PowerToys/blob/3b064dbad7653a4a12be33c3b7c969de9b592d76/src/settings-ui/Settings.UI/ViewModels/ColorPickerViewModel.cs#L277-L401",
+        "https://github.com/microsoft/PowerToys/blob/3b064dbad7653a4a12be33c3b7c969de9b592d76/src/settings-ui/Settings.UI/ViewModels/ColorPickerViewModel.cs#L431-L492"
+      ],
+      "needed": null
+    },
+    "volume": {
+      "score": null,
+      "rationale": "Pending an eligible completed matching-head substantive review and its validated proposal bundle. The complete live discussion audit currently has no review threads or submitted upstream reviews; the automated intake notice is not an unresolved code finding, and the author's explicitly AI-generated validation report is context rather than a review proposal. The consumed startup-only cloud failure supplies no substantive analysis. Therefore neither final feedback volume nor a passing volume score can be inferred.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/pull/52767",
+        "https://github.com/microsoft/PowerToys/pull/52767#issuecomment-7657905291",
+        "https://github.com/microsoft/PowerToys/pull/52767#issuecomment-7657921627"
+      ],
+      "needed": null
+    }
+  },
+  "agreements": [],
+  "volume": null,
+  "number": 52767,
+  "kind": "pr_assessment"
+}

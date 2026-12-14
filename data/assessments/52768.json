@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "policy": "pr-readiness-v1",
+  "phase": "preflight",
+  "head_sha": "969ba7e459ea234f93f0fb9a580437bceb798264",
+  "assessed_at": "2026-12-14T03:19:17.1034060+00:00",
+  "source_updated_at": "2026-12-12T20:31:49Z",
+  "decision": "awaiting_review",
+  "maintainer_summary": null,
+  "dimensions": {
+    "feature_behavior": {
+      "score": 5,
+      "rationale": "Preserves established File Locksmith behavior: the recursive file/loaded-module scanner is relocated with only its include changed; the CLI still calls the same C++ functions. The UI maps the same name, PID, user and file-list data through managed results while retaining refresh, process watching, termination and elevation. Handle cleanup and DLL lifetime protection support that existing behavior rather than adding a new product workflow.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/blob/969ba7e459ea234f93f0fb9a580437bceb798264/src/common/LockingProcessFinder/LockingProcessFinderLib/LockingProcessFinder.cpp",
+        "https://github.com/microsoft/PowerToys/blob/969ba7e459ea234f93f0fb9a580437bceb798264/src/common/LockingProcessFinder/LockingProcessFinderLib/NtdllExtensions.cpp",
+        "https://github.com/microsoft/PowerToys/blob/969ba7e459ea234f93f0fb9a580437bceb798264/src/modules/FileLocksmith/FileLocksmithUI/ViewModels/MainViewModel.cs",
+        "https://github.com/microsoft/PowerToys/pull/52768/files"
+      ],
+      "needed": null
+    },
+    "architecture": {
+      "score": 4,
+      "rationale": "A bounded extraction within the existing native/managed module architecture: the scanner becomes a shared static library for the CLI and a small native DLL with an explicit C ownership contract for the managed UI projection. Module-specific IPC, privilege and elevation stay in File Locksmith interop; scanning and threading are not redesigned. Existing shared managed/native components and WinUI3Apps harvesting provide integration precedent. The new plain LibraryImport boundary and process-lifetime pin are reviewable local decisions, not evidence of an unagreed system-wide redesign. No explicit maintainer architectural agreement is claimed.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/blob/969ba7e459ea234f93f0fb9a580437bceb798264/src/common/LockingProcessFinder/LockingProcessFinderNative/LockingProcessFinderApi.h",
+        "https://github.com/microsoft/PowerToys/blob/969ba7e459ea234f93f0fb9a580437bceb798264/src/common/LockingProcessFinder/LockingProcessFinderNative/LockingProcessFinderApi.cpp",
+        "https://github.com/microsoft/PowerToys/blob/969ba7e459ea234f93f0fb9a580437bceb798264/src/common/LockingProcessFinder/LockingProcessFinder/LockingProcessFinder.csproj",
+        "https://github.com/microsoft/PowerToys/blob/969ba7e459ea234f93f0fb9a580437bceb798264/src/common/ManagedCommon/ManagedCommon.csproj",
+        "https://github.com/microsoft/PowerToys/blob/969ba7e459ea234f93f0fb9a580437bceb798264/doc/devdocs/modules/filelocksmith.md",
+        "https://github.com/microsoft/PowerToys/pull/52768"
+      ],
+      "needed": null
+    },
+    "completeness": {
+      "score": 5,
+      "rationale": "The core extraction and integration are implemented rather than scaffolded: native scanning, C exports and ownership, managed copying/freeing, both real consumers, typed UI bindings, project/solution references, seven focused finder tests, existing CLI test linkage, development documentation, two-DLL copy/signing entries and installation checks are present. The existing installer harvest covers WinUI3Apps. Remaining exact-input and native/AOT/shipping verification questions do not establish missing product foundations or justify lowering implementation completeness; this score is not merge approval.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/blob/969ba7e459ea234f93f0fb9a580437bceb798264/src/common/LockingProcessFinder/LockingProcessFinder/ProcessFinder.cs",
+        "https://github.com/microsoft/PowerToys/blob/969ba7e459ea234f93f0fb9a580437bceb798264/src/common/LockingProcessFinder/LockingProcessFinder.UnitTests/ProcessFinderTests.cs",
+        "https://github.com/microsoft/PowerToys/blob/969ba7e459ea234f93f0fb9a580437bceb798264/src/modules/FileLocksmith/FileLocksmithUI/FileLocksmithXAML/Views/MainPage.xaml",
+        "https://github.com/microsoft/PowerToys/blob/969ba7e459ea234f93f0fb9a580437bceb798264/.pipelines/ESRPSigning_core.json",
+        "https://github.com/microsoft/PowerToys/blob/969ba7e459ea234f93f0fb9a580437bceb798264/installer/PowerToysSetupVNext/generateAllFileComponents.ps1",
+        "https://github.com/microsoft/PowerToys/blob/969ba7e459ea234f93f0fb9a580437bceb798264/tools/Verification%20scripts/verify-installation-script.ps1",
+        "https://github.com/microsoft/PowerToys/pull/52768/files"
+      ],
+      "needed": null
+    },
+    "volume": {
+      "score": null,
+      "rationale": "Pending the actual final review/proposal bundle. Matching-head review 6315266306 has already been consumed and has no published inline findings; the complete live discussion has no review threads and only an automated review overview plus an intake notice. Neither that absence nor completed cloud review supplies a final proposal payload, so volume remains null rather than zero.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/pull/52768#pullrequestreview-6315266306",
+        "https://github.com/microsoft/PowerToys/pull/52768"
+      ],
+      "needed": null
+    }
+  },
+  "agreements": [],
+  "volume": null,
+  "number": 52768,
+  "kind": "pr_assessment"
+}
