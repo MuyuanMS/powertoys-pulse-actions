@@ -8687,7 +8687,17 @@ window.BOARD_INDEX = {
       "primary_action": null,
       "assessment": {
         "policy": "pr-readiness-v1",
-        "decision": "needs_revalidation"
+        "phase": "preflight",
+        "decision": "awaiting_review",
+        "head_sha": "64b8ac7f887f040a9cee1f1f2103ef8a84185a65",
+        "assessed_at": "2026-12-14T01:13:03.6672189+00:00",
+        "source_updated_at": "2026-12-12T19:21:36Z",
+        "scores": {
+          "feature_behavior": 4,
+          "architecture": 4,
+          "completeness": 4,
+          "volume": null
+        }
       }
     },
     {
