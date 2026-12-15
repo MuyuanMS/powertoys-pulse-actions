@@ -85,7 +85,7 @@ window.BOARD_INDEX = {
     ]
   },
   "counts": {
-    "open_prs": 251,
+    "open_prs": 253,
     "open_issues": 11218,
     "community": 10344,
     "artifacts": 2248,
@@ -389715,11 +389715,59 @@ window.BOARD_INDEX = {
       }
     },
     {
+      "track": null,
+      "stage": null,
+      "owes": "us",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": false,
+      "agent_status": "none",
+      "issue_type": null,
+      "proposed_open": 0,
+      "primary_action": null,
+      "priority": null,
+      "review_decision": null,
+      "ci_state": null,
+      "merge_state": null,
       "id": "pr-52830",
       "kind": "pr",
       "number": 52830,
       "url": "https://github.com/microsoft/PowerToys/pull/52830",
       "title": "Build: update CommunityToolkit.WinUI to 8.3.261203",
+      "author": "crutkas",
+      "state": "open",
+      "is_draft": false,
+      "is_community": false,
+      "mine": false,
+      "is_cmdpal": false,
+      "labels": [
+        "Ready for review"
+      ],
+      "assignees": [],
+      "created_at": "2026-12-15T03:43:43Z",
+      "updated_at": "2026-12-15T03:44:04Z",
+      "comments": 1,
+      "assessment": {
+        "policy": "pr-readiness-v1",
+        "phase": "preflight",
+        "decision": "awaiting_review",
+        "head_sha": "bd448b2907beed99ea884ef0a70fa4503b68a3fc",
+        "assessed_at": "2026-12-15T03:51:07.8358154+00:00",
+        "source_updated_at": "2026-12-15T03:44:04Z",
+        "scores": {
+          "feature_behavior": 4,
+          "architecture": 5,
+          "completeness": 4,
+          "volume": null
+        }
+      }
+    },
+    {
+      "id": "pr-52832",
+      "kind": "pr",
+      "number": 52832,
+      "url": "https://github.com/microsoft/PowerToys/pull/52832",
+      "title": "Build: update WinUIEx to 2.9.3",
       "author": "crutkas",
       "state": "open",
       "is_draft": false,
@@ -389737,33 +389785,53 @@ window.BOARD_INDEX = {
       "proposed_open": 0,
       "primary_action": null,
       "labels": [
+        "Product-Shortcut Guide",
+        "Product-Screen Ruler",
+        "Product-PowerDisplay",
         "Ready for review"
       ],
       "assignees": [],
-      "created_at": "2026-12-15T03:43:43Z",
-      "updated_at": "2026-12-15T03:44:04Z",
+      "created_at": "2026-12-15T04:35:37Z",
+      "updated_at": "2026-12-15T04:36:01Z",
       "comments": 1,
       "priority": null,
       "review_decision": null,
       "ci_state": null,
-      "merge_state": null,
-      "assessment": {
-        "policy": "pr-readiness-v1",
-        "phase": "preflight",
-        "decision": "awaiting_review",
-        "head_sha": "bd448b2907beed99ea884ef0a70fa4503b68a3fc",
-        "assessed_at": "2026-12-15T03:51:07.8358154+00:00",
-        "source_updated_at": "2026-12-15T03:44:04Z",
-        "scores": {
-          "feature_behavior": 4,
-          "architecture": 5,
-          "completeness": 4,
-          "volume": null
-        }
-      }
+      "merge_state": null
+    },
+    {
+      "id": "pr-52831",
+      "kind": "pr",
+      "number": 52831,
+      "url": "https://github.com/microsoft/PowerToys/pull/52831",
+      "title": "Build: update CommunityToolkit.Mvvm and Common to 8.4.2",
+      "author": "crutkas",
+      "state": "open",
+      "is_draft": true,
+      "is_community": false,
+      "mine": false,
+      "is_cmdpal": false,
+      "track": null,
+      "stage": null,
+      "owes": "us",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": false,
+      "agent_status": "none",
+      "issue_type": null,
+      "proposed_open": 0,
+      "primary_action": null,
+      "labels": [],
+      "assignees": [],
+      "created_at": "2026-12-15T04:13:46Z",
+      "updated_at": "2026-12-15T04:13:47Z",
+      "comments": 0,
+      "priority": null,
+      "review_decision": null,
+      "ci_state": null,
+      "merge_state": null
     }
   ],
-  "pr_inventory_updated_at": "2026-12-15T03:51:50.1294221+00:00",
   "assessment_numbers": [
     52257,
     52256,
@@ -389899,5 +389967,6 @@ window.BOARD_INDEX = {
     52802,
     52829,
     52830
-  ]
+  ],
+  "pr_inventory_updated_at": "2026-12-15T04:55:57.1609535+00:00"
 };
