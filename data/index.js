@@ -89,7 +89,7 @@ window.BOARD_INDEX = {
     "open_issues": 11218,
     "community": 10344,
     "artifacts": 2247,
-    "assessments": 142
+    "assessments": 141
   },
   "impact": {
     "as_of": "2026-11-21T15:52:25.2381377+08:00",
@@ -389026,56 +389026,6 @@ window.BOARD_INDEX = {
       "review_decision": null,
       "ci_state": null,
       "merge_state": null,
-      "id": "pr-52819",
-      "kind": "pr",
-      "number": 52819,
-      "url": "https://github.com/microsoft/PowerToys/pull/52819",
-      "title": "[Keyboard Manager] Guard WinUI 3 editor ContentDialog calls against re-entrancy crashes",
-      "author": "moooyo",
-      "state": "open",
-      "is_draft": false,
-      "is_community": false,
-      "mine": false,
-      "is_cmdpal": false,
-      "labels": [
-        "Product-Keyboard Manager",
-        "Ready for review",
-        "0.103"
-      ],
-      "assignees": [],
-      "created_at": "2026-12-14T22:09:23Z",
-      "updated_at": "2026-12-15T09:33:37Z",
-      "comments": 1,
-      "assessment": {
-        "policy": "pr-readiness-v1",
-        "phase": "preflight",
-        "decision": "awaiting_review",
-        "head_sha": "363b3418c9bd931dbac69d34b70226db19a50732",
-        "assessed_at": "2026-12-15T10:05:27.8271527+00:00",
-        "source_updated_at": "2026-12-15T09:33:37Z",
-        "scores": {
-          "feature_behavior": 4,
-          "architecture": 5,
-          "completeness": 4,
-          "volume": null
-        }
-      }
-    },
-    {
-      "track": null,
-      "stage": null,
-      "owes": "us",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": false,
-      "agent_status": "none",
-      "issue_type": null,
-      "proposed_open": 0,
-      "primary_action": null,
-      "priority": null,
-      "review_decision": null,
-      "ci_state": null,
-      "merge_state": null,
       "id": "pr-52817",
       "kind": "pr",
       "number": 52817,
@@ -390064,11 +390014,60 @@ window.BOARD_INDEX = {
       }
     },
     {
+      "track": null,
+      "stage": null,
+      "owes": "us",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": false,
+      "agent_status": "none",
+      "issue_type": null,
+      "proposed_open": 0,
+      "primary_action": null,
+      "priority": null,
+      "review_decision": null,
+      "ci_state": null,
+      "merge_state": null,
       "id": "pr-52846",
       "kind": "pr",
       "number": 52846,
       "url": "https://github.com/microsoft/PowerToys/pull/52846",
       "title": "Update Microsoft.Web.WebView2 to 1.0.4370.26",
+      "author": "crutkas",
+      "state": "open",
+      "is_draft": false,
+      "is_community": false,
+      "mine": false,
+      "is_cmdpal": false,
+      "labels": [
+        "Product-Keyboard Manager",
+        "Ready for review"
+      ],
+      "assignees": [],
+      "created_at": "2026-12-15T09:43:00Z",
+      "updated_at": "2026-12-15T09:43:25Z",
+      "comments": 1,
+      "assessment": {
+        "policy": "pr-readiness-v1",
+        "phase": "preflight",
+        "decision": "awaiting_review",
+        "head_sha": "a8eafc9975bd8fdc0ae7f4ee553f0a0462b91e8d",
+        "assessed_at": "2026-12-15T10:00:17.0110386+00:00",
+        "source_updated_at": "2026-12-15T09:43:25Z",
+        "scores": {
+          "feature_behavior": 4,
+          "architecture": 5,
+          "completeness": 4,
+          "volume": null
+        }
+      }
+    },
+    {
+      "id": "pr-52847",
+      "kind": "pr",
+      "number": 52847,
+      "url": "https://github.com/microsoft/PowerToys/pull/52847",
+      "title": "build(cmdpal): update WinGet ComInterop to 1.29.380",
       "author": "crutkas",
       "state": "open",
       "is_draft": false,
@@ -390086,34 +390085,18 @@ window.BOARD_INDEX = {
       "proposed_open": 0,
       "primary_action": null,
       "labels": [
-        "Product-Keyboard Manager",
         "Ready for review"
       ],
       "assignees": [],
-      "created_at": "2026-12-15T09:43:00Z",
-      "updated_at": "2026-12-15T09:43:25Z",
+      "created_at": "2026-12-15T10:14:49Z",
+      "updated_at": "2026-12-15T10:15:11Z",
       "comments": 1,
       "priority": null,
       "review_decision": null,
       "ci_state": null,
-      "merge_state": null,
-      "assessment": {
-        "policy": "pr-readiness-v1",
-        "phase": "preflight",
-        "decision": "awaiting_review",
-        "head_sha": "a8eafc9975bd8fdc0ae7f4ee553f0a0462b91e8d",
-        "assessed_at": "2026-12-15T10:00:17.0110386+00:00",
-        "source_updated_at": "2026-12-15T09:43:25Z",
-        "scores": {
-          "feature_behavior": 4,
-          "architecture": 5,
-          "completeness": 4,
-          "volume": null
-        }
-      }
+      "merge_state": null
     }
   ],
-  "pr_inventory_updated_at": "2026-12-15T10:02:07.9885430+00:00",
   "assessment_numbers": [
     52257,
     52256,
@@ -390236,7 +390219,6 @@ window.BOARD_INDEX = {
     52716,
     52700,
     52795,
-    52819,
     52817,
     52816,
     52812,
@@ -390257,5 +390239,6 @@ window.BOARD_INDEX = {
     52842,
     52845,
     52846
-  ]
+  ],
+  "pr_inventory_updated_at": "2026-12-15T10:23:11.6038480+00:00"
 };
