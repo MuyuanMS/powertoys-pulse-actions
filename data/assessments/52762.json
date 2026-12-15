@@ -3,51 +3,55 @@
   "policy": "pr-readiness-v1",
   "phase": "preflight",
   "head_sha": "e55653195107002108cdb26239ab297229ab03a7",
-  "assessed_at": "2026-12-14T03:08:29.4531839+00:00",
-  "source_updated_at": "2026-12-12T19:03:53Z",
+  "assessed_at": "2026-12-15T03:19:48.7648411+00:00",
+  "source_updated_at": "2026-12-14T14:06:43Z",
   "decision": "awaiting_review",
   "maintainer_summary": null,
   "dimensions": {
     "feature_behavior": {
       "score": 5,
-      "rationale": "Preserves established General-page behavior: the same view model remains the DataContext, setting toggles and language selection remain TwoWay, and command/enabled-state bindings are explicit OneWay. Languages is a get-only ObservableCollection, making OneWay ItemsSource consistent with its existing read-only source contract. No feature, settings policy or user-facing flow is added. The substantive validation report explains this intent; its runtime claims are not treated as independently verified.",
+      "rationale": "Preserves established General-page behavior: the same view model remains the DataContext, setting toggles and language selection remain TwoWay, and command/enabled-state bindings are explicit OneWay. Languages is a get-only ObservableCollection, making OneWay ItemsSource consistent with its existing read-only source contract. No feature, settings policy or user-facing flow is added. The substantive validation report explains this intent; its runtime claims are not treated as independently verified. Fresh discussion asks whether command bindings need OneWay; preserving the explicit existing mode remains within established intent, irrespective of optional simplification.",
       "evidence": [
         "https://github.com/microsoft/PowerToys/blob/e55653195107002108cdb26239ab297229ab03a7/src/settings-ui/Settings.UI/SettingsXAML/Views/GeneralPage.xaml",
         "https://github.com/microsoft/PowerToys/blob/e55653195107002108cdb26239ab297229ab03a7/src/settings-ui/Settings.UI/SettingsXAML/Views/GeneralPage.xaml.cs",
         "https://github.com/microsoft/PowerToys/blob/e55653195107002108cdb26239ab297229ab03a7/src/settings-ui/Settings.UI/ViewModels/GeneralViewModel.cs#L996-L1022",
-        "https://github.com/microsoft/PowerToys/pull/52762#issuecomment-7657935374"
+        "https://github.com/microsoft/PowerToys/pull/52762#issuecomment-7657935374",
+        "https://github.com/microsoft/PowerToys/pull/52762#issuecomment-7701606430"
       ],
       "needed": null
     },
     "architecture": {
       "score": 5,
-      "rationale": "Uses the established compiled ViewModel binding architecture already present on this page, rather than introducing a new state owner or dependency. GeneralPage constructs and exposes the same GeneralViewModel assigned to DataContext; existing property notification, command handlers and unload-time Bindings.StopTracking/Dispose remain in place. The custom check box already derives from CheckBox, and neighboring controls use equivalent compiled TwoWay bindings.",
+      "rationale": "Uses the established compiled ViewModel binding architecture already present on this page, rather than introducing a new state owner or dependency. GeneralPage constructs and exposes the same GeneralViewModel assigned to DataContext; existing property notification, command handlers and unload-time Bindings.StopTracking/Dispose remain in place. The custom check box already derives from CheckBox, and neighboring controls use equivalent compiled TwoWay bindings. The new runtime-command question was checked against public command setters and constructor assignments; it requests no state-owner or architectural change, and no global immutability is inferred.",
       "evidence": [
         "https://github.com/microsoft/PowerToys/blob/e55653195107002108cdb26239ab297229ab03a7/src/settings-ui/Settings.UI/SettingsXAML/Views/GeneralPage.xaml#L150-L200",
         "https://github.com/microsoft/PowerToys/blob/e55653195107002108cdb26239ab297229ab03a7/src/settings-ui/Settings.UI/SettingsXAML/Views/GeneralPage.xaml.cs",
         "https://github.com/microsoft/PowerToys/blob/e55653195107002108cdb26239ab297229ab03a7/src/settings-ui/Settings.UI/ViewModels/GeneralViewModel.cs#L59-L95",
-        "https://github.com/microsoft/PowerToys/blob/e55653195107002108cdb26239ab297229ab03a7/src/common/Common.UI.Controls/Controls/CheckBoxWithDescriptionControl/CheckBoxWithDescriptionControl.cs"
+        "https://github.com/microsoft/PowerToys/blob/e55653195107002108cdb26239ab297229ab03a7/src/common/Common.UI.Controls/Controls/CheckBoxWithDescriptionControl/CheckBoxWithDescriptionControl.cs",
+        "https://github.com/microsoft/PowerToys/pull/52762#issuecomment-7701606430"
       ],
       "needed": null
     },
     "completeness": {
       "score": 5,
-      "rationale": "The intended binding migration is implemented across all eleven targeted attributes, not scaffolded: four setting check boxes, four commands, restart-button enabled state, language items and selected index. Every target property/command exists; initialization, persistence/IPC, notifications, language population and binding cleanup already integrate these controls. ElementName accessibility bindings, localized identifiers and control structure are preserved. No new resource, binary or packaging integration is needed. This source-based scope assessment does not certify generated binding initialization order or author-reported build/UI validation.",
+      "rationale": "The intended binding migration is implemented across all eleven targeted attributes, not scaffolded: four setting check boxes, four commands, restart-button enabled state, language items and selected index. Every target property/command exists; initialization, persistence/IPC, notifications, language population and binding cleanup already integrate these controls. ElementName accessibility bindings, localized identifiers and control structure are preserved. No new resource, binary or packaging integration is needed. This source-based scope assessment does not certify generated binding initialization order or author-reported build/UI validation. The new conditional suggestion to remove command OneWay is a bounded normal-review detail, not absent foundation or integration.",
       "evidence": [
         "https://github.com/microsoft/PowerToys/pull/52762/files",
         "https://github.com/microsoft/PowerToys/blob/e55653195107002108cdb26239ab297229ab03a7/src/settings-ui/Settings.UI/ViewModels/GeneralViewModel.cs",
         "https://github.com/microsoft/PowerToys/blob/e55653195107002108cdb26239ab297229ab03a7/src/settings-ui/Settings.UI/SettingsXAML/Views/GeneralPage.xaml.cs",
-        "https://github.com/microsoft/PowerToys/pull/52762#issuecomment-7657935374"
+        "https://github.com/microsoft/PowerToys/pull/52762#issuecomment-7657935374",
+        "https://github.com/microsoft/PowerToys/pull/52762#issuecomment-7701606430"
       ],
       "needed": null
     },
     "volume": {
       "score": null,
-      "rationale": "Pending an eligible completed substantive current-head review and its actual proposal payload. Complete live pagination found no submitted reviews or review threads; the two issue comments are a validation report and an automated intake notice, not review findings. The consumed startup-only failure cannot establish zero proposals or final feedback volume.",
+      "rationale": "Pending a valid substantive completed current-head review and its actual proposal bundle. Fresh complete pagination found zero review threads, zero submitted reviews and three issue comments: an AI-labelled validation report, automated intake, and a conditional command-binding simplification question. These are not established unresolved automatic review roots. The absent review artifact and consumed startup-only failure cannot establish zero proposals or final volume.",
       "evidence": [
         "https://github.com/microsoft/PowerToys/pull/52762",
         "https://github.com/microsoft/PowerToys/pull/52762#issuecomment-7657935374",
-        "https://github.com/microsoft/PowerToys/pull/52762#issuecomment-7657967250"
+        "https://github.com/microsoft/PowerToys/pull/52762#issuecomment-7657967250",
+        "https://github.com/microsoft/PowerToys/pull/52762#issuecomment-7701606430"
       ],
       "needed": null
     }
