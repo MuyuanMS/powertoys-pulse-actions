@@ -85,7 +85,7 @@ window.BOARD_INDEX = {
     ]
   },
   "counts": {
-    "open_prs": 254,
+    "open_prs": 257,
     "open_issues": 11218,
     "community": 10344,
     "artifacts": 2248,
@@ -389106,21 +389106,11 @@ window.BOARD_INDEX = {
       ],
       "assignees": [],
       "created_at": "2026-12-15T01:23:10Z",
-      "updated_at": "2026-12-15T01:23:30Z",
+      "updated_at": "2026-12-15T05:38:33Z",
       "comments": 1,
       "assessment": {
         "policy": "pr-readiness-v1",
-        "phase": "preflight",
-        "decision": "awaiting_review",
-        "head_sha": "80cc7f8c9819726624df55b24a91b80d56481925",
-        "assessed_at": "2026-12-15T02:36:45.2697782+00:00",
-        "source_updated_at": "2026-12-15T01:23:30Z",
-        "scores": {
-          "feature_behavior": 5,
-          "architecture": 5,
-          "completeness": 4,
-          "volume": null
-        }
+        "decision": "needs_revalidation"
       }
     },
     {
@@ -389458,21 +389448,11 @@ window.BOARD_INDEX = {
       ],
       "assignees": [],
       "created_at": "2026-12-14T16:01:46Z",
-      "updated_at": "2026-12-15T00:10:03Z",
-      "comments": 3,
+      "updated_at": "2026-12-15T05:27:54Z",
+      "comments": 4,
       "assessment": {
         "policy": "pr-readiness-v1",
-        "phase": "preflight",
-        "decision": "awaiting_review",
-        "head_sha": "4f3c7e1ab2c06813e00dceddcd061abafac2621b",
-        "assessed_at": "2026-12-15T02:53:06.4113341+00:00",
-        "source_updated_at": "2026-12-15T00:10:03Z",
-        "scores": {
-          "feature_behavior": 4,
-          "architecture": 5,
-          "completeness": 4,
-          "volume": null
-        }
+        "decision": "needs_revalidation"
       }
     },
     {
@@ -389697,21 +389677,11 @@ window.BOARD_INDEX = {
       ],
       "assignees": [],
       "created_at": "2026-12-15T02:52:54Z",
-      "updated_at": "2026-12-15T03:02:44Z",
+      "updated_at": "2026-12-15T05:35:56Z",
       "comments": 1,
       "assessment": {
         "policy": "pr-readiness-v1",
-        "phase": "preflight",
-        "decision": "awaiting_review",
-        "head_sha": "b79eae3dc6dcf566d10cfd59bd4b6ceb066df704",
-        "assessed_at": "2026-12-15T03:11:25.3842243+00:00",
-        "source_updated_at": "2026-12-15T03:02:44Z",
-        "scores": {
-          "feature_behavior": 4,
-          "architecture": 5,
-          "completeness": 4,
-          "volume": null
-        }
+        "decision": "needs_revalidation"
       }
     },
     {
@@ -389745,21 +389715,11 @@ window.BOARD_INDEX = {
       ],
       "assignees": [],
       "created_at": "2026-12-15T03:43:43Z",
-      "updated_at": "2026-12-15T03:44:04Z",
+      "updated_at": "2026-12-15T05:39:26Z",
       "comments": 1,
       "assessment": {
         "policy": "pr-readiness-v1",
-        "phase": "preflight",
-        "decision": "awaiting_review",
-        "head_sha": "bd448b2907beed99ea884ef0a70fa4503b68a3fc",
-        "assessed_at": "2026-12-15T03:51:07.8358154+00:00",
-        "source_updated_at": "2026-12-15T03:44:04Z",
-        "scores": {
-          "feature_behavior": 4,
-          "architecture": 5,
-          "completeness": 4,
-          "volume": null
-        }
+        "decision": "needs_revalidation"
       }
     },
     {
@@ -389796,7 +389756,7 @@ window.BOARD_INDEX = {
       ],
       "assignees": [],
       "created_at": "2026-12-15T04:35:37Z",
-      "updated_at": "2026-12-15T04:36:01Z",
+      "updated_at": "2026-12-15T05:33:40Z",
       "comments": 1
     },
     {
@@ -389832,11 +389792,79 @@ window.BOARD_INDEX = {
       "comments": 0
     },
     {
+      "track": null,
+      "stage": null,
+      "owes": "us",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": false,
+      "agent_status": "none",
+      "issue_type": null,
+      "proposed_open": 0,
+      "primary_action": null,
+      "priority": null,
+      "review_decision": null,
+      "ci_state": null,
+      "merge_state": null,
       "id": "pr-52833",
       "kind": "pr",
       "number": 52833,
       "url": "https://github.com/microsoft/PowerToys/pull/52833",
       "title": "Build: update Microsoft.Toolkit.Uwp.Notifications to 7.1.3",
+      "author": "crutkas",
+      "state": "open",
+      "is_draft": false,
+      "is_community": false,
+      "mine": false,
+      "is_cmdpal": false,
+      "labels": [
+        "Ready for review"
+      ],
+      "assignees": [],
+      "created_at": "2026-12-15T04:57:13Z",
+      "updated_at": "2026-12-15T05:16:07Z",
+      "comments": 1
+    },
+    {
+      "id": "pr-52837",
+      "kind": "pr",
+      "number": 52837,
+      "url": "https://github.com/microsoft/PowerToys/pull/52837",
+      "title": "[QuickAccess] Respect configured PowerToys language setting",
+      "author": "LegendaryBlair",
+      "state": "open",
+      "is_draft": true,
+      "is_community": false,
+      "mine": false,
+      "is_cmdpal": false,
+      "track": null,
+      "stage": null,
+      "owes": "us",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": false,
+      "agent_status": "none",
+      "issue_type": null,
+      "proposed_open": 0,
+      "primary_action": null,
+      "labels": [
+        "Product-Settings"
+      ],
+      "assignees": [],
+      "created_at": "2026-12-15T06:13:06Z",
+      "updated_at": "2026-12-15T06:13:28Z",
+      "comments": 0,
+      "priority": null,
+      "review_decision": null,
+      "ci_state": null,
+      "merge_state": null
+    },
+    {
+      "id": "pr-52836",
+      "kind": "pr",
+      "number": 52836,
+      "url": "https://github.com/microsoft/PowerToys/pull/52836",
+      "title": "Build: update UTF.Unknown to 2.8.0",
       "author": "crutkas",
       "state": "open",
       "is_draft": false,
@@ -389854,11 +389882,47 @@ window.BOARD_INDEX = {
       "proposed_open": 0,
       "primary_action": null,
       "labels": [
+        "Product-Peek",
         "Ready for review"
       ],
       "assignees": [],
-      "created_at": "2026-12-15T04:57:13Z",
-      "updated_at": "2026-12-15T04:57:36Z",
+      "created_at": "2026-12-15T06:02:40Z",
+      "updated_at": "2026-12-15T06:28:25Z",
+      "comments": 2,
+      "priority": null,
+      "review_decision": null,
+      "ci_state": null,
+      "merge_state": null
+    },
+    {
+      "id": "pr-52834",
+      "kind": "pr",
+      "number": 52834,
+      "url": "https://github.com/microsoft/PowerToys/pull/52834",
+      "title": "Build: update Mages to 3.0.1",
+      "author": "crutkas",
+      "state": "open",
+      "is_draft": false,
+      "is_community": false,
+      "mine": false,
+      "is_cmdpal": false,
+      "track": null,
+      "stage": null,
+      "owes": "us",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": false,
+      "agent_status": "none",
+      "issue_type": null,
+      "proposed_open": 0,
+      "primary_action": null,
+      "labels": [
+        "Product-PowerToys Run",
+        "Ready for review"
+      ],
+      "assignees": [],
+      "created_at": "2026-12-15T05:22:06Z",
+      "updated_at": "2026-12-15T05:41:19Z",
       "comments": 1,
       "priority": null,
       "review_decision": null,
@@ -390002,5 +390066,5 @@ window.BOARD_INDEX = {
     52829,
     52830
   ],
-  "pr_inventory_updated_at": "2026-12-15T05:00:04.7477636+00:00"
+  "pr_inventory_updated_at": "2026-12-15T06:29:36.4774752+00:00"
 };
