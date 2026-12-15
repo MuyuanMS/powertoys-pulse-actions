@@ -6421,11 +6421,21 @@ window.BOARD_INDEX = {
       ],
       "proposed_open": 0,
       "primary_action": null,
+      "needs_revalidation": false,
       "assessment": {
         "policy": "pr-readiness-v1",
-        "decision": "needs_revalidation"
-      },
-      "needs_revalidation": false
+        "phase": "post_review",
+        "decision": "nothing_to_post",
+        "head_sha": "467d806047fbe29cbb1200d7a5af89b07d4cd699",
+        "assessed_at": "2026-12-15T10:35:54.4562130+00:00",
+        "source_updated_at": "2026-12-15T06:50:44Z",
+        "scores": {
+          "feature_behavior": 5,
+          "architecture": 5,
+          "completeness": 5,
+          "volume": 5
+        }
+      }
     },
     {
       "issue_type": null,
@@ -6530,7 +6540,17 @@ window.BOARD_INDEX = {
       "primary_action": null,
       "assessment": {
         "policy": "pr-readiness-v1",
-        "decision": "needs_revalidation"
+        "phase": "post_review",
+        "decision": "nothing_to_post",
+        "head_sha": "2370631820222b55595a60da3aaa2e0bdb47227e",
+        "assessed_at": "2026-12-15T10:35:54.0833599+00:00",
+        "source_updated_at": "2026-12-15T06:51:21Z",
+        "scores": {
+          "feature_behavior": 4,
+          "architecture": 4,
+          "completeness": 4,
+          "volume": 5
+        }
       }
     },
     {
@@ -6620,11 +6640,21 @@ window.BOARD_INDEX = {
       ],
       "proposed_open": 0,
       "primary_action": null,
+      "needs_revalidation": false,
       "assessment": {
         "policy": "pr-readiness-v1",
-        "decision": "needs_revalidation"
-      },
-      "needs_revalidation": false
+        "phase": "post_review",
+        "decision": "nothing_to_post",
+        "head_sha": "0447998158f089d5888d1712e274c64bda45ae17",
+        "assessed_at": "2026-12-15T10:35:53.5814728+00:00",
+        "source_updated_at": "2026-12-15T06:51:58Z",
+        "scores": {
+          "feature_behavior": 4,
+          "architecture": 4,
+          "completeness": 4,
+          "volume": 5
+        }
+      }
     },
     {
       "issue_type": null,
@@ -6752,7 +6782,17 @@ window.BOARD_INDEX = {
       "primary_action": null,
       "assessment": {
         "policy": "pr-readiness-v1",
-        "decision": "needs_revalidation"
+        "phase": "post_review",
+        "decision": "nothing_to_post",
+        "head_sha": "8476819f208f86917754c8c6ef7fc550b9b765bb",
+        "assessed_at": "2026-12-15T10:35:53.2056176+00:00",
+        "source_updated_at": "2026-12-15T06:52:34Z",
+        "scores": {
+          "feature_behavior": 5,
+          "architecture": 4,
+          "completeness": 4,
+          "volume": 5
+        }
       }
     },
     {
@@ -7183,7 +7223,17 @@ window.BOARD_INDEX = {
       "primary_action": null,
       "assessment": {
         "policy": "pr-readiness-v1",
-        "decision": "needs_revalidation"
+        "phase": "post_review",
+        "decision": "nothing_to_post",
+        "head_sha": "cfe07da0f8310faba1d5c3b68644680620468f1b",
+        "assessed_at": "2026-12-15T10:35:52.8433255+00:00",
+        "source_updated_at": "2026-12-15T06:53:13Z",
+        "scores": {
+          "feature_behavior": 5,
+          "architecture": 5,
+          "completeness": 4,
+          "volume": 5
+        }
       }
     },
     {
@@ -8291,7 +8341,17 @@ window.BOARD_INDEX = {
       "primary_action": null,
       "assessment": {
         "policy": "pr-readiness-v1",
-        "decision": "needs_revalidation"
+        "phase": "post_review",
+        "decision": "nothing_to_post",
+        "head_sha": "d313fabdbe309ea6e4dec26aa6dccb94a7c7f946",
+        "assessed_at": "2026-12-15T10:35:52.2372692+00:00",
+        "source_updated_at": "2026-12-15T06:53:46Z",
+        "scores": {
+          "feature_behavior": 4,
+          "architecture": 4,
+          "completeness": 4,
+          "volume": 5
+        }
       }
     },
     {
@@ -389972,6 +390032,7 @@ window.BOARD_INDEX = {
       "merge_state": null
     }
   ],
+  "pr_inventory_updated_at": "2026-12-15T10:23:11.6038480+00:00",
   "assessment_numbers": [
     52257,
     52256,
@@ -390114,6 +390175,5 @@ window.BOARD_INDEX = {
     52842,
     52845,
     52846
-  ],
-  "pr_inventory_updated_at": "2026-12-15T10:23:11.6038480+00:00"
+  ]
 };
