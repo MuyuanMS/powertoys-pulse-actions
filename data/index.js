@@ -85,7 +85,7 @@ window.BOARD_INDEX = {
     ]
   },
   "counts": {
-    "open_prs": 256,
+    "open_prs": 257,
     "open_issues": 11218,
     "community": 10344,
     "artifacts": 2247,
@@ -2487,7 +2487,7 @@ window.BOARD_INDEX = {
       ],
       "assignees": [],
       "created_at": "2026-11-20T20:33:14Z",
-      "updated_at": "2026-12-15T07:37:29Z",
+      "updated_at": "2026-12-15T08:49:16Z",
       "comments": 4,
       "assessment": {
         "policy": "pr-readiness-v1",
@@ -2529,8 +2529,8 @@ window.BOARD_INDEX = {
       ],
       "assignees": [],
       "created_at": "2026-11-17T15:14:52Z",
-      "updated_at": "2026-12-09T13:38:02Z",
-      "comments": 8
+      "updated_at": "2026-12-15T07:53:22Z",
+      "comments": 10
     },
     {
       "issue_type": null,
@@ -5147,21 +5147,11 @@ window.BOARD_INDEX = {
         "MuyuanMS"
       ],
       "created_at": "2026-10-27T02:29:11Z",
-      "updated_at": "2026-12-10T11:38:57Z",
-      "comments": 5,
+      "updated_at": "2026-12-15T08:28:52Z",
+      "comments": 7,
       "assessment": {
         "policy": "pr-readiness-v1",
-        "phase": "post_review",
-        "decision": "nothing_to_post",
-        "head_sha": "fccad58b0be46c2840a710eec8de97bb2dea95b1",
-        "assessed_at": "2026-12-15T03:33:14.7167488Z",
-        "source_updated_at": "2026-12-10T11:38:57Z",
-        "scores": {
-          "feature_behavior": 5,
-          "architecture": 5,
-          "completeness": 4,
-          "volume": 5
-        }
+        "decision": "needs_revalidation"
       }
     },
     {
@@ -385473,21 +385463,11 @@ window.BOARD_INDEX = {
       ],
       "assignees": [],
       "created_at": "2026-11-23T18:04:27Z",
-      "updated_at": "2026-12-10T10:38:27Z",
+      "updated_at": "2026-12-15T08:49:10Z",
       "comments": 1,
       "assessment": {
         "policy": "pr-readiness-v1",
-        "phase": "preflight",
-        "decision": "awaiting_review",
-        "head_sha": "38eb79ac724e3f28f55fafdcbecce1833ddb665d",
-        "assessed_at": "2026-12-14T02:11:00.6695165+00:00",
-        "source_updated_at": "2026-12-10T10:38:27Z",
-        "scores": {
-          "feature_behavior": 4,
-          "architecture": 5,
-          "completeness": 4,
-          "volume": null
-        }
+        "decision": "needs_revalidation"
       }
     },
     {
@@ -385564,21 +385544,11 @@ window.BOARD_INDEX = {
       ],
       "assignees": [],
       "created_at": "2026-11-21T17:34:42Z",
-      "updated_at": "2026-12-10T10:39:20Z",
+      "updated_at": "2026-12-15T08:49:11Z",
       "comments": 1,
       "assessment": {
         "policy": "pr-readiness-v1",
-        "phase": "preflight",
-        "decision": "awaiting_review",
-        "head_sha": "8abbf74ff2fd44e1e03380c75eab11465303c62e",
-        "assessed_at": "2026-12-14T02:00:37.5961219+00:00",
-        "source_updated_at": "2026-12-10T10:39:20Z",
-        "scores": {
-          "feature_behavior": 4,
-          "architecture": 4,
-          "completeness": 4,
-          "volume": null
-        }
+        "decision": "needs_revalidation"
       }
     },
     {
@@ -385683,7 +385653,7 @@ window.BOARD_INDEX = {
         "MuyuanMS"
       ],
       "created_at": "2026-11-21T17:03:03Z",
-      "updated_at": "2026-12-15T07:37:10Z",
+      "updated_at": "2026-12-15T08:49:12Z",
       "comments": 1,
       "assessment": {
         "policy": "pr-readiness-v1",
@@ -386256,7 +386226,7 @@ window.BOARD_INDEX = {
       ],
       "assignees": [],
       "created_at": "2026-11-21T17:20:35Z",
-      "updated_at": "2026-12-10T10:39:15Z",
+      "updated_at": "2026-12-15T08:49:11Z",
       "comments": 2
     },
     {
@@ -387078,21 +387048,11 @@ window.BOARD_INDEX = {
       ],
       "assignees": [],
       "created_at": "2026-12-07T12:38:33Z",
-      "updated_at": "2026-12-11T07:54:46Z",
-      "comments": 12,
+      "updated_at": "2026-12-15T08:22:37Z",
+      "comments": 13,
       "assessment": {
         "policy": "pr-readiness-v1",
-        "phase": "post_review",
-        "decision": "nothing_to_post",
-        "head_sha": "d5dd8088ba4b9fe075e863015832f1eacaa139c1",
-        "assessed_at": "2026-12-14T02:51:29.6287701Z",
-        "source_updated_at": "2026-12-11T07:54:46Z",
-        "scores": {
-          "feature_behavior": 5,
-          "architecture": 5,
-          "completeness": 5,
-          "volume": 5
-        }
+        "decision": "needs_revalidation"
       }
     },
     {
@@ -388989,42 +388949,6 @@ window.BOARD_INDEX = {
       "review_decision": null,
       "ci_state": null,
       "merge_state": null,
-      "id": "pr-52818",
-      "kind": "pr",
-      "number": 52818,
-      "url": "https://github.com/microsoft/PowerToys/pull/52818",
-      "title": "[Quick Accent] Fix Settings crash on re-entrant character sets dialog open",
-      "author": "moooyo",
-      "state": "open",
-      "is_draft": false,
-      "is_community": false,
-      "mine": false,
-      "is_cmdpal": false,
-      "labels": [
-        "Product-Quick Accent",
-        "Ready for review",
-        "0.103"
-      ],
-      "assignees": [],
-      "created_at": "2026-12-14T22:09:09Z",
-      "updated_at": "2026-12-15T07:20:19Z",
-      "comments": 1
-    },
-    {
-      "track": null,
-      "stage": null,
-      "owes": "us",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": false,
-      "agent_status": "none",
-      "issue_type": null,
-      "proposed_open": 0,
-      "primary_action": null,
-      "priority": null,
-      "review_decision": null,
-      "ci_state": null,
-      "merge_state": null,
       "id": "pr-52817",
       "kind": "pr",
       "number": 52817,
@@ -389609,25 +389533,16 @@ window.BOARD_INDEX = {
       "is_cmdpal": false,
       "labels": [
         "Product-Settings",
+        "Product-General",
         "Ready for review"
       ],
       "assignees": [],
       "created_at": "2026-12-15T06:13:06Z",
-      "updated_at": "2026-12-15T07:03:19Z",
+      "updated_at": "2026-12-15T09:00:26Z",
       "comments": 0,
       "assessment": {
         "policy": "pr-readiness-v1",
-        "phase": "preflight",
-        "decision": "awaiting_review",
-        "head_sha": "442e1f5c4d8e4440551b291352f64f4da73f9b32",
-        "assessed_at": "2026-12-15T08:28:30.6541385+00:00",
-        "source_updated_at": "2026-12-15T08:15:59Z",
-        "scores": {
-          "feature_behavior": 5,
-          "architecture": 5,
-          "completeness": 5,
-          "volume": null
-        }
+        "decision": "needs_revalidation"
       }
     },
     {
@@ -389709,6 +389624,20 @@ window.BOARD_INDEX = {
       }
     },
     {
+      "track": null,
+      "stage": null,
+      "owes": "us",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": false,
+      "agent_status": "none",
+      "issue_type": null,
+      "proposed_open": 0,
+      "primary_action": null,
+      "priority": null,
+      "review_decision": null,
+      "ci_state": null,
+      "merge_state": null,
       "id": "pr-52841",
       "kind": "pr",
       "number": 52841,
@@ -389720,6 +389649,15 @@ window.BOARD_INDEX = {
       "is_community": false,
       "mine": false,
       "is_cmdpal": false,
+      "labels": [
+        "Ready for review"
+      ],
+      "assignees": [],
+      "created_at": "2026-12-15T07:27:46Z",
+      "updated_at": "2026-12-15T07:28:03Z",
+      "comments": 1
+    },
+    {
       "track": null,
       "stage": null,
       "owes": "us",
@@ -389730,19 +389668,10 @@ window.BOARD_INDEX = {
       "issue_type": null,
       "proposed_open": 0,
       "primary_action": null,
-      "labels": [
-        "Ready for review"
-      ],
-      "assignees": [],
-      "created_at": "2026-12-15T07:27:46Z",
-      "updated_at": "2026-12-15T07:28:03Z",
-      "comments": 1,
       "priority": null,
       "review_decision": null,
       "ci_state": null,
-      "merge_state": null
-    },
-    {
+      "merge_state": null,
       "id": "pr-52840",
       "kind": "pr",
       "number": 52840,
@@ -389754,16 +389683,6 @@ window.BOARD_INDEX = {
       "is_community": false,
       "mine": false,
       "is_cmdpal": false,
-      "track": null,
-      "stage": null,
-      "owes": "us",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": false,
-      "agent_status": "none",
-      "issue_type": null,
-      "proposed_open": 0,
-      "primary_action": null,
       "labels": [
         "Product-File Explorer",
         "Ready for review"
@@ -389772,10 +389691,6 @@ window.BOARD_INDEX = {
       "created_at": "2026-12-15T06:59:20Z",
       "updated_at": "2026-12-15T07:27:03Z",
       "comments": 1,
-      "priority": null,
-      "review_decision": null,
-      "ci_state": null,
-      "merge_state": null,
       "assessment": {
         "policy": "pr-readiness-v1",
         "phase": "preflight",
@@ -389792,6 +389707,20 @@ window.BOARD_INDEX = {
       }
     },
     {
+      "track": null,
+      "stage": null,
+      "owes": "us",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": false,
+      "agent_status": "none",
+      "issue_type": null,
+      "proposed_open": 0,
+      "primary_action": null,
+      "priority": null,
+      "review_decision": null,
+      "ci_state": null,
+      "merge_state": null,
       "id": "pr-52839",
       "kind": "pr",
       "number": 52839,
@@ -389803,6 +389732,15 @@ window.BOARD_INDEX = {
       "is_community": true,
       "mine": false,
       "is_cmdpal": false,
+      "labels": [
+        "Product-Settings"
+      ],
+      "assignees": [],
+      "created_at": "2026-12-15T06:42:26Z",
+      "updated_at": "2026-12-15T07:33:24Z",
+      "comments": 2
+    },
+    {
       "track": null,
       "stage": null,
       "owes": "us",
@@ -389813,24 +389751,49 @@ window.BOARD_INDEX = {
       "issue_type": null,
       "proposed_open": 0,
       "primary_action": null,
-      "labels": [
-        "Product-Settings"
-      ],
-      "assignees": [],
-      "created_at": "2026-12-15T06:42:26Z",
-      "updated_at": "2026-12-15T07:33:24Z",
-      "comments": 2,
       "priority": null,
       "review_decision": null,
       "ci_state": null,
-      "merge_state": null
-    },
-    {
+      "merge_state": null,
       "id": "pr-52838",
       "kind": "pr",
       "number": 52838,
       "url": "https://github.com/microsoft/PowerToys/pull/52838",
       "title": "Build: update HtmlAgilityPack to 1.13.1",
+      "author": "crutkas",
+      "state": "open",
+      "is_draft": false,
+      "is_community": false,
+      "mine": false,
+      "is_cmdpal": false,
+      "labels": [
+        "Ready for review"
+      ],
+      "assignees": [],
+      "created_at": "2026-12-15T06:31:04Z",
+      "updated_at": "2026-12-15T07:27:01Z",
+      "comments": 1,
+      "assessment": {
+        "policy": "pr-readiness-v1",
+        "phase": "preflight",
+        "decision": "awaiting_review",
+        "head_sha": "8ae05d97c2a6bc60dbc2a75ec7eb3e9a22bafb2b",
+        "assessed_at": "2026-12-15T07:31:48.9961537+00:00",
+        "source_updated_at": "2026-12-15T07:27:01Z",
+        "scores": {
+          "feature_behavior": 4,
+          "architecture": 5,
+          "completeness": 4,
+          "volume": null
+        }
+      }
+    },
+    {
+      "id": "pr-52844",
+      "kind": "pr",
+      "number": 52844,
+      "url": "https://github.com/microsoft/PowerToys/pull/52844",
+      "title": "Build: update Microsoft.Windows.SDK.BuildTools to 10.0.28000.3231",
       "author": "crutkas",
       "state": "open",
       "is_draft": false,
@@ -389851,30 +389814,49 @@ window.BOARD_INDEX = {
         "Ready for review"
       ],
       "assignees": [],
-      "created_at": "2026-12-15T06:31:04Z",
-      "updated_at": "2026-12-15T07:27:01Z",
+      "created_at": "2026-12-15T08:29:34Z",
+      "updated_at": "2026-12-15T08:29:57Z",
       "comments": 1,
       "priority": null,
       "review_decision": null,
       "ci_state": null,
-      "merge_state": null,
-      "assessment": {
-        "policy": "pr-readiness-v1",
-        "phase": "preflight",
-        "decision": "awaiting_review",
-        "head_sha": "8ae05d97c2a6bc60dbc2a75ec7eb3e9a22bafb2b",
-        "assessed_at": "2026-12-15T07:31:48.9961537+00:00",
-        "source_updated_at": "2026-12-15T07:27:01Z",
-        "scores": {
-          "feature_behavior": 4,
-          "architecture": 5,
-          "completeness": 4,
-          "volume": null
-        }
-      }
+      "merge_state": null
+    },
+    {
+      "id": "pr-52842",
+      "kind": "pr",
+      "number": 52842,
+      "url": "https://github.com/microsoft/PowerToys/pull/52842",
+      "title": "Build: update Labs OpacityMaskView to 0.1.261207-build.2773",
+      "author": "crutkas",
+      "state": "open",
+      "is_draft": false,
+      "is_community": false,
+      "mine": false,
+      "is_cmdpal": false,
+      "track": null,
+      "stage": null,
+      "owes": "us",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": false,
+      "agent_status": "none",
+      "issue_type": null,
+      "proposed_open": 0,
+      "primary_action": null,
+      "labels": [
+        "Ready for review"
+      ],
+      "assignees": [],
+      "created_at": "2026-12-15T08:00:02Z",
+      "updated_at": "2026-12-15T08:00:22Z",
+      "comments": 1,
+      "priority": null,
+      "review_decision": null,
+      "ci_state": null,
+      "merge_state": null
     }
   ],
-  "pr_inventory_updated_at": "2026-12-15T07:38:53.1304309+00:00",
   "assessment_numbers": [
     52257,
     52256,
@@ -390006,12 +389988,13 @@ window.BOARD_INDEX = {
     52829,
     52830,
     52832,
+    52831,
     52833,
+    52837,
     52836,
     52834,
-    52838,
     52840,
-    52831,
-    52837
-  ]
+    52838
+  ],
+  "pr_inventory_updated_at": "2026-12-15T09:02:26.9174391+00:00"
 };
