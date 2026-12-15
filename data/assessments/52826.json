@@ -3,46 +3,48 @@
   "policy": "pr-readiness-v1",
   "phase": "preflight",
   "head_sha": "68257a18801193c0beb05ff20f48a7b65d5c3bff",
-  "assessed_at": "2026-12-15T02:32:20.5844596+00:00",
-  "source_updated_at": "2026-12-15T01:40:55Z",
+  "assessed_at": "2026-12-15T03:51:04.7621620+00:00",
+  "source_updated_at": "2026-12-15T03:41:25Z",
   "decision": "awaiting_review",
   "maintainer_summary": null,
   "dimensions": {
     "feature_behavior": {
       "score": 5,
-      "rationale": "Restores the established safe-caption activation contract for transparent child windows: only an owned hierarchy ending in HTCAPTION succeeds. Direct-caption behavior, rejection of client content and caption buttons, pointer settling, and the pre-click ownership recheck remain. The existing Peek regression explicitly expects Explorer foreground recovery without changing selection or focus; no new product feature or independent agreement is assumed.",
+      "rationale": "The updated root-cause/fix description remains within the existing safe physical caption-activation behavior. Base and head both require the pointed window to belong to the requested root and accept only HTCAPTION. Head additionally follows transparent parents, while preserving direct-child caption success, non-caption rejection, pointer settling, and the final pre-click recheck. The existing Peek regression requires foreground recovery without changing Shell selection/focus or closing Peek; no new product scope or inferred agreement is needed.",
       "evidence": [
         "https://github.com/microsoft/PowerToys/blob/9edd36de977c0d2085d21f47d0fb0fa4b762f25d/src/common/UITestAutomation/WindowControl.cs#L525-L634",
         "https://github.com/microsoft/PowerToys/blob/68257a18801193c0beb05ff20f48a7b65d5c3bff/src/common/UITestAutomation/WindowControl.cs#L525-L667",
-        "https://github.com/microsoft/PowerToys/blob/68257a18801193c0beb05ff20f48a7b65d5c3bff/src/modules/peek/Peek.UITests/PeekFilePreviewTests.cs#L217-L237"
+        "https://github.com/microsoft/PowerToys/blob/68257a18801193c0beb05ff20f48a7b65d5c3bff/src/modules/peek/Peek.UITests/PeekFilePreviewTests.cs#L217-L240",
+        "https://github.com/microsoft/PowerToys/pull/52826"
       ],
       "needed": null
     },
     "architecture": {
       "score": 5,
-      "rationale": "Uses the established shared WindowControl helper and its injected native-query seam. GetAncestor(GA_PARENT) is already declared and used in this class; the change adds a parent callback to the existing predicate rather than a second activation mechanism, module-private helper, dependency, or redesign. The established input and readiness layers remain intact.",
+      "rationale": "Source and shared-helper guidance establish WindowControl as the owner of reusable native window/input-readiness operations. This change uses its existing GetAncestor/GaParent declaration and injected predicate seam, adding only a parent callback and transparent-hit loop. It introduces no alternate activation mechanism, module-private helper, dependency, or architectural redesign; the existing shared-project and caller boundaries are preserved.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/blob/68257a18801193c0beb05ff20f48a7b65d5c3bff/src/common/UITestAutomation/WindowControl.cs#L80-L101",
+        "https://github.com/microsoft/PowerToys/blob/68257a18801193c0beb05ff20f48a7b65d5c3bff/src/common/UITestAutomation/WindowControl.cs#L69-L101",
         "https://github.com/microsoft/PowerToys/blob/68257a18801193c0beb05ff20f48a7b65d5c3bff/src/common/UITestAutomation/WindowControl.cs#L482-L505",
         "https://github.com/microsoft/PowerToys/blob/68257a18801193c0beb05ff20f48a7b65d5c3bff/src/common/UITestAutomation/WindowControl.cs#L530-L667",
-        "https://github.com/microsoft/PowerToys/blob/68257a18801193c0beb05ff20f48a7b65d5c3bff/src/common/UITestAutomation.UnitTests/WindowControlTests.cs"
+        "https://github.com/microsoft/PowerToys/blob/68257a18801193c0beb05ff20f48a7b65d5c3bff/.github/skills/ui-tests-maintenance/references/explorer-shell-tests.md#reuse-the-shared-primitives"
       ],
       "needed": null
     },
     "completeness": {
       "score": 4,
-      "rationale": "Core traversal, production callback wiring, termination guards, and focused regression tests are present in the existing projects. Tests cover multi-level transparency, non-caption ancestor results, transparent root, and missing parent while preserving direct-child and foreign-window cases. The self-parent guard has no direct added test, a localized reviewable edge rather than a missing foundation. Cross-version execution remains unverified; this source assessment does not claim build or runtime success.",
+      "rationale": "The complete two-file diff contains the core loop, production parent callback, updated helper call sites, and focused regression tests in the existing referenced test project. Coverage includes multi-level transparent traversal to a caption ancestor, non-caption ancestor results, transparent root, missing parent, and preserved direct-caption/foreign-window and click-safety cases. A direct test of the self-parent guard is absent, a localized reviewable edge. The description explicitly defers real Win10/Win11 execution to CI; this source-only assessment claims neither compilation nor runtime success, but finds no missing core implementation or integration.",
       "evidence": [
         "https://github.com/microsoft/PowerToys/blob/68257a18801193c0beb05ff20f48a7b65d5c3bff/src/common/UITestAutomation/WindowControl.cs#L546-L608",
-        "https://github.com/microsoft/PowerToys/blob/68257a18801193c0beb05ff20f48a7b65d5c3bff/src/common/UITestAutomation.UnitTests/WindowControlTests.cs#L15-L110",
-        "https://github.com/microsoft/PowerToys/blob/68257a18801193c0beb05ff20f48a7b65d5c3bff/src/modules/peek/Peek.UITests/PeekFilePreviewTests.cs",
-        "https://github.com/microsoft/PowerToys/blob/68257a18801193c0beb05ff20f48a7b65d5c3bff/src/common/UITestAutomation.UnitTests/UITestAutomation.UnitTests.csproj"
+        "https://github.com/microsoft/PowerToys/blob/68257a18801193c0beb05ff20f48a7b65d5c3bff/src/common/UITestAutomation.UnitTests/WindowControlTests.cs#L15-L161",
+        "https://github.com/microsoft/PowerToys/blob/68257a18801193c0beb05ff20f48a7b65d5c3bff/src/modules/peek/Peek.UITests/PeekFilePreviewTests.cs#L217-L240",
+        "https://github.com/microsoft/PowerToys/blob/68257a18801193c0beb05ff20f48a7b65d5c3bff/src/common/UITestAutomation.UnitTests/UITestAutomation.UnitTests.csproj",
+        "https://github.com/microsoft/PowerToys/pull/52826"
       ],
       "needed": null
     },
     "volume": {
       "score": null,
-      "rationale": "Pending an actual validated matching-head review and its proposed-comment payload. All live discussion pages contain no reviews or threads and only an automated intake notice, which is not a code finding; that observation is not a zero-finding completed review.",
+      "rationale": "Pending an actual validated matching-head review bundle and its exact proposal payload. Complete live discussion has no reviews or threads and only an automated intake notice, not an independent code finding. That inventory does not establish a completed zero-finding review. Readiness scores do not gate the independent cloud-review lane.",
       "evidence": [
         "https://github.com/microsoft/PowerToys/pull/52826",
         "https://github.com/microsoft/PowerToys/pull/52826#issuecomment-7720207427"
