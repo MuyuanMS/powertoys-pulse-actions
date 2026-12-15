@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
   "policy": "pr-readiness-v1",
-  "phase": "post_review",
-  "head_sha": "2a11266ff7634133433d75e61074ce0a7acfb8a0",
-  "assessed_at": "2026-12-14T03:48:54.0702017Z",
-  "source_updated_at": "2026-11-20T14:05:29Z",
+  "phase": "preflight",
+  "head_sha": "e3c57caba1a981fbd23de1f5e373911f0b623e4a",
+  "assessed_at": "2026-12-15T02:34:47.0777821Z",
+  "source_updated_at": "2026-12-14T15:13:14Z",
   "decision": "hold",
-  "proposal_digest": "9dd9a952dd02ce2f6141649997bfc37d4ef28c5e86e0e4dcbc635f3cf1f99bb8",
+  "maintainer_summary": "Sound Manager implements a substantial combined audio utility, but the available maintainer discussion does not establish acceptance of that product scope. Please decide which capabilities PowerToys should own beyond the Windows mixer; historical support for a device-switching hotkey does not settle the broader utility. Architecture and implementation completeness are reviewable; final feedback volume is pending a current-head review.",
   "dimensions": {
     "feature_behavior": {
       "score": 2,
-      "rationale": "This introduces a complete, separately maintained audio utility: a mixer window, application mute hotkeys, routing, channel controls, microphone monitoring and system ducking settings. No scoped maintainer acceptance of that combined product was found in the PR or its linked proposal. The historical 'Idea is pretty good' response concerned an output-device switching hotkey, not this utility; the same discussion distinguishes that request from a mixer and raises ongoing support costs. Mixer requests were subsequently closed as already provided by Windows. The implemented meters, balance and dedicated window provide genuine additional scope, so those closures are not treated as an explicit rejection of every current feature. Nevertheless, the expanded product direction remains materially unagreed, rather than merely undocumented ordinary implementation detail.",
+      "rationale": "The current implementation still introduces a separately maintained Sound Manager utility combining a dedicated mixer window, live meters, application mute shortcuts, routing, channel-level controls, microphone listening and Windows ducking settings. The updated description and proposal explain genuine added capabilities, but neither the complete PR discussion nor the linked proposal contains maintainer acceptance of this combined scope. Historical encouragement from crutkas concerned an output-device hotkey; he explicitly distinguished that request from a mixer and raised ongoing support costs. The later mixer-request closures cite existing Windows functionality. Those closures do not explicitly reject every additional capability here, so this is materially unagreed new behavior, not a proven conflict with an accepted decision. The latest fixes improve implementation details without establishing product agreement.",
       "evidence": [
         "https://github.com/microsoft/PowerToys/pull/52112",
         "https://github.com/microsoft/PowerToys/issues/52115",
@@ -19,72 +19,51 @@
         "https://github.com/microsoft/PowerToys/issues/4964#issuecomment-658231814",
         "https://github.com/microsoft/PowerToys/issues/1011#issuecomment-1452606598",
         "https://github.com/microsoft/PowerToys/issues/30045#issuecomment-1830487411",
-        "https://github.com/microsoft/PowerToys/blob/2a11266ff7634133433d75e61074ce0a7acfb8a0/doc/devdocs/modules/soundmanager.md"
+        "https://github.com/microsoft/PowerToys/blob/e3c57caba1a981fbd23de1f5e373911f0b623e4a/doc/devdocs/modules/soundmanager.md"
       ],
-      "needed": "A maintainer decision on whether PowerToys should own this combined Sound Manager utility, and which of its additional capabilities are in scope despite the existing Windows mixer and earlier mixer-request closures. A narrower approval of device-switching hotkeys alone would not establish agreement for the current PR."
+      "needed": "A maintainer decision on whether PowerToys should own the combined Sound Manager utility, specifying the supported scope beyond the built-in Windows mixer. Agreement on an output-device switching hotkey alone would not cover the current mixer, channel controls, listening and ducking features."
     },
     "architecture": {
       "score": 4,
-      "rationale": "The implementation uses the established PowertoyModuleIface lifecycle and hotkey surface, a separate WinUI executable, JSON named-pipe communication, Settings UI/library integration and existing GPO wrappers. Inspection of base-revision Power Display independently confirms the native module/process-manager and named-pipe pattern; Sound Manager is not identical to that implementation, but it does not redesign the runner or shared settings architecture. Native audio policy adapters, cache/thread lifetime and the undocumented endpoint/property interfaces require normal focused review and compatibility consideration, not an assumed foundational rewrite. No current-scope architectural approval is inferred from historical product comments.",
+      "rationale": "Current source uses PowertoyModuleIface lifecycle and runner hotkey IDs, a separate WinUI executable, JSON named-pipe IPC, the existing settings serialization/repository surfaces and GPO wrappers. Base-revision Power Display independently demonstrates the native module/process-manager and named-pipe boundaries, although its audio-independent engine placement, hotkeys and protocol are not identical. Sound Manager adds an audio engine inside its module DLL rather than redesigning the runner or shared settings framework. The latest commit adds per-client COM initialization, explicit hotkey IDs and settings persistence, bounds oversized pipe messages and removes unused app dependencies. Undocumented audio-policy/property interfaces, native lifetime/concurrency and the small shared hotkey-helper extension still need focused normal review; the source does not establish a material architectural redesign requiring a different foundation. No architectural approval is inferred from historical product comments.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/blob/2a11266ff7634133433d75e61074ce0a7acfb8a0/src/modules/SoundManager/SoundManagerModuleInterface/dllmain.cpp",
-        "https://github.com/microsoft/PowerToys/blob/2a11266ff7634133433d75e61074ce0a7acfb8a0/src/modules/SoundManager/SoundManagerModuleInterface/pipe_server.cpp",
-        "https://github.com/microsoft/PowerToys/blob/2a11266ff7634133433d75e61074ce0a7acfb8a0/src/modules/SoundManager/SoundManagerModuleInterface/audio_engine.cpp",
-        "https://github.com/microsoft/PowerToys/blob/82bd57f5d23ee19a98b0c46f42c304742a7db426/src/modules/powerdisplay/PowerDisplayModuleInterface/dllmain.cpp",
-        "https://github.com/microsoft/PowerToys/blob/82bd57f5d23ee19a98b0c46f42c304742a7db426/src/modules/powerdisplay/PowerDisplay.Ipc/CliPipeServer.cs"
+        "https://github.com/microsoft/PowerToys/blob/e3c57caba1a981fbd23de1f5e373911f0b623e4a/src/modules/SoundManager/SoundManagerModuleInterface/dllmain.cpp",
+        "https://github.com/microsoft/PowerToys/blob/e3c57caba1a981fbd23de1f5e373911f0b623e4a/src/modules/SoundManager/SoundManagerModuleInterface/pipe_server.cpp",
+        "https://github.com/microsoft/PowerToys/blob/e3c57caba1a981fbd23de1f5e373911f0b623e4a/src/modules/SoundManager/SoundManagerModuleInterface/audio_engine.cpp",
+        "https://github.com/microsoft/PowerToys/blob/e3c57caba1a981fbd23de1f5e373911f0b623e4a/src/settings-ui/Settings.UI/Helpers/HotkeyConflictHelper.cs",
+        "https://github.com/microsoft/PowerToys/blob/5a4817ccb42529b0b2f8e1b9a5f82af8f6a34cf6/src/modules/powerdisplay/PowerDisplayModuleInterface/dllmain.cpp",
+        "https://github.com/microsoft/PowerToys/blob/5a4817ccb42529b0b2f8e1b9a5f82af8f6a34cf6/src/modules/powerdisplay/PowerDisplay.Ipc/CliPipeServer.cs"
       ],
       "needed": null
     },
     "completeness": {
       "score": 4,
-      "rationale": "The core is implemented rather than scaffolded: WASAPI session/device operations, peaks, volume/mute/balance/routing commands, a pipe dispatcher and client, interactive window handlers, settings persistence and activation are present. Runner registration, Quick Access/settings/OOBE wiring, signing entries, solution projects and installer changes are supplied. The two existing-suite test files contain 22 test methods for settings and the settings pipe client. No automated mixer UI suite is supplied, and the saved bitmap-lifetime issue and documented routing/Mono limitations remain normal review considerations; they do not establish that the main utility or substantial integration foundations are missing. This is a source-based preflight score, not acceptance of the author's claimed test/build results or the saved artifact's execution claims.",
+      "rationale": "The complete current diff supplies the core engine and interactive application, not just scaffolding: device/session enumeration, peak reads, volume/mute/balance/routing commands, device defaults/listening/test playback, ducking, request dispatch, snapshot rendering and persisted activation/mute shortcuts. Integration includes runner registration, Settings/Quick Access/OOBE, CLI policy lookup, GPO wrappers, signing entries, solution projects and installer assets. The two added existing-suite test files contain 22 test methods for settings serialization/hotkey accessors and the settings pipe contract. The newest source also addresses retry cancellation, stale peak display, paired console/multimedia defaults and invalid ducking values. Automated mixer UI and native audio-engine coverage are not supplied, and documented routing/Mono limitations and resource-lifetime details remain localized review considerations. These do not show substantial missing core foundations. This is a source-based assessment, not confirmation of the contributor's build/test claims or a completed matching-head review.",
       "evidence": [
         "https://github.com/microsoft/PowerToys/pull/52112/files",
-        "https://github.com/microsoft/PowerToys/blob/2a11266ff7634133433d75e61074ce0a7acfb8a0/src/modules/SoundManager/SoundManagerModuleInterface/audio_engine.cpp",
-        "https://github.com/microsoft/PowerToys/blob/2a11266ff7634133433d75e61074ce0a7acfb8a0/src/modules/SoundManager/SoundManager/SoundManagerXAML/MainWindow.xaml.cs",
-        "https://github.com/microsoft/PowerToys/blob/2a11266ff7634133433d75e61074ce0a7acfb8a0/src/settings-ui/Settings.UI.UnitTests/SoundManagerPipeClientTests.cs",
-        "https://github.com/microsoft/PowerToys/blob/2a11266ff7634133433d75e61074ce0a7acfb8a0/src/settings-ui/Settings.UI.UnitTests/SoundManagerSettingsTests.cs",
-        "https://github.com/microsoft/PowerToys/blob/2a11266ff7634133433d75e61074ce0a7acfb8a0/doc/devdocs/modules/soundmanager.md"
+        "https://github.com/microsoft/PowerToys/blob/e3c57caba1a981fbd23de1f5e373911f0b623e4a/src/modules/SoundManager/SoundManagerModuleInterface/audio_engine.cpp",
+        "https://github.com/microsoft/PowerToys/blob/e3c57caba1a981fbd23de1f5e373911f0b623e4a/src/modules/SoundManager/SoundManager/SoundManagerXAML/MainWindow.xaml.cs",
+        "https://github.com/microsoft/PowerToys/blob/e3c57caba1a981fbd23de1f5e373911f0b623e4a/src/settings-ui/Settings.UI.Library/SoundManagerSettings.cs",
+        "https://github.com/microsoft/PowerToys/blob/e3c57caba1a981fbd23de1f5e373911f0b623e4a/src/settings-ui/Settings.UI.UnitTests/SoundManagerPipeClientTests.cs",
+        "https://github.com/microsoft/PowerToys/blob/e3c57caba1a981fbd23de1f5e373911f0b623e4a/src/settings-ui/Settings.UI.UnitTests/SoundManagerSettingsTests.cs",
+        "https://github.com/microsoft/PowerToys/blob/e3c57caba1a981fbd23de1f5e373911f0b623e4a/installer/PowerToysSetupVNext/SoundManager.wxs"
       ],
       "needed": null
     },
     "volume": {
-      "score": 5,
-      "rationale": "All three GDI bitmap-lifetime edits remain new as one intact atomic group. No review threads or submitted reviews exist. The CLA agreement is not a review finding; the existing foundational hold remains independent of this final count.",
+      "score": null,
+      "rationale": "Pending a validated proposed-review payload for the current head. The available prior review targets 2a11266ff7634133433d75e61074ce0a7acfb8a0 and cannot establish findings, dispositions, atomic groups or final volume for e3c57caba1a981fbd23de1f5e373911f0b623e4a. Complete live pagination currently finds no review threads or submitted reviews; all three issue comments are CI/intake or CLA administration, not automatic review findings. That establishes zero existing automatic roots at this observation, not zero combined feedback or a final volume score. The first three scores remain provisional until current-head review.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/pull/52112"
+        "https://github.com/microsoft/PowerToys/pull/52112",
+        "https://github.com/microsoft/PowerToys/pull/52112#issuecomment-6854340897",
+        "https://github.com/microsoft/PowerToys/pull/52112#issuecomment-6856608722",
+        "https://github.com/microsoft/PowerToys/pull/52112#issuecomment-7041549741"
       ],
       "needed": null
     }
   },
   "agreements": [],
-  "volume": {
-    "raw_proposed": 3,
-    "distinct_new": 3,
-    "existing_unresolved_automatic": 0,
-    "combined": 3,
-    "proposals": [
-      {
-        "id": "icon-reader-gdi-release",
-        "decision": "new",
-        "reason": "Distinct required member of an intact wholly new atomic group; no posted automatic feedback duplicates this member.",
-        "duplicate_of": null
-      },
-      {
-        "id": "icon-reader-gdi-scope",
-        "decision": "new",
-        "reason": "Distinct required member of an intact wholly new atomic group; no posted automatic feedback duplicates this member.",
-        "duplicate_of": null
-      },
-      {
-        "id": "icon-reader-gdi-deleteobject",
-        "decision": "new",
-        "reason": "Distinct required member of an intact wholly new atomic group; no posted automatic feedback duplicates this member.",
-        "duplicate_of": null
-      }
-    ],
-    "existing_comments": []
-  },
+  "volume": null,
   "number": 52112,
   "kind": "pr_assessment"
 }
