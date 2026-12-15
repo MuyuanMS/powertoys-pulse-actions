@@ -389508,7 +389508,17 @@ window.BOARD_INDEX = {
       "comments": 1,
       "assessment": {
         "policy": "pr-readiness-v1",
-        "decision": "needs_revalidation"
+        "phase": "preflight",
+        "decision": "awaiting_review",
+        "head_sha": "80e6b4e409a7dfe9f88f9a2a3b2296eaa494417e",
+        "assessed_at": "2026-12-15T08:39:50.8446133+00:00",
+        "source_updated_at": "2026-12-15T07:27:04Z",
+        "scores": {
+          "feature_behavior": 4,
+          "architecture": 5,
+          "completeness": 4,
+          "volume": null
+        }
       }
     },
     {
