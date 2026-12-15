@@ -2,9 +2,9 @@
   "schema_version": 1,
   "policy": "pr-readiness-v1",
   "phase": "preflight",
-  "head_sha": "1631ab3789c4e5ea3ae8851ab15e01cc75df459a",
-  "assessed_at": "2026-12-15T06:35:31.7989556+00:00",
-  "source_updated_at": "2026-12-15T06:28:25Z",
+  "head_sha": "5b8d1d75dc11a9bcdd376f1c107e7b483fd66685",
+  "assessed_at": "2026-12-15T08:55:38.6092811+00:00",
+  "source_updated_at": "2026-12-15T07:27:02Z",
   "decision": "awaiting_review",
   "maintainer_summary": null,
   "dimensions": {
@@ -13,9 +13,9 @@
       "rationale": "Within established dependency-maintenance intent: the existing UTF.Unknown dependency moves from 2.6.0 to 2.8.0 without a new preview workflow. The dependency source confirms byte-array detection now uses 1024-byte batches and early exit, while existing stream-based text consumers retain their API and UTF-8 fallback. This can change the one shared decoder chosen for ZIP entry names, rather than preserve every mixed-encoding name; the description explicitly discloses a late Windows-1252 name tradeoff. That is a bounded compatibility question in normal review, not evidence of an unagreed material product redesign or a claim that the upgrade is behavior-free. No maintainer agreement is inferred from an empty approval or automated intake.",
       "evidence": [
         "https://github.com/microsoft/PowerToys/pull/52836/files",
-        "https://github.com/microsoft/PowerToys/blob/1631ab3789c4e5ea3ae8851ab15e01cc75df459a/src/modules/peek/Peek.FilePreviewer/Previewers/Archives/ArchivePreviewer.cs#L100-L169",
-        "https://github.com/microsoft/PowerToys/blob/1631ab3789c4e5ea3ae8851ab15e01cc75df459a/src/modules/peek/Peek.FilePreviewer/Previewers/WebBrowserPreviewer/Helpers/ReadHelper.cs#L32-L39",
-        "https://github.com/microsoft/PowerToys/blob/1631ab3789c4e5ea3ae8851ab15e01cc75df459a/src/modules/previewpane/MonacoPreviewHandler/MonacoPreviewHandlerControl.cs#L378-L390",
+        "https://github.com/microsoft/PowerToys/blob/5b8d1d75dc11a9bcdd376f1c107e7b483fd66685/src/modules/peek/Peek.FilePreviewer/Previewers/Archives/ArchivePreviewer.cs#L100-L169",
+        "https://github.com/microsoft/PowerToys/blob/5b8d1d75dc11a9bcdd376f1c107e7b483fd66685/src/modules/peek/Peek.FilePreviewer/Previewers/WebBrowserPreviewer/Helpers/ReadHelper.cs#L32-L39",
+        "https://github.com/microsoft/PowerToys/blob/5b8d1d75dc11a9bcdd376f1c107e7b483fd66685/src/modules/previewpane/MonacoPreviewHandler/MonacoPreviewHandlerControl.cs#L378-L390",
         "https://github.com/microsoft/PowerToys/pull/52836"
       ],
       "needed": null
@@ -24,30 +24,30 @@
       "score": 5,
       "rationale": "Preserves the established architecture: one existing central package pin serves the versionless direct references in FilePreviewCommon and Peek.FilePreviewer. Existing text/file and ZIP detection call sites, the CP437 probe round trip, global per-archive encoding choice, and previewer/project boundaries are unchanged. The new MSTest class uses the existing test project and its project reference; no new dependency family, service, installer component or deployment model is introduced. Existing signing coverage already names UtfUnknown.dll and the notice is not version-pinned. No architectural redesign agreement is needed or claimed.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/blob/1631ab3789c4e5ea3ae8851ab15e01cc75df459a/Directory.Packages.props#L134",
-        "https://github.com/microsoft/PowerToys/blob/1631ab3789c4e5ea3ae8851ab15e01cc75df459a/src/common/FilePreviewCommon/FilePreviewCommon.csproj#L15-L18",
-        "https://github.com/microsoft/PowerToys/blob/1631ab3789c4e5ea3ae8851ab15e01cc75df459a/src/modules/peek/Peek.FilePreviewer/Peek.FilePreviewer.csproj#L32-L44",
-        "https://github.com/microsoft/PowerToys/blob/1631ab3789c4e5ea3ae8851ab15e01cc75df459a/src/modules/peek/Peek.FilePreviewer.UnitTests/Peek.FilePreviewer.UnitTests.csproj",
-        "https://github.com/microsoft/PowerToys/blob/1631ab3789c4e5ea3ae8851ab15e01cc75df459a/.pipelines/ESRPSigning_core.json#L423",
-        "https://github.com/microsoft/PowerToys/blob/1631ab3789c4e5ea3ae8851ab15e01cc75df459a/NOTICE.md#L497-L501"
+        "https://github.com/microsoft/PowerToys/blob/5b8d1d75dc11a9bcdd376f1c107e7b483fd66685/Directory.Packages.props#L134",
+        "https://github.com/microsoft/PowerToys/blob/5b8d1d75dc11a9bcdd376f1c107e7b483fd66685/src/common/FilePreviewCommon/FilePreviewCommon.csproj#L15-L18",
+        "https://github.com/microsoft/PowerToys/blob/5b8d1d75dc11a9bcdd376f1c107e7b483fd66685/src/modules/peek/Peek.FilePreviewer/Peek.FilePreviewer.csproj#L32-L44",
+        "https://github.com/microsoft/PowerToys/blob/5b8d1d75dc11a9bcdd376f1c107e7b483fd66685/src/modules/peek/Peek.FilePreviewer.UnitTests/Peek.FilePreviewer.UnitTests.csproj",
+        "https://github.com/microsoft/PowerToys/blob/5b8d1d75dc11a9bcdd376f1c107e7b483fd66685/.pipelines/ESRPSigning_core.json#L423",
+        "https://github.com/microsoft/PowerToys/blob/5b8d1d75dc11a9bcdd376f1c107e7b483fd66685/NOTICE.md#L497-L501"
       ],
       "needed": null
     },
     "completeness": {
       "score": 4,
-      "rationale": "The complete two-file patch contains the central upgrade plus two parameterized regression cases exercising the production-shaped CP437 byte round trip, detector fallback and decoded first ZIP name. Existing SDK test inclusion and project references provide integration rather than scaffold. The dependency retains the byte-array and stream signatures used by the source, including netstandard2.0 compatibility. Tests do not exercise a real ZIP or assert correctness of the late mixed-encoding entry, and interactive legacy-text/ZIP checks remain explicitly unrun. Reported builds and 2.8-versus-2.6 differential results are author claims, not independently executed evidence. These are bounded reviewable verification gaps, not missing foundations. The base is the preceding dependency-layer branch, not main.",
+      "rationale": "The complete current two-file patch contains the central upgrade plus two parameterized regression cases exercising the production-shaped CP437 byte round trip, detector fallback and decoded first ZIP name. Existing SDK test inclusion and project references provide integration rather than scaffold. The dependency retains the byte-array and stream signatures used by the source, including netstandard2.0 compatibility. Tests do not exercise a real ZIP or assert correctness of the late mixed-encoding entry, and interactive legacy-text/ZIP checks remain explicitly unrun. Reported builds and 2.8-versus-2.6 differential results are author claims, not independently executed or recertified on this head. These are bounded reviewable verification gaps, not missing foundations. The base is the preceding dependency-layer branch, not main.",
       "evidence": [
         "https://github.com/microsoft/PowerToys/pull/52836/files",
-        "https://github.com/microsoft/PowerToys/blob/1631ab3789c4e5ea3ae8851ab15e01cc75df459a/src/modules/peek/Peek.FilePreviewer.UnitTests/ArchiveEntryNameEncodingTests.cs#L16-L41",
-        "https://github.com/microsoft/PowerToys/blob/1631ab3789c4e5ea3ae8851ab15e01cc75df459a/src/modules/peek/Peek.FilePreviewer.UnitTests/Peek.FilePreviewer.UnitTests.csproj",
-        "https://github.com/microsoft/PowerToys/blob/1631ab3789c4e5ea3ae8851ab15e01cc75df459a/src/modules/peek/Peek.FilePreviewer/Previewers/Archives/ArchivePreviewer.cs#L122-L168",
+        "https://github.com/microsoft/PowerToys/blob/5b8d1d75dc11a9bcdd376f1c107e7b483fd66685/src/modules/peek/Peek.FilePreviewer.UnitTests/ArchiveEntryNameEncodingTests.cs#L16-L41",
+        "https://github.com/microsoft/PowerToys/blob/5b8d1d75dc11a9bcdd376f1c107e7b483fd66685/src/modules/peek/Peek.FilePreviewer.UnitTests/Peek.FilePreviewer.UnitTests.csproj",
+        "https://github.com/microsoft/PowerToys/blob/5b8d1d75dc11a9bcdd376f1c107e7b483fd66685/src/modules/peek/Peek.FilePreviewer/Previewers/Archives/ArchivePreviewer.cs#L122-L168",
         "https://github.com/microsoft/PowerToys/pull/52836"
       ],
       "needed": null
     },
     "volume": {
       "score": null,
-      "rationale": "Pending an actual validated matching-head final review action bundle and its exact proposal payload. Complete live discussion pagination contains no inline review threads, two automated workflow notices (telemetry checklist and intake) and one empty approval review; these do not supply independent defect findings or final proposals. The telemetry checklist is a process notice, not an automatically established product defect. A user account name alone does not establish manual or automatic review provenance. No current canonical final review bundle is available; zero observed existing finding roots is not zero future proposals. Volume and all final counts remain null, independent of the cloud lane.",
+      "rationale": "Pending an actual validated matching-head final review action bundle and its exact proposal payload. Refreshed complete live discussion pagination contains no inline review threads, two automated workflow notices (telemetry checklist and intake) and one empty approval review attached to an older commit; these do not supply independent defect findings, current-head approval or final proposals. The telemetry checklist is a process notice, not an automatically established product defect. A user account name alone does not establish manual or automatic review provenance. No supported current-head final proposal bundle is established; zero observed existing finding roots is not zero future proposals. Volume and all final counts remain null, independent of the cloud lane.",
       "evidence": [
         "https://github.com/microsoft/PowerToys/pull/52836",
         "https://github.com/microsoft/PowerToys/pull/52836#issuecomment-7725334573",
