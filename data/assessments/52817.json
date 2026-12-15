@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "policy": "pr-readiness-v1",
+  "phase": "preflight",
+  "head_sha": "6bb99f7edf9d2e811a3e5fe6721f59eadac5e328",
+  "assessed_at": "2026-12-15T02:40:35.8841462+00:00",
+  "source_updated_at": "2026-12-14T21:56:24Z",
+  "decision": "awaiting_review",
+  "maintainer_summary": null,
+  "dimensions": {
+    "feature_behavior": {
+      "score": 5,
+      "rationale": "Restores established calculator subtraction semantics rather than introducing a new feature: the linked report expects 0-1e0 to equal -1, and the earlier report identifies the same sign-binding error. The existing scientific-notation preprocessing and negative exponent support are retained; the change distinguishes a binary subtraction sign from unary negation. Existing transformation tests already establish scientific notation as supported input. No scoped maintainer agreement is asserted or needed to infer this established arithmetic behavior.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/issues/50280",
+        "https://github.com/microsoft/PowerToys/issues/39659#issuecomment-2908613611",
+        "https://github.com/microsoft/PowerToys/blob/6bb99f7edf9d2e811a3e5fe6721f59eadac5e328/src/modules/launcher/Plugins/Microsoft.PowerToys.Run.Plugin.Calculator.UnitTest/QueryTests.cs#L164-L174",
+        "https://github.com/microsoft/PowerToys/blob/6bb99f7edf9d2e811a3e5fe6721f59eadac5e328/src/modules/launcher/Plugins/Microsoft.PowerToys.Run.Plugin.Calculator/CalculateHelper.cs#L76-L85"
+      ],
+      "needed": null
+    },
+    "architecture": {
+      "score": 5,
+      "rationale": "Uses the established CalculateHelper.CheckScientificNotation regex-rewrite boundary, in the same position before implicit-multiplication rewriting. CalculateEngine still invokes the existing helper and evaluates through Mages; Main retains its input translation and validation path. The complete two-file diff changes only the local scientific-notation pattern and existing query-test rows, with no new parser, component, dependency, settings, or integration surface. No redesign or architectural agreement is claimed.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/pull/52817/files",
+        "https://github.com/microsoft/PowerToys/blob/6bb99f7edf9d2e811a3e5fe6721f59eadac5e328/src/modules/launcher/Plugins/Microsoft.PowerToys.Run.Plugin.Calculator/CalculateHelper.cs#L64-L85",
+        "https://github.com/microsoft/PowerToys/blob/6bb99f7edf9d2e811a3e5fe6721f59eadac5e328/src/modules/launcher/Plugins/Microsoft.PowerToys.Run.Plugin.Calculator/CalculateEngine.cs#L58-L74"
+      ],
+      "needed": null
+    },
+    "completeness": {
+      "score": 5,
+      "rationale": "The core correction is implemented on the live query execution path, not scaffolded. Added result cases cover the reported zero-minus-scientific-number failure, subtraction between two scientific literals with whitespace, and subtraction after parentheses with a leading-decimal mantissa and negative exponent. The existing data-driven method checks both global and keyword queries and translates decimal separators for the current culture. Existing tests retain negative scientific-literal transformation and exponent cases. No missing foundational integration is apparent from the complete diff and source; this is a source-backed completeness assessment, not an independent test-pass or merge-approval claim.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/blob/6bb99f7edf9d2e811a3e5fe6721f59eadac5e328/src/modules/launcher/Plugins/Microsoft.PowerToys.Run.Plugin.Calculator.UnitTest/QueryTests.cs#L220-L260",
+        "https://github.com/microsoft/PowerToys/blob/6bb99f7edf9d2e811a3e5fe6721f59eadac5e328/src/modules/launcher/Plugins/Microsoft.PowerToys.Run.Plugin.Calculator/CalculateHelper.cs#L76-L85",
+        "https://github.com/microsoft/PowerToys/blob/6bb99f7edf9d2e811a3e5fe6721f59eadac5e328/src/modules/launcher/Plugins/Microsoft.PowerToys.Run.Plugin.Calculator/Main.cs#L104-L126"
+      ],
+      "needed": null
+    },
+    "volume": {
+      "score": null,
+      "rationale": "Pending an actual validated matching-head review proposal payload. The complete live discussion inventory contains no submitted reviews or review threads and only an Azure Pipelines CI authorization notice, which is not an automatic review finding. No current reusable review artifact is available; an empty discussion does not establish zero future proposals or a final volume score.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/pull/52817",
+        "https://github.com/microsoft/PowerToys/pull/52817#issuecomment-7715154795"
+      ],
+      "needed": null
+    }
+  },
+  "agreements": [],
+  "volume": null,
+  "number": 52817,
+  "kind": "pr_assessment"
+}
