@@ -89,7 +89,7 @@ window.BOARD_INDEX = {
     "open_issues": 11218,
     "community": 10344,
     "artifacts": 2247,
-    "assessments": 142
+    "assessments": 141
   },
   "impact": {
     "as_of": "2026-11-21T15:52:25.2381377+08:00",
@@ -385707,20 +385707,6 @@ window.BOARD_INDEX = {
       "review_decision": "REVIEW_REQUIRED",
       "ci_state": null,
       "merge_state": "DIRTY",
-      "id": "pr-52267",
-      "kind": "pr",
-      "number": 52267,
-      "url": "https://github.com/microsoft/PowerToys/pull/52267",
-      "author": "crutkas",
-      "state": "open",
-      "is_community": false,
-      "mine": false,
-      "is_cmdpal": false,
-      "assignees": [
-        "MuyuanMS"
-      ],
-      "created_at": "2026-11-21T17:03:03Z",
-      "comments": 1,
       "track": "review",
       "stage": "awaiting_author",
       "owes": "author",
@@ -385728,15 +385714,30 @@ window.BOARD_INDEX = {
       "waiting_since": "2026-12-02T08:43:07Z",
       "has_artifact": true,
       "agent_status": "review",
+      "proposed_open": 0,
+      "primary_action": null,
+      "needs_revalidation": false,
+      "id": "pr-52267",
+      "kind": "pr",
+      "number": 52267,
+      "url": "https://github.com/microsoft/PowerToys/pull/52267",
       "title": "Add shared input-injection helper and migrate Advanced Paste to it",
-      "updated_at": "2026-12-15T08:49:12Z",
+      "author": "crutkas",
+      "state": "open",
       "is_draft": false,
+      "is_community": false,
+      "mine": false,
+      "is_cmdpal": false,
       "labels": [
         "Product-Advanced Paste",
         "Ready for review"
       ],
-      "proposed_open": 0,
-      "primary_action": null,
+      "assignees": [
+        "MuyuanMS"
+      ],
+      "created_at": "2026-11-21T17:03:03Z",
+      "updated_at": "2026-12-15T08:49:12Z",
+      "comments": 1,
       "assessment": {
         "policy": "pr-readiness-v1",
         "phase": "preflight",
@@ -385750,8 +385751,7 @@ window.BOARD_INDEX = {
           "completeness": 4,
           "volume": null
         }
-      },
-      "needs_revalidation": false
+      }
     },
     {
       "issue_type": null,
@@ -389024,7 +389024,7 @@ window.BOARD_INDEX = {
       ],
       "assignees": [],
       "created_at": "2026-12-14T22:09:23Z",
-      "updated_at": "2026-12-15T09:30:09Z",
+      "updated_at": "2026-12-15T09:33:37Z",
       "comments": 1,
       "assessment": {
         "policy": "pr-readiness-v1",
@@ -389627,56 +389627,6 @@ window.BOARD_INDEX = {
       "review_decision": null,
       "ci_state": null,
       "merge_state": null,
-      "id": "pr-52837",
-      "kind": "pr",
-      "number": 52837,
-      "url": "https://github.com/microsoft/PowerToys/pull/52837",
-      "title": "[QuickAccess] Respect configured PowerToys language setting",
-      "author": "LegendaryBlair",
-      "state": "open",
-      "is_draft": false,
-      "is_community": false,
-      "mine": false,
-      "is_cmdpal": false,
-      "labels": [
-        "Product-Settings",
-        "Product-General",
-        "Ready for review"
-      ],
-      "assignees": [],
-      "created_at": "2026-12-15T06:13:06Z",
-      "updated_at": "2026-12-15T09:00:26Z",
-      "comments": 0,
-      "assessment": {
-        "policy": "pr-readiness-v1",
-        "phase": "preflight",
-        "decision": "awaiting_review",
-        "head_sha": "a81830a876c3e3dd44adb66e86a9563cf6cd20de",
-        "assessed_at": "2026-12-15T09:02:54.7968306+00:00",
-        "source_updated_at": "2026-12-15T09:00:26Z",
-        "scores": {
-          "feature_behavior": 5,
-          "architecture": 5,
-          "completeness": 5,
-          "volume": null
-        }
-      }
-    },
-    {
-      "track": null,
-      "stage": null,
-      "owes": "us",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": false,
-      "agent_status": "none",
-      "issue_type": null,
-      "proposed_open": 0,
-      "primary_action": null,
-      "priority": null,
-      "review_decision": null,
-      "ci_state": null,
-      "merge_state": null,
       "id": "pr-52836",
       "kind": "pr",
       "number": 52836,
@@ -390042,9 +389992,43 @@ window.BOARD_INDEX = {
           "volume": null
         }
       }
+    },
+    {
+      "id": "pr-52846",
+      "kind": "pr",
+      "number": 52846,
+      "url": "https://github.com/microsoft/PowerToys/pull/52846",
+      "title": "Update Microsoft.Web.WebView2 to 1.0.4370.26",
+      "author": "crutkas",
+      "state": "open",
+      "is_draft": false,
+      "is_community": false,
+      "mine": false,
+      "is_cmdpal": false,
+      "track": null,
+      "stage": null,
+      "owes": "us",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": false,
+      "agent_status": "none",
+      "issue_type": null,
+      "proposed_open": 0,
+      "primary_action": null,
+      "labels": [
+        "Product-Keyboard Manager",
+        "Ready for review"
+      ],
+      "assignees": [],
+      "created_at": "2026-12-15T09:43:00Z",
+      "updated_at": "2026-12-15T09:43:25Z",
+      "comments": 1,
+      "priority": null,
+      "review_decision": null,
+      "ci_state": null,
+      "merge_state": null
     }
   ],
-  "pr_inventory_updated_at": "2026-12-15T09:30:24.9750294+00:00",
   "assessment_numbers": [
     52257,
     52256,
@@ -390179,7 +390163,6 @@ window.BOARD_INDEX = {
     52832,
     52831,
     52833,
-    52837,
     52836,
     52834,
     52841,
@@ -390188,5 +390171,6 @@ window.BOARD_INDEX = {
     52844,
     52842,
     52845
-  ]
+  ],
+  "pr_inventory_updated_at": "2026-12-15T10:02:07.9885430+00:00"
 };
