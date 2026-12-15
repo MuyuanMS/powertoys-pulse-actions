@@ -5125,6 +5125,20 @@ window.BOARD_INDEX = {
       "review_decision": "CHANGES_REQUESTED",
       "ci_state": null,
       "merge_state": "BLOCKED",
+      "id": "pr-51602",
+      "kind": "pr",
+      "number": 51602,
+      "url": "https://github.com/microsoft/PowerToys/pull/51602",
+      "author": "sanskarIN",
+      "state": "open",
+      "is_community": true,
+      "mine": false,
+      "is_cmdpal": false,
+      "assignees": [
+        "MuyuanMS"
+      ],
+      "created_at": "2026-10-27T02:29:11Z",
+      "comments": 7,
       "track": "review",
       "stage": "assessment_complete",
       "owes": "none",
@@ -5132,32 +5146,17 @@ window.BOARD_INDEX = {
       "waiting_since": null,
       "has_artifact": true,
       "agent_status": "review",
-      "proposed_open": 0,
-      "primary_action": null,
-      "needs_revalidation": true,
-      "id": "pr-51602",
-      "kind": "pr",
-      "number": 51602,
-      "url": "https://github.com/microsoft/PowerToys/pull/51602",
       "title": "Keyboard Manager: Expand dialog interaction tests and improve validation",
-      "author": "sanskarIN",
-      "state": "open",
+      "updated_at": "2026-12-15T08:28:52Z",
       "is_draft": false,
-      "is_community": true,
-      "mine": false,
-      "is_cmdpal": false,
       "labels": [
         "Needs-Triage",
         "Needs-Team-Response",
         "Product-Keyboard Manager",
         "Ready for review"
       ],
-      "assignees": [
-        "MuyuanMS"
-      ],
-      "created_at": "2026-10-27T02:29:11Z",
-      "updated_at": "2026-12-15T08:28:52Z",
-      "comments": 7,
+      "proposed_open": 0,
+      "primary_action": null,
       "assessment": {
         "policy": "pr-readiness-v1",
         "phase": "post_review",
@@ -5171,7 +5170,8 @@ window.BOARD_INDEX = {
           "completeness": 4,
           "volume": 5
         }
-      }
+      },
+      "needs_revalidation": true
     },
     {
       "track": "review",
@@ -386999,6 +386999,18 @@ window.BOARD_INDEX = {
       "review_decision": null,
       "ci_state": null,
       "merge_state": null,
+      "id": "pr-52599",
+      "kind": "pr",
+      "number": 52599,
+      "url": "https://github.com/microsoft/PowerToys/pull/52599",
+      "author": "seifheakal",
+      "state": "open",
+      "is_community": true,
+      "mine": false,
+      "is_cmdpal": false,
+      "assignees": [],
+      "created_at": "2026-12-07T12:38:33Z",
+      "comments": 13,
       "track": "review",
       "stage": "review_posted",
       "owes": "maintainer",
@@ -387006,28 +387018,15 @@ window.BOARD_INDEX = {
       "waiting_since": null,
       "has_artifact": true,
       "agent_status": "review",
-      "proposed_open": 0,
-      "primary_action": null,
-      "needs_revalidation": false,
-      "id": "pr-52599",
-      "kind": "pr",
-      "number": 52599,
-      "url": "https://github.com/microsoft/PowerToys/pull/52599",
       "title": "[Advanced Paste] Keep dots in transcoded file names",
-      "author": "seifheakal",
-      "state": "open",
+      "updated_at": "2026-12-15T08:22:37Z",
       "is_draft": false,
-      "is_community": true,
-      "mine": false,
-      "is_cmdpal": false,
       "labels": [
         "Product-Advanced Paste",
         "Ready for review"
       ],
-      "assignees": [],
-      "created_at": "2026-12-07T12:38:33Z",
-      "updated_at": "2026-12-15T08:22:37Z",
-      "comments": 13,
+      "proposed_open": 0,
+      "primary_action": null,
       "assessment": {
         "policy": "pr-readiness-v1",
         "phase": "post_review",
@@ -387041,7 +387040,8 @@ window.BOARD_INDEX = {
           "completeness": 5,
           "volume": 5
         }
-      }
+      },
+      "needs_revalidation": false
     },
     {
       "track": null,
