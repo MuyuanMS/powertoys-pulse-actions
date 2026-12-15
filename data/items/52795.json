@@ -1,0 +1,45 @@
+{
+  "number": 52795,
+  "kind": "pr",
+  "title": "Common UI: Prevent unintended activation and stale visibility in TransparentWindow",
+  "url": "https://github.com/microsoft/PowerToys/pull/52795",
+  "track": "review",
+  "stage": "awaiting_review_approval",
+  "owes": "reviewer",
+  "pending_author": false,
+  "generated_at": "2026-12-15T02:49:03.0840084+00:00",
+  "evaluated_at": "2026-12-15T02:49:03.0840084+00:00",
+  "source_updated_at": "2026-12-14T12:42:53Z",
+  "head_sha": "b76af332ace72ef7e95a66fac6d432e32f26a333",
+  "needs_revalidation": false,
+  "proposed_comments": [
+    {
+      "path": "src/common/Common.UI.Controls/Window/TransparentWindow/TransparentWindow.cs",
+      "confidence": {
+        "score": 93,
+        "rationale": "Only production file changed; exact source and current UI tests show no controlled Hiding-deferral ordering test. Existing production guard is acknowledged rather than misreported as missing."
+      },
+      "kind": "inline",
+      "id": "stale-hide-deferral-regression",
+      "side": "RIGHT",
+      "body": "### Cover stale hide completion with a regression test\r\n\r\n**Affected code:** `src/common/Common.UI.Controls/Window/TransparentWindow/TransparentWindow.cs`, `Hide` / `RaiseShow`.\r\n\r\n**Problem:** This change adds the request-generation check and dispatcher hop for deferred hide completion, but the PR changes only the implementation and adds no regression test for that ordering.\r\n\r\n**Why it matters:** An ordinary show/dismiss test does not control when a held `Hiding` deferral completes. The stale-completion path is the scenario behind #52794; removing its guard could make a reopened overlay disappear without a deterministic test detecting it.\r\n\r\n**Suggested change:**\r\n1. Add a focused window/dispatcher test that subscribes to `Hiding`, retains its deferral, and lets the hide event run before calling `Show` again.\r\n2. Complete the old deferral after the new show, once on the UI thread and once from a worker thread; drain the dispatcher and assert the reopened window remains visible.\r\n3. Include a control where no newer show occurs and completing the deferral does hide the window.\r\n\r\n**Verification:** Run these cases on the current implementation, then temporarily remove the request-generation check and confirm the stale-completion case fails. Keep the off-thread completion case to exercise the dispatcher handoff.",
+      "severity": "low",
+      "title": "Cover stale hide deferral completion",
+      "in_diff": true,
+      "line": 303
+    }
+  ],
+  "actions": [
+    {
+      "type": "post_review",
+      "id": "review-52795-stale-deferral-test",
+      "label": "Post regression-test review",
+      "review": {
+        "event": "COMMENT",
+        "comment_ids": [
+          "stale-hide-deferral-regression"
+        ]
+      }
+    }
+  ]
+}
