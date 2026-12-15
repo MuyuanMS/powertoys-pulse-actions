@@ -89,7 +89,7 @@ window.BOARD_INDEX = {
     "open_issues": 11218,
     "community": 10344,
     "artifacts": 2245,
-    "assessments": 130
+    "assessments": 132
   },
   "impact": {
     "as_of": "2026-11-21T15:52:25.2381377+08:00",
@@ -3584,7 +3584,17 @@ window.BOARD_INDEX = {
       "comments": 8,
       "assessment": {
         "policy": "pr-readiness-v1",
-        "decision": "needs_revalidation"
+        "phase": "preflight",
+        "decision": "awaiting_review",
+        "head_sha": "526de5254952b382a3f1f1d8770c68bb0a3f193a",
+        "assessed_at": "2026-12-15T03:07:20.6195454+00:00",
+        "source_updated_at": "2026-12-14T10:38:49Z",
+        "scores": {
+          "feature_behavior": 4,
+          "architecture": 4,
+          "completeness": 4,
+          "volume": null
+        }
       }
     },
     {
@@ -386134,7 +386144,21 @@ window.BOARD_INDEX = {
       "assignees": [],
       "created_at": "2026-11-23T12:24:28Z",
       "updated_at": "2026-12-14T13:05:45Z",
-      "comments": 1
+      "comments": 1,
+      "assessment": {
+        "policy": "pr-readiness-v1",
+        "phase": "preflight",
+        "decision": "awaiting_review",
+        "head_sha": "b6d4d6c2e8d27500d22326baa733f36a50e5963f",
+        "assessed_at": "2026-12-15T03:02:15.4603073+00:00",
+        "source_updated_at": "2026-12-14T13:05:45Z",
+        "scores": {
+          "feature_behavior": 4,
+          "architecture": 5,
+          "completeness": 4,
+          "volume": null
+        }
+      }
     },
     {
       "issue_type": null,
@@ -388768,7 +388792,21 @@ window.BOARD_INDEX = {
       "assignees": [],
       "created_at": "2026-12-11T07:09:13Z",
       "updated_at": "2026-12-14T11:41:10Z",
-      "comments": 1
+      "comments": 1,
+      "assessment": {
+        "policy": "pr-readiness-v1",
+        "phase": "preflight",
+        "decision": "awaiting_review",
+        "head_sha": "165b1ff7309172626ed963b7d6597b8871603959",
+        "assessed_at": "2026-12-15T03:04:02.0737297+00:00",
+        "source_updated_at": "2026-12-14T11:41:10Z",
+        "scores": {
+          "feature_behavior": 4,
+          "architecture": 5,
+          "completeness": 4,
+          "volume": null
+        }
+      }
     },
     {
       "track": null,
@@ -389770,6 +389808,8 @@ window.BOARD_INDEX = {
     52812,
     52816,
     52802,
-    52803
+    52803,
+    52307,
+    52716
   ]
 };

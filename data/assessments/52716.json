@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "policy": "pr-readiness-v1",
+  "phase": "preflight",
+  "head_sha": "165b1ff7309172626ed963b7d6597b8871603959",
+  "assessed_at": "2026-12-15T03:04:02.0737297+00:00",
+  "source_updated_at": "2026-12-14T11:41:10Z",
+  "decision": "awaiting_review",
+  "maintainer_summary": null,
+  "dimensions": {
+    "feature_behavior": {
+      "score": 4,
+      "rationale": "The change transfers four already documented Keyboard Manager editor events to the default WinUI 3 editor rather than introducing a new product feature or collecting mapping contents. Legacy trace.cpp independently establishes the event names, fields and key-total exclusion of text mappings; the new helper preserves that schema and the existing diagnostics opt-in gate. Committed changes are coalesced by category until deactivation, reload or disposal, with fixed method/reason strings and exception type names instead of exception messages. This is within established telemetry intent, with bounded emission-timing and owner-process review remaining. The telemetry checklist bot is not approval; neither the author's scope issue nor the generated summary establishes explicit maintainer agreement.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/issues/52735",
+        "https://github.com/microsoft/PowerToys/blob/165b1ff7309172626ed963b7d6597b8871603959/src/modules/keyboardmanager/KeyboardManagerEditorLibrary/trace.cpp#L13-L64",
+        "https://github.com/microsoft/PowerToys/blob/165b1ff7309172626ed963b7d6597b8871603959/DATA_AND_PRIVACY.md#L288-L313",
+        "https://github.com/microsoft/PowerToys/blob/165b1ff7309172626ed963b7d6597b8871603959/src/modules/keyboardmanager/KeyboardManagerEditorUI/Telemetry/KeyboardManagerTelemetryHelper.cs#L43-L194",
+        "https://github.com/microsoft/PowerToys/pull/52716#issuecomment-7697565650"
+      ],
+      "needed": null
+    },
+    "architecture": {
+      "score": 5,
+      "rationale": "Uses the repository's existing ManagedTelemetry project, PowerToysTelemetry measure provider, EventBase/IEvent pattern and ETWTrace rather than a new telemetry pipeline. Program owns a process-local, single-instance-gated session with atomic idempotent disposal; App and MainWindow supply lifecycle hooks. Count generation stays in a focused helper over captured metadata and uses existing clone-and-replace settings commits, profile filtering and transaction boundaries. No settings schema, service ownership redesign, engine protocol or new package dependency is introduced. Parent legacy-editor removal is separate scope and is not treated as approval for a redesign.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/blob/165b1ff7309172626ed963b7d6597b8871603959/src/common/ManagedTelemetry/Telemetry/PowerToysTelemetry.cs",
+        "https://github.com/microsoft/PowerToys/blob/165b1ff7309172626ed963b7d6597b8871603959/src/common/ManagedTelemetry/Telemetry/EtwTrace.cs",
+        "https://github.com/microsoft/PowerToys/blob/165b1ff7309172626ed963b7d6597b8871603959/src/modules/keyboardmanager/KeyboardManagerEditorUI/Program.cs#L18-L86",
+        "https://github.com/microsoft/PowerToys/blob/165b1ff7309172626ed963b7d6597b8871603959/src/modules/keyboardmanager/KeyboardManagerEditorUI/Settings/SettingsManager.cs#L418-L645",
+        "https://github.com/microsoft/PowerToys/issues/52698"
+      ],
+      "needed": null
+    },
+    "completeness": {
+      "score": 4,
+      "rationale": "The complete 13-file change contains the four event classes, project integration, opt-in and exception-isolated emission, local-session startup/teardown, successful commit/delete/toggle dirty tracking, both old and new categories for edited mappings, flushes before reload/on deactivation/on disposal, and error instrumentation for startup, hooks, persistence and transactions. All 523 added test lines were read: they cover classification, invalid inputs, active/profile filtering, non-PII payloads and replacement-stable captured settings. Core implementation is present rather than scaffold. Lifecycle, actual ETW recording, transaction failure and emission-timing coverage remain localized review/validation considerations; no independent execution or confirmation of the author's reported 61 passing tests was performed. Existing privacy documentation already lists the four events; the automated telemetry-process reminder remains visible and is not treated as a missing foundation.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/pull/52716/files",
+        "https://github.com/microsoft/PowerToys/blob/165b1ff7309172626ed963b7d6597b8871603959/src/modules/keyboardmanager/KeyboardManagerEditorUI/Pages/MainPage.xaml.cs#L288-L318",
+        "https://github.com/microsoft/PowerToys/blob/165b1ff7309172626ed963b7d6597b8871603959/src/modules/keyboardmanager/KeyboardManagerEditorUI/Pages/MainPage.xaml.cs#L638-L740",
+        "https://github.com/microsoft/PowerToys/blob/165b1ff7309172626ed963b7d6597b8871603959/src/modules/keyboardmanager/KeyboardManagerEditorUI/KeyboardManagerEditorXAML/MainWindow.xaml.cs#L126-L168",
+        "https://github.com/microsoft/PowerToys/blob/165b1ff7309172626ed963b7d6597b8871603959/src/modules/keyboardmanager/KeyboardManagerEditorUI.UnitTests/KeyboardManagerTelemetryTests.cs",
+        "https://github.com/microsoft/PowerToys/pull/52716"
+      ],
+      "needed": null
+    },
+    "volume": {
+      "score": null,
+      "rationale": "Pending an actual validated matching-head review proposal payload. No canonical review artifact is present at the assigned suite or current dashboard. Complete fresh discussion has zero review threads, zero submitted reviews and one github-actions Bot telemetry-process checklist, not a substantive automatic review finding. No existing unresolved automatic finding roots are observed, but this cannot establish zero future proposals or a final volume score. The independent cloud review lane remains pending and unblocked by this assessment.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/pull/52716",
+        "https://github.com/microsoft/PowerToys/pull/52716#issuecomment-7697565650"
+      ],
+      "needed": null
+    }
+  },
+  "agreements": [],
+  "volume": null,
+  "number": 52716,
+  "kind": "pr_assessment"
+}
