@@ -2,43 +2,50 @@
   "schema_version": 1,
   "policy": "pr-readiness-v1",
   "phase": "preflight",
-  "head_sha": "d666fd63896e57a4056a60dc7ed49204e25a9002",
-  "assessed_at": "2026-12-15T08:53:04.9720759+00:00",
-  "source_updated_at": "2026-12-15T07:20:21Z",
+  "head_sha": "363b3418c9bd931dbac69d34b70226db19a50732",
+  "assessed_at": "2026-12-15T10:05:27.8271527+00:00",
+  "source_updated_at": "2026-12-15T09:33:37Z",
   "decision": "awaiting_review",
+  "proposal_digest": null,
   "maintainer_summary": null,
   "dimensions": {
     "feature_behavior": {
       "score": 4,
-      "rationale": "Prevents overlapping editor dialogs and preserves the existing edit/delete workflows and service-down cancellation boundaries. All three show paths are routed through the gate; this is bounded crash hardening, not a new remapping policy. The description contains no explicit scoped maintainer agreement.",
+      "rationale": "Current source hardens existing remap, single-delete and bulk-delete dialogs against re-entry while retaining service guards, cancellation and mapping transactions. Deferred setup prevents rejected invocations from modifying an active dialog. This remains scoped crash hardening; the empty approval is not new behavior agreement.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/pull/52819/files",
+        "https://github.com/microsoft/PowerToys/blob/363b3418c9bd931dbac69d34b70226db19a50732/src/modules/keyboardmanager/KeyboardManagerEditorUI/Pages/MainPage.xaml.cs#L303-L340",
+        "https://github.com/microsoft/PowerToys/blob/363b3418c9bd931dbac69d34b70226db19a50732/src/modules/keyboardmanager/KeyboardManagerEditorUI/Pages/MainPage.xaml.cs#L914-L933",
         "https://github.com/microsoft/PowerToys/pull/52666"
       ],
       "needed": null
     },
     "architecture": {
       "score": 5,
-      "rationale": "A page-owned internal coordinator wraps existing ContentDialog operations with an atomic admission gate, deferred preparation and finally-based cleanup. Existing page event handlers, mapping transactions and service boundaries remain in place; no subsystem redesign is introduced.",
+      "rationale": "The current page-owned internal coordinator uses a synchronous Boolean admission check/set before the first await on the existing UI-thread call paths, not the older atomic-gate implementation described in the body. It preserves ContentDialog, page event handlers, logging, service boundaries and finally-based cleanup without a subsystem redesign.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/blob/d666fd63896e57a4056a60dc7ed49204e25a9002/src/modules/keyboardmanager/KeyboardManagerEditorUI/Helpers/ModalDialogCoordinator.cs",
-        "https://github.com/microsoft/PowerToys/blob/d666fd63896e57a4056a60dc7ed49204e25a9002/src/modules/keyboardmanager/KeyboardManagerEditorUI/Pages/MainPage.xaml.cs"
+        "https://github.com/microsoft/PowerToys/blob/363b3418c9bd931dbac69d34b70226db19a50732/src/modules/keyboardmanager/KeyboardManagerEditorUI/Helpers/ModalDialogCoordinator.cs#L16-L64",
+        "https://github.com/microsoft/PowerToys/blob/363b3418c9bd931dbac69d34b70226db19a50732/src/modules/keyboardmanager/KeyboardManagerEditorUI/Pages/MainPage.xaml.cs#L303-L324",
+        "https://github.com/microsoft/PowerToys/blob/363b3418c9bd931dbac69d34b70226db19a50732/src/modules/keyboardmanager/KeyboardManagerEditorUI/Pages/MainPage.xaml.cs#L496-L525"
       ],
       "needed": null
     },
     "completeness": {
       "score": 4,
-      "rationale": "Core gate implementation, all remap/single-delete/bulk-delete integrations and test-project integration are present. Focused tests cover readiness rejection, same/cross-dialog re-entry, subsequent opens, synchronous/asynchronous COM failures, preparation failure and cleanup failure. Remaining UI/lifecycle behavior is ordinary focused review; author-reported test success is not independent validation.",
+      "rationale": "The fresh authored patch includes the coordinator, all three dialog integrations, post-await disposal/service checks for deletion and SDK-style unit-project integration. Current tests contain five methods/seven cases covering readiness, re-entry and subsequent admission, three COM-failure cases, preparation failure and cleanup failure. The body still describes the older atomic gate and nine methods/twelve cases; its test-pass claims do not validate this changed head. Remaining UI lifecycle verification is a bounded normal-review detail.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/blob/d666fd63896e57a4056a60dc7ed49204e25a9002/src/modules/keyboardmanager/KeyboardManagerEditorUI.UnitTests/ModalDialogCoordinatorTests.cs",
-        "https://github.com/microsoft/PowerToys/pull/52819/files"
+        "https://github.com/microsoft/PowerToys/blob/363b3418c9bd931dbac69d34b70226db19a50732/src/modules/keyboardmanager/KeyboardManagerEditorUI.UnitTests/ModalDialogCoordinatorTests.cs#L34-L218",
+        "https://github.com/microsoft/PowerToys/blob/363b3418c9bd931dbac69d34b70226db19a50732/src/modules/keyboardmanager/KeyboardManagerEditorUI/Pages/MainPage.xaml.cs#L1663-L1689",
+        "https://github.com/microsoft/PowerToys/blob/363b3418c9bd931dbac69d34b70226db19a50732/src/modules/keyboardmanager/KeyboardManagerEditorUI.UnitTests/KeyboardManagerEditorUI.UnitTests.csproj",
+        "https://github.com/microsoft/PowerToys/pull/52819"
       ],
       "needed": null
     },
     "volume": {
       "score": null,
-      "rationale": "Pending an actual supported matching-head final proposal bundle, digest and atomic-group dispositions; existing discussion alone cannot establish final proposal volume.",
-      "evidence": [],
+      "rationale": "Final volume is pending the actual supported current-head final proposal payload, its digest and complete atomic groups. Current discussion was fully read, but the absence of live findings or an empty approval does not establish a completed review or zero final proposals.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/pull/52819"
+      ],
       "needed": null
     }
   },

@@ -5194,7 +5194,17 @@ window.BOARD_INDEX = {
       "comments": 7,
       "assessment": {
         "policy": "pr-readiness-v1",
-        "decision": "needs_revalidation"
+        "phase": "post_review",
+        "decision": "nothing_to_post",
+        "head_sha": "fccad58b0be46c2840a710eec8de97bb2dea95b1",
+        "assessed_at": "2026-12-15T10:04:20.6984038+00:00",
+        "source_updated_at": "2026-12-15T08:28:52Z",
+        "scores": {
+          "feature_behavior": 5,
+          "architecture": 5,
+          "completeness": 4,
+          "volume": 5
+        }
       }
     },
     {
@@ -387145,7 +387155,17 @@ window.BOARD_INDEX = {
       "comments": 13,
       "assessment": {
         "policy": "pr-readiness-v1",
-        "decision": "needs_revalidation"
+        "phase": "post_review",
+        "decision": "nothing_to_post",
+        "head_sha": "d5dd8088ba4b9fe075e863015832f1eacaa139c1",
+        "assessed_at": "2026-12-15T10:05:13.4129809+00:00",
+        "source_updated_at": "2026-12-15T08:22:37Z",
+        "scores": {
+          "feature_behavior": 5,
+          "architecture": 5,
+          "completeness": 5,
+          "volume": 5
+        }
       }
     },
     {
@@ -389028,7 +389048,17 @@ window.BOARD_INDEX = {
       "comments": 1,
       "assessment": {
         "policy": "pr-readiness-v1",
-        "decision": "needs_revalidation"
+        "phase": "preflight",
+        "decision": "awaiting_review",
+        "head_sha": "363b3418c9bd931dbac69d34b70226db19a50732",
+        "assessed_at": "2026-12-15T10:05:27.8271527+00:00",
+        "source_updated_at": "2026-12-15T09:33:37Z",
+        "scores": {
+          "feature_behavior": 4,
+          "architecture": 5,
+          "completeness": 4,
+          "volume": null
+        }
       }
     },
     {
@@ -389745,7 +389775,17 @@ window.BOARD_INDEX = {
       "comments": 1,
       "assessment": {
         "policy": "pr-readiness-v1",
-        "decision": "needs_revalidation"
+        "phase": "preflight",
+        "decision": "awaiting_review",
+        "head_sha": "909699dee8d9e7b35acb1e767fd44d601d1dc9df",
+        "assessed_at": "2026-12-15T10:05:37.6792751+00:00",
+        "source_updated_at": "2026-12-15T09:24:12Z",
+        "scores": {
+          "feature_behavior": 4,
+          "architecture": 5,
+          "completeness": 4,
+          "volume": null
+        }
       }
     },
     {
@@ -389784,7 +389824,17 @@ window.BOARD_INDEX = {
       "comments": 1,
       "assessment": {
         "policy": "pr-readiness-v1",
-        "decision": "needs_revalidation"
+        "phase": "preflight",
+        "decision": "awaiting_review",
+        "head_sha": "ebc543028a10eefd0e2c8ff4af63709802184ce8",
+        "assessed_at": "2026-12-15T10:05:32.5995695+00:00",
+        "source_updated_at": "2026-12-15T09:23:33Z",
+        "scores": {
+          "feature_behavior": 4,
+          "architecture": 5,
+          "completeness": 4,
+          "volume": null
+        }
       }
     },
     {
@@ -389904,7 +389954,17 @@ window.BOARD_INDEX = {
       "comments": 1,
       "assessment": {
         "policy": "pr-readiness-v1",
-        "decision": "needs_revalidation"
+        "phase": "preflight",
+        "decision": "awaiting_review",
+        "head_sha": "1d8ba6f44f80cbdfe05087cafb66faffad82dca6",
+        "assessed_at": "2026-12-15T10:05:47.1721319+00:00",
+        "source_updated_at": "2026-12-15T09:25:23Z",
+        "scores": {
+          "feature_behavior": 4,
+          "architecture": 5,
+          "completeness": 4,
+          "volume": null
+        }
       }
     },
     {
@@ -389942,7 +390002,17 @@ window.BOARD_INDEX = {
       "comments": 1,
       "assessment": {
         "policy": "pr-readiness-v1",
-        "decision": "needs_revalidation"
+        "phase": "preflight",
+        "decision": "awaiting_review",
+        "head_sha": "328ef611e64f1d9b4ba7216f01602422d14dab89",
+        "assessed_at": "2026-12-15T10:05:42.5000228+00:00",
+        "source_updated_at": "2026-12-15T09:24:41Z",
+        "scores": {
+          "feature_behavior": 4,
+          "architecture": 5,
+          "completeness": 4,
+          "volume": null
+        }
       }
     },
     {
