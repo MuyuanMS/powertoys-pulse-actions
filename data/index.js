@@ -88,7 +88,7 @@ window.BOARD_INDEX = {
     "open_prs": 280,
     "open_issues": 11218,
     "community": 10345,
-    "artifacts": 2278,
+    "artifacts": 2279,
     "assessments": 155
   },
   "impact": {
@@ -2376,7 +2376,8 @@ window.BOARD_INDEX = {
     52865,
     52718,
     52804,
-    52812
+    52812,
+    52856
   ],
   "items": [
     {
@@ -390605,16 +390606,7 @@ window.BOARD_INDEX = {
       "comments": 0
     },
     {
-      "track": null,
-      "stage": null,
-      "owes": "us",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": false,
-      "agent_status": "none",
       "issue_type": null,
-      "proposed_open": 0,
-      "primary_action": null,
       "priority": null,
       "review_decision": null,
       "ci_state": null,
@@ -390623,20 +390615,32 @@ window.BOARD_INDEX = {
       "kind": "pr",
       "number": 52856,
       "url": "https://github.com/microsoft/PowerToys/pull/52856",
-      "title": "Fix \"losing\" typo in Shortcut Guide dev docs",
       "author": "israrali-dev",
       "state": "open",
-      "is_draft": false,
       "is_community": true,
       "mine": false,
       "is_cmdpal": false,
+      "assignees": [],
+      "created_at": "2026-12-15T18:10:22Z",
+      "comments": 2,
+      "track": "review",
+      "stage": "review_ready",
+      "owes": "us",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": true,
+      "agent_status": "review",
+      "title": "Fix \"losing\" typo in Shortcut Guide dev docs",
+      "updated_at": "2026-12-15T18:11:13Z",
+      "is_draft": false,
       "labels": [
         "Ready for review"
       ],
-      "assignees": [],
-      "created_at": "2026-12-15T18:10:22Z",
-      "updated_at": "2026-12-15T18:11:13Z",
-      "comments": 2,
+      "proposed_open": 0,
+      "primary_action": {
+        "type": "approve",
+        "label": "Approve"
+      },
       "assessment": {
         "policy": "pr-readiness-v1",
         "phase": "preflight",
@@ -390650,7 +390654,8 @@ window.BOARD_INDEX = {
           "completeness": 5,
           "volume": null
         }
-      }
+      },
+      "needs_revalidation": false
     },
     {
       "track": null,
