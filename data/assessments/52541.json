@@ -1,79 +1,80 @@
 {
   "schema_version": 1,
   "policy": "pr-readiness-v1",
-  "phase": "post_review",
-  "head_sha": "33e2bc3be75c48075132a50e689ec4c3439161a7",
-  "assessed_at": "2026-12-15T03:31:37.9163683+00:00",
-  "source_updated_at": "2026-12-08T07:55:21Z",
+  "phase": "preflight",
+  "head_sha": "aeaff19d3dc8f244b45badf763714fcb39c63335",
+  "assessed_at": "2026-12-16T03:17:52.1853038+00:00",
+  "source_updated_at": "2026-12-16T02:21:52Z",
   "decision": "needs_context",
-  "proposal_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+  "maintainer_summary": null,
   "dimensions": {
     "feature_behavior": {
       "score": 4,
-      "rationale": "The current Part 1 implements the established request for deterministic, non-AI Advanced Paste transformations. Source shows an initially disabled PowerScripts module, policy-governed consumer enablement, explicit script trust, typed parameters and clipboard-compatible discovery rather than replacement of existing paste formats. Default isolation now fails closed on unsupported Windows hosts. Broader consumer integrations are explicitly future work; neither those plans nor the PR's size are readiness defects. This is established-intent alignment, not a claim of maintainer acceptance of every new capability.",
+      "rationale": "Part 1 supplies the previously discussed non-AI Advanced Paste scripting workflow: compatible scripts are discovered through a client, receive typed clipboard/parameter input and return explicit output shapes. Runner enablement is default-off and the Host rechecks module/consumer policy and content trust before running. The linked feature discussion establishes local custom paste intent; it does not by itself approve the broader shared-host architecture. Remaining behavior choices are reviewable within this opt-in feature.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/issues/32995",
         "https://github.com/microsoft/PowerToys/pull/52541",
-        "https://github.com/microsoft/PowerToys/blob/33e2bc3be75c48075132a50e689ec4c3439161a7/src/modules/PowerScripts/PowerScripts.Core/ModuleState.cs",
-        "https://github.com/microsoft/PowerToys/blob/33e2bc3be75c48075132a50e689ec4c3439161a7/src/modules/AdvancedPaste/AdvancedPaste/Services/PowerScriptsService.cs",
-        "https://github.com/microsoft/PowerToys/blob/33e2bc3be75c48075132a50e689ec4c3439161a7/src/modules/PowerScripts/PowerScripts.Core/Security/MxcPolicyResolver.cs"
+        "https://github.com/microsoft/PowerToys/issues/49271#issuecomment-4953410799",
+        "https://github.com/microsoft/PowerToys/issues/32995",
+        "https://github.com/microsoft/PowerToys/blob/aeaff19d3dc8f244b45badf763714fcb39c63335/src/modules/AdvancedPaste/AdvancedPaste/Services/PowerScriptsService.cs",
+        "https://github.com/microsoft/PowerToys/blob/aeaff19d3dc8f244b45badf763714fcb39c63335/src/modules/PowerScripts/PowerScripts.Host/Program.cs",
+        "https://github.com/microsoft/PowerToys/blob/aeaff19d3dc8f244b45badf763714fcb39c63335/src/runner/main.cpp"
       ],
       "needed": null
     },
     "architecture": {
       "score": 3,
-      "rationale": "The implementation establishes a real headless Client/process-protocol/Host/Core ownership split, centralized admission and policy checks, reusable owner-bound Hosts, and separate Windows and managed-Linux execution paths. A specific architectural boundary remains unclear in the attributable public record: managed Linux deliberately reuses mutable guest state and a writable workspace root across approved scripts, while Windows supports approved post-exit host actions outside containment. SECURITY-DESIGN calls its hybrid a selected security-review decision, but the reviewed discussion does not identify a maintainer decision covering these current trust semantics. The predecessor's GPO-only acceptance does not establish that scope. This is bounded missing decision context, not a demonstrated architectural defect or a penalty for a new module.",
+      "rationale": "The current implementation has coherent ownership: a headless client and reusable Host centralize discovery, trust, dispatch and policy while Advanced Paste owns clipboard UX. It nevertheless introduces a cross-module execution boundary, MXC/WSL isolation and persistent shared Linux guest state, scoped out-of-container host actions, de-elevation and installer lifetime responsibilities. The design describes a selected security hybrid without a publicly attributable approval; the inspected linked approval is explicitly GPO-only. No explicit conflicting architectural decision was found, but applicability of architectural agreement remains unclear rather than established.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/blob/33e2bc3be75c48075132a50e689ec4c3439161a7/src/modules/PowerScripts/DESIGN.md",
-        "https://github.com/microsoft/PowerToys/blob/33e2bc3be75c48075132a50e689ec4c3439161a7/src/modules/PowerScripts/SECURITY-DESIGN.md",
-        "https://github.com/microsoft/PowerToys/blob/33e2bc3be75c48075132a50e689ec4c3439161a7/src/modules/PowerScripts/PowerScripts.Core/Security/MxcLinuxSession.cs",
-        "https://github.com/microsoft/PowerToys/blob/33e2bc3be75c48075132a50e689ec4c3439161a7/src/modules/PowerScripts/PowerScripts.Core/Security/HostActionInvocation.cs",
+        "https://github.com/microsoft/PowerToys/blob/aeaff19d3dc8f244b45badf763714fcb39c63335/src/modules/PowerScripts/DESIGN.md",
+        "https://github.com/microsoft/PowerToys/blob/aeaff19d3dc8f244b45badf763714fcb39c63335/src/modules/PowerScripts/SECURITY-DESIGN.md",
+        "https://github.com/microsoft/PowerToys/blob/aeaff19d3dc8f244b45badf763714fcb39c63335/src/modules/PowerScripts/PowerScripts.Client/PowerScriptsHostPool.cs",
+        "https://github.com/microsoft/PowerToys/blob/aeaff19d3dc8f244b45badf763714fcb39c63335/src/modules/PowerScripts/PowerScripts.Host/HostActionWorker.cs",
+        "https://github.com/microsoft/PowerToys/blob/aeaff19d3dc8f244b45badf763714fcb39c63335/src/modules/PowerScripts/PowerScripts.Core/Security/ProcessRunner.cs",
         "https://github.com/microsoft/PowerToys/pull/49034#pullrequestreview-4625997954"
       ],
-      "needed": "Identify the applicable maintainer design decision, or clarify the intended current contract, for mutually trusted scripts sharing persistent Linux guest state/workspaces and for approved post-exit host actions crossing back to Windows. Establish whether the security-review decision claimed in SECURITY-DESIGN covers those exact Part 1 boundaries; execution receipts or generic approval are not substitutes."
+      "needed": "Identify the maintainer decision covering the current shared Host/client ownership, Windows fail-closed sandbox policy, shared WSL container state, scoped host actions and installed process lifetime, or obtain a scoped architectural review. Earlier approval of an Advanced Paste GPO commit does not establish these decisions."
     },
     "completeness": {
       "score": 4,
-      "rationale": "The scoped outcome is implemented rather than scaffolded: discovery and descriptor validation feed exact-content trust, execution and output validation; Advanced Paste has applicability filtering, parameter collection, transforms and guarded paste delivery; management, runtime policy, Runner registration, self-contained packaging and diagnostic exclusions are connected. Regression source covers the relevant admission, Unicode, cancellation and adapter paths, without being treated as an execution receipt. Future consumer adapters are outside this Part 1 scope. The remaining LocalCLI shutdown assertion is localized and does not establish missing foundations. No deduction is made for absent build/test receipts.",
+      "rationale": "The current authored diff contains the core implementation and integration rather than scaffolding: executable Host and dispatch paths, exact-content trust, scripts/settings/editor, Advanced Paste adapter and parameter/result handling, native runner registration/GPO, installer publish and payload verification, and focused host-session, policy and consumer integration test source. Future consumer adapters are explicitly outside Part 1. Source presence establishes a substantially implemented reviewable outcome, not passing runtime, containment, architecture-specific signing or installed-upgrade validation; those remain separate validation gates.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/blob/33e2bc3be75c48075132a50e689ec4c3439161a7/src/modules/PowerScripts/PowerScripts.Host/Program.cs",
-        "https://github.com/microsoft/PowerToys/blob/33e2bc3be75c48075132a50e689ec4c3439161a7/src/modules/AdvancedPaste/AdvancedPaste/Helpers/PowerScriptPasteIntent.cs",
-        "https://github.com/microsoft/PowerToys/blob/33e2bc3be75c48075132a50e689ec4c3439161a7/src/runner/main.cpp",
-        "https://github.com/microsoft/PowerToys/blob/33e2bc3be75c48075132a50e689ec4c3439161a7/installer/PowerToysSetupVNext/PowerScripts.Installer.targets",
-        "https://github.com/microsoft/PowerToys/blob/33e2bc3be75c48075132a50e689ec4c3439161a7/tools/BugReportTool/BugReportTool/ReportSanitizer.cpp"
+        "https://github.com/microsoft/PowerToys/blob/aeaff19d3dc8f244b45badf763714fcb39c63335/src/modules/PowerScripts/PowerScripts.Host/Program.cs",
+        "https://github.com/microsoft/PowerToys/blob/aeaff19d3dc8f244b45badf763714fcb39c63335/src/modules/PowerScripts/PowerScripts.Core/Execution/ScriptExecutor.cs",
+        "https://github.com/microsoft/PowerToys/blob/aeaff19d3dc8f244b45badf763714fcb39c63335/src/modules/PowerScripts/PowerScripts.Core.Tests/HostSessionTests.cs",
+        "https://github.com/microsoft/PowerToys/blob/aeaff19d3dc8f244b45badf763714fcb39c63335/src/modules/AdvancedPaste/AdvancedPaste.UnitTests/ServicesTests/PowerScriptsAdapterIntegrationTests.cs",
+        "https://github.com/microsoft/PowerToys/blob/aeaff19d3dc8f244b45badf763714fcb39c63335/installer/PowerToysSetupVNext/PowerScripts.Installer.targets",
+        "https://github.com/microsoft/PowerToys/blob/aeaff19d3dc8f244b45badf763714fcb39c63335/src/modules/PowerScripts/PowerScriptsModuleInterface/dllmain.cpp"
       ],
       "needed": null
     },
     "volume": {
-      "score": 5,
-      "rationale": "Complete current discussion contains six resolved automatic inline roots and one independent automatic standalone claim about LocalCLI shutdown. The first two bot review bodies only repeat linked inline findings; two later bodies are validation limitations, not additional defects. The LocalCLI claim is counted conservatively despite source-grounded no-author-change adjudication: the submitted standalone review has no resolution flag. The actual current neutral proposal payload is empty, so combined volume is one. This count is neither a clean review nor approval and does not close validation gaps.",
+      "score": null,
+      "rationale": "Pending the actual finalized proposal bundle and digest for this exact head. Complete live discussion has been inventoried, including standalone submitted-review concerns and individual automation provenance, but that inventory alone cannot determine new proposal count or final combined volume. An in-progress parallel review handoff and older-head artifacts are not used as a final bundle.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/pull/52541",
-        "https://github.com/microsoft/PowerToys/pull/52541#pullrequestreview-6216743425",
-        "https://github.com/microsoft/PowerToys/pull/52541#pullrequestreview-6217012018",
-        "https://github.com/microsoft/PowerToys/pull/52541#pullrequestreview-6217283403",
-        "https://github.com/microsoft/PowerToys/pull/52541#pullrequestreview-6217432481",
         "https://github.com/microsoft/PowerToys/pull/52541#pullrequestreview-6236341092"
       ],
       "needed": null
     }
   },
-  "agreements": [],
-  "volume": {
-    "raw_proposed": 0,
-    "distinct_new": 0,
-    "existing_unresolved_automatic": 1,
-    "combined": 1,
-    "proposals": [],
-    "existing_comments": [
-      {
-        "url": "https://github.com/microsoft/PowerToys/pull/52541#pullrequestreview-6236341092",
-        "is_resolved": false,
-        "automation_evidence": "Live submitted-review author copilot-pull-request-reviewer is a GraphQL Bot. Its body independently claims LocalCLI may outlive Editor/Runner and retain installed binaries. No inline root or public resolution state represents this standalone claim; count one conservatively despite no supported new author change after source adjudication.",
-        "finding_id": "localcli-shutdown-lifetime"
-      }
-    ]
-  },
+  "agreements": [
+    {
+      "maintainer": "daverayment",
+      "url": "https://github.com/microsoft/PowerToys/issues/49271#issuecomment-4953410799",
+      "scope": [
+        "behavior"
+      ],
+      "evidence": "This is coming soon. See #49034 for updates. This establishes planned local Advanced Paste scripting behavior only; it is not acceptance of the present shared-host/isolation architecture."
+    },
+    {
+      "maintainer": "htcfreek",
+      "url": "https://github.com/microsoft/PowerToys/pull/49034#pullrequestreview-4625997954",
+      "scope": [
+        "behavior"
+      ],
+      "evidence": "gpo commit looks good to me. Approval is limited to the old Advanced Paste GPO commit; no broader product or architectural approval is inferred."
+    }
+  ],
+  "volume": null,
   "number": 52541,
   "kind": "pr_assessment"
 }
