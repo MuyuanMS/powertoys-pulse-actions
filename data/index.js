@@ -88,7 +88,7 @@ window.BOARD_INDEX = {
     "open_prs": 279,
     "open_issues": 11218,
     "community": 10345,
-    "artifacts": 2258,
+    "artifacts": 2260,
     "assessments": 147
   },
   "impact": {
@@ -2356,7 +2356,9 @@ window.BOARD_INDEX = {
     52754,
     52868,
     52755,
-    52756
+    52756,
+    52757,
+    52758
   ],
   "items": [
     {
@@ -385372,6 +385374,20 @@ window.BOARD_INDEX = {
       "review_decision": "REVIEW_REQUIRED",
       "ci_state": null,
       "merge_state": "BLOCKED",
+      "id": "pr-52315",
+      "kind": "pr",
+      "number": 52315,
+      "url": "https://github.com/microsoft/PowerToys/pull/52315",
+      "author": "Scottj1s",
+      "state": "open",
+      "is_community": false,
+      "mine": false,
+      "is_cmdpal": false,
+      "assignees": [
+        "MuyuanMS"
+      ],
+      "created_at": "2026-11-23T22:59:44Z",
+      "comments": 10,
       "track": "review",
       "stage": "review_in_progress",
       "owes": "us",
@@ -385379,31 +385395,17 @@ window.BOARD_INDEX = {
       "waiting_since": null,
       "has_artifact": true,
       "agent_status": "review",
-      "proposed_open": 0,
-      "primary_action": null,
-      "id": "pr-52315",
-      "kind": "pr",
-      "number": 52315,
-      "url": "https://github.com/microsoft/PowerToys/pull/52315",
       "title": "Add Shift-assisted opposite-edge resizing to Grab And Move",
-      "author": "Scottj1s",
-      "state": "open",
+      "updated_at": "2026-12-15T13:36:17Z",
       "is_draft": false,
-      "is_community": false,
-      "mine": false,
-      "is_cmdpal": false,
       "labels": [
         "Needs-Author-Feedback",
         "Needs-Triage",
         "Needs-Team-Response",
         "Product-Grab And Move"
       ],
-      "assignees": [
-        "MuyuanMS"
-      ],
-      "created_at": "2026-11-23T22:59:44Z",
-      "updated_at": "2026-12-15T13:36:17Z",
-      "comments": 10,
+      "proposed_open": 0,
+      "primary_action": null,
       "assessment": {
         "policy": "pr-readiness-v1",
         "phase": "preflight",
@@ -387838,16 +387840,7 @@ window.BOARD_INDEX = {
       }
     },
     {
-      "track": null,
-      "stage": null,
-      "owes": "us",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": false,
-      "agent_status": "none",
       "issue_type": null,
-      "proposed_open": 0,
-      "primary_action": null,
       "priority": null,
       "review_decision": null,
       "ci_state": null,
@@ -387856,21 +387849,33 @@ window.BOARD_INDEX = {
       "kind": "pr",
       "number": 52758,
       "url": "https://github.com/microsoft/PowerToys/pull/52758",
-      "title": "Hosts File Editor: replace {Binding} with x:Bind in the entry dialog",
       "author": "niels9001",
       "state": "open",
-      "is_draft": false,
       "is_community": false,
       "mine": false,
       "is_cmdpal": false,
+      "assignees": [],
+      "created_at": "2026-12-12T13:25:31Z",
+      "comments": 2,
+      "track": "review",
+      "stage": "review_ready",
+      "owes": "maintainer",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": true,
+      "agent_status": "review",
+      "title": "Hosts File Editor: replace {Binding} with x:Bind in the entry dialog",
+      "updated_at": "2026-12-12T19:03:22Z",
+      "is_draft": false,
       "labels": [
         "Needs-Author-Feedback",
         "Product-Hosts File Editor"
       ],
-      "assignees": [],
-      "created_at": "2026-12-12T13:25:31Z",
-      "updated_at": "2026-12-12T19:03:22Z",
-      "comments": 2,
+      "proposed_open": 0,
+      "primary_action": {
+        "type": "approve",
+        "label": "Approve"
+      },
       "assessment": {
         "policy": "pr-readiness-v1",
         "phase": "preflight",
@@ -387887,16 +387892,7 @@ window.BOARD_INDEX = {
       }
     },
     {
-      "track": null,
-      "stage": null,
-      "owes": "us",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": false,
-      "agent_status": "none",
       "issue_type": null,
-      "proposed_open": 0,
-      "primary_action": null,
       "priority": null,
       "review_decision": null,
       "ci_state": null,
@@ -387905,21 +387901,30 @@ window.BOARD_INDEX = {
       "kind": "pr",
       "number": 52757,
       "url": "https://github.com/microsoft/PowerToys/pull/52757",
-      "title": "Registry Preview: use x:Bind instead of {Binding} in tree and value templates",
       "author": "niels9001",
       "state": "open",
-      "is_draft": false,
       "is_community": false,
       "mine": false,
       "is_cmdpal": false,
+      "assignees": [],
+      "created_at": "2026-12-12T12:46:46Z",
+      "comments": 2,
+      "track": "review",
+      "stage": "completed_no_action",
+      "owes": "us",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": true,
+      "agent_status": "review",
+      "title": "Registry Preview: use x:Bind instead of {Binding} in tree and value templates",
+      "updated_at": "2026-12-12T19:01:13Z",
+      "is_draft": false,
       "labels": [
         "Needs-Author-Feedback",
         "Product-Registry Preview"
       ],
-      "assignees": [],
-      "created_at": "2026-12-12T12:46:46Z",
-      "updated_at": "2026-12-12T19:01:13Z",
-      "comments": 2,
+      "proposed_open": 0,
+      "primary_action": null,
       "assessment": {
         "policy": "pr-readiness-v1",
         "phase": "preflight",
@@ -387933,7 +387938,8 @@ window.BOARD_INDEX = {
           "completeness": 5,
           "volume": null
         }
-      }
+      },
+      "needs_revalidation": false
     },
     {
       "issue_type": null,
