@@ -88,7 +88,7 @@ window.BOARD_INDEX = {
     "open_prs": 280,
     "open_issues": 11218,
     "community": 10345,
-    "artifacts": 2284,
+    "artifacts": 2285,
     "assessments": 155
   },
   "impact": {
@@ -2382,7 +2382,8 @@ window.BOARD_INDEX = {
     52829,
     52817,
     52860,
-    52864
+    52864,
+    52307
   ],
   "items": [
     {
@@ -8511,35 +8512,38 @@ window.BOARD_INDEX = {
       "review_decision": "REVIEW_REQUIRED",
       "ci_state": null,
       "merge_state": "BLOCKED",
+      "id": "pr-49226",
+      "kind": "pr",
+      "number": 49226,
+      "url": "https://github.com/microsoft/PowerToys/pull/49226",
+      "author": "JRScott812",
+      "state": "open",
+      "is_community": true,
+      "mine": false,
+      "is_cmdpal": false,
+      "assignees": [],
+      "created_at": "2026-07-08T20:33:34Z",
+      "comments": 4,
       "track": "review",
-      "stage": "review_pending",
+      "stage": "awaiting_review_approval",
       "owes": "maintainer",
       "pending_author": false,
       "waiting_since": null,
       "has_artifact": true,
       "agent_status": "review",
-      "proposed_open": 0,
-      "primary_action": null,
-      "id": "pr-49226",
-      "kind": "pr",
-      "number": 49226,
-      "url": "https://github.com/microsoft/PowerToys/pull/49226",
       "title": "[MouseWithoutBorders] Add theme-adaptive system tray icon setting",
-      "author": "JRScott812",
-      "state": "open",
+      "updated_at": "2026-12-12T19:21:36Z",
       "is_draft": false,
-      "is_community": true,
-      "mine": false,
-      "is_cmdpal": false,
       "labels": [
         "Product-Awake",
         "Product-Mouse Without Borders",
         "Ready for review"
       ],
-      "assignees": [],
-      "created_at": "2026-07-08T20:33:34Z",
-      "updated_at": "2026-12-12T19:21:36Z",
-      "comments": 4,
+      "proposed_open": 1,
+      "primary_action": {
+        "type": "post_review",
+        "label": "Post source-grounded general review comment"
+      },
       "assessment": {
         "policy": "pr-readiness-v1",
         "phase": "preflight",
@@ -386047,16 +386051,7 @@ window.BOARD_INDEX = {
       "comments": 0
     },
     {
-      "track": null,
-      "stage": null,
-      "owes": "us",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": false,
-      "agent_status": "none",
       "issue_type": null,
-      "proposed_open": 0,
-      "primary_action": null,
       "priority": null,
       "review_decision": null,
       "ci_state": null,
@@ -386065,20 +386060,32 @@ window.BOARD_INDEX = {
       "kind": "pr",
       "number": 52307,
       "url": "https://github.com/microsoft/PowerToys/pull/52307",
-      "title": "docs(contributing): split PR template into human and agent sections",
       "author": "niels9001",
       "state": "open",
-      "is_draft": false,
       "is_community": false,
       "mine": false,
       "is_cmdpal": false,
+      "assignees": [],
+      "created_at": "2026-11-23T12:24:28Z",
+      "comments": 1,
+      "track": "review",
+      "stage": "awaiting_review_approval",
+      "owes": "maintainer",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": true,
+      "agent_status": "review",
+      "title": "docs(contributing): split PR template into human and agent sections",
+      "updated_at": "2026-12-14T13:05:45Z",
+      "is_draft": false,
       "labels": [
         "Ready for review"
       ],
-      "assignees": [],
-      "created_at": "2026-11-23T12:24:28Z",
-      "updated_at": "2026-12-14T13:05:45Z",
-      "comments": 1,
+      "proposed_open": 1,
+      "primary_action": {
+        "type": "post_review",
+        "label": "Post general instruction-consistency comment"
+      },
       "assessment": {
         "policy": "pr-readiness-v1",
         "phase": "preflight",
@@ -386092,7 +386099,8 @@ window.BOARD_INDEX = {
           "completeness": 4,
           "volume": null
         }
-      }
+      },
+      "needs_revalidation": false
     },
     {
       "issue_type": null,

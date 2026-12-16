@@ -5,14 +5,37 @@
   "title": "[MouseWithoutBorders] Add theme-adaptive system tray icon setting",
   "url": "https://github.com/microsoft/PowerToys/pull/49226",
   "track": "review",
-  "stage": "review_pending",
+  "stage": "awaiting_review_approval",
   "owes": "maintainer",
   "pending_author": false,
   "generated_at": "2026-12-16T02:19:03.902926+00:00",
   "evaluated_at": "2026-12-16T02:19:03.902926+00:00",
   "source_updated_at": "2026-12-12T19:21:36Z",
   "head_sha": "64b8ac7f887f040a9cee1f1f2103ef8a84185a65",
-  "proposed_comments": [],
-  "actions": [],
+  "proposed_comments": [
+    {
+      "id": "match-advertised-tray-consumers",
+      "kind": "companion",
+      "in_diff": false,
+      "title": "Match the advertised master setting to implemented module consumers",
+      "severity": "medium",
+      "body": "### Match the advertised master setting to implemented module consumers\n\n**Affected code:** `ThemeAdaptiveTrayIconFanOut.ApplyToModules`, `AwakeProperties`, `ZoomItSettings.h:RegSettings`, and `TrayIconService.SetupTrayIcon`.\n\n**Problem:** The General option now writes theme-adaptive settings for Awake, ZoomIt, and PowerDisplay, and its description promises that their tray icons will change. At this head, Awake's typed settings have no corresponding property; ZoomIt's `SaveSettingsJson` iterates `RegSettings`, which has no `ShowThemeAdaptiveTrayIcon` entry; and PowerDisplay still obtains its tray icon from the executable through `GetAppIconHandle()`. Writing the additional JSON keys and sending the existing notifications does not supply these missing consumers.\n\n**Why it matters:** Users are offered a master control for behavior that these modules do not implement. The Mouse Without Borders control also reuses the all-modules description even though its setter saves only Mouse Without Borders settings.\n\n**Suggested change:**\n1. Limit the fan-out and General description to implemented consumers, or include the missing per-module settings, icon-selection, and refresh paths before advertising those modules.\n2. Give the Mouse Without Borders card module-specific header/description resources, since its ViewModel updates only that module.\n3. Keep the supported-module list and its persistence/refresh tests together so another JSON-only addition cannot silently claim support.\n\n**Verification:** Tracing the settings types, ZoomIt's registry-setting enumeration, and PowerDisplay's icon loader at this head establishes the missing consumption paths. Cover every advertised module with persistence/reload tests, then check enabling, disabling, and a Windows light/dark transition for each included consumer.",
+      "out_of_diff_reason": "The consuming settings and tray implementations are unchanged files outside this PR's diff; the correction spans the General fan-out, shared descriptions, and per-module consumers.",
+      "confidence": {
+        "score": 96,
+        "rationale": "Exact-head typed settings, registry enumeration, icon-loading path, localized description, and module-only setter contradict the advertised multi-module contract."
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "post-review-49226-grounded-tray-contract",
+      "type": "post_review",
+      "label": "Post source-grounded general review comment",
+      "review": {
+        "event": "COMMENT"
+      }
+    }
+  ],
   "freshness": {}
 }
