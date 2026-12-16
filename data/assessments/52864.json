@@ -2,47 +2,49 @@
   "schema_version": 1,
   "policy": "pr-readiness-v1",
   "phase": "post_review",
-  "head_sha": "171f1eca6c03adccbd8acd7337c75e5705f50313",
-  "assessed_at": "2026-12-16T06:47:33.0670366+00:00",
-  "source_updated_at": "2026-12-16T06:37:40Z",
+  "head_sha": "5c51ec3866d2e511976f7c385fd34b6dc7c92277",
+  "assessed_at": "2026-12-16T10:10:10.2984938+00:00",
+  "source_updated_at": "2026-12-16T08:53:13Z",
   "decision": "nothing_to_post",
   "proposal_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
   "maintainer_summary": null,
   "dimensions": {
     "feature_behavior": {
       "score": 5,
-      "rationale": "Preserves shipping behavior: the complete five-file diff only changes optional MWB test-payload ReadyToRun staging, its tests and documentation. Separate root/WinUI3Apps reference sets permit legitimate runtime-pack differences while retaining within-partition conflict rejection, hash rechecks and verification before replacement. The linked maintainer dependency explicitly identifies this PR as the prerequisite, not a new product behavior.",
+      "rationale": "Reassessed all six current changed paths. The PR remains limited to optional private MWB CI/test-runtime staging, not shipping feature behavior or dependencies. Root/WinUI3Apps compile against their own closures while hashes, within-partition conflicts, configuration and verify-before-replace safeguards remain. The added compiler-restore change takes the checkout nuget.config instead of creating an independent public NuGet source, aligning this build-only path with the existing repository package policy.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/blob/171f1eca6c03adccbd8acd7337c75e5705f50313/src/modules/MouseWithoutBorders/MouseWithoutBorders.UITests/Scripts/MwbReadyToRun.ps1",
-        "https://github.com/microsoft/PowerToys/pull/52864/files",
-        "https://github.com/microsoft/PowerToys/pull/52858#issuecomment-7758144241"
+        "https://github.com/microsoft/PowerToys/blob/5c51ec3866d2e511976f7c385fd34b6dc7c92277/src/modules/MouseWithoutBorders/MouseWithoutBorders.UITests/Scripts/MwbReadyToRun.ps1",
+        "https://github.com/microsoft/PowerToys/blob/5c51ec3866d2e511976f7c385fd34b6dc7c92277/.pipelines/mwb/New-MwbSandboxCiArtifact.ps1",
+        "https://github.com/microsoft/PowerToys/blob/5c51ec3866d2e511976f7c385fd34b6dc7c92277/nuget.config"
       ],
       "needed": null
     },
     "architecture": {
       "score": 4,
-      "rationale": "A bounded extension of the existing private-staging compiler pipeline, not a redesign: it uses the established root and WinUI3Apps app closures, existing owned-process timeout/cleanup, per-image verification, and the same version-1 manifest with additive partition metadata. The existing bundle consumer already checks each manifest path and output hash independently. No separate architectural approval is inferred from silence, CI, or the linked product dependency.",
+      "rationale": "The current source extends the established bounded private-staging pipeline rather than redesigning product architecture: partition-local references feed the existing verifier and per-path version-1 manifest consumer. The new mandatory NuGetConfigPath is passed from resolved sourceRoot to the exact-version compiler resolver and then as one ProcessStartInfo.ArgumentList value to --configfile; package-source mappings, isolated packages directory, cached-compiler fast path, architecture-specific JIT checks and owned-process cleanup remain intact. No architectural approval is inferred from old-head approvals or bot summaries.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/blob/171f1eca6c03adccbd8acd7337c75e5705f50313/src/modules/MouseWithoutBorders/MouseWithoutBorders.UITests/Scripts/MwbReadyToRun.ps1",
-        "https://github.com/microsoft/PowerToys/blob/171f1eca6c03adccbd8acd7337c75e5705f50313/.pipelines/mwb/MwbSandboxCi.Common.ps1#L444-L459",
-        "https://github.com/microsoft/PowerToys/blob/171f1eca6c03adccbd8acd7337c75e5705f50313/src/modules/MouseWithoutBorders/MouseWithoutBorders.UITests/Scripts/New-MwbRuntimeArchive.ps1#L326-L366"
+        "https://github.com/microsoft/PowerToys/blob/5c51ec3866d2e511976f7c385fd34b6dc7c92277/.pipelines/mwb/New-MwbSandboxCiArtifact.ps1#L90-L133",
+        "https://github.com/microsoft/PowerToys/blob/5c51ec3866d2e511976f7c385fd34b6dc7c92277/.pipelines/mwb/New-MwbSandboxCiArtifact.ps1#L200-L224",
+        "https://github.com/microsoft/PowerToys/blob/5c51ec3866d2e511976f7c385fd34b6dc7c92277/nuget.config",
+        "https://github.com/microsoft/PowerToys/blob/5c51ec3866d2e511976f7c385fd34b6dc7c92277/.pipelines/mwb/MwbSandboxCi.Common.ps1#L444-L459"
       ],
       "needed": null
     },
     "completeness": {
       "score": 5,
-      "rationale": "The complete, unchanged five-file diff implements partition-local references, conflict rejection, independent compilation, verification before replacement, per-copy manifests and cleanup, with focused cross-partition/conflict/tampering tests and both READMEs. Existing immutable CI evidence matches the entire reviewed Git tree and demonstrates real x64 Release staging plus consuming Win10/Win11 suites; the previously unestablished required integration is now evidenced. Additional second-partition failure coverage is optional, not a missing core foundation. No new execution or unverified Debug/ARM64-native UI success is claimed.",
+      "rationale": "The current implementation contains the core outcome and integration: isolated partition reference sets and compilation, complete output verification before replacement, per-copy hashes/manifests, and cleanup. The added repository-config restore parameter is wired through its production call and all focused tests; tests assert the actual config argument and absence of --source while retaining exact-version, cache and target-JIT cases. Cross-partition/conflict/tampering coverage and both READMEs are present. This assesses implemented foundations, not product certification: current real compiler restore/staging remains separately unproven, and old-head CI success is not claimed for these new inputs.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/blob/171f1eca6c03adccbd8acd7337c75e5705f50313/src/modules/MouseWithoutBorders/MouseWithoutBorders.UITests/Scripts/MwbReadyToRun.ps1",
-        "https://github.com/microsoft/PowerToys/blob/171f1eca6c03adccbd8acd7337c75e5705f50313/.pipelines/tests/mwbReadyToRun.Tests.ps1",
-        "https://github.com/microsoft/PowerToys/blob/171f1eca6c03adccbd8acd7337c75e5705f50313/.pipelines/tests/mwbSandboxCiPreparation.Tests.ps1",
-        "https://github.com/microsoft/PowerToys/pull/52864"
+        "https://github.com/microsoft/PowerToys/blob/5c51ec3866d2e511976f7c385fd34b6dc7c92277/src/modules/MouseWithoutBorders/MouseWithoutBorders.UITests/Scripts/MwbReadyToRun.ps1",
+        "https://github.com/microsoft/PowerToys/blob/5c51ec3866d2e511976f7c385fd34b6dc7c92277/.pipelines/mwb/New-MwbSandboxCiArtifact.ps1",
+        "https://github.com/microsoft/PowerToys/blob/5c51ec3866d2e511976f7c385fd34b6dc7c92277/.pipelines/tests/mwbSandboxCiPreparation.Tests.ps1#L453-L550",
+        "https://github.com/microsoft/PowerToys/blob/5c51ec3866d2e511976f7c385fd34b6dc7c92277/.pipelines/tests/mwbReadyToRun.Tests.ps1",
+        "https://github.com/microsoft/PowerToys/blob/5c51ec3866d2e511976f7c385fd34b6dc7c92277/.pipelines/winapp-cli/README.md"
       ],
       "needed": null
     },
     "volume": {
       "score": 5,
-      "rationale": "The actual retained same-head final bundle remains empty. All current upstream review-thread and inline-comment pages remain empty. The only new discussion is an empty APPROVED review, containing no standalone finding regardless of how its User account was operated. The unchanged automatic no-open-issues summary and automated intake notice remain excluded. Combined final volume is zero new proposals plus zero unresolved upstream automatic finding roots.",
+      "rationale": "The actual finalized current-head completed-no-action review has zero proposed comments and zero actions; its canonical proposal digest matches the saved final bundle. All live upstream review-thread and inline-comment pages are empty. The two submitted reviews are an old-head automatic no-issues overview and a blank old-head approval, neither containing an independent finding; the sole issue comment is automated intake. Zero new proposals plus zero unresolved upstream automatic roots gives combined volume zero. This does not revive old-head approval or certify runtime behavior.",
       "evidence": [
         "https://github.com/microsoft/PowerToys/pull/52864",
         "https://github.com/microsoft/PowerToys/pull/52864#pullrequestreview-6365797087",
