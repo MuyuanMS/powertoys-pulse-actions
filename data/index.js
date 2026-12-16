@@ -88,7 +88,7 @@ window.BOARD_INDEX = {
     "open_prs": 280,
     "open_issues": 11218,
     "community": 10345,
-    "artifacts": 2301,
+    "artifacts": 2302,
     "assessments": 155
   },
   "impact": {
@@ -2399,7 +2399,8 @@ window.BOARD_INDEX = {
     52721,
     52726,
     52846,
-    52844
+    52844,
+    52892
   ],
   "items": [
     {
@@ -391141,16 +391142,7 @@ window.BOARD_INDEX = {
       "comments": 1
     },
     {
-      "track": null,
-      "stage": null,
-      "owes": "us",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": false,
-      "agent_status": "none",
       "issue_type": null,
-      "proposed_open": 0,
-      "primary_action": null,
       "priority": null,
       "review_decision": null,
       "ci_state": null,
@@ -391159,21 +391151,31 @@ window.BOARD_INDEX = {
       "kind": "pr",
       "number": 52892,
       "url": "https://github.com/microsoft/PowerToys/pull/52892",
-      "title": "[Workspaces] Keep app row width fixed when toggling Remove / Add back",
       "author": "LegendaryBlair",
       "state": "open",
-      "is_draft": false,
       "is_community": false,
       "mine": false,
       "is_cmdpal": false,
+      "assignees": [],
+      "created_at": "2026-12-16T09:43:50Z",
+      "comments": 1,
+      "track": "review",
+      "stage": "completed_no_action",
+      "owes": "us",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": true,
+      "agent_status": "review",
+      "title": "[Workspaces] Keep app row width fixed when toggling Remove / Add back",
+      "updated_at": "2026-12-16T10:21:04Z",
+      "is_draft": false,
       "labels": [
         "Product-Workspaces",
         "Ready for review"
       ],
-      "assignees": [],
-      "created_at": "2026-12-16T09:43:50Z",
-      "updated_at": "2026-12-16T10:21:04Z",
-      "comments": 1
+      "proposed_open": 0,
+      "primary_action": null,
+      "needs_revalidation": false
     }
   ],
   "assessment_numbers": [
