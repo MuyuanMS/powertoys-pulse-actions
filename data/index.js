@@ -88,7 +88,7 @@ window.BOARD_INDEX = {
     "open_prs": 280,
     "open_issues": 11218,
     "community": 10345,
-    "artifacts": 2275,
+    "artifacts": 2278,
     "assessments": 155
   },
   "impact": {
@@ -2373,7 +2373,10 @@ window.BOARD_INDEX = {
     52862,
     52699,
     52700,
-    52865
+    52865,
+    52718,
+    52804,
+    52812
   ],
   "items": [
     {
@@ -388642,16 +388645,7 @@ window.BOARD_INDEX = {
       }
     },
     {
-      "track": null,
-      "stage": null,
-      "owes": "us",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": false,
-      "agent_status": "none",
       "issue_type": null,
-      "proposed_open": 0,
-      "primary_action": null,
       "priority": null,
       "review_decision": null,
       "ci_state": null,
@@ -388660,21 +388654,30 @@ window.BOARD_INDEX = {
       "kind": "pr",
       "number": 52718,
       "url": "https://github.com/microsoft/PowerToys/pull/52718",
-      "title": "Fix duplicate Unit Converter copy on Enter",
       "author": "RealThanhNguyxn",
       "state": "open",
-      "is_draft": false,
       "is_community": true,
       "mine": false,
       "is_cmdpal": false,
+      "assignees": [],
+      "created_at": "2026-12-11T08:18:46Z",
+      "comments": 1,
+      "track": "review",
+      "stage": "completed_no_action",
+      "owes": "none",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": true,
+      "agent_status": "review",
+      "title": "Fix duplicate Unit Converter copy on Enter",
+      "updated_at": "2026-12-11T08:19:05Z",
+      "is_draft": false,
       "labels": [
         "Product-PowerToys Run",
         "Ready for review"
       ],
-      "assignees": [],
-      "created_at": "2026-12-11T08:18:46Z",
-      "updated_at": "2026-12-11T08:19:05Z",
-      "comments": 1,
+      "proposed_open": 0,
+      "primary_action": null,
       "assessment": {
         "policy": "pr-readiness-v1",
         "phase": "preflight",
@@ -389097,16 +389100,7 @@ window.BOARD_INDEX = {
       }
     },
     {
-      "track": null,
-      "stage": null,
-      "owes": "us",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": false,
-      "agent_status": "none",
       "issue_type": null,
-      "proposed_open": 0,
-      "primary_action": null,
       "priority": null,
       "review_decision": null,
       "ci_state": null,
@@ -389115,21 +389109,33 @@ window.BOARD_INDEX = {
       "kind": "pr",
       "number": 52812,
       "url": "https://github.com/microsoft/PowerToys/pull/52812",
-      "title": "Settings: Use built-in WinUI TitleBar with tall caption buttons",
       "author": "niels9001",
       "state": "open",
-      "is_draft": false,
       "is_community": false,
       "mine": false,
       "is_cmdpal": false,
+      "assignees": [],
+      "created_at": "2026-12-14T18:31:43Z",
+      "comments": 1,
+      "track": "review",
+      "stage": "review_ready",
+      "owes": "maintainer",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": true,
+      "agent_status": "review",
+      "title": "Settings: Use built-in WinUI TitleBar with tall caption buttons",
+      "updated_at": "2026-12-14T18:32:06Z",
+      "is_draft": false,
       "labels": [
         "Needs-Author-Feedback",
         "Product-Settings"
       ],
-      "assignees": [],
-      "created_at": "2026-12-14T18:31:43Z",
-      "updated_at": "2026-12-14T18:32:06Z",
-      "comments": 1,
+      "proposed_open": 0,
+      "primary_action": {
+        "type": "approve",
+        "label": "Approve"
+      },
       "assessment": {
         "policy": "pr-readiness-v1",
         "phase": "preflight",
@@ -389143,7 +389149,8 @@ window.BOARD_INDEX = {
           "completeness": 4,
           "volume": null
         }
-      }
+      },
+      "needs_revalidation": false
     },
     {
       "track": null,
@@ -389181,16 +389188,7 @@ window.BOARD_INDEX = {
       "comments": 0
     },
     {
-      "track": null,
-      "stage": null,
-      "owes": "us",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": false,
-      "agent_status": "none",
       "issue_type": null,
-      "proposed_open": 0,
-      "primary_action": null,
       "priority": null,
       "review_decision": null,
       "ci_state": null,
@@ -389199,20 +389197,32 @@ window.BOARD_INDEX = {
       "kind": "pr",
       "number": 52804,
       "url": "https://github.com/microsoft/PowerToys/pull/52804",
-      "title": "Add Arke Integration to the third-party PowerToys Run plugin list",
       "author": "dddd-zdf",
       "state": "open",
-      "is_draft": false,
       "is_community": true,
       "mine": false,
       "is_cmdpal": false,
+      "assignees": [],
+      "created_at": "2026-12-14T14:01:55Z",
+      "comments": 2,
+      "track": "review",
+      "stage": "review_ready",
+      "owes": "maintainer",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": true,
+      "agent_status": "review",
+      "title": "Add Arke Integration to the third-party PowerToys Run plugin list",
+      "updated_at": "2026-12-14T14:11:50Z",
+      "is_draft": false,
       "labels": [
         "Ready for review"
       ],
-      "assignees": [],
-      "created_at": "2026-12-14T14:01:55Z",
-      "updated_at": "2026-12-14T14:11:50Z",
-      "comments": 2,
+      "proposed_open": 0,
+      "primary_action": {
+        "type": "approve",
+        "label": "Approve documentation update"
+      },
       "assessment": {
         "policy": "pr-readiness-v1",
         "phase": "preflight",
@@ -389226,7 +389236,8 @@ window.BOARD_INDEX = {
           "completeness": 5,
           "volume": null
         }
-      }
+      },
+      "needs_revalidation": false
     },
     {
       "track": null,
