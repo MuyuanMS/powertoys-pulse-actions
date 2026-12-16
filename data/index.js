@@ -7432,39 +7432,38 @@ window.BOARD_INDEX = {
       "review_decision": "REVIEW_REQUIRED",
       "ci_state": null,
       "merge_state": "DIRTY",
+      "id": "pr-50730",
+      "kind": "pr",
+      "number": 50730,
+      "url": "https://github.com/microsoft/PowerToys/pull/50730",
+      "author": "Unicuex",
+      "state": "open",
+      "is_community": true,
+      "mine": false,
+      "is_cmdpal": false,
+      "assignees": [
+        "MuyuanMS"
+      ],
+      "created_at": "2026-09-23T04:38:38Z",
+      "comments": 9,
       "track": "review",
-      "stage": "assessment_complete",
+      "stage": "completed_no_action",
       "owes": "none",
       "pending_author": false,
       "waiting_since": null,
       "has_artifact": true,
       "agent_status": "review",
-      "proposed_open": 0,
-      "primary_action": null,
-      "needs_revalidation": true,
-      "id": "pr-50730",
-      "kind": "pr",
-      "number": 50730,
-      "url": "https://github.com/microsoft/PowerToys/pull/50730",
       "title": "[Peek] Preview the target of shortcut files",
-      "author": "Unicuex",
-      "state": "open",
+      "updated_at": "2026-12-02T12:50:45Z",
       "is_draft": false,
-      "is_community": true,
-      "mine": false,
-      "is_cmdpal": false,
       "labels": [
         "Needs-Triage",
         "Needs-Team-Response",
         "Product-Peek",
         "Ready for review"
       ],
-      "assignees": [
-        "MuyuanMS"
-      ],
-      "created_at": "2026-09-23T04:38:38Z",
-      "updated_at": "2026-12-02T12:50:45Z",
-      "comments": 9,
+      "proposed_open": 0,
+      "primary_action": null,
       "assessment": {
         "policy": "pr-readiness-v1",
         "phase": "preflight",
@@ -7478,7 +7477,8 @@ window.BOARD_INDEX = {
           "completeness": 4,
           "volume": null
         }
-      }
+      },
+      "needs_revalidation": false
     },
     {
       "track": null,
