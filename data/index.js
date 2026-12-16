@@ -4199,16 +4199,16 @@ window.BOARD_INDEX = {
       "comments": 4,
       "assessment": {
         "policy": "pr-readiness-v1",
-        "phase": "preflight",
-        "decision": "awaiting_review",
+        "phase": "post_review",
+        "decision": "nothing_to_post",
         "head_sha": "71fe66c6d3e0390791505375d6cb2e113bbe0560",
-        "assessed_at": "2026-12-10T08:02:56.4310800+00:00",
+        "assessed_at": "2026-12-16T07:18:34.276210+00:00",
         "source_updated_at": "2026-11-17T04:30:57Z",
         "scores": {
           "feature_behavior": 5,
           "architecture": 5,
           "completeness": 4,
-          "volume": null
+          "volume": 5
         }
       }
     },
@@ -5154,7 +5154,7 @@ window.BOARD_INDEX = {
         "phase": "preflight",
         "decision": "awaiting_review",
         "head_sha": "e10dbf61eb62348b676a0b3cb5d830dd4c75e9f7",
-        "assessed_at": "2026-12-10T08:02:56.4310800+00:00",
+        "assessed_at": "2026-12-16T07:17:35.3873785+00:00",
         "source_updated_at": "2026-12-04T04:56:55Z",
         "scores": {
           "feature_behavior": 5,
@@ -5683,16 +5683,16 @@ window.BOARD_INDEX = {
       "comments": 5,
       "assessment": {
         "policy": "pr-readiness-v1",
-        "phase": "preflight",
+        "phase": "post_review",
         "decision": "needs_context",
         "head_sha": "3cd41b058507d5f16170c85aea4acc0b4d925a87",
-        "assessed_at": "2026-12-10T08:02:56.4310800+00:00",
+        "assessed_at": "2026-12-16T07:20:10.5233116Z",
         "source_updated_at": "2026-11-25T12:54:18Z",
         "scores": {
           "feature_behavior": 3,
           "architecture": 3,
           "completeness": 4,
-          "volume": null
+          "volume": 5
         }
       }
     },
@@ -6395,16 +6395,16 @@ window.BOARD_INDEX = {
       "comments": 2,
       "assessment": {
         "policy": "pr-readiness-v1",
-        "phase": "preflight",
-        "decision": "awaiting_review",
+        "phase": "post_review",
+        "decision": "nothing_to_post",
         "head_sha": "6079adce5cd793494de5396ad903ad870fef9e75",
-        "assessed_at": "2026-12-10T08:02:56.4310800+00:00",
+        "assessed_at": "2026-12-16T07:20:47.4815746+00:00",
         "source_updated_at": "2026-11-15T15:41:36Z",
         "scores": {
           "feature_behavior": 5,
           "architecture": 4,
           "completeness": 4,
-          "volume": null
+          "volume": 5
         }
       }
     },
@@ -6462,7 +6462,7 @@ window.BOARD_INDEX = {
         "phase": "preflight",
         "decision": "awaiting_review",
         "head_sha": "1889bd80e62ca7d7809325edba9e7784c4bcb4c5",
-        "assessed_at": "2026-12-10T08:02:56.4310800+00:00",
+        "assessed_at": "2026-12-16T07:12:52.5058371+00:00",
         "source_updated_at": "2026-12-03T16:35:04Z",
         "scores": {
           "feature_behavior": 5,
@@ -7356,16 +7356,16 @@ window.BOARD_INDEX = {
       "comments": 7,
       "assessment": {
         "policy": "pr-readiness-v1",
-        "phase": "preflight",
-        "decision": "awaiting_review",
+        "phase": "post_review",
+        "decision": "nothing_to_post",
         "head_sha": "a20acde910fc5ed1959eab8e614e1f79c6e5fb66",
-        "assessed_at": "2026-12-10T08:02:56.4310800+00:00",
+        "assessed_at": "2026-12-16T07:13:30.4516190+00:00",
         "source_updated_at": "2026-11-12T07:32:08Z",
         "scores": {
           "feature_behavior": 5,
           "architecture": 4,
           "completeness": 4,
-          "volume": null
+          "volume": 5
         }
       }
     },
@@ -8243,7 +8243,7 @@ window.BOARD_INDEX = {
         "phase": "preflight",
         "decision": "needs_context",
         "head_sha": "84671b79a4d286848e6f93c375a5a05932509fb3",
-        "assessed_at": "2026-12-14T01:30:00.5715775+00:00",
+        "assessed_at": "2026-12-16T07:11:36.0189429+00:00",
         "source_updated_at": "2026-12-11T17:48:03Z",
         "scores": {
           "feature_behavior": 4,
@@ -8803,7 +8803,7 @@ window.BOARD_INDEX = {
         "phase": "preflight",
         "decision": "awaiting_review",
         "head_sha": "81dbef8734f533a3497c2771193eef53aa692bf4",
-        "assessed_at": "2026-12-10T08:02:56.4310800+00:00",
+        "assessed_at": "2026-12-16T07:13:52.3088287Z",
         "source_updated_at": "2026-12-04T03:04:24Z",
         "scores": {
           "feature_behavior": 4,
@@ -9048,7 +9048,7 @@ window.BOARD_INDEX = {
         "phase": "preflight",
         "decision": "awaiting_review",
         "head_sha": "f0d6c56baab7843e38eff6e8c92dbca5e7b70450",
-        "assessed_at": "2026-12-10T08:02:56.4310800+00:00",
+        "assessed_at": "2026-12-16T07:11:58.1907554Z",
         "source_updated_at": "2026-08-31T11:24:48Z",
         "scores": {
           "feature_behavior": 4,
@@ -385720,16 +385720,16 @@ window.BOARD_INDEX = {
       "comments": 1,
       "assessment": {
         "policy": "pr-readiness-v1",
-        "phase": "preflight",
-        "decision": "awaiting_review",
+        "phase": "post_review",
+        "decision": "nothing_to_post",
         "head_sha": "386f45c60e22e1ce30fd18bdd93a2df26415fff8",
-        "assessed_at": "2026-12-15T09:25:15.1473816+00:00",
+        "assessed_at": "2026-12-16T07:22:52.7049341+00:00",
         "source_updated_at": "2026-12-15T08:49:12Z",
         "scores": {
           "feature_behavior": 4,
           "architecture": 4,
           "completeness": 4,
-          "volume": null
+          "volume": 5
         }
       }
     },
@@ -387082,7 +387082,7 @@ window.BOARD_INDEX = {
         "phase": "preflight",
         "decision": "needs_context",
         "head_sha": "b39349cfdccb45512b134b997aec480a598f7c42",
-        "assessed_at": "2026-12-10T08:02:56.4310800+00:00",
+        "assessed_at": "2026-12-16T07:13:30.4450184+00:00",
         "source_updated_at": "2026-12-08T17:25:39Z",
         "scores": {
           "feature_behavior": 3,
@@ -391234,6 +391234,7 @@ window.BOARD_INDEX = {
       "comments": 0
     }
   ],
+  "pr_inventory_updated_at": "2026-12-16T07:28:16.8023444+00:00",
   "assessment_numbers": [
     52257,
     52256,
@@ -391390,6 +391391,5 @@ window.BOARD_INDEX = {
     52876,
     52875,
     52880
-  ],
-  "pr_inventory_updated_at": "2026-12-16T07:28:16.8023444+00:00"
+  ]
 };
