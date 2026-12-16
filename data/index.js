@@ -388682,16 +388682,16 @@ window.BOARD_INDEX = {
       "primary_action": null,
       "assessment": {
         "policy": "pr-readiness-v1",
-        "phase": "preflight",
-        "decision": "awaiting_review",
+        "phase": "post_review",
+        "decision": "nothing_to_post",
         "head_sha": "be525d1d308a5bc9c8445554821aef80d7f03895",
-        "assessed_at": "2026-12-14T02:32:34.3532530+00:00",
+        "assessed_at": "2026-12-16T06:10:18.0912400+00:00",
         "source_updated_at": "2026-12-11T08:19:05Z",
         "scores": {
           "feature_behavior": 5,
           "architecture": 5,
           "completeness": 5,
-          "volume": null
+          "volume": 5
         }
       }
     },
@@ -388881,16 +388881,16 @@ window.BOARD_INDEX = {
       "primary_action": null,
       "assessment": {
         "policy": "pr-readiness-v1",
-        "phase": "preflight",
-        "decision": "awaiting_review",
+        "phase": "post_review",
+        "decision": "nothing_to_post",
         "head_sha": "26a01caec0eaf1cd0946de2b09cfe4567f7f97ac",
-        "assessed_at": "2026-12-14T02:29:31.5352554+00:00",
+        "assessed_at": "2026-12-16T06:11:20.8428763+00:00",
         "source_updated_at": "2026-12-10T17:24:48Z",
         "scores": {
           "feature_behavior": 5,
           "architecture": 4,
           "completeness": 5,
-          "volume": null
+          "volume": 5
         }
       }
     },
