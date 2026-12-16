@@ -1,16 +1,17 @@
 {
   "schema_version": 1,
   "policy": "pr-readiness-v1",
-  "phase": "preflight",
+  "phase": "post_review",
   "head_sha": "0e6205c2c06e3b7705c87d45129d676e46d93e38",
-  "assessed_at": "2026-12-15T02:56:46.3240493+00:00",
+  "assessed_at": "2026-12-16T05:42:22.5072872+00:00",
   "source_updated_at": "2026-12-14T15:52:37Z",
-  "decision": "awaiting_review",
+  "decision": "eligible",
+  "proposal_digest": "79afae9c1680219cf03c7552563a06f11d48667edc4d48c6d6ced29b0fd2448d",
   "maintainer_summary": null,
   "dimensions": {
     "feature_behavior": {
       "score": 4,
-      "rationale": "The title and before/after screenshots identify a bounded change to existing utility notifications: per-utility icons and Notification Center headers, with header clicks opening the corresponding existing Settings page. Source preserves the existing elevation-warning eligibility, suppression actions and messages, and Keyboard Manager's error-title/message ordering while routing its toast through the shared library. New page-specific links extend the existing open_settings protocol and accept only known Settings names. These are normal notification presentation/navigation changes, not a new utility or material change to remapping, window management or preview behavior. The description's narrative and validation sections are empty and discussion contains no scoped maintainer decision; neither automated intake nor author association is treated as agreement.",
+      "rationale": "The title and before/after screenshots identify a bounded change to existing utility notifications: per-utility icons and Notification Center headers, with header clicks opening the corresponding existing Settings page. Source preserves the existing elevation-warning eligibility, suppression actions and messages, and Keyboard Manager's error-title/message ordering while routing its toast through the shared library. New page-specific links extend the existing open_settings protocol and accept only known Settings names. These are normal notification presentation/navigation changes, not a new utility or material change to remapping, window management or preview behavior. The description's narrative and validation sections are empty and discussion contains no scoped maintainer decision; neither automated intake nor author association is treated as agreement. Final review establishes that the new header route lacks cold-start behavior when no runner instance exists; that bounded integration defect does not change the scoped product intent.",
       "evidence": [
         "https://github.com/microsoft/PowerToys/pull/52803",
         "https://github.com/microsoft/PowerToys/blob/0e6205c2c06e3b7705c87d45129d676e46d93e38/src/common/notifications/NotificationUtil.cpp#L33-L58",
@@ -21,7 +22,7 @@
     },
     "architecture": {
       "score": 5,
-      "rationale": "Consolidates Keyboard Manager's bespoke toast DOM/notifier implementation into the notifications library already used by FancyZones, Always On Top, Workspaces and File Explorer. Optional header/logo fields extend the existing toast_params interface with default-preserving behavior for callers not opting in; XML escaping and asset lookup remain centralized. KeyboardManagerEngineLibrary adds a ProjectReference to the existing Notifications static-library GUID. Runner reuses its existing protocol dispatch and Settings enum conversion, extracting a non-asserting optional lookup while retaining the legacy converter's error fallback. Existing page identifiers and icon assets are reused, with no new service, settings format, external dependency or architecture-wide redesign.",
+      "rationale": "Consolidates Keyboard Manager's bespoke toast DOM/notifier implementation into the notifications library already used by FancyZones, Always On Top, Workspaces and File Explorer. Optional header/logo fields extend the existing toast_params interface with default-preserving behavior for callers not opting in; XML escaping and asset lookup remain centralized. KeyboardManagerEngineLibrary adds a ProjectReference to the existing Notifications static-library GUID. Runner reuses its existing protocol dispatch and Settings enum conversion, extracting a non-asserting optional lookup while retaining the legacy converter's error fallback. Existing page identifiers and icon assets are reused, with no new service, settings format, external dependency or architecture-wide redesign. The demonstrated activation-lifecycle gap needs a correction at the existing handler/startup boundary, not a replacement notification architecture; no contrary maintainer architectural decision has appeared.",
       "evidence": [
         "https://github.com/microsoft/PowerToys/pull/52803/files",
         "https://github.com/microsoft/PowerToys/blob/0e6205c2c06e3b7705c87d45129d676e46d93e38/src/common/notifications/notifications.h#L59-L89",
@@ -33,30 +34,44 @@
     },
     "completeness": {
       "score": 4,
-      "rationale": "The complete 14-file diff contains the core implementation and integration: header/logo serialization, shared elevation-warning opt-in for three utilities, Keyboard Manager migration and linkage, File Explorer opt-in, page-specific runner dispatch, and declaration/implementation changes for Settings-name lookup. All five requested module icons exist in the pinned source tree; FancyZones, AlwaysOnTop, Workspaces, KBM and PowerPreview are recognized Settings targets. The implementation is not scaffolding. Bounded normal-review gaps remain: the new Keyboard Manager header title is an English literal, no automated tests are changed, and the empty validation narrative does not establish notification rendering, activation, packaging or localization coverage. Screenshots are supplied as author evidence, not independently executed tests. This source/API assessment does not certify compilation or Windows notification behavior.",
+      "rationale": "The complete pinned 14-file implementation and prior full-source assessment remain current: fresh head, description, diff totals and complete discussion are unchanged. Header/logo serialization, utility opt-ins, Keyboard Manager linkage and page validation are implemented with existing assets and Settings names. Final source-grounded review establishes one localized integration gap: valid per-utility header activation returns through an existing-window-only helper, so a retained notification cannot start Settings after the runner exits. Correct the existing-instance/cold-start boundary while retaining invalid-page rejection. This does not amount to missing core foundations or scaffold-only work. No new automated tests are present and screenshots do not prove activation behavior. This assessment reuses the actual reviewed source evidence and does not claim an executed build, corrected implementation or UI pass.",
       "evidence": [
         "https://github.com/microsoft/PowerToys/pull/52803/files",
-        "https://github.com/microsoft/PowerToys/blob/0e6205c2c06e3b7705c87d45129d676e46d93e38/src/modules/previewpane/powerpreview/powerpreview.cpp#L212-L239",
-        "https://github.com/microsoft/PowerToys/blob/0e6205c2c06e3b7705c87d45129d676e46d93e38/src/modules/keyboardmanager/KeyboardManagerEngineLibrary/KeyboardEventHandlers.cpp#L1637-L1645",
-        "https://github.com/microsoft/PowerToys/blob/0e6205c2c06e3b7705c87d45129d676e46d93e38/src/settings-ui/Settings.UI/Assets/Settings/Modules/OOBE/Welcome/KeyboardManager.png",
-        "https://github.com/microsoft/PowerToys/blob/0e6205c2c06e3b7705c87d45129d676e46d93e38/src/settings-ui/Settings.UI/Assets/Settings/Modules/OOBE/Welcome/FileExplorerPreview.png",
-        "https://github.com/microsoft/PowerToys/blob/0e6205c2c06e3b7705c87d45129d676e46d93e38/src/runner/settings_window.cpp#L1089-L1241",
+        "https://github.com/microsoft/PowerToys/blob/0e6205c2c06e3b7705c87d45129d676e46d93e38/src/runner/main.cpp#L236-L246",
+        "https://github.com/microsoft/PowerToys/blob/0e6205c2c06e3b7705c87d45129d676e46d93e38/src/runner/main.cpp#L454-L470",
+        "https://github.com/microsoft/PowerToys/blob/0e6205c2c06e3b7705c87d45129d676e46d93e38/src/runner/main.cpp#L508-L520",
+        "https://github.com/microsoft/PowerToys/blob/0e6205c2c06e3b7705c87d45129d676e46d93e38/src/runner/main.cpp#L546-L555",
         "https://github.com/microsoft/PowerToys/pull/52803"
       ],
       "needed": null
     },
     "volume": {
-      "score": null,
-      "rationale": "Pending an actual validated matching-head review proposal payload. No canonical review artifact is available. The complete fresh discussion contains zero review threads, zero submitted reviews and one explicitly automated intake notice, not an automatic code-review finding. Thus no existing unresolved automatic finding roots are observed, but this does not establish zero future proposals or a final volume score. The independent cloud-review lane is not blocked by these preflight scores.",
+      "score": 5,
+      "rationale": "The actual final matching-head review contains exactly one active inline proposal concerning cold-start Settings activation, with no companion general proposal, substantive overall-body finding or atomic group. Complete fresh upstream pagination contains zero review threads, zero submitted reviews and one specifically identified automated intake notice with no code-review finding. The proposed correction is new, not duplicate. One distinct new proposal plus zero existing unresolved automatic roots gives combined volume one and score five. Fork review comments are excluded; dashboard review publication is not an upstream review. No omitted title advice is counted as a proposal.",
       "evidence": [
         "https://github.com/microsoft/PowerToys/pull/52803",
-        "https://github.com/microsoft/PowerToys/pull/52803#issuecomment-7704929767"
+        "https://github.com/microsoft/PowerToys/pull/52803#issuecomment-7704929767",
+        "https://github.com/microsoft/PowerToys/blob/0e6205c2c06e3b7705c87d45129d676e46d93e38/src/runner/main.cpp#L454-L470"
       ],
       "needed": null
     }
   },
   "agreements": [],
-  "volume": null,
+  "volume": {
+    "raw_proposed": 1,
+    "distinct_new": 1,
+    "existing_unresolved_automatic": 0,
+    "combined": 1,
+    "proposals": [
+      {
+        "id": "utility-header-cold-start",
+        "decision": "new",
+        "reason": "The only actual final proposal requests the source-proven cold-start Settings activation correction. No upstream review threads or standalone review findings overlap it; the sole automated intake notice contains no code-review finding.",
+        "duplicate_of": null
+      }
+    ],
+    "existing_comments": []
+  },
   "number": 52803,
   "kind": "pr_assessment"
 }

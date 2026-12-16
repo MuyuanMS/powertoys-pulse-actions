@@ -389314,21 +389314,21 @@ window.BOARD_INDEX = {
         "type": "post_review",
         "label": "Post review"
       },
+      "needs_revalidation": false,
       "assessment": {
         "policy": "pr-readiness-v1",
-        "phase": "preflight",
-        "decision": "awaiting_review",
+        "phase": "post_review",
+        "decision": "eligible",
         "head_sha": "0e6205c2c06e3b7705c87d45129d676e46d93e38",
-        "assessed_at": "2026-12-15T02:56:46.3240493+00:00",
+        "assessed_at": "2026-12-16T05:42:22.5072872+00:00",
         "source_updated_at": "2026-12-14T15:52:37Z",
         "scores": {
           "feature_behavior": 4,
           "architecture": 5,
           "completeness": 4,
-          "volume": null
+          "volume": 5
         }
-      },
-      "needs_revalidation": false
+      }
     },
     {
       "issue_type": null,
