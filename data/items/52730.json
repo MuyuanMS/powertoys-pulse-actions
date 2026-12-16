@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 5,
+  "number": 52730,
+  "kind": "pr",
+  "repository": "microsoft/PowerToys",
+  "title": "Make the run_elevated setting decide elevation, and keep the Autorun task on upgrade",
+  "url": "https://github.com/microsoft/PowerToys/pull/52730",
+  "track": "review",
+  "stage": "awaiting_review_approval",
+  "owes": "us",
+  "pending_author": false,
+  "generated_at": "2026-12-16T02:39:04.9729255+00:00",
+  "evaluated_at": "2026-12-16T02:39:04.9729255+00:00",
+  "source_updated_at": "2026-12-13T17:06:54Z",
+  "head_sha": "5bb5eae483ebd654ae46f275bb939b50d4a637b7",
+  "proposed_comments": [
+    {
+      "id": "52730-explicit-elevation-intent",
+      "kind": "inline",
+      "in_diff": true,
+      "title": "Preserve explicit administrator restarts from Settings",
+      "path": "src/runner/elevation_decision.h",
+      "line": 34,
+      "side": "RIGHT",
+      "severity": "high",
+      "body": "### Preserve explicit administrator restarts from Settings\r\n\r\n**Severity:** `high`\r\n\r\n**Affected code:** `src/runner/elevation_decision.h:elevation_action`, the restart protocol in `src/runner/restart_elevated.cpp`, and Settings' `restart_elevation` command.\r\n\r\n**Problem:** With `run_elevated=false`, Settings' “Restart as administrator” command schedules an elevated child without changing that preference. The child receives `--restartedElevated --open-settings`, but `elevation_action(false, true, RestartOrigin::Elevated)` selects `RestartNonElevated`. A successful de-elevation therefore undoes the user's explicit administrator restart before the elevated Settings session can be used.\r\n\r\n**Why it matters:** The existing “Always run as administrator” control is enabled only when `ViewModel.IsElevated` is true. Its normal prerequisite—temporarily restarting as administrator—is now undone, preventing users starting with this option off from enabling it through that flow. Repairing an inherited installer/updater token should not erase an explicit user request.\r\n\r\n**Suggested change:**\r\n1. Carry explicit user-elevation intent separately from automatic preference repair through restart scheduling, launch arguments and the startup decision. Honor the explicit temporary restart without silently changing the saved preference.\r\n2. Keep automatic launches governed by the saved setting and retain both failed-token-change loop guards. Update the test that currently expects `(false, true, RestartOrigin::Elevated)` to be demoted, and cover the distinct user-request and automatic-launch paths.\r\n\r\n**Verification:** The current command, launch arguments, decision expression and XAML enablement binding establish this path directly in source. After changing the protocol, verify that Settings' administrator restart stays elevated long enough to enable the option, while an elevated installer/updater launch with the option off is still corrected and both loop-guard cases still terminate.",
+      "disposition": "proposed",
+      "confidence": {
+        "score": 98,
+        "rationale": "Exact Settings command, shared restart marker, decision predicate and UI elevation prerequisite form a deterministic source-level counterexample; existing tests encode the demotion."
+      }
+    }
+  ],
+  "actions": [
+    {
+      "label": "Post administrator-restart design finding",
+      "review": {
+        "event": "COMMENT"
+      },
+      "type": "post_review",
+      "id": "review-52730-explicit-elevation-intent"
+    }
+  ]
+}
