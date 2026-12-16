@@ -389706,11 +389706,21 @@ window.BOARD_INDEX = {
         "type": "approve",
         "label": "Approve"
       },
+      "needs_revalidation": false,
       "assessment": {
         "policy": "pr-readiness-v1",
-        "decision": "needs_revalidation"
-      },
-      "needs_revalidation": false
+        "phase": "post_review",
+        "decision": "nothing_to_post",
+        "head_sha": "cba5f8b89ee098fb2c80ad7687c1416faa25fec7",
+        "assessed_at": "2026-12-16T06:46:48.5223421+00:00",
+        "source_updated_at": "2026-12-16T06:29:28Z",
+        "scores": {
+          "feature_behavior": 4,
+          "architecture": 5,
+          "completeness": 5,
+          "volume": 5
+        }
+      }
     },
     {
       "issue_type": null,
@@ -390594,7 +390604,17 @@ window.BOARD_INDEX = {
       },
       "assessment": {
         "policy": "pr-readiness-v1",
-        "decision": "needs_revalidation"
+        "phase": "post_review",
+        "decision": "nothing_to_post",
+        "head_sha": "171f1eca6c03adccbd8acd7337c75e5705f50313",
+        "assessed_at": "2026-12-16T06:47:33.0670366+00:00",
+        "source_updated_at": "2026-12-16T06:37:40Z",
+        "scores": {
+          "feature_behavior": 5,
+          "architecture": 4,
+          "completeness": 5,
+          "volume": 5
+        }
       }
     },
     {
