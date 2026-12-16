@@ -88,7 +88,7 @@ window.BOARD_INDEX = {
     "open_prs": 279,
     "open_issues": 11218,
     "community": 10345,
-    "artifacts": 2265,
+    "artifacts": 2267,
     "assessments": 155
   },
   "impact": {
@@ -2363,7 +2363,9 @@ window.BOARD_INDEX = {
     52760,
     52762,
     52763,
-    52876
+    52876,
+    52765,
+    52875
   ],
   "items": [
     {
@@ -387600,16 +387602,7 @@ window.BOARD_INDEX = {
       }
     },
     {
-      "track": null,
-      "stage": null,
-      "owes": "us",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": false,
-      "agent_status": "none",
       "issue_type": null,
-      "proposed_open": 0,
-      "primary_action": null,
       "priority": null,
       "review_decision": null,
       "ci_state": null,
@@ -387618,21 +387611,33 @@ window.BOARD_INDEX = {
       "kind": "pr",
       "number": 52765,
       "url": "https://github.com/microsoft/PowerToys/pull/52765",
-      "title": "Settings: use x:Bind on the Advanced Paste page (toggles, sub-action cards, custom action dialog)",
       "author": "niels9001",
       "state": "open",
-      "is_draft": false,
       "is_community": false,
       "mine": false,
       "is_cmdpal": false,
+      "assignees": [],
+      "created_at": "2026-12-12T15:19:25Z",
+      "comments": 2,
+      "track": "review",
+      "stage": "review_ready",
+      "owes": "maintainer",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": true,
+      "agent_status": "review",
+      "title": "Settings: use x:Bind on the Advanced Paste page (toggles, sub-action cards, custom action dialog)",
+      "updated_at": "2026-12-12T19:02:24Z",
+      "is_draft": false,
       "labels": [
         "Needs-Author-Feedback",
         "Product-Settings"
       ],
-      "assignees": [],
-      "created_at": "2026-12-12T15:19:25Z",
-      "updated_at": "2026-12-12T19:02:24Z",
-      "comments": 2,
+      "proposed_open": 0,
+      "primary_action": {
+        "type": "approve",
+        "label": "Approve"
+      },
       "assessment": {
         "policy": "pr-readiness-v1",
         "phase": "preflight",
@@ -390685,16 +390690,7 @@ window.BOARD_INDEX = {
       "needs_revalidation": false
     },
     {
-      "track": null,
-      "stage": null,
-      "owes": "us",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": false,
-      "agent_status": "none",
       "issue_type": null,
-      "proposed_open": 0,
-      "primary_action": null,
       "priority": null,
       "review_decision": null,
       "ci_state": null,
@@ -390703,25 +390699,38 @@ window.BOARD_INDEX = {
       "kind": "pr",
       "number": 52875,
       "url": "https://github.com/microsoft/PowerToys/pull/52875",
-      "title": "Update System.IO.Abstractions to 22.3.0",
       "author": "crutkas",
       "state": "open",
-      "is_draft": false,
       "is_community": false,
       "mine": false,
       "is_cmdpal": false,
+      "assignees": [],
+      "created_at": "2026-12-16T02:21:31Z",
+      "comments": 1,
+      "track": "review",
+      "stage": "review_ready",
+      "owes": "maintainer",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": true,
+      "agent_status": "review",
+      "title": "Update System.IO.Abstractions to 22.3.0",
+      "updated_at": "2026-12-16T03:20:34Z",
+      "is_draft": false,
       "labels": [
         "Product-Environment Variables",
         "Ready for review"
       ],
-      "assignees": [],
-      "created_at": "2026-12-16T02:21:31Z",
-      "updated_at": "2026-12-16T03:20:34Z",
-      "comments": 1,
+      "proposed_open": 0,
+      "primary_action": {
+        "type": "approve",
+        "label": "Approve"
+      },
       "assessment": {
         "policy": "pr-readiness-v1",
         "decision": "needs_revalidation"
-      }
+      },
+      "needs_revalidation": false
     },
     {
       "id": "pr-52880",
