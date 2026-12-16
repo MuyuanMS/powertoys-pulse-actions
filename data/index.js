@@ -389412,16 +389412,16 @@ window.BOARD_INDEX = {
       },
       "assessment": {
         "policy": "pr-readiness-v1",
-        "phase": "preflight",
-        "decision": "awaiting_review",
+        "phase": "post_review",
+        "decision": "nothing_to_post",
         "head_sha": "1e72d773e6d65cb79a53006bc696c02a171c7ed8",
-        "assessed_at": "2026-12-15T08:01:55.6011869+00:00",
+        "assessed_at": "2026-12-16T02:25:36.2287411+00:00",
         "source_updated_at": "2026-12-15T07:27:01Z",
         "scores": {
           "feature_behavior": 4,
           "architecture": 5,
           "completeness": 4,
-          "volume": null
+          "volume": 5
         }
       }
     },
