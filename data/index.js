@@ -88,7 +88,7 @@ window.BOARD_INDEX = {
     "open_prs": 275,
     "open_issues": 11218,
     "community": 10345,
-    "artifacts": 2256,
+    "artifacts": 2257,
     "assessments": 147
   },
   "impact": {
@@ -2354,7 +2354,8 @@ window.BOARD_INDEX = {
     52753,
     52870,
     52754,
-    52868
+    52868,
+    52755
   ],
   "items": [
     {
@@ -387995,16 +387996,7 @@ window.BOARD_INDEX = {
       }
     },
     {
-      "track": null,
-      "stage": null,
-      "owes": "us",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": false,
-      "agent_status": "none",
       "issue_type": null,
-      "proposed_open": 0,
-      "primary_action": null,
       "priority": null,
       "review_decision": null,
       "ci_state": null,
@@ -388013,21 +388005,30 @@ window.BOARD_INDEX = {
       "kind": "pr",
       "number": 52755,
       "url": "https://github.com/microsoft/PowerToys/pull/52755",
-      "title": "Keyboard Manager editor: use x:Bind for key drop-down item template",
       "author": "niels9001",
       "state": "open",
-      "is_draft": false,
       "is_community": false,
       "mine": false,
       "is_cmdpal": false,
+      "assignees": [],
+      "created_at": "2026-12-12T11:38:08Z",
+      "comments": 2,
+      "track": "review",
+      "stage": "review_in_progress",
+      "owes": "us",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": true,
+      "agent_status": "review",
+      "title": "Keyboard Manager editor: use x:Bind for key drop-down item template",
+      "updated_at": "2026-12-12T19:01:36Z",
+      "is_draft": false,
       "labels": [
         "Needs-Author-Feedback",
         "Product-Keyboard Manager"
       ],
-      "assignees": [],
-      "created_at": "2026-12-12T11:38:08Z",
-      "updated_at": "2026-12-12T19:01:36Z",
-      "comments": 2,
+      "proposed_open": 0,
+      "primary_action": null,
       "assessment": {
         "policy": "pr-readiness-v1",
         "phase": "preflight",
@@ -388041,7 +388042,8 @@ window.BOARD_INDEX = {
           "completeness": 4,
           "volume": null
         }
-      }
+      },
+      "needs_revalidation": false
     },
     {
       "issue_type": null,
