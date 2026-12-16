@@ -390718,11 +390718,21 @@ window.BOARD_INDEX = {
         "type": "approve",
         "label": "Approve"
       },
+      "needs_revalidation": false,
       "assessment": {
         "policy": "pr-readiness-v1",
-        "decision": "needs_revalidation"
-      },
-      "needs_revalidation": false
+        "phase": "post_review",
+        "decision": "nothing_to_post",
+        "head_sha": "b1c53a4393a6a4c915e2dd01522f5d016d7d71d9",
+        "assessed_at": "2026-12-16T04:05:30.0396404+00:00",
+        "source_updated_at": "2026-12-16T03:20:37Z",
+        "scores": {
+          "feature_behavior": 4,
+          "architecture": 5,
+          "completeness": 4,
+          "volume": 5
+        }
+      }
     },
     {
       "issue_type": null,
