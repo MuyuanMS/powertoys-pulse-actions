@@ -390161,7 +390161,17 @@ window.BOARD_INDEX = {
       "comments": 1,
       "assessment": {
         "policy": "pr-readiness-v1",
-        "decision": "needs_revalidation"
+        "phase": "post_review",
+        "decision": "nothing_to_post",
+        "head_sha": "b22a1b137f6fbd93c78891f8ce1514f76eea8ffb",
+        "assessed_at": "2026-12-16T04:13:06.6695523+00:00",
+        "source_updated_at": "2026-12-16T03:20:21Z",
+        "scores": {
+          "feature_behavior": 4,
+          "architecture": 5,
+          "completeness": 5,
+          "volume": 5
+        }
       }
     },
     {
@@ -390203,16 +390213,16 @@ window.BOARD_INDEX = {
       "comments": 1,
       "assessment": {
         "policy": "pr-readiness-v1",
-        "phase": "preflight",
-        "decision": "awaiting_review",
+        "phase": "post_review",
+        "decision": "nothing_to_post",
         "head_sha": "2a569ce01655bf6a956f8960aa3fdff0e587d222",
-        "assessed_at": "2026-12-16T03:26:59.3470677+00:00",
+        "assessed_at": "2026-12-16T04:14:58.1131758+00:00",
         "source_updated_at": "2026-12-16T03:20:18Z",
         "scores": {
           "feature_behavior": 5,
           "architecture": 5,
           "completeness": 4,
-          "volume": null
+          "volume": 5
         }
       }
     },
@@ -390977,6 +390987,7 @@ window.BOARD_INDEX = {
       "merge_state": null
     }
   ],
+  "pr_inventory_updated_at": "2026-12-16T04:15:42.2204690+00:00",
   "assessment_numbers": [
     52257,
     52256,
@@ -391133,6 +391144,5 @@ window.BOARD_INDEX = {
     52876,
     52875,
     52880
-  ],
-  "pr_inventory_updated_at": "2026-12-16T04:15:42.2204690+00:00"
+  ]
 };
