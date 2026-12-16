@@ -387861,16 +387861,16 @@ window.BOARD_INDEX = {
       "comments": 2,
       "assessment": {
         "policy": "pr-readiness-v1",
-        "phase": "preflight",
-        "decision": "awaiting_review",
+        "phase": "post_review",
+        "decision": "nothing_to_post",
         "head_sha": "eda85681f1ec056764341ad2b5c8f21fad161a90",
-        "assessed_at": "2026-12-14T03:05:15.8550545Z",
+        "assessed_at": "2026-12-16T05:18:12.0128126+00:00",
         "source_updated_at": "2026-12-12T19:01:48Z",
         "scores": {
           "feature_behavior": 5,
           "architecture": 5,
           "completeness": 5,
-          "volume": null
+          "volume": 5
         }
       }
     },
@@ -388070,16 +388070,16 @@ window.BOARD_INDEX = {
       "comments": 2,
       "assessment": {
         "policy": "pr-readiness-v1",
-        "phase": "preflight",
-        "decision": "awaiting_review",
+        "phase": "post_review",
+        "decision": "eligible",
         "head_sha": "4af3060584ac9ff95be0396a7d5205f380f482c8",
-        "assessed_at": "2026-12-14T02:57:22.0353947Z",
+        "assessed_at": "2026-12-16T05:16:17.1341826Z",
         "source_updated_at": "2026-12-12T19:01:20Z",
         "scores": {
           "feature_behavior": 5,
           "architecture": 4,
           "completeness": 4,
-          "volume": null
+          "volume": 5
         }
       }
     },
@@ -389471,11 +389471,21 @@ window.BOARD_INDEX = {
         "type": "approve",
         "label": "Approve"
       },
+      "needs_revalidation": false,
       "assessment": {
         "policy": "pr-readiness-v1",
-        "decision": "needs_revalidation"
-      },
-      "needs_revalidation": false
+        "phase": "post_review",
+        "decision": "nothing_to_post",
+        "head_sha": "669d68b12324067eac4c8ee7cdcb46fd70fc99cb",
+        "assessed_at": "2026-12-16T05:21:16.2103205+00:00",
+        "source_updated_at": "2026-12-16T03:19:30Z",
+        "scores": {
+          "feature_behavior": 4,
+          "architecture": 5,
+          "completeness": 4,
+          "volume": 5
+        }
+      }
     },
     {
       "issue_type": null,
