@@ -170,7 +170,8 @@ function Assert-PrAssessmentReplacement {
             $ReviewArtifact.number -ne $Candidate.number -or
             $ReviewArtifact.head_sha -cne $Candidate.head_sha -or
             $ReviewArtifact.source_updated_at -cne $Candidate.source_updated_at -or
-            $ReviewArtifact.stage -cne 'review_in_progress' -or $ReviewArtifact.needs_revalidation -ne $true -or
+            $ReviewArtifact.stage -cnotin @('review_in_progress', 'needs_validation') -or
+            $ReviewArtifact.needs_revalidation -ne $true -or $ReviewArtifact.primary_action -or
             $ReviewArtifact.actions -isnot [Array] -or $ReviewArtifact.actions.Count -or
             $ReviewArtifact.proposed_comments -isnot [Array] -or $ReviewArtifact.proposed_comments.Count) {
             throw 'Finality withdrawal requires the actual current incomplete neutral review.'

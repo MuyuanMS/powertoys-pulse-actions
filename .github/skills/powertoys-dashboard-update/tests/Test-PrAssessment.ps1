@@ -270,6 +270,15 @@ try {
         $withdrawal.assessments[0].evidence[0].sha256 = (Get-FileHash $proofPath -Algorithm SHA256).Hash.ToLowerInvariant()
         Write-Json $withdrawal $withdrawalPath
         Assert ((Invoke-Publish -Receipt -Withdrawal $withdrawalPath -ValidateOnly).validated_only) 'bound withdrawal validates without writing'
+        $neutral.stage = 'needs_validation'
+        Write-Json $neutral (Join-Path $dashboard 'data\items\1000.json')
+        $neutralHash = (Get-FileHash (Join-Path $dashboard 'data\items\1000.json')).Hash
+        Assert ((Invoke-Publish -Receipt -Withdrawal $withdrawalPath -ValidateOnly).validated_only) 'neutral validation debt also permits evidenced finality withdrawal'
+        $neutral | Add-Member primary_action @{ type = 'approve' }
+        Write-Json $neutral (Join-Path $dashboard 'data\items\1000.json')
+        Assert-Fails { Invoke-Publish -Receipt -Withdrawal $withdrawalPath } 'incomplete neutral review'
+        $neutral.PSObject.Properties.Remove('primary_action')
+        Write-Json $neutral (Join-Path $dashboard 'data\items\1000.json')
         Assert ((Invoke-Publish -Receipt -Withdrawal $withdrawalPath).changed_files.Count -eq 3) 'explicit evidenced correction withdraws invalid finality'
         $corrected = Get-Content $currentAssessmentPath -Raw | ConvertFrom-Json -DateKind String
         Assert ($corrected.phase -eq 'preflight' -and $null -eq $corrected.volume -and
