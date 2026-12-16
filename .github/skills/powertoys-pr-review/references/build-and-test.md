@@ -76,6 +76,8 @@ focused validation of supported author corrections before convergence.
 Run the required exact-upstream and literal-suggestion checks for those drafts;
 do not wait for an unavailable fourth round. This does not qualify the PR
 for an approval recommendation or bypass the cloud-review requirement by itself.
+The confirmed-cloud-unavailable single local pass follows the same supported-
+claim validation rules, without inventing a cloud approval.
 
 After a substantive cloud review has either zero published inline comments or
 all concerns conclusively adjudicated as nonblocking with counterevidence, and
@@ -147,6 +149,15 @@ Record the exact head, applied item IDs, commands, and passing result under
 `internalEvidence.validation`. Never reuse a build result from a tree with a
 different diff. If the exact suggestion candidate fails syntax or compilation,
 fix the suggestion and repeat this gate before presenting it.
+
+Use `Invoke-ReviewValidation.ps1` to retain actual execution logs, command/input
+hashes and the exact literal candidate receipt described in `review-quality.md`.
+C++/C# suggestions need an actual affected-unit compiler run, not a parser-only
+or string-replacement check. This also applies to C# embedded in a PowerShell
+`Add-Type` here-string: parsing the outer `.ps1` does not compile the inner C#.
+Use parser/content checks for genuinely data/script-only literals and runtime
+proof for runtime assertions. Missing permitted execution is a private hold,
+never a fabricated passing receipt or an untested apply button.
 
 ### Reuse verified validation, not unverified claims
 

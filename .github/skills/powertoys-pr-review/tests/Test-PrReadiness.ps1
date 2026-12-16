@@ -13,7 +13,9 @@ function Assert($Condition, [string]$Message) {
 }
 function Copy-Value($Value) { ConvertFrom-Json -InputObject ($Value | ConvertTo-Json -Depth 60) -DateKind String }
 function New-Assessment {
-    Get-Content -LiteralPath (Join-Path $review 'assets\readiness-preflight.example.json') -Raw | ConvertFrom-Json -DateKind String
+    $r = Get-Content -LiteralPath (Join-Path $review 'assets\readiness-preflight.example.json') -Raw | ConvertFrom-Json -DateKind String
+    $r.policy = 'pr-readiness-v1'
+    $r
 }
 function Set-Decision($R) { $R | Add-Member decision (Get-PrReadinessDecision $R) -Force }
 function New-Final($Artifact, [int]$New, [int]$Existing) {
@@ -69,6 +71,64 @@ try {
     }
     $r = New-Final $a 0 0
     Assert ($r.decision -eq 'nothing_to_post') 'zero findings are not a postable bundle'
+    foreach ($count in @(6, 10, 11)) {
+        $r = New-Final $a 1 ($count - 1)
+        Assert ($r.decision -eq 'hold') "v1 retains the original five-comment budget at $count"
+        $r.policy = 'pr-readiness-v2'
+        Set-Decision $r
+        $expected = if ($count -le 10) { 'eligible' } else { 'hold' }
+        Assert ($r.decision -eq $expected -and @(Get-PrReadinessErrors $r $a).Count -eq 0) "v2 bounded volume at $count"
+    }
+    $r = New-Final $a 1 7; $r.policy = 'pr-readiness-v2'
+    $r.dimensions.architecture.score = 3; $r.dimensions.architecture.needed = 'Resolve the scoped design decision.'
+    Set-Decision $r
+    Assert ($r.decision -eq 'needs_context') 'v2 cannot average architectural uncertainty away with reasonable volume'
+    $r.dimensions.architecture.score = 4; Set-Decision $r
+    $r.maintainer_summary = $null
+    Assert (@(Get-PrReadinessErrors $r $a) -match 'consolidated') 'v2 still requires a summary above five'
+    $r.policy = 'pr-readiness-v99'
+    Assert (@(Get-PrReadinessErrors $r $a) -match 'Unsupported') 'unknown future policies fail closed'
+    $r = New-Final $a 2 3
+    $r.policy = 'pr-readiness-v2'
+    $r.dimensions.architecture.score = 3
+    $r.dimensions.architecture.needed = 'Resolve the host-isolation direction separately.'
+    $r.maintainer_summary = 'These localized corrections do not settle the host-isolation decision; that direction remains unresolved.'
+    $r | Add-Member feedback_scope ([pscustomobject]@{
+        kind = 'localized_existing_behavior'; unresolved_dimensions = @('architecture')
+        findings = @('c0', 'c1' | ForEach-Object { [pscustomobject]@{
+            id = $_; independence_rationale = 'Restores the existing setting mapping regardless of host isolation.'
+            counterevidence_disposition = 'The open design discussion does not change this established mapping.'
+            evidence = @("https://github.com/microsoft/PowerToys/blob/$($a.head_sha)/src/Test.cs#L1-L5")
+        } })
+    })
+    Set-Decision $r
+    Assert ($r.decision -eq 'eligible' -and @(Get-PrReadinessErrors $r $a).Count -eq 0) 'v2 permits proven local feedback without pretending an unsettled architectural decision is green'
+    $public = ConvertTo-PublicPrReadiness $r
+    Assert (@(Get-PrReadinessErrors (Copy-Value $public) $a).Count -eq 0 -and
+        $public.dimensions.architecture.score -eq 3 -and $public.dimensions.architecture.needed) 'scoped public projection retains the uncertainty and exact finding evidence'
+    $a | Add-Member review_readiness $r -Force
+    Assert ((Get-PrReadinessSummary $a).eligibility_scope -eq 'localized_feedback') 'index distinguishes limited feedback eligibility'
+    foreach ($case in @('missing-finding', 'duplicate-finding', 'unpinned-source', 'missing-rebuttal', 'missing-summary', 'wrong-dimension')) {
+        $bad = Copy-Value $r
+        switch ($case) {
+            'missing-finding' { $bad.feedback_scope.findings = @($bad.feedback_scope.findings[0]) }
+            'duplicate-finding' { $bad.feedback_scope.findings += $bad.feedback_scope.findings[0] }
+            'unpinned-source' { $bad.feedback_scope.findings[0].evidence = @('https://github.com/microsoft/PowerToys/pull/123') }
+            'missing-rebuttal' { $bad.feedback_scope.findings[0].counterevidence_disposition = '' }
+            'missing-summary' { $bad.maintainer_summary = '' }
+            'wrong-dimension' { $bad.feedback_scope.unresolved_dimensions = @('feature_behavior') }
+        }
+        Set-Decision $bad
+        Assert ($bad.decision -eq 'needs_context' -and @(Get-PrReadinessErrors $bad $a).Count -gt 0) "invalid scoped exception cannot redeem uncertainty: $case"
+    }
+    $bad = Copy-Value $r; $bad.dimensions.architecture.score = 2; Set-Decision $bad
+    Assert ($bad.decision -eq 'hold') 'scoped feedback cannot override a grounded direction rejection'
+    $bad = Copy-Value $r; $bad.policy = 'pr-readiness-v1'; Set-Decision $bad
+    Assert ($bad.decision -eq 'needs_context' -and @(Get-PrReadinessErrors $bad $a) -match 'final v2') 'v1 cannot silently acquire a scoped exception'
+    $bad = Copy-Value $r; $bad.phase = 'preflight'; Set-Decision $bad
+    Assert ($bad.decision -eq 'needs_context') 'preflight cannot pre-certify unknown final feedback'
+    $bad = Copy-Value $r; $bad.dimensions.architecture.needed = ''
+    Assert (@(Get-PrReadinessErrors $bad $a) -match 'below 4') 'scoped eligibility never removes the clarification needed for direction'
     $r = New-Final $a 2 3
     Assert ($r.decision -eq 'eligible' -and @(Get-PrReadinessErrors $r $a).Count -eq 0) 'combined existing and proposed count'
     $r.volume.existing_comments[1].url=$r.volume.existing_comments[0].url

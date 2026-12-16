@@ -156,6 +156,9 @@ function New-AutoPostReviewData {
     $validation = $pr.internalEvidence.validation
     if ($null -eq $validation.findingGrounding) { throw 'Missing independently verified private grounding.' }
     $validation.findingGrounding.findings = @($validation.findingGrounding.findings | Where-Object id -in $SelectedIds)
+    if ($null -ne $validation.reviewQuality) {
+        $validation.reviewQuality.findings = @($validation.reviewQuality.findings | Where-Object id -in $SelectedIds)
+    }
     $suggestions = @($items | Where-Object { $_.body -match '```suggestion' })
     if ($suggestions.Count -gt 0 -and $null -ne $validation.suggestionPatch -and $null -ne $validation.lineEndingSafety) {
         $expectedPatchIds = @($suggestions.id | Sort-Object -Unique)

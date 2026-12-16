@@ -21,6 +21,8 @@ param(
         'review_requested',
         'waiting_copilot',
         'reviewing_findings',
+        'local_review',
+        'finalizing',
         'building',
         'review_in_progress'
     )]
@@ -125,6 +127,8 @@ $artifact = [ordered]@{
             'review_requested' { 'Copilot review requested' }
             'waiting_copilot' { 'Waiting for Copilot review' }
             'reviewing_findings' { 'Reviewing findings' }
+            'local_review' { 'Reviewing changes' }
+            'finalizing' { 'Finalizing review' }
             'building' { 'Local validation running' }
             default { 'Review in progress' }
         }

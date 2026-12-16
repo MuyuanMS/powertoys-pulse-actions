@@ -70,6 +70,8 @@ queue. See `readiness-workflow.md` for result joins and per-lane state.
 | --- | --- |
 | `reconcile_resume`, `recover_request_identity`, `reconcile_fork_head`, `reconcile_missing_review`, `reconcile_updated_head` | Worker recovers the exact existing lane/request, then resumes the PR skill. No blind re-request. |
 | `check_saved_review` | Read-only paginated `Get-CopilotReviewStatus.ps1`; save actual status/IDs/time. Arrived results become `reviewing_findings`. |
+| `request_copilot` | After complete history confirms no automatic/pending request, call the requester once with preserved count; save its returned identity/count. |
+| `local_review_once` | Execute the PR skill's confirmed-cloud-limit fallback once for the pinned head, including known cloud findings; save coverage and `local_review.completed`, then finalize. |
 | `process_review`, `investigate_architecture`, `draft_architecture_review`, `finalize_review_limit` | Worker executes the PR skill's assess/exit rules. Move supported output to `building` or `finalizing`, not another generic resume. |
 | `validate` | Run only the required focused checks; retain exact-input receipts. Acquire the single build slot only when `needs_build_slot` is true; data-only checks do not wait for a compiler/guest. Then `finalizing`. |
 | `finalize_artifact` | Complete grounding/schema checks, then coordinator publishes and verifies delivery. Do not leave it in finalization after successful publication. |
@@ -115,6 +117,10 @@ An explicitly stopped observer is not a crashed observer to auto-recover.
 Save `request.fork_repo`, `fork_pr`, fork `head_sha`, `requested_at` and
 `after_review_id`. Save reader results under `review`: `checked_at`,
 `head_matches`, `submitted`, `request_pending`, and submitted review identity.
+Also save `next_action`, `cloud_unavailable`, `cloud_limitation` and
+`cloud_limitation_evidence` from the reader. Set `round` to the maximum of its
+saved value and returned `RequestsUsed`; polling/recovery never increments it.
+Preserve `local_review.head_sha`, completion and coverage receipts across workers.
 Upstream and fork heads are distinct.
 
 Use the read-only reader, not the requester, for status. Checks default to
@@ -122,6 +128,10 @@ Use the read-only reader, not the requester, for status. Checks default to
 the planner schedules one diagnosis per request. Time alone does not authorize
 another request or prove a service failure. Inspect actual review content:
 a startup warning can coexist with substantive findings.
+At the third request's ten-minute deadline, perform the final read and execute
+`finalize_review_limit`, not another stale wait. A late returned result is still
+processed first. The cap means no new round; retain all earlier findings and
+honest validation holds. Missing automatic requests use `request_copilot`.
 
 On cloud wait or build-slot wait, persist state and release the worker.
 Immediately use the slot for another PR. If every remaining PR is waiting,
@@ -185,12 +195,13 @@ operator_exception:
 
 The planner parks matching verified exceptions, and revalidates them after
 head/activity changes. It checks shape/freshness, not truth. Exceptions remain
-incomplete coverage; no automatic local-review fallback or fabricated finding.
+incomplete coverage; no unsupported local fallback or fabricated finding.
 Unscoped legacy exceptions must be revalidated, not blindly parked. A validation,
 assessment, publication or deployment failure cannot suppress cloud processing.
-Actual provider refusal to analyze a diff/file count with no substantive review
-is a review-lane exception after bounded diagnosis; retain exact service evidence
-and take the next PR. A warning alongside a substantive Lite review is not one.
+Actual provider refusal to analyze a diff/file count selects the PR skill's
+single local pass, not an indefinitely parked exception. A warning alongside
+substantive Lite findings is not a refusal. Retain all known findings in either
+case; normal quality gates and honest coverage still apply.
 Low scores, request-cap exhaustion with usable findings, no zero-comment rerun,
 missing broad E2E for a source-only claim, and missing review timestamps are not
 reasons to park a supported artifact. Repair ordinary local errors once, preserve

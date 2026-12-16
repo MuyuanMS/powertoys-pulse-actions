@@ -467,10 +467,21 @@ only when no independent record is declared. Absence means **not assessed**,
 not eligible. The four named
 dimensions are `feature_behavior`, `architecture`, `completeness`, `volume`.
 Each dimension has `score` (integer 1–5), `rationale`, public upstream GitHub
-`evidence` URLs, and `needed` (required below 4). Only preflight volume is
-unscored/null. No weighted average; every scored dimension must be >=4.
+`evidence` URLs, and `needed` (required below that policy's cutoff). Only preflight
+volume is unscored/null. No weighted average. V2 normally requires the first three
+>=4 and volume >=3 (at most ten combined comments); v1 retains all four >=4.
+Only final v2 may provide `feedback_scope.kind: localized_existing_behavior`
+to permit localized feedback despite score 3. Its `unresolved_dimensions` must
+exactly list the first-three score-3 dimensions, and `findings` must cover every
+distinct new proposal exactly once by `id`. Each row requires
+`independence_rationale`, `counterevidence_disposition`, and upstream `evidence`
+including source-line URLs pinned to this `head_sha`. A consolidated summary
+is mandatory, and each uncertain dimension retains score 3 and `needed`.
+No scoped exception can override a first-three 1/2, absent score or volume >10.
+This certifies neither direction agreement nor finding correctness.
 
-The object contains `schema_version: 1`, `policy: "pr-readiness-v1"`,
+The object contains `schema_version: 1`, `policy: "pr-readiness-v2"` for new
+assessments (existing `"pr-readiness-v1"` remains valid without reinterpretation),
 `phase: "preflight" | "post_review"`, exact `head_sha`, `assessed_at`,
 `source_updated_at` pinning its own assessed PR context, `dimensions`, `agreements`,
 `volume`, optional `maintainer_summary`, and derived `decision`.
@@ -510,7 +521,8 @@ compatibility. Sanitization must never manufacture a passing assessment.
 The index optionally declares distinct positive `assessment_numbers`,
 `counts.assessments`, and a slim `assessment` on each corresponding PR row.
 The summary contains `policy`,
-`phase`, `decision`, `head_sha`, both assessment/source timestamps and `scores`
+`phase`, `decision`, `head_sha`, both assessment/source timestamps, `scores` and
+`eligibility_scope` (`standard` or `localized_feedback`)
 keyed by the same four dimensions. Full rationale/evidence stays in the assessment
 file. `artifact_numbers` and review item metadata are independent and unchanged.
 Assessment-only PR rows need not have a review artifact. Older clients may still

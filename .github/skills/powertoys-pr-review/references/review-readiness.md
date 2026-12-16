@@ -1,4 +1,4 @@
-# Four-dimension PR readiness (pr-readiness-v1)
+# Four-dimension PR readiness (pr-readiness-v2; v1 readable)
 
 Use this independent assessment before or after drafting/reusing a review.
 It assesses the PR and expected feedback volume, **not individual AI comment
@@ -45,9 +45,11 @@ bug-fix-only scope, weighted five-score rubric or posting authority.
    `isOutdated` or an author saying "fixed" is not thread resolution. If counts
    or automation provenance cannot be established, retain preflight/pending
    volume and explain the missing evidence rather than invent a passing score.
-9. All four >=4 and at least one new comment => readiness `eligible`. This is
-   NOT `ready_to_publish`. Zero new comments => `nothing_to_post`; a clean-review
-   approval recommendation still follows the separate full-review contract.
+9. First three >=4, volume >=3 and at least one new comment => v2 `eligible`.
+   A score 3 can qualify only through the per-finding scoped exception below,
+   never by averaging. This is NOT `ready_to_publish`. Zero new comments =>
+   `nothing_to_post`; a clean-review approval recommendation still follows the
+   separate full-review contract.
 10. Before any separately authorized publish, re-read head/lifecycle, discussion,
     duplicate and unresolved volume state; invalidate stale assessment inputs.
     Require source-supported useful findings, exact inline targets, safe literal
@@ -82,6 +84,77 @@ If volume exceeds five, or completeness is 1/2, retain **one private-to-GitHub
 maintainer summary on the dashboard** for human triage. Never discard findings,
 split batches or pack unrelated issues together to evade the cap.
 
+## Calibrated cutoff and compatibility
+
+New assessments use `policy: pr-readiness-v2` with unchanged schema version 1.
+Keep behavior, architecture and completeness >=4 for the standard path: score 3
+still means missing direction context, not an adequate direction decision.
+Allow volume 3 (6-10 combined comments), with the mandatory consolidated summary
+above five; 11+ remains a hold.
+No averaging, truncation, regrouping or dropping unresolved automatic roots.
+
+The 186-record calibration snapshot had 16 eligible, 80 nothing-to-post,
+57 awaiting-review, 28 needs-context and 5 hold records under v1. All four
+volume-below-4 examples also had a first-three uncertainty: 46056 had an unsettled
+shared-shell-host decision; 50545 had unclear ownership/deletion semantics;
+50772 had unresolved parser/browser-isolation choices; 51404 had unsettled
+guest trust/DisplayConfig choices. Those are real decisions; a lower number must not be relabeled as agreement.
+This snapshot alone proves no newly eligible existing PR.
+
+A separate retrospective read 12 PRs, their completely paginated discussions and
+30 selected historical inline roots, with pinned source and three verified
+follow-up commits. Useful local feedback was applied despite direction score 3:
+51404's explicit-empty wallpaper override, 52283's atomic Ctrl-cancellation
+group, and 46056's restoration of unrelated settings/solution entries.
+49412 also has accepted localized cleanup despite completeness uncertainty.
+Conversely, 51105 has an unanswered AI-disagreement rebuttal despite 5/4/4
+direction scores. These are selected qualitative cases, not a measured precision
+rate: posting/resolution is not correctness, author reports are not independent
+validation, and the PR-level scores are a later snapshot, not scores as of each
+old comment. Global direction scores are weaker predictors of localized feedback
+usefulness than source proof, counterevidence and the literal-validation gate.
+
+### Narrow score-3 exception: localized feedback only
+
+Only a final v2 record may supply `feedback_scope`:
+
+```json
+{
+  "kind": "localized_existing_behavior",
+  "unresolved_dimensions": ["architecture"],
+  "findings": [{
+    "id": "restore-existing-mapping",
+    "independence_rationale": "Restores the existing mapping regardless of the unresolved host-isolation choice.",
+    "counterevidence_disposition": "The scoped maintainer discussion does not request removing this mapping.",
+    "evidence": ["https://github.com/microsoft/PowerToys/blob/<head-sha>/src/example.cpp#L10-L20"]
+  }]
+}
+```
+
+List **exactly** the first-three dimensions scored 3, and cover **every** distinct
+new proposal exactly once, preserving complete atomic groups. Each needs source
+line evidence pinned to this assessment's head, a substantive explanation of why
+the finding is valid regardless of **all** listed open decisions, and disposition
+of the strongest relevant rebuttal. Include one consolidated dashboard summary
+even below six comments, retaining the specific open direction decisions.
+Keep each score 3 and its `needed` clarification; never raise scores to use this
+path. Index summaries label this `eligibility_scope: localized_feedback`.
+
+The exception permits only concrete regressions/corrections in existing behavior;
+not a proposed product direction, speculative redesign, missing foundational
+implementation, or an unanswered rebuttal about that very finding. It cannot
+override any first-three score 1/2, absent score, unknown final volume, or the
+ten-comment limit. If evidence cannot establish independence for every proposed
+finding, retain `needs_context`; do not drop findings/groups to obtain eligibility.
+The validator checks the binding/coverage, not the truth of those judgments.
+Comment-quality validation and separate posting authority still apply unchanged.
+
+`pr-readiness-v1` retains its original all-four >=4 rule and five-comment budget.
+Do not change existing policy fields/scores/decisions or mark old records green
+without a fresh pinned assessment. Explicitly emitted v2 records use the new
+cutoff; readers/validators retain the policy in projections. Neither version
+certifies individual comment quality or changes the independent auto-post policy.
+
 ## Artifact handoff
 
 Return the assessment privately to the coordinator. It publishes a separate
@@ -110,7 +183,8 @@ A changed head requires reassessment under the new pin, not relabeling evidence.
 ```
 
 `decision` is derived: `hold` for first-three 1/2 or excessive final volume,
-`needs_context` for first-three 3, `awaiting_review` for passing preflight,
+`needs_context` for first-three 3 without the evidenced final-v2 scoped exception,
+`awaiting_review` for passing preflight,
 `nothing_to_post` for a passing final assessment with zero new comments,
 otherwise `eligible`. Held dimensions require `needed`; every scored dimension
 requires rationale and source/discussion URLs. Preflight volume requires a

@@ -43,7 +43,7 @@ $decisions = Read-JsonFile -Path $DecisionsPath
 $reviewDataHash = Get-ReviewDataHash -Path $DataPath
 
 $errors = [System.Collections.Generic.List[string]]::new()
-foreach ($errorMessage in Test-ReviewDataDocument -Document $reviewData -CheckGitHub:(-not $Offline) -RequireFindingGrounding:(-not $Offline)) {
+foreach ($errorMessage in Test-ReviewDataDocument -Document $reviewData -CheckGitHub:(-not $Offline) -RequireFindingGrounding:(-not $Offline) -RequireReviewQuality:(-not $Offline)) {
     $errors.Add($errorMessage)
 }
 foreach ($errorMessage in Test-ReviewDecisionDocument -Decisions $decisions -ReviewData $reviewData -ExpectedHash $reviewDataHash) {
@@ -163,32 +163,7 @@ function Assert-PendingReview {
             }
         }
 
-        $usesLegacyPosition = (
-            $null -eq $actual.line -and
-            [int]$actual.position -gt 0 -and
-            [string]$actual.commit_id -eq [string]$Plan.headSha -and
-            [string]$actual.original_commit_id -eq [string]$Plan.headSha
-        )
-        if (-not $usesLegacyPosition) {
-            $actualLine = if ($null -ne $actual.line) { [string]$actual.line } else { [string]$actual.original_line }
-            if ($actualLine -ne [string]$expected.line) {
-                throw "PR $($Plan.number) pending comment $index changed property line during GitHub rendering (expected '$($expected.line)', actual '$actualLine')."
-            }
-
-            $actualSide = [string]$actual.side
-            if ([string]::IsNullOrWhiteSpace($actualSide) -and $null -eq $actual.line -and $null -ne $actual.original_line) {
-                $actualSide = 'RIGHT'
-            }
-            if ($actualSide -ne [string]$expected.side) {
-                throw "PR $($Plan.number) pending comment $index changed property side during GitHub rendering (expected '$($expected.side)', actual '$actualSide')."
-            }
-
-            $expectedStartLine = if ($null -eq $expected.start_line) { '' } else { [string]$expected.start_line }
-            $actualStartLine = if ($null -ne $actual.start_line) { [string]$actual.start_line } elseif ($null -ne $actual.original_start_line) { [string]$actual.original_start_line } else { '' }
-            if ($expectedStartLine -ne $actualStartLine) {
-                throw "PR $($Plan.number) pending comment $index changed start_line during GitHub rendering."
-            }
-        }
+        $actual = Resolve-ReviewCommentAnchor $actual $expected $Plan.headSha $Repository $ReviewId
 
         foreach ($errorMessage in Get-PublicTextErrors -Text ([string]$actual.body) -Label "PR $($Plan.number) rendered comment $index") {
             throw $errorMessage

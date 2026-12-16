@@ -31,7 +31,8 @@ Run the saved request reader first when a request identity exists:
 ```powershell
 .\scripts\Get-CopilotReviewStatus.ps1 -ForkRepo <fork-repo> `
   -PRNumber <fork-pr> -HeadSha <saved-fork-head> `
-  -RequestedAt <saved-request-time> -AfterReviewId <saved-baseline-id> -AsJson
+  -RequestedAt <saved-request-time> -AfterReviewId <saved-baseline-id> `
+  -RequestsUsed <preserved-count> -AsJson
 ```
 
 The reader exhausts REST review pages and matches the fork head/request/bot.
@@ -43,9 +44,11 @@ Only request a genuinely new round after reconciling actual requests used:
 
 Creating a fork PR can request Copilot automatically. Reconcile that native
 timeline event before a manual request, even if `requested_reviewers` is empty.
-The requester paginates the fork timeline and rejects an uncounted or unanswered
-request before POST. Resume the accepted request with its actual event timestamp;
-do not replace it with a later guessed timestamp or spend another attempt.
+Both helpers paginate the timeline. The requester returns an existing accepted
+request instead of failing or duplicating it. Resume with its actual timestamp.
+When the mirror has no automatic request, no submitted review and no outstanding
+native/saved request, the reader returns `NextAction: request_copilot`: execute
+the requester once. Do not stay in `waiting_copilot` for a request never made.
 
 ```powershell
 $request = .\scripts\Request-CopilotReview.ps1 -ForkRepo <fork-repo> `
@@ -53,7 +56,10 @@ $request = .\scripts\Request-CopilotReview.ps1 -ForkRepo <fork-repo> `
 ```
 
 Persist the returned fork `HeadSha`, `RequestedAt`, `AfterReviewId`, any
-`ReviewId`/`SubmittedAt`, and increment consumed requests immediately.
+`ReviewId`/`SubmittedAt`, and set the ledger's `round` to the maximum of its
+preserved count and returned `RequestsUsed`. Recovery/status checks do not
+increment it. Include `-StateJsonPath` when discovering resume state so requests
+on older lanes/heads remain consumed.
 If the command fails after submission may have occurred, recover GitHub/history
 before any retry. A failed caller is not proof that no request was sent.
 
@@ -65,7 +71,10 @@ Unknown history must be reconciled, not assumed zero.
 If no review has arrived, checkpoint `waiting_copilot`, return the exact
 identity and release the worker/build slot. The coordinator checks at the
 saved interval and resumes arrived results; no status-check re-requests.
-Cloud remains required; a local reviewer is not an automatic substitute.
+Cloud remains required when technically supported. A confirmed file-limit or
+provider refusal uses [one local pass](./local-review.md), not a terminal cloud
+exception. Ordinary pending work, auth/API errors or missing tools are not
+technical refusal evidence.
 Readiness is independent: low, uncertain, missing or unfinished scores never
 stop this request/resume path. A valid current-head review is reused rather
 than requested again to add scores. Return supported drafts without waiting
@@ -79,8 +88,8 @@ A startup warning may accompany real comments; inspect the actual result.
 A substantive Lite review is not invalid merely because it is not full-tier.
 A no-analysis timeout is not a clean pass.
 An actual provider refusal to review the diff/file count with no substantive
-analysis can block this PR's cloud lane; save the exact response and release
-the slot to the next PR. A skipped file or startup warning does not invalidate
+analysis selects the single local pass. Save the exact response and coverage.
+A skipped file or startup warning does not invalidate
 substantive review of other files: record the actual coverage gap and determine
 whether it prevents the supported finding/approval, not all publication.
 
@@ -114,6 +123,9 @@ They do not count as published comments or independently force another round.
 | Every published concern conclusively disposed with counterevidence, zero unresolved threads, no supported upstream defect or later unreviewed required code change | `building`, then human approval recommendation if exact-upstream validation and context pass. Do not request another round solely to obtain a zero-comment response. |
 | Fewer than three requests used, no clean result and localized iteration remains appropriate | Push fixes, recheck upstream, request the next round. |
 | Three or more used | Assess ALL saved findings, then validate/draft supported output. Never wait for a fourth/zero-comment pass. |
+| Third request still in flight, less than ten minutes old | Read-only checks until it arrives or its bounded wait expires; no fourth request. |
+| Third request timed out or has no analysis | `finalize_review_limit`: read all available reviews/findings once, validate and finish supported output. No repeated stale/re-request loop, invented clean result or erased findings. |
+| Confirmed cloud technical inability | One local pass, normal grounding/literal quality gates, then finalization; preserve actual cloud history. |
 | Actual external/API/build failure | Preserve work and exact error/remediation; coordinator repairs or independently adjudicates an exception. |
 
 A review with supported findings is useful output even without clean
@@ -134,7 +146,7 @@ A divergent fixed fork is not an approval-ready original PR. Required fixes
 that exist only in the fork remain author findings. New unreviewed code changes,
 unassessed comments, unresolved defects or failed/missing required validation
 prevent approval; preserve those gaps privately with neutral pending metadata.
-Never invent a defect or silently substitute local-only review. Re-request only
+Never invent a defect or mislabel the explicit local fallback as cloud review. Re-request only
 when useful and within the preserved allowance, not to manufacture a clean count.
 
 ## Finalize the net result
@@ -148,6 +160,10 @@ Use `build-and-test.md` for focused validation and exact suggestion candidates,
 then `drafting-and-posting.md` for the current diff/body format and validators.
 For architectural prose, prove the concern; do not build an invented redesign.
 Return the worker outcome and private receipts; the coordinator publishes.
+Complete [review-quality.md](./review-quality.md) after final wording/ranges are
+frozen. Missing required proof is an explicit validation hold, not "cloud stale".
+If no author change survives, return the grounded no-action disposition once;
+the coordinator records `completed_no_action`, never an invented review comment.
 Return the literal final review payload and proposal digest, not a score-bearing
 copy of an earlier dashboard item. The coordinator uses the existing grounded
 review publisher for `data/items/` and the separate assessment publisher for

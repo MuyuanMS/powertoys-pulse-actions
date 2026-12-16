@@ -8,17 +8,65 @@ function Get-PrReadinessProposalDigest {
     return [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($bytes)).ToLowerInvariant()
 }
 
+function Get-PrReadinessFeedbackScopeErrors {
+    param([Parameter(Mandatory)]$Readiness)
+    $r = $Readiness
+    $scope = $r.feedback_scope
+    if ($scope.unresolved_dimensions -isnot [Array] -or $scope.findings -isnot [Array]) {
+        'Scoped feedback requires explicit dimension and finding arrays.'
+    }
+    if ($r.policy -cne 'pr-readiness-v2' -or $r.phase -cne 'post_review' -or
+        $scope.kind -cne 'localized_existing_behavior') {
+        'Scoped feedback requires final v2 localized_existing_behavior evidence.'
+    }
+    $uncertain = @(@('feature_behavior', 'architecture', 'completeness') |
+        Where-Object { $r.dimensions.$_.score -eq 3 })
+    if (-not $uncertain.Count -or
+        (($uncertain | Sort-Object) -join "`n") -cne ((@($scope.unresolved_dimensions) | Sort-Object) -join "`n")) {
+        'Scoped feedback must identify exactly the score-3 direction dimensions.'
+    }
+    $ids = @($r.volume.proposals | Where-Object decision -eq 'new' | ForEach-Object { [string]$_.id })
+    $scopedIds = @($scope.findings | ForEach-Object { [string]$_.id })
+    if (-not $ids.Count -or (($ids | Sort-Object) -join "`n") -cne (($scopedIds | Sort-Object) -join "`n")) {
+        'Scoped feedback must cover every distinct new proposal exactly once.'
+    }
+    foreach ($finding in @($scope.findings)) {
+        if ($finding.id -isnot [string] -or $finding.independence_rationale -isnot [string] -or
+            $finding.counterevidence_disposition -isnot [string] -or
+            [string]::IsNullOrWhiteSpace([string]$finding.independence_rationale) -or
+            [string]::IsNullOrWhiteSpace([string]$finding.counterevidence_disposition)) {
+            'Each scoped finding requires independence rationale and counterevidence disposition.'
+        }
+        if ($finding.evidence -isnot [Array]) { 'Scoped finding evidence must be an explicit URL array.' }
+        $pinnedSource = '^https://github\.com/microsoft/PowerToys/blob/' + [regex]::Escape([string]$r.head_sha) + '/\S+#L\d+(?:-L\d+)?$'
+        if (-not @($finding.evidence | Where-Object { [string]$_ -match $pinnedSource }).Count) {
+            'Each scoped finding requires pinned upstream source-line evidence.'
+        }
+        foreach ($url in @($finding.evidence)) {
+            if ([string]$url -notmatch '^https://github\.com/microsoft/PowerToys/(?:pull|issues|blob)/\S+$') {
+                'Scoped finding evidence must use public upstream URLs.'
+            }
+        }
+    }
+    if ([string]::IsNullOrWhiteSpace([string]$r.maintainer_summary)) {
+        'Scoped feedback requires a consolidated summary retaining the unresolved direction decisions.'
+    }
+}
+
 function Get-PrReadinessDecision {
     param([Parameter(Mandatory)]$Readiness)
     $first = @('feature_behavior', 'architecture', 'completeness')
     if (@($first | Where-Object { $null -ne $Readiness.dimensions.$_.score -and $Readiness.dimensions.$_.score -le 2 }).Count) {
         return 'hold'
     }
-    if (@($first | Where-Object { $null -eq $Readiness.dimensions.$_.score -or $Readiness.dimensions.$_.score -eq 3 }).Count) {
+    $missing = @($first | Where-Object { $null -eq $Readiness.dimensions.$_.score })
+    $uncertain = @($first | Where-Object { $Readiness.dimensions.$_.score -eq 3 })
+    if ($missing.Count -or ($uncertain.Count -and @(Get-PrReadinessFeedbackScopeErrors $Readiness).Count)) {
         return 'needs_context'
     }
     if ($Readiness.phase -eq 'preflight') { return 'awaiting_review' }
-    if ($Readiness.dimensions.volume.score -lt 4) { return 'hold' }
+    $volumeMinimum = if ($Readiness.policy -ceq 'pr-readiness-v2') { 3 } else { 4 }
+    if ($Readiness.dimensions.volume.score -lt $volumeMinimum) { return 'hold' }
     if ($Readiness.volume.distinct_new -eq 0) { return 'nothing_to_post' }
     return 'eligible'
 }
@@ -26,7 +74,7 @@ function Get-PrReadinessDecision {
 function Get-PrReadinessErrors {
     param([Parameter(Mandatory)]$Readiness, [Parameter(Mandatory)]$Artifact)
     $r = $Readiness
-    if ($r.schema_version -ne 1 -or $r.policy -cne 'pr-readiness-v1') { 'Unsupported review_readiness schema/policy.' }
+    if ($r.schema_version -ne 1 -or $r.policy -cnotin @('pr-readiness-v1', 'pr-readiness-v2')) { 'Unsupported review_readiness schema/policy.' }
     if (($r | ConvertTo-Json -Depth 60 -Compress) -match '(?i)[a-z]:\\\\|\\\\\\\\[^\\]|(?:token|secret|password)\s*[=:]') {
         'Readiness must not contain local paths or credential-like text.'
     }
@@ -64,8 +112,9 @@ function Get-PrReadinessErrors {
                 "Readiness $name evidence must be public upstream issue, review or source URLs."
             }
         }
-        if (-not $pending -and $d.score -lt 4 -and [string]::IsNullOrWhiteSpace([string]$d.needed)) {
-            "Readiness $name below 4 requires the clarification or change needed."
+        $minimum = if ($name -eq 'volume' -and $r.policy -ceq 'pr-readiness-v2') { 3 } else { 4 }
+        if (-not $pending -and $d.score -lt $minimum -and [string]::IsNullOrWhiteSpace([string]$d.needed)) {
+            "Readiness $name below $minimum requires the clarification or change needed."
         }
     }
     foreach ($agreement in @($r.agreements)) {
@@ -77,6 +126,7 @@ function Get-PrReadinessErrors {
             'Readiness agreement requires a maintainer, upstream URL, evidence and behavior/architecture scope.'
         }
     }
+    if ($null -ne $r.feedback_scope) { Get-PrReadinessFeedbackScopeErrors $r }
     $v = $r.volume
     if ($r.phase -eq 'preflight') {
         if ($null -ne $v -or $r.proposal_digest) { 'Preflight cannot claim final volume or a validated proposal bundle.' }
@@ -168,6 +218,7 @@ function Get-PrReadinessSummary {
         policy = $r.policy; phase = $r.phase; decision = $r.decision
         head_sha = $r.head_sha; assessed_at = $r.assessed_at
         source_updated_at = $r.source_updated_at; scores = [pscustomobject]$scores
+        eligibility_scope = if ($r.decision -ceq 'eligible' -and $null -ne $r.feedback_scope) { 'localized_feedback' } else { 'standard' }
     }
 }
 
@@ -187,6 +238,16 @@ function ConvertTo-PublicPrReadiness {
     $result.agreements = @($Readiness.agreements | ForEach-Object {
         [pscustomobject]@{ maintainer = $_.maintainer; url = $_.url; scope = @($_.scope); evidence = $_.evidence }
     })
+    if ($null -ne $Readiness.feedback_scope) {
+        $result.feedback_scope = [pscustomobject]@{
+            kind = $Readiness.feedback_scope.kind
+            unresolved_dimensions = @($Readiness.feedback_scope.unresolved_dimensions)
+            findings = @($Readiness.feedback_scope.findings | ForEach-Object {
+                [pscustomobject]@{ id = $_.id; independence_rationale = $_.independence_rationale
+                    counterevidence_disposition = $_.counterevidence_disposition; evidence = @($_.evidence) }
+            })
+        }
+    }
     $result.volume = if ($null -eq $Readiness.volume) { $null } else {
         $v = $Readiness.volume
         [ordered]@{

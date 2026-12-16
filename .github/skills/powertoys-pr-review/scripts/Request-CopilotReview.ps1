@@ -41,37 +41,25 @@ $endpoint = "repos/$ForkRepo/pulls/$PRNumber"
 $pullRequest = Invoke-GhGet -Endpoint $endpoint
 $headSha = [string]$pullRequest.head.sha
 if ($headSha -notmatch '^[a-f0-9]{40}$') { throw "Missing or invalid fork head: $endpoint" }
-if (@($pullRequest.requested_reviewers | Where-Object {
-    Test-CopilotReviewer -Reviewer $_
-}).Count -gt 0) {
-    throw 'A Copilot request is already pending. Resume with Get-CopilotReviewStatus.ps1 instead of submitting another request.'
-}
 $priorReviews = @(Get-GhPagedItems -Endpoint "$endpoint/reviews")
 $timeline = @(Get-GhPagedItems -Endpoint "repos/$ForkRepo/issues/$PRNumber/timeline")
-$nativeRequests = @($timeline | Where-Object {
-    $_.event -eq 'review_requested' -and (Test-CopilotReviewer -Reviewer $_.requested_reviewer)
-})
-if ($nativeRequests.Count) {
-    $latestRequest = $nativeRequests | Sort-Object -Property `
-        @{ Expression = { [datetimeoffset]$_.created_at }; Descending = $true },
-        @{ Expression = { [long]$_.id }; Descending = $true } | Select-Object -First 1
-    if ($nativeRequests.Count -gt $RequestsUsed) {
-        throw "The fork timeline contains $($nativeRequests.Count) Copilot request(s), latest at $($latestRequest.created_at), exceeding -RequestsUsed $RequestsUsed. Reconcile automatic and saved requests before requesting again."
-    }
-    $requestTime = [datetimeoffset]$latestRequest.created_at
-    $completed = @($priorReviews | Where-Object {
-        (Test-CopilotReviewer -Reviewer $_.user) -and
-        $_.state -in @('COMMENTED', 'APPROVED', 'CHANGES_REQUESTED') -and
-        $_.submitted_at -and [datetimeoffset]$_.submitted_at -ge $requestTime
-    })
-    $removed = @($timeline | Where-Object {
-        $_.event -eq 'review_request_removed' -and
-        (Test-CopilotReviewer -Reviewer $_.requested_reviewer) -and
-        [datetimeoffset]$_.created_at -gt $requestTime
-    })
-    if (-not $completed.Count -and -not $removed.Count) {
-        throw "A saved Copilot request at $($latestRequest.created_at) has no submitted review or removal. Resume it with Get-CopilotReviewStatus.ps1 even when requested_reviewers is empty; do not submit another request."
-    }
+$requestState = Get-CopilotRequestState -PullRequest $pullRequest -Reviews $priorReviews -Timeline $timeline -RequestsUsed $RequestsUsed
+if ($requestState.CloudUnavailable -or $requestState.RequestObserved) {
+    # Recover native automatic requests instead of treating absent local state as a failed run.
+    return & (Join-Path $PSScriptRoot 'Get-CopilotReviewStatus.ps1') `
+        -ForkRepo $ForkRepo -PRNumber $PRNumber -HeadSha $headSha -RequestsUsed $requestState.RequestsUsed
+}
+$priorMatchingReview = Get-LatestCopilotReview -Reviews $priorReviews -HeadSha $headSha
+if ($priorMatchingReview -and (Test-CopilotRefusalBody ([string]$priorMatchingReview.body))) {
+    $refusalStatus = & (Join-Path $PSScriptRoot 'Get-CopilotReviewStatus.ps1') `
+        -ForkRepo $ForkRepo -PRNumber $PRNumber -HeadSha $headSha -RequestsUsed $requestState.RequestsUsed
+    if ($refusalStatus.CloudUnavailable) { return $refusalStatus }
+}
+if ($requestState.RequestsUsed -ge 3) {
+    throw 'The reconciled three-iteration review cap is exhausted. Finalize existing evidence; no fourth request is allowed.'
+}
+if ($requestState.RequestsUsed -gt $RequestsUsed) {
+    throw "Reconcile $($requestState.RequestsUsed) observed Copilot requests/reviews with preserved request history before another request."
 }
 $afterReviewId = 0L
 foreach ($review in $priorReviews) {
@@ -97,7 +85,7 @@ $deadline = $requestedAt.AddMinutes($TimeoutMinutes)
 while ($true) {
     $status = & (Join-Path $PSScriptRoot 'Get-CopilotReviewStatus.ps1') `
         -ForkRepo $ForkRepo -PRNumber $PRNumber -HeadSha $headSha `
-        -RequestedAt $requestedAt -AfterReviewId $afterReviewId
+        -RequestedAt $requestedAt -AfterReviewId $afterReviewId -RequestsUsed ($RequestsUsed + 1)
     if (-not $status.HeadMatches) {
         throw "Fork head moved from $headSha to $($status.CurrentHeadSha). Reconcile the checkpoint before requesting another review."
     }

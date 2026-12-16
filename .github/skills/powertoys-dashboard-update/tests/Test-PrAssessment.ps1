@@ -210,6 +210,24 @@ try {
     $final | Add-Member proposal_digest (Get-PrReadinessProposalDigest $review)
     $final.decision = Get-PrReadinessDecision $final
     Write-Json $final $candidatePath
+    $scoped = Copy-Value $final
+    $scoped.dimensions.architecture.score = 3
+    $scoped.dimensions.architecture.needed = 'Resolve the separate integration direction.'
+    $scoped.maintainer_summary = 'Local existing-behavior corrections only; the separate integration direction remains unresolved.'
+    $scoped | Add-Member feedback_scope @{
+        kind = 'localized_existing_behavior'; unresolved_dimensions = @('architecture')
+        findings = @('one', 'two' | ForEach-Object { @{
+            id = $_; independence_rationale = 'Preserves an existing mapping independently of integration direction.'
+            counterevidence_disposition = 'The open integration discussion does not change this established mapping.'
+            evidence = @("https://github.com/microsoft/PowerToys/blob/$($scoped.head_sha)/src/Test.cs#L1-L5")
+        } })
+    }
+    $scoped.decision = Get-PrReadinessDecision $scoped
+    $scoped = ConvertTo-PublicPrAssessment $scoped -Number 1000
+    Write-Json $scoped $candidatePath
+    Assert ($scoped.decision -eq 'eligible' -and (Invoke-Publish -ValidateOnly).validated_only) 'standalone scoped eligibility passes the actual assessment publisher without certifying review quality'
+    Assert ((Get-PrAssessmentSummary $scoped -ReviewArtifact $review).eligibility_scope -eq 'localized_feedback') 'standalone index projection preserves limited eligibility scope'
+    Write-Json $final $candidatePath
     $withoutDigest = Copy-Value $final; $withoutDigest.PSObject.Properties.Remove('proposal_digest')
     $withoutDigestPath = Join-Path $root 'without-digest.json'; Write-Json $withoutDigest $withoutDigestPath
     Assert-Fails { & (Join-Path $scripts 'Set-PrAssessment.ps1') -Number 1000 -AssessmentPath $withoutDigestPath `
@@ -294,8 +312,13 @@ try {
     New-Item -ItemType Directory -Path $reviewCandidateItems | Out-Null
     Write-Json $publicReview (Join-Path $reviewCandidateItems '1000.json')
     $reviewReceiptPath = Join-Path $root 'review-receipt.json'
+    $reviewQualityPath = Join-Path $root 'review-quality.json'
+    Write-Json @{ prs = @(@{ number = 1000; reviewQuality = @{
+        version = 1; head_sha = $publicReview.head_sha; method = 'cloud'
+        completion_reason = 'converged'; findings = @()
+    } }) } $reviewQualityPath
     & (Join-Path $scripts 'Test-DashboardArtifacts.ps1') -Dashboard (Join-Path $root 'candidate') -Numbers 1000 `
-        -RequireFindingGrounding -OutputReceiptPath $reviewReceiptPath
+        -RequireFindingGrounding -GroundingPath $reviewQualityPath -OutputReceiptPath $reviewReceiptPath
     Invoke-ScopedActionDataGeneration -Dashboard $dashboard -Numbers 1000 -CandidateDataPath $candidateData `
         -ValidationReceiptPath $reviewReceiptPath -LiveMetadataPath $metadataPath | Out-Null
     $changedReviewIndex = Get-Content $indexPath -Raw | ConvertFrom-Json -DateKind String

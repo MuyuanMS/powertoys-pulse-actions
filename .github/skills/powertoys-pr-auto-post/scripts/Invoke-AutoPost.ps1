@@ -60,13 +60,15 @@ try {
         items = $results; posted = $false; publish_state = $null }
     if ($selected.Count) {
         $data = New-AutoPostReviewData -Artifact $artifact -Assessment $assessment -Snapshot $snapshot -SelectedIds $selected
-        $errors = @(Test-ReviewDataDocument -Document $data -CheckGitHub -RequireFindingGrounding)
+        $errors = @(Test-ReviewDataDocument -Document $data -CheckGitHub -RequireFindingGrounding -RequireReviewQuality)
         if ($errors.Count) { throw ($errors -join "`n") }
         foreach ($item in $data.prs[0].publicPayload.items) {
             $item.body += "`n`n$(Get-AutoPostMarker -Number $number -Head $artifact.head_sha -Id $item.id)"
             $finding = @($data.prs[0].internalEvidence.validation.findingGrounding.findings | Where-Object id -CEQ $item.id)[0]
             # The verified author's text is unchanged; only the deterministic attribution marker is added.
             $finding.body_sha256 = Get-FindingBodyHash $item.body
+            $qualityFinding = @($data.prs[0].internalEvidence.validation.reviewQuality.findings | Where-Object id -CEQ $item.id)[0]
+            $qualityFinding.body_sha256 = Get-FindingBodyHash $item.body
         }
         $runRoot = Join-Path $stateRoot "$number-$artifactHash"
         New-Item -ItemType Directory -Force -Path $runRoot | Out-Null

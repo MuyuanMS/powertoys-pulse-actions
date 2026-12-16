@@ -25,7 +25,8 @@ param(
     [string]$DecisionsPath,
     [switch]$AllowIncomplete,
     [switch]$CheckGitHub,
-    [switch]$RequireFindingGrounding
+    [switch]$RequireFindingGrounding,
+    [switch]$RequireReviewQuality
 )
 
 $ErrorActionPreference = 'Stop'
@@ -33,7 +34,7 @@ $ErrorActionPreference = 'Stop'
 
 $reviewData = Read-JsonFile -Path $DataPath
 $errors = [System.Collections.Generic.List[string]]::new()
-foreach ($errorMessage in Test-ReviewDataDocument -Document $reviewData -AllowIncomplete:$AllowIncomplete -CheckGitHub:$CheckGitHub -RequireFindingGrounding:$RequireFindingGrounding) {
+foreach ($errorMessage in Test-ReviewDataDocument -Document $reviewData -AllowIncomplete:$AllowIncomplete -CheckGitHub:$CheckGitHub -RequireFindingGrounding:$RequireFindingGrounding -RequireReviewQuality:$RequireReviewQuality) {
     $errors.Add($errorMessage)
 }
 

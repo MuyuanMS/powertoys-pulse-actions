@@ -76,6 +76,16 @@ function Invoke-ScopedActionDataGeneration {
             }
             $candidatePath = Join-Path $CandidateDataPath "items\$number.json"
             $candidate = Get-Content -LiteralPath $candidatePath -Raw | ConvertFrom-Json -DateKind String
+            $postable = $candidate.stage -eq 'review_ready' -or
+                @($candidate.actions | Where-Object { $_.type -in @('post_review', 'request_changes', 'approve') }).Count -gt 0
+            if ($postable -and ($retainedReadiness -or $receipt.review_quality_required -ne $true)) {
+                $currentPath = Join-Path $data "items\$number.json"
+                if (-not (Test-Path -LiteralPath $currentPath) -or
+                    (Get-ArtifactContentDigest (Get-Content -LiteralPath $currentPath -Raw | ConvertFrom-Json -DateKind String)) -cne
+                        (Get-ArtifactContentDigest $candidate)) {
+                    throw "PR $number needs a current review-quality receipt before uploading new or changed review content."
+                }
+            }
             $records = @($(if ($retainedReadiness) { $receipt } else { $receipt.artifacts }) |
                 Where-Object { [int]$_.number -eq $number })
             if ($candidate.number -ne $number -or $candidate.kind -cne 'pr' -or $candidate.track -cne 'review' -or

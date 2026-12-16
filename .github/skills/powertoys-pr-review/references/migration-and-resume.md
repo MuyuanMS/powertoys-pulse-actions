@@ -18,13 +18,15 @@ Send:
 1. At a safe checkpoint, preserve the old session's private state and reconcile
    running workers/processes. Do not abort an owned live build or delete its
    branch, worktree, review PR, commits, replies, or resolved threads.
-2. Update the complete suite from canonical actions `main`, verify installation,
+2. Update the complete suite from canonical actions `main` (or verify the
+   explicitly authorized development source through its coordinator initializer
+   and private source-hash receipt), verify installation,
    and reload the compact coordinator/worker entry points. Do not carry forward
    superseded procedural prompts as extra approval/convergence requirements.
 3. Start a new session in the teammate's PowerToys clone.
 4. Run:
    ```powershell
-   ./scripts/Get-ReviewResumeState.ps1 -PRNumber 43741,49427 -AsJson
+   ./scripts/Get-ReviewResumeState.ps1 -PRNumber 43741,49427 -StateJsonPath <private-ledger.json> -AsJson
    ```
 5. Resume each PR according to `resumeAction`:
 
@@ -36,6 +38,11 @@ Send:
 | `reopen-or-create-review-pr` | Reopen the matching review PR or create a new one from its existing branch |
 | `create-worktree` | Step 2 using the existing review branch |
 | `resume-review-loop` | Steps 5–6 using the discovered latest review timestamp and unresolved threads |
+| `request-copilot-review` | No automatic request exists; explicitly request once with reconciled allowance |
+| `wait-copilot-review` | Resume the genuinely in-flight saved third request without occupying a worker |
+| `finalize-review-limit` | Read all known findings, finish validation and draft once; do not request again or claim clean |
+| `local-review-once` | Follow `local-review.md` for one complete pinned-head pass after confirmed technical inability |
+| `validate-and-draft-local` | Reuse the completed same-head local pass; finish its exact-literal checks and drafts |
 | `rebuild-and-draft` | Verify exact-input validation receipts, rerun only missing/changed checks, then draft under the worker outcome contract |
 
 6. Verify retained receipts/logs using `build-and-test.md`. Cross-session resume
@@ -54,3 +61,11 @@ Send:
 - a matching local worktree, when it still exists.
 
 Session-local dashboard state, unpublished prose drafts, and prior build claims are not trusted. Reconstruct and validate them.
+
+Discovery paginates mirror history up to GitHub's 1,000-result search ceiling
+and refuses a saturated result rather than treating truncated history as zero.
+Preserve the saved lifetime ledger, including other former fork configurations.
+Unmatched automatic review/request observations consume allowance conservatively;
+do not reset the cap because one kind of native event is missing.
+Reconcile legacy file-limit/cap exceptions once under the current state reader;
+old text alone neither proves fallback nor justifies an indefinite parked state.

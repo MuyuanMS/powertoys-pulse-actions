@@ -64,7 +64,7 @@ No regeneration/commit on unchanged watchdog ticks.
 & "$Dashboard\Sanitize-ActionData.ps1"
 & "$SkillRoot\scripts\Test-DashboardArtifacts.ps1" `
   -Dashboard $Dashboard -Numbers $ProcessedNumbers `
-  -RequireDetailedDesign -RequireIssueContext -RequireFindingGrounding `
+  -RequireDetailedDesign -RequireIssueContext -RequireFindingGrounding -RequireReviewQuality `
   -GroundingPath $PrivateGroundingPath -SourceRepository $PowerToysClone
 & "$SkillRoot\scripts\Get-StalePrReviewQueue.ps1" -Dashboard $Dashboard -AsJson
 ```
@@ -75,6 +75,9 @@ omit PR grounding/source arguments when no PR finding was processed.
 Missing evidence is a failure to repair, not permission to fabricate a receipt
 or downgrade an unfinished suggestion to prose. Failed unrelated proposals
 must not block publication of independently validated results.
+Retain the PR skill's final `reviewQuality` and observed command receipt bundles
+with grounding. Every new/changed postable artifact needs final body-bound
+adjudication and recoverable exact-literal logs, not just public passed flags.
 
 Verify `data/index.json`, `data/index.js` and per-number files; every completed
 artifact is included in `artifact_numbers`. Preserve unrelated valid items.
@@ -152,6 +155,7 @@ completion. Private envelope schema (do not put it in `data/`):
   "schemaVersion": 1,
   "validator": "Test-DashboardArtifacts.ps1",
   "finding_grounding_required": true,
+  "review_quality_required": true,
   "artifacts": [
     { "number": 49276, "kind": "pr", "head_sha": "<full pinned head>",
       "content_sha256": "<verified public artifact digest>" }
@@ -159,7 +163,8 @@ completion. Private envelope schema (do not put it in `data/`):
 }
 ```
 
-The coordinator's retained-result readiness array is also supported directly:
+The coordinator's retained-result readiness array is supported for unchanged
+historical content and neutral pending records, not new/changed postable content:
 each selected entry must have `number`, `head_sha`, `source_updated_at`,
 `status: "ready_for_publication"`, a nonempty `validation` attestation covering
 the preserved evidence verification, and `candidate_sha256` (SHA256 of the exact

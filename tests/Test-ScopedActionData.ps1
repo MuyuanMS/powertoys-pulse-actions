@@ -36,8 +36,13 @@ try {
         validation = [pscustomobject]@{ upstream_head = [pscustomobject]@{ head_sha = $head; result = 'passed' } }
     }
     $candidatePath = Join-Path $candidateData 'items\100.json'
+    $groundingPath = Join-Path $root 'quality.json'
+    Write-Json @{ prs = @(@{
+        number = 100
+        reviewQuality = @{ version = 1; head_sha = $head; method = 'cloud'; completion_reason = 'adjudicated'; findings = @() }
+    }) } $groundingPath
     Write-Json $candidate $candidatePath
-    & $validator -Dashboard (Join-Path $root 'candidate') -Numbers 100 -RequireFindingGrounding -OutputReceiptPath $receiptPath
+    & $validator -Dashboard (Join-Path $root 'candidate') -Numbers 100 -RequireFindingGrounding -GroundingPath $groundingPath -OutputReceiptPath $receiptPath
     $live = @([pscustomobject]@{number=100;headRefOid=$head;updatedAt=$date;title='Pinned title';isDraft=$false;labels=@()})
     Write-Json $live $metadataPath
     $unselectedRow = [pscustomobject][ordered]@{
@@ -155,6 +160,8 @@ try {
     Write-Json $candidate $candidatePath
     $readiness[0].candidate_sha256 = (Get-FileHash -LiteralPath $candidatePath -Algorithm SHA256).Hash
     Write-Json $readiness $receiptPath
+    Assert-Fails { Invoke-Generation } 'review-quality receipt'
+    & $validator -Dashboard (Join-Path $root 'candidate') -Numbers 100 -RequireFindingGrounding -GroundingPath $groundingPath -OutputReceiptPath $receiptPath
     $dry = Invoke-ScopedActionDataGeneration -Dashboard $dashboard -Numbers 100 -CandidateDataPath $candidateData `
         -ValidationReceiptPath $receiptPath -LiveMetadataPath $metadataPath -ValidateOnly
     Assert-True ($dry.validated_only -and $dry.changed_files.Count -eq 0 -and

@@ -1,4 +1,5 @@
 . (Join-Path $PSScriptRoot 'FindingGrounding.Common.ps1')
+. (Join-Path $PSScriptRoot 'ReviewQuality.Common.ps1')
 
 $script:AllowedReviewActions = @('comment', 'request-changes', 'hold', 'close', 'custom')
 $script:AllowedItemKinds = @('inline', 'companion')
@@ -427,6 +428,7 @@ function Test-ReviewDataDocument {
         [switch]$AllowIncomplete,
         [switch]$CheckGitHub,
         [switch]$RequireFindingGrounding,
+        [switch]$RequireReviewQuality,
         [hashtable]$LiveData
     )
 
@@ -471,6 +473,13 @@ function Test-ReviewDataDocument {
 
         if ($phase -ne 'ready') {
             continue
+        }
+        if ($RequireReviewQuality) {
+            foreach ($qualityError in @(Test-ReviewQuality -Items @(Get-ReviewAuthorItems $pullRequest) `
+                -Quality $pullRequest.internalEvidence.validation.reviewQuality `
+                -HeadSha $pullRequest.headSha -CheckSources:$CheckGitHub)) {
+                $errors.Add("$prefix $qualityError")
+            }
         }
 
         if ([string]$pullRequest.headSha -notmatch '^[0-9a-fA-F]{40}$') {
@@ -650,7 +659,8 @@ function Test-ReviewDataDocument {
         })
         $validation = $pullRequest.internalEvidence.validation
         if ($RequireFindingGrounding) {
-            foreach ($errorMessage in Test-FindingGrounding -Items $items `
+            $groundedItems = if ($RequireReviewQuality) { @(Get-ReviewAuthorItems $pullRequest) } else { $items }
+            foreach ($errorMessage in Test-FindingGrounding -Items $groundedItems `
                 -Grounding $validation.findingGrounding -HeadSha $pullRequest.headSha `
                 -CheckSources:$CheckGitHub) {
                 $errors.Add("$prefix $errorMessage")
@@ -836,6 +846,10 @@ function Test-ReviewDecisionDocument {
         foreach ($errorMessage in Get-PublicTextErrors -Text ([string]$decision.contextBody) -Label "$prefix contextBody") {
             $errors.Add($errorMessage)
         }
+        if ($decision.postContext -and $null -ne $pullRequest.internalEvidence.validation.reviewQuality -and
+            [string]$decision.contextBody -cne [string]$pullRequest.publicPayload.contextBody) {
+            $errors.Add("$prefix edited context requires fresh grounding and quality adjudication in review-data.json.")
+        }
 
         $knownIds = @($pullRequest.publicPayload.items.id)
         foreach ($property in @($decision.items.PSObject.Properties)) {
@@ -936,6 +950,71 @@ function Get-ApprovedReviewPlan {
     }
 }
 
+function Test-CopilotRefusalBody {
+    param([string]$Body)
+    $Body -match '(?is)\b(?:cannot|can.t|unable to|could not|couldn.t) (?:review|analy[sz]e) (?:this|the|these) (?:pull request|changes|diff)\b.{0,400}\b(?:limit|too many|too large|unsupported|not supported|unavailable|disabled)\b'
+}
+
+function Get-CopilotRequestState {
+    param(
+        [Parameter(Mandatory)]$PullRequest,
+        [AllowEmptyCollection()][object[]]$Reviews = @(),
+        [AllowEmptyCollection()][object[]]$Timeline = @(),
+        [int]$RequestsUsed = 0
+    )
+    $requests = @($Timeline | Where-Object {
+        $_.event -eq 'review_requested' -and (Test-CopilotReviewer $_.requested_reviewer)
+    })
+    $copilotReviews = @($Reviews | Where-Object {
+        (Test-CopilotReviewer $_.user) -and $_.submitted_at -and
+        $_.state -in @('COMMENTED', 'APPROVED', 'CHANGES_REQUESTED')
+    })
+    $matchedRequests = [Collections.Generic.HashSet[int]]::new()
+    foreach ($review in @($copilotReviews | Sort-Object { [datetimeoffset]$_.submitted_at })) {
+        $eligibleRequests = @(for ($i = 0; $i -lt $requests.Count; $i++) {
+            if (-not $matchedRequests.Contains($i) -and
+                [datetimeoffset]$requests[$i].created_at -le [datetimeoffset]$review.submitted_at) {
+                [pscustomobject]@{ index = $i; at = [datetimeoffset]$requests[$i].created_at }
+            }
+        })
+        $match = @($eligibleRequests | Sort-Object at -Descending | Select-Object -First 1)
+        if ($match.Count) { $null = $matchedRequests.Add($match[0].index) }
+    }
+    # A submitted automatic review without a matching native event still consumes allowance.
+    $observedUsed = $requests.Count + $copilotReviews.Count - $matchedRequests.Count
+    $used = [Math]::Max($RequestsUsed, $observedUsed)
+    $pending = @($PullRequest.requested_reviewers | Where-Object { Test-CopilotReviewer $_ }).Count -gt 0
+    $latest = $requests | Sort-Object `
+        @{ Expression = { [datetimeoffset]$_.created_at }; Descending = $true },
+        @{ Expression = { [long]$_.id }; Descending = $true } | Select-Object -First 1
+    $outstanding = $pending
+    if ($latest) {
+        $at = [datetimeoffset]$latest.created_at
+        $completed = @($copilotReviews | Where-Object { [datetimeoffset]$_.submitted_at -ge $at }).Count -gt 0
+        $removed = @($Timeline | Where-Object {
+            $_.event -eq 'review_request_removed' -and (Test-CopilotReviewer $_.requested_reviewer) -and
+            [datetimeoffset]$_.created_at -gt $at
+        }).Count -gt 0
+        $outstanding = $pending -or (-not $completed -and -not $removed)
+    }
+    if ($outstanding -and -not $latest) { $used = [Math]::Max($used, $copilotReviews.Count + 1) }
+    [pscustomobject]@{
+        RequestsUsed = $used
+        RequestObserved = $outstanding
+        RequestedAt = if ($latest -and $outstanding) { ConvertTo-ReviewTimestamp $latest.created_at } else { $null }
+        AfterReviewId = if ($latest -and $outstanding) {
+            $before = @($copilotReviews | Where-Object {
+                [datetimeoffset]$_.submitted_at -lt [datetimeoffset]$latest.created_at
+            } | Sort-Object { [long]$_.id } -Descending | Select-Object -First 1)
+            if ($before.Count) { [long]$before[0].id } else { 0L }
+        } else { 0L }
+        CloudUnavailable = $null -ne $PullRequest.changed_files -and [int]$PullRequest.changed_files -gt 500
+        Limitation = if ($null -ne $PullRequest.changed_files -and [int]$PullRequest.changed_files -gt 500) {
+            'changed_file_limit'
+        } else { $null }
+    }
+}
+
 function Get-ReviewResumeAction {
     param(
         [Parameter(Mandatory)][bool]$BranchExists,
@@ -946,9 +1025,19 @@ function Get-ReviewResumeAction {
         [int]$CopilotReviewCount,
         [int]$UnresolvedThreadCount,
         [AllowNull()][Nullable[datetime]]$LatestCopilotReviewAt,
-        [AllowNull()][Nullable[datetime]]$NewestCommitAt
+        [AllowNull()][Nullable[datetime]]$NewestCommitAt,
+        [int]$RequestsUsed = 0,
+        [bool]$CloudUnavailable = $false,
+        [bool]$LocalReviewCompleted = $false
     )
 
+    if ($CloudUnavailable) {
+        if ($LocalReviewCompleted) { return 'validate-and-draft-local' }
+        return 'local-review-once'
+    }
+    if ([Math]::Max($RequestsUsed, $CopilotReviewCount) -ge 3) {
+        return 'finalize-review-limit'
+    }
     if (-not $BranchExists -and -not $ReviewPullRequestExists -and
         ($LocalBranchExists -or -not [string]::IsNullOrWhiteSpace($WorktreePath))) {
         return 'push-and-create-review-pr'

@@ -163,6 +163,16 @@ $seen = @{}
         }
         $action = 'revalidate_context'
         $rank = 2
+    } elseif (-not $pendingValidation -and $row.review.cloud_unavailable -eq $true -and
+        $row.review.head_matches -eq $true -and $row.review.checked_at -and
+        ($row.review.cloud_limitation -eq 'changed_file_limit' -or
+            ($row.review.cloud_limitation -eq 'provider_refusal' -and
+                $row.review.cloud_limitation_evidence.review_id -gt 0 -and
+                $row.review.cloud_limitation_evidence.body_sha256 -cmatch '^[a-f0-9]{64}$' -and
+                $row.review.cloud_limitation_evidence.url))) {
+        $action = if ($row.local_review.completed -eq $true -and
+            [string]$row.local_review.head_sha -ceq [string]$pr.live_head_sha) { 'finalize_artifact' } else { 'local_review_once' }
+        $rank = 0
     } elseif ($row.operator_exception -and -not $pendingValidation -and
         $row.phase -notin @('waiting_copilot', 'reviewing_findings', 'finalizing') -and
         $row.review.request_pending -ne $true -and
@@ -171,7 +181,13 @@ $seen = @{}
         $verifiedAt = [datetimeoffset]::MinValue
         $coveredActivity = [datetimeoffset]::MinValue
         $liveActivity = [datetimeoffset]::MinValue
-        if ($exception.lane -eq 'review' -and
+        $legacyLimit = $exception.category -in @('external', 'review_policy', 'review_limit', 'cloud_unavailable') -and
+            [string]$exception.detail -match '(?i)(?:provider|copilot|cloud).{0,100}(?:file[ -]?(?:count|limit)|too many files|500 files)|(?:three|3)[ -]?(?:request|iteration).{0,40}(?:cap|limit)|review[ _-]limit'
+        if ($legacyLimit) {
+            # Old text is a reason to re-read provider state, not permission to claim fallback or clean completion.
+            $action = 'reconcile_resume'
+            $rank = 0
+        } elseif ($exception.lane -eq 'review' -and
             [string]$exception.head_sha -eq [string]$pr.live_head_sha -and
             $exception.category -in @('external', 'review_policy') -and
             -not [string]::IsNullOrWhiteSpace([string]$exception.detail) -and
@@ -187,8 +203,10 @@ $seen = @{}
             $exceptions.Add([pscustomobject]@{ number = $number; exception = $exception })
             continue
         }
-        $action = 'revalidate_operator_exception'
-        $rank = 2
+        if (-not $legacyLimit) {
+            $action = 'revalidate_operator_exception'
+            $rank = 2
+        }
     } elseif ($pendingValidation -and $row.phase -notin @(
         'waiting_copilot', 'reviewing_findings', 'finalizing'
     )) {
@@ -204,7 +222,40 @@ $seen = @{}
     } elseif ($row) {
         switch ([string]$row.phase) {
             'waiting_copilot' {
-                if (-not $row.request -or -not $row.request.head_sha -or
+                if ($row.review.head_matches -eq $false) {
+                    $action = 'reconcile_fork_head'
+                    $rank = 1
+                } elseif ($row.review.cloud_unavailable -eq $true -and
+                    ($row.review.cloud_limitation -eq 'changed_file_limit' -or
+                        ($row.review.cloud_limitation -eq 'provider_refusal' -and
+                            $row.review.cloud_limitation_evidence.review_id -gt 0 -and
+                            $row.review.cloud_limitation_evidence.body_sha256 -cmatch '^[a-f0-9]{64}$' -and
+                            $row.review.cloud_limitation_evidence.url)) -and
+                    $row.review.head_matches -eq $true -and $row.review.checked_at) {
+                    $action = if ($row.local_review.completed -eq $true -and
+                        [string]$row.local_review.head_sha -ceq [string]$pr.live_head_sha) {
+                        'finalize_artifact'
+                    } else { 'local_review_once' }
+                    $rank = 0
+                } elseif ($row.review.submitted -eq $true) {
+                    $action = 'process_review'
+                    $rank = 1
+                } elseif ([int]$row.round -ge 3 -and
+                    $row.review.next_action -eq 'finalize_review_limit' -and
+                    $row.review.head_matches -eq $true -and $row.review.checked_at) {
+                    $action = 'finalize_review_limit'
+                    $rank = 0
+                } elseif ([int]$row.round -ge 3 -and
+                    $row.request.requested_at -and
+                    [datetimeoffset]$row.request.requested_at -le $Now.AddMinutes(-10)) {
+                    $action = 'finalize_review_limit'
+                    $rank = 0
+                } elseif ($row.review.next_action -eq 'request_copilot' -and
+                    $row.review.head_matches -eq $true -and $row.review.checked_at -and
+                    [int]$row.round -lt 3) {
+                    $action = 'request_copilot'
+                    $rank = 1
+                } elseif (-not $row.request -or -not $row.request.head_sha -or
                     -not $row.request.requested_at -or -not $row.request.fork_pr -or
                     -not $row.request.fork_repo) {
                     $action = 'recover_request_identity'
@@ -243,11 +294,21 @@ $seen = @{}
                     continue prLoop
                 }
             }
+            'local_review' {
+                $action = if ($row.local_review.completed -eq $true -and
+                    [string]$row.local_review.head_sha -ceq [string]$pr.live_head_sha) {
+                    'finalize_artifact'
+                } else { 'local_review_once' }
+                $rank = 1
+            }
             'reviewing_findings' { $action = 'process_review'; $rank = 1 }
             'building' { $action = 'validate'; $rank = 1; $needsBuild = $row.validation.requires_build_slot -ne $false }
             'finalizing' { $action = 'finalize_artifact'; $rank = 0 }
             'blocked' {
-                if (-not $row.blocker.detail -or -not $row.blocker.remediation) {
+                if ([int]$row.round -ge 3 -and $row.blocker.category -eq 'review_limit') {
+                    $action = 'finalize_review_limit'
+                    $rank = 0
+                } elseif (-not $row.blocker.detail -or -not $row.blocker.remediation) {
                     $action = 'repair_blocker_evidence'
                 } elseif ($row.blocker.external -eq $true) {
                     $action = 'publish_terminal_blocker'

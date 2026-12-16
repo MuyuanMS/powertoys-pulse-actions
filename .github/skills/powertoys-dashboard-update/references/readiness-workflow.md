@@ -48,7 +48,13 @@ The lanes have separate public records, not just separate worker queues:
 
 - Reviews remain in `data/items/<number>.json`.
 - Assessments belong in `data/assessments/<number>.json`, a flat public
-  `pr-readiness-v1` object plus `kind: pr_assessment` and `number`.
+  `pr-readiness-v2` object plus `kind: pr_assessment` and `number`. Existing v1
+  keeps its original decisions. V2 normally requires first-three >=4 and volume
+  >=3. A final score-3 exception requires per-finding pinned proof of independence
+  from every open direction decision, complete proposal coverage and a summary;
+  scores/needed remain unchanged and the index labels `localized_feedback`.
+  Above five combined comments always requires a consolidated summary.
+  This never relaxes comment quality or supplies posting/merge authority.
 - The index declares `assessment_numbers` and puts the slim score projection
   in each PR row's `assessment`; `artifact_numbers` still describes review/issue
   items only.

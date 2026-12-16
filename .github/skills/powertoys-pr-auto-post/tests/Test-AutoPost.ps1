@@ -52,12 +52,19 @@ $grounding = [pscustomobject]@{ version = 1; head_sha = $head; findings = @([psc
     verification = 'A source-level comparison confirms the changed assignment.';
     sources = @([pscustomobject]@{ path = 'src/Test.cs'; start_line = 1; end_line = 1; excerpt = 'Existing = 2,'; symbols = @('Existing') })
 }) }
+$quality = [pscustomobject]@{ version = 1; head_sha = $head; method = 'cloud'; completion_reason = 'request_cap'
+    findings = @([pscustomobject]@{ id = $comment.id; body_sha256 = Get-FindingBodyHash $body
+        classification = 'defect'; editorial_checked = $true; author_action = 'Preserve the persisted assignment.'
+        severity_rationale = 'Persisted values otherwise change meaning.'; counterevidence_disposition = 'No migration exists.'
+        validation_requirements = @(); command_receipts = @(); executed_validation_claims = @()
+    })
+}
 $assessment = [pscustomobject]@{ schemaVersion = 1; number = 42; head_sha = $head; artifact_sha256 = $hash;
     evaluated_at = [DateTimeOffset]::UtcNow.ToString('o'); snapshot = $snapshot; items = @($rating);
     reviewData = [pscustomobject]@{ schemaVersion = 2; repository = 'microsoft/PowerToys'; prs = @([pscustomobject]@{
         number = 42; headSha = $head; phase = 'ready'; snapshot = $snapshot;
         publicPayload = [pscustomobject]@{ contextBody = ''; items = @($item) };
-        internalEvidence = [pscustomobject]@{ validation = [pscustomobject]@{ findingGrounding = $grounding } }
+        internalEvidence = [pscustomobject]@{ validation = [pscustomobject]@{ findingGrounding = $grounding; reviewQuality = $quality } }
     }) } }
 Assert-AutoPostArtifact $artifact $assessment $hash
 $results = @(Get-AutoPostSelection $artifact $assessment)
@@ -107,8 +114,13 @@ Assert-True (Test-AutoPostDuplicate 42 $head $comment @($body.Replace("`r`n", "`
 Assert-True (Test-AutoPostDuplicate 42 $head $comment @("Other finding`n`n---`n`n$body")) 'General finding in combined review is detected.'
 Assert-True (-not (Test-AutoPostDuplicate 42 $head $comment @('Different finding'))) 'Distinct finding is not suppressed.'
 $data = New-AutoPostReviewData $artifact $assessment $snapshot @($comment.id)
-$errors = @(Test-ReviewDataDocument $data -RequireFindingGrounding)
+$errors = @(Test-ReviewDataDocument $data -RequireFindingGrounding -RequireReviewQuality)
 Assert-True ($errors.Count -eq 0) "Grounded selected payload validates: $($errors -join '; ')"
+$extraQuality = Copy-Object $assessment
+$extraFinding = Copy-Object $quality.findings[0]; $extraFinding.id = 'unselected'
+$extraQuality.reviewData.prs[0].internalEvidence.validation.reviewQuality.findings += $extraFinding
+$selectedData = New-AutoPostReviewData $artifact $extraQuality $snapshot @($comment.id)
+Assert-True (@($selectedData.prs[0].internalEvidence.validation.reviewQuality.findings).Count -eq 1) 'Selected payload retains matching quality proof without unselected findings.'
 $bad = Copy-Object $assessment
 $bad.reviewData.prs[0].publicPayload.items[0].body += ' Rewritten claim.'
 Assert-Fails { New-AutoPostReviewData $artifact $bad $snapshot @($comment.id) } 'rewrites'

@@ -156,6 +156,13 @@ try {
     Assert-True ((Plan @($queue[0]) @($rows[0])).coordinator_actions[0].action -eq 'check_saved_review') 'two used iterations do not authorize replacing an outstanding request'
     $rows[0].round = 3
     Assert-True ((Plan @($queue[0]) @($rows[0])).coordinator_actions[0].action -eq 'check_saved_review') 'third saved request is not abandoned when assignment empties'
+    $recentRequest = $rows[0].request.requested_at
+    $rows[0].request.requested_at = $now.AddMinutes(-11).ToString('o')
+    Assert-True ((Plan @($queue[0]) @($rows[0])).assignments[0].action -eq 'finalize_review_limit') 'third timed-out request finalizes instead of polling forever'
+    $rows[0].review.submitted = $true
+    Assert-True ((Plan @($queue[0]) @($rows[0])).assignments[0].action -eq 'process_review') 'a late third result is still read before capped finalization'
+    $rows[0].review.submitted = $false
+    $rows[0].request.requested_at = $recentRequest
     Assert-True ((Plan @($queue[0]) @($rows[0]) 3).coordinator_actions[0].action -eq
         (Plan @($queue[0]) @($rows[0]) 6).coordinator_actions[0].action) 'normal delta and drain use the same saved-request transition'
     $rows[0].review.submitted = $true
@@ -205,6 +212,30 @@ try {
     $rows[0].coordinator_no_action_disposition = $null
     Assert-True ((Plan @($queue[0]) @($rows[0])).assignments[0].action -eq 'finalize_review_limit') 'phase alone cannot skip capped final assessment'
     $rows[0].round = 0
+    $rows[0].phase = 'waiting_copilot'
+    $rows[0].review.next_action = 'request_copilot'
+    $rows[0].review.checked_at = $now.ToString('o')
+    Assert-True ((Plan @($queue[0]) @($rows[0])).assignments[0].action -eq 'request_copilot') 'confirmed missing automatic request is explicitly requested, not left waiting'
+    $rows[0].review.cloud_unavailable = $true
+    $rows[0].review.cloud_limitation = 'changed_file_limit'
+    Assert-True ((Plan @($queue[0]) @($rows[0])).assignments[0].action -eq 'local_review_once') 'confirmed cloud file limit gets one local pass'
+    $rows[0].phase = 'blocked'
+    $rows[0].operator_exception = @{ lane = 'review'; category = 'external'; detail = 'Provider explicitly refuses this diff file count.' }
+    Assert-True ((Plan @($queue[0]) @($rows[0])).assignments[0].action -eq 'local_review_once') 'confirmed cloud limit also releases old parked exceptions'
+    $rows[0].review.Remove('cloud_unavailable')
+    Assert-True ((Plan @($queue[0]) @($rows[0])).assignments[0].action -eq 'reconcile_resume') 'legacy textual limit requires a fresh read before fallback, not indefinite parking'
+    $rows[0].review.cloud_unavailable = $true
+    $rows[0].operator_exception = $null
+    $rows[0].phase = 'waiting_copilot'
+    $rows[0].local_review = @{ completed = $true; head_sha = $head }
+    Assert-True ((Plan @($queue[0]) @($rows[0])).assignments[0].action -eq 'finalize_artifact') 'completed local pass proceeds to finalization, not another review round'
+    $rows[0].local_review.head_sha = 'b' * 40
+    Assert-True ((Plan @($queue[0]) @($rows[0])).assignments[0].action -eq 'local_review_once') 'old-head local coverage cannot certify the new head'
+    $rows[0].review.Remove('cloud_unavailable')
+    $rows[0].review.Remove('cloud_limitation')
+    $rows[0].review.Remove('next_action')
+    $rows[0].review.checked_at = $now.AddMinutes(-3).ToString('o')
+    $rows[0].local_review = $null
     $rows[0].phase = 'reviewing_findings'
     $rows[0].architecture = @{ head_sha = $head; status = 'pending' }
     $rows[0].phase = 'queued'
@@ -255,9 +286,9 @@ try {
     $queue[0].updated_at = $now.AddHours(-1).ToString('o')
     $rows[0].operator_exception = @{
         head_sha = $head; lane = 'review'; category = 'external'
-        detail = 'Provider explicitly refuses this diff file count without substantive analysis.'
-        remediation = 'Reduce the diff or restore provider support.'
-        evidence = @('Saved actual provider file-limit refusal and complete review timeline')
+        detail = 'The remote repository remains unavailable after verified authentication.'
+        remediation = 'Restore repository access.'
+        evidence = @('Saved actual access failure and complete review timeline')
         verified_at = $now.ToString('o'); source_updated_at = $queue[0].updated_at
     }
     $plan = Plan @($queue[0]) @($rows[0])

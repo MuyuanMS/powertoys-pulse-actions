@@ -8,6 +8,7 @@ param(
   [switch]$RequireDetailedDesign,
   [switch]$RequireIssueContext,
   [switch]$RequireFindingGrounding,
+  [switch]$RequireReviewQuality,
   [switch]$RequireReadiness,
   [string]$GroundingPath,
   [string]$SourceRepository,
@@ -15,6 +16,10 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
+if ($OutputReceiptPath) { $RequireReviewQuality = $true }
+if ($RequireReviewQuality -and (-not $RequireFindingGrounding -or -not $Numbers)) {
+  throw 'Review quality requires scoped -Numbers, -RequireFindingGrounding and private evidence.'
+}
 . (Join-Path $PSScriptRoot 'PublicPrArtifact.ps1')
 if ($OutputReceiptPath -and (-not $Numbers -or -not $RequireFindingGrounding)) {
   throw 'A publication receipt requires explicit -Numbers and -RequireFindingGrounding.'
@@ -43,6 +48,9 @@ $groundingRecords = @()
 if ($RequireFindingGrounding) {
   if (-not $Numbers) { throw 'Finding grounding requires explicit processed -Numbers; do not invalidate the entire legacy feed.' }
   . (Join-Path $PSScriptRoot '..\..\powertoys-pr-review\scripts\FindingGrounding.Common.ps1')
+  if ($RequireReviewQuality) {
+    . (Join-Path $PSScriptRoot '..\..\powertoys-pr-review\scripts\ReviewPayload.Common.ps1')
+  }
   if ($GroundingPath) {
     $groundingRecords = @((Get-Content -LiteralPath $GroundingPath -Raw | ConvertFrom-Json).prs)
   }
@@ -252,6 +260,20 @@ foreach ($path in @($paths)) {
       if ($groundedItems.Count -gt 0 -and $records.Count -ne 1) {
         $errors.Add("$prefix requires exactly one private grounding record in -GroundingPath")
       } elseif ($groundedItems.Count -gt 0) {
+        if ($RequireReviewQuality) {
+          $qualityItems = @($proposedComments | ForEach-Object {
+            [pscustomobject]@{
+              id = $_.id; kind = $_.kind; body = $_.body; path = $_.path
+              side = $_.side; line = $_.line; startLine = $_.start_line
+            }
+          })
+          $qualityItems += @($groundedItems | Where-Object { $_.id -like 'review-body:*' })
+          foreach ($message in Test-ReviewQuality -Items $qualityItems `
+            -Quality $records[0].reviewQuality -HeadSha $artifact.head_sha `
+            -CheckSources -SourceRepository $SourceRepository) {
+            $errors.Add("$prefix $message")
+          }
+        }
         foreach ($message in Test-FindingGrounding -Items $groundedItems `
           -Grounding $records[0].findingGrounding -HeadSha $artifact.head_sha `
           -CheckSources -SourceRepository $SourceRepository) {
@@ -268,6 +290,15 @@ foreach ($path in @($paths)) {
       $errors.Add("$prefix stage review_ready requires zero proposed comments and no post_review/request_changes action")
     }
     if ($artifact.stage -eq 'review_ready') {
+      if ($RequireReviewQuality) {
+        $approvalRecords = @($groundingRecords | Where-Object { $_.number -eq $artifact.number })
+        if ($approvalRecords.Count -ne 1 -or $approvalRecords[0].reviewQuality.method -cne 'cloud') {
+          $errors.Add("$prefix approval-ready output requires cloud evidence; local-only coverage cannot approve")
+        } else {
+          foreach ($message in Test-ReviewQuality -Items @() -Quality $approvalRecords[0].reviewQuality `
+            -HeadSha $artifact.head_sha) { $errors.Add("$prefix $message") }
+        }
+      }
       if ([string]$artifact.validation.upstream_head.head_sha -ne [string]$artifact.head_sha -or
           [string]$artifact.validation.upstream_head.result -ne 'passed') {
         $errors.Add("$prefix stage review_ready requires passing validation of the exact upstream head")
@@ -663,6 +694,7 @@ if ($OutputReceiptPath) {
     schemaVersion = 1
     validator = 'Test-DashboardArtifacts.ps1'
     finding_grounding_required = $true
+    review_quality_required = [bool]$RequireReviewQuality
     artifacts = $validatedReceiptRecords.ToArray()
   }
   [IO.File]::WriteAllText([IO.Path]::GetFullPath($OutputReceiptPath),

@@ -16,11 +16,13 @@
 param(
     [Parameter(Mandatory)][int[]]$PRNumber,
     [string]$ClonePath,
+    [string]$StateJsonPath,
     [switch]$AsJson
 )
 
 $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot 'ReviewPayload.Common.ps1')
+$savedRows = if ($StateJsonPath) { @((Read-JsonFile $StateJsonPath).prs) } else { @() }
 
 $config = & (Join-Path $PSScriptRoot 'Get-ForkConfig.ps1') -ClonePath $ClonePath 6>$null
 if ([string]::IsNullOrWhiteSpace([string]$config.ClonePath)) {
@@ -53,7 +55,7 @@ function Get-LocalWorktreeForBranch {
 
 $results = [System.Collections.Generic.List[object]]::new()
 foreach ($number in $PRNumber) {
-    $upstream = & gh pr view $number --repo microsoft/PowerToys --json headRefOid,state,title | ConvertFrom-Json
+    $upstream = & gh pr view $number --repo microsoft/PowerToys --json headRefOid,state,title,changedFiles | ConvertFrom-Json
     if ($LASTEXITCODE -ne 0) {
         throw "Could not read upstream PR $number."
     }
@@ -77,17 +79,18 @@ foreach ($number in $PRNumber) {
     }
 
     $reviewPullRequests = [System.Collections.Generic.List[object]]::new()
-    foreach ($candidate in @(
-        & gh pr list --repo $config.ForkRepo --state all --head $expectedBranch --limit 20 --json number,title,state,headRefName,headRefOid,url,updatedAt |
-            ConvertFrom-Json
-    )) {
+    $headCandidatesRaw = & gh pr list --repo $config.ForkRepo --state all --head $expectedBranch --limit 1000 --json number,title,state,headRefName,headRefOid,url,updatedAt
+    if ($LASTEXITCODE -ne 0) { throw "Cannot discover prior mirror PRs for $number." }
+    $headCandidates = @($headCandidatesRaw | ConvertFrom-Json)
+    if ($headCandidates.Count -ge 1000) { throw "Mirror history for $number reached the API search limit; reconcile its saved request ledger before proceeding." }
+    foreach ($candidate in $headCandidates) {
         $reviewPullRequests.Add($candidate)
     }
-    foreach ($candidate in @(
-        & gh pr list --repo $config.ForkRepo --state all --search "`"[PR $number]`" in:title" --limit 20 --json number,title,state,headRefName,headRefOid,url,updatedAt |
-            ConvertFrom-Json |
-            Where-Object { $_.title -match "^\[PR $number\]\s" }
-    )) {
+    $titleCandidatesRaw = & gh pr list --repo $config.ForkRepo --state all --search "`"[PR $number]`" in:title" --limit 1000 --json number,title,state,headRefName,headRefOid,url,updatedAt
+    if ($LASTEXITCODE -ne 0) { throw "Cannot discover legacy mirror PRs for $number." }
+    $titleCandidates = @($titleCandidatesRaw | ConvertFrom-Json)
+    if ($titleCandidates.Count -ge 1000) { throw "Legacy mirror search for $number reached the API search limit; reconcile its saved request ledger before proceeding." }
+    foreach ($candidate in @($titleCandidates | Where-Object { $_.title -match "^\[PR $number\]\s" })) {
         if ($candidate.number -notin @($reviewPullRequests.number)) {
             $reviewPullRequests.Add($candidate)
         }
@@ -113,7 +116,23 @@ foreach ($number in $PRNumber) {
     $newestCommitAt = $null
     $latestCopilotReviewAt = $null
     $latestCopilotReview = $null
+    $savedRow = @($savedRows | Where-Object number -eq $number)
+    if ($savedRow.Count -gt 1) { throw "Duplicate saved request history for PR $number." }
+    $saved = if ($savedRow.Count) { $savedRow[0] } else { $null }
+    $requestsUsed = [int]$saved.round
+    $observedRequests = 0
+    foreach ($candidate in $reviewPullRequests) {
+        $candidateEndpoint = "repos/$($config.ForkRepo)/pulls/$($candidate.number)"
+        $candidatePr = Invoke-GhGet $candidateEndpoint
+        $candidateReviews = @(Get-GhPagedItems "$candidateEndpoint/reviews")
+        $candidateTimeline = @(Get-GhPagedItems "repos/$($config.ForkRepo)/issues/$($candidate.number)/timeline")
+        $observedRequests += (Get-CopilotRequestState $candidatePr $candidateReviews $candidateTimeline).RequestsUsed
+    }
+    $requestsUsed = [Math]::Max($requestsUsed, $observedRequests)
+    $requestStatus = $null
     if ($reviewPullRequestExists) {
+        $requestStatus = & (Join-Path $PSScriptRoot 'Get-CopilotReviewStatus.ps1') `
+            -ForkRepo $config.ForkRepo -PRNumber $reviewPullRequest.number -HeadSha $branchSha -RequestsUsed $requestsUsed
         $reviews = @(Get-GhPagedItems -Endpoint "repos/$($config.ForkRepo)/pulls/$($reviewPullRequest.number)/reviews")
         $copilotReviews = @(
             $reviews |
@@ -132,11 +151,8 @@ foreach ($number in $PRNumber) {
             -ForkOwner $config.ForkOwner `
             -PRNumber ([int]$reviewPullRequest.number)
 
-        $reviewDetails = & gh pr view $reviewPullRequest.number --repo $config.ForkRepo --json commits | ConvertFrom-Json
-        $commitDates = @($reviewDetails.commits | ForEach-Object { [datetime]$_.committedDate })
-        if ($commitDates.Count -gt 0) {
-            $newestCommitAt = $commitDates | Sort-Object | Select-Object -Last 1
-        }
+        $headCommit = Invoke-GhGet "repos/$($config.ForkRepo)/git/commits/$branchSha"
+        $newestCommitAt = [datetime]$headCommit.committer.date
     }
 
     $resumeAction = Get-ReviewResumeAction `
@@ -148,7 +164,19 @@ foreach ($number in $PRNumber) {
         -CopilotReviewCount $copilotReviews.Count `
         -UnresolvedThreadCount $unresolvedThreadCount `
         -LatestCopilotReviewAt $latestCopilotReviewAt `
-        -NewestCommitAt $newestCommitAt
+        -NewestCommitAt $newestCommitAt `
+        -RequestsUsed $requestsUsed `
+        -CloudUnavailable (($null -ne $upstream.changedFiles -and $upstream.changedFiles -gt 500) -or
+            $requestStatus.CloudUnavailable -eq $true) `
+        -LocalReviewCompleted ($saved.local_review.completed -eq $true -and
+            [string]$saved.local_review.head_sha -ceq [string]$upstream.headRefOid)
+
+    if ($resumeAction -eq 'resume-review-loop' -and $requestStatus.NextAction -eq 'request_copilot') {
+        $resumeAction = 'request-copilot-review'
+    }
+    if ($resumeAction -eq 'finalize-review-limit' -and $requestStatus.NextAction -eq 'check_saved_review') {
+        $resumeAction = 'wait-copilot-review'
+    }
 
     $results.Add([pscustomobject]@{
         upstreamPr = $number
@@ -163,13 +191,16 @@ foreach ($number in $PRNumber) {
         reviewPullRequestUrl = if ($reviewPullRequestExists) { [string]$reviewPullRequest.url } else { $null }
         worktreePath = $worktreePath
         copilotReviewCount = $copilotReviews.Count
+        requestsUsed = $requestsUsed
+        requestStatus = $requestStatus
         latestCopilotReviewAt = $latestCopilotReviewAt
         latestCopilotReviewId = if ($latestCopilotReview) { [long]$latestCopilotReview.id } else { $null }
         latestCopilotReviewCommit = if ($latestCopilotReview) { [string]$latestCopilotReview.commit_id } else { $null }
         newestCommitAt = $newestCommitAt
         unresolvedCopilotThreads = [int]$unresolvedThreadCount
         resumeAction = $resumeAction
-        mustRebuild = $resumeAction -ne 'fresh-mirror'
+        validationRequired = $resumeAction -in @('rebuild-and-draft', 'validate-and-draft-local', 'finalize-review-limit')
+        mustRebuild = $false
     })
 }
 

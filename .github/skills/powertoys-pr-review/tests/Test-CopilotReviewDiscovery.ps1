@@ -17,10 +17,14 @@ function New-Review([long]$Id, [string]$HeadSha = $head, [datetimeoffset]$At = $
         body = 'Findings: None'; html_url = "https://github.com/example/PowerToys/pull/860#pullrequestreview-$Id"
     }
 }
-function Reset-Fixture {
+function Reset-Fixture([switch]$Request) {
     $fixture.calls = [Collections.Generic.List[string]]::new()
     $fixture.reviews = @(1..100 | ForEach-Object { New-Review $_ -At $requestedAt.AddDays(-1) })
     $fixture.reviews += New-Review 101
+    if ($Request) {
+        foreach ($review in $fixture.reviews) { $review.user = @{ login = 'some-human' } }
+    }
+    $fixture.changedFiles = 20
     $fixture.liveHead = $head
     $fixture.pending = @()
     $fixture.failEndpoint = ''
@@ -36,6 +40,7 @@ function Reset-Fixture {
     $fixture.threadStalledCursor = $false
     $fixture.renamedThreadAuthor = $false
     $fixture.timeline = @()
+    $fixture.reviewComments = @()
 }
 
 # No GitHub writes or waits: exercise the real scripts through a strict gh fake.
@@ -91,12 +96,17 @@ function gh {
         return '{"requested_reviewers":[]}'
     }
     if ($endpoint -eq 'repos/example/PowerToys/pulls/860') {
-        return (@{ head = @{ sha = $fixture.liveHead }; requested_reviewers = $fixture.pending } | ConvertTo-Json -Depth 5 -Compress)
+        return (@{ head = @{ sha = $fixture.liveHead }; changed_files = $fixture.changedFiles; requested_reviewers = $fixture.pending } | ConvertTo-Json -Depth 5 -Compress)
     }
     if ($endpoint -match '^repos/example/PowerToys/pulls/860/reviews\?per_page=100&page=(\d+)$') {
         if ($fixture.malformed) { return 'not-json' }
         $page = [int]$Matches[1]
         $batch = @($fixture.reviews | Select-Object -Skip (($page - 1) * 100) -First 100)
+        return (ConvertTo-Json -InputObject $batch -Depth 5 -Compress)
+    }
+    if ($endpoint -match '^repos/example/PowerToys/pulls/860/reviews/\d+/comments\?per_page=100&page=(\d+)$') {
+        $page = [int]$Matches[1]
+        $batch = @($fixture.reviewComments | Select-Object -Skip (($page - 1) * 100) -First 100)
         return (ConvertTo-Json -InputObject $batch -Depth 5 -Compress)
     }
     if ($endpoint -match '^repos/example/PowerToys/issues/860/timeline\?per_page=100&page=(\d+)$') {
@@ -138,7 +148,7 @@ try {
     }
     Assert-True ($fixture.calls.Count -eq 0 -and $fixture.postCount -eq 0) 'Cap rejection happens before any API read or write.'
     foreach ($used in @(0, 1, 2)) {
-        Reset-Fixture
+        Reset-Fixture -Request
         $fixture.completeOnPost = $true
         $result = Send-Request -Used $used
         Assert-True ($result.Submitted -and $fixture.postCount -eq 1) "Used count $used allows exactly one remaining request."
@@ -190,14 +200,14 @@ try {
     $fixture.pending = @(@{ login = 'copilot-pull-request-reviewer[bot]' })
     $status = Read-Status
     Assert-True (-not $status.Submitted -and $status.RequestPending -and $status.ReviewsScanned -eq 0) 'Empty review list preserves genuine pending state.'
-    Assert-Fails { Send-Request } 'already pending' 'Duplicate requests are rejected.'
+    Assert-True ((Send-Request).RequestObserved) 'Duplicate requests recover the pending identity instead of failing.'
     Assert-True ($fixture.postCount -eq 0) 'Pending request did not trigger a POST.'
 
     Reset-Fixture
     $fixture.reviews = @()
     $fixture.pending = @(@{ login = 'Copilot'; id = 175728472 })
     Assert-True ((Read-Status).RequestPending) 'Stable bot identity preserves pending state under the current Copilot login.'
-    Assert-Fails { Send-Request } 'already pending' 'Current Copilot assignment rejects duplicate requests.'
+    Assert-True ((Send-Request).RequestObserved) 'Current Copilot assignment recovers without a duplicate request.'
     Assert-True ($fixture.postCount -eq 0) 'Current Copilot assignment is detected before any POST.'
 
     Reset-Fixture
@@ -208,12 +218,21 @@ try {
     }
     $fixture.timeline = @(1..100 | ForEach-Object { @{ id = $_; event = 'labeled' } }) + @($automaticRequest)
     $fixture.reviews = @()
-    Assert-Fails { Send-Request } 'Reconcile automatic and saved requests' 'Mirror-creation automatic requests cannot retain a fresh zero allowance.'
-    Assert-Fails { Send-Request -Used 1 } 'saved Copilot request.*requested_reviewers is empty' 'An accepted automatic request is resumed even when the pending-reviewer collection is empty.'
+    Assert-True ((Send-Request).RequestsUsed -eq 1) 'Mirror-creation automatic request is recovered and counted rather than getting stuck.'
+    Assert-True ((Send-Request -Used 1).RequestedAt -eq $automaticAt) 'An accepted automatic request is resumed with its real timestamp even when requested_reviewers is empty.'
     Assert-True ($fixture.postCount -eq 0 -and $fixture.calls -contains 'repos/example/PowerToys/issues/860/timeline?per_page=100&page=2') 'Automatic request detection paginates without another POST.'
+    $implicitReview = New-Review 90 -At $automaticAt.AddMinutes(-20)
+    $laterRequests = @($automaticRequest, @{
+        id = 102; event = 'review_requested'; created_at = $automaticAt.AddSeconds(1).ToString('o')
+        requested_reviewer = @{ login = 'Copilot'; id = 175728472 }
+    })
+    $history = Get-CopilotRequestState @{ requested_reviewers = @() } @($implicitReview) $laterRequests
+    Assert-True ($history.RequestsUsed -eq 3) 'An earlier implicit automatic review plus two later requests cannot be undercounted as two.'
+    $history = Get-CopilotRequestState @{ requested_reviewers = @(@{ login = 'Copilot'; id = 175728472 }) } @($implicitReview) @()
+    Assert-True ($history.RequestsUsed -eq 2) 'Pending automatic work without a native event is not hidden by a previous submitted review.'
     $fixture.reviews = @(New-Review 101 -At $automaticAt.AddSeconds(1))
     $fixture.reviews[0].user.login = 'some-human'
-    Assert-Fails { Send-Request -Used 1 } 'saved Copilot request' 'A human review does not consume an outstanding automatic Copilot request.'
+    Assert-True ((Send-Request -Used 1).RequestObserved -and $fixture.postCount -eq 0) 'A human review does not consume an outstanding automatic Copilot request.'
     $fixture.reviews[0].user.login = 'copilot-pull-request-reviewer[bot]'
     $fixture.completeOnPost = $true
     Assert-True ((Send-Request -Used 1).Submitted -and $fixture.postCount -eq 1) 'A submitted Copilot response allows a reconciled subsequent round.'
@@ -247,30 +266,58 @@ try {
     $fixture.malformed = $true
     Assert-Fails { Read-Status } 'JSON' 'Malformed JSON fails explicitly.'
 
-    Reset-Fixture
+    Reset-Fixture -Request
     $fixture.completeOnPost = $true
     $result = Send-Request
     Assert-True ($result.Submitted -and $result.ReviewId -eq 102) 'Fast completion with empty requested_reviewers is discovered immediately.'
     Assert-True ($result.AfterReviewId -eq 101 -and $null -ne $result.RequestedAt -and $result.HeadSha -eq $head) 'Request returns a resumable identity.'
     Assert-True ($fixture.postCount -eq 1 -and $fixture.sleepCount -eq 0) 'Timeout 0 performs one immediate check without waiting.'
 
-    Reset-Fixture
+    Reset-Fixture -Request
     $result = Send-Request
     Assert-True (-not $result.Submitted -and $fixture.postCount -eq 1 -and $fixture.sleepCount -eq 0) 'Bounded no-result check returns resume state without polling.'
-    Reset-Fixture
+    Reset-Fixture -Request
     $fixture.completeOnSleep = $true
     $result = Send-Request 1
     Assert-True ($result.Submitted -and $fixture.sleepCount -eq 1 -and $fixture.postCount -eq 1) 'Subsequent poll also uses complete pagination.'
-    Reset-Fixture
+    Reset-Fixture -Request
     $fixture.failEndpoint = 'repos/example/PowerToys/pulls/860/requested_reviewers'
     Assert-Fails { Send-Request } 'GitHub API request failed: POST' 'POST failure is not reported as a review timeout.'
-    Reset-Fixture
+    Reset-Fixture -Request
     $fixture.failAfterPost = $true
     Assert-Fails { Send-Request } 'GitHub API request failed' 'Polling failure is not reported as a review timeout.'
-    Reset-Fixture
+    Reset-Fixture -Request
     $fixture.moveOnPost = $true
     Assert-Fails { Send-Request } 'Fork head moved' 'Head movement during a request requires reconciliation.'
 
+    Reset-Fixture -Request
+    $missing = & (Join-Path $scripts 'Get-CopilotReviewStatus.ps1') -ForkRepo example/PowerToys -PRNumber 860 -HeadSha $head
+    Assert-True ($missing.NextAction -eq 'request_copilot' -and $missing.RequestsUsed -eq 0) 'A mirror with no automatic request gets an explicit request operation.'
+    $fixture.changedFiles = 501
+    $fallback = Send-Request
+    Assert-True ($fallback.NextAction -eq 'local_review_once' -and $fallback.CloudUnavailable -and
+        $fixture.postCount -eq 0 -and $fallback.RequestsUsed -eq 0) '501 changed files selects one local pass without wasting a cloud request.'
+    $fixture.changedFiles = 500
+    Assert-True (-not (Read-Status).CloudUnavailable) '500 files does not invent a provider refusal.'
+    $fixture.failEndpoint = 'repos/example/PowerToys/pulls/860'
+    Assert-Fails { Read-Status } 'GitHub API request failed' 'Authentication/API errors are not local-fallback evidence.'
+    Reset-Fixture
+    $fixture.reviews = @(New-Review 101)
+    $fixture.reviews[0].body = "I couldn't review this pull request because it exceeds the changed file limit."
+    $status = Read-Status
+    Assert-True ($status.CloudUnavailable -and $status.CloudLimitation -eq 'provider_refusal' -and
+        $status.CloudLimitationEvidence.review_id -eq 101) 'Actual matching-head provider refusal with no inline comments permits the local pass.'
+    Assert-True ((Send-Request -Used 1).NextAction -eq 'local_review_once' -and $fixture.postCount -eq 0) 'Refused review is not repeatedly requested.'
+    $fixture.reviewComments = @(1..101 | ForEach-Object { @{ id = $_; body = 'Concrete finding' } })
+    $status = Read-Status
+    Assert-True (-not $status.CloudUnavailable -and $status.NextAction -eq 'process_review' -and
+        $fixture.calls -contains 'repos/example/PowerToys/pulls/860/reviews/101/comments?per_page=100&page=2') 'A limitation warning with substantive inline findings still processes the complete review.'
+    $fixture.failEndpoint = 'repos/example/PowerToys/pulls/860/reviews/101/comments?per_page=100&page=2'
+    Assert-Fails { Read-Status } 'GitHub API request failed' 'Unavailable later comment pages cannot certify empty provider refusal.'
+    Reset-Fixture -Request
+    $capped = & (Join-Path $scripts 'Get-CopilotReviewStatus.ps1') -ForkRepo example/PowerToys `
+        -PRNumber 860 -HeadSha $head -RequestsUsed 3 -RequestedAt ([datetimeoffset]::UtcNow.AddMinutes(-11))
+    Assert-True ($capped.NextAction -eq 'finalize_review_limit' -and -not $capped.Submitted) 'Exhausted no-analysis requests finish without claiming a clean review.'
     Reset-Fixture
     $count = & (Join-Path $scripts 'Get-UnresolvedCopilotThreads.ps1') -ForkOwner example -PRNumber 860
     Assert-True ($count -eq 1) 'Unresolved Copilot thread beyond 100 is counted; other bots are not Copilot.'

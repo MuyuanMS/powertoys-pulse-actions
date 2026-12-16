@@ -11,7 +11,7 @@ This also applies to architectural early exit and request-cap drafts.
 
 The drafted review combines the **Phase 0 context/process findings** and the **code findings** into the set of actions a maintainer would take. Depending on Phase 0's disposition (0e), the review may be primarily a request for missing context (demo/CLA/validation), a close/redirect (duplicate/superseded/compound-quality), a code-suggestion set, or a combination.
 
-> **Gate — convergence or an explicit grounded exit.** A clean result requires the worker loop's clean evidence: a fresh **0**-comment review and **0** unresolved threads, plus required validation. The three-request cap and [architectural early exit](./architecture-review.md) allow independently grounded author-facing drafts without convergence. Do not copy raw cloud comments or claim a replacement was implemented/tested when it was not. A proven architectural concern does not require a speculative reviewer-authored redesign before drafting; literal suggestions still require exact-patch validation.
+> **Gate — adjudicated completion or a grounded exit.** Approval-ready requires substantive matching-head cloud evidence, all findings conclusively disposed (which may be a zero-comment review), zero unresolved threads and required exact-upstream validation. Do not require another zero-comment request once existing findings are conclusively disposed. The request cap, architectural exit and confirmed-cloud-unavailable [single local pass](./local-review.md) permit independently grounded drafts without cloud convergence, never invented approval or discarded findings. Literal suggestions still require exact-patch validation.
 
 **9a. Draft the context actions (from Phase 0), community PRs only.** Use the per-gate reply templates in [phase0-context-review.md](./phase0-context-review.md#reply-templates-per-gate). Batch multiple asks into one comment, lead with thanks, and only ask for things the author actually owes (0b). For members/collaborators/bots, skip 9a.
 
@@ -28,6 +28,9 @@ Quality guidelines:
 - If the fix removes code, explain why it is safe. If it is structural, briefly explain the design choice.
 - Keep a respectful, collaborative tone.
 - Keep public comments self-contained. Never mention a fork repository, fork PR, worktree, internal review loop, or private validation provenance.
+- Complete [final quality adjudication](./review-quality.md), including exact
+  literal command receipts. Revalidate edits to final prose or context before
+  publication; a dashboard edit cannot inherit the original wording's proof.
 
 ### Format for each suggestion comment
 
@@ -47,8 +50,8 @@ Quality guidelines:
 ````
 
 **Severity definitions:**
-- **`critical`** — crash, data loss, security vulnerability, or broken core functionality.
-- **`high`** — a bug users will likely encounter, a significant logic error, or a resource leak.
+- **`critical`** — proven security-boundary violation, unrecoverable data loss, or widespread unavailability; explain reachable preconditions and broad impact, not merely a plausible crash.
+- **`high`** — a common crash or major regression, a significant logic error, or a substantial resource leak with demonstrated impact.
 - **`medium`** — a correctness issue in edge cases, missing validation, or poor error handling.
 - **`low`** — style, naming, minor optimization, or defensive coding.
 
