@@ -388137,16 +388137,16 @@ window.BOARD_INDEX = {
       "comments": 3,
       "assessment": {
         "policy": "pr-readiness-v1",
-        "phase": "preflight",
-        "decision": "awaiting_review",
+        "phase": "post_review",
+        "decision": "nothing_to_post",
         "head_sha": "93a77d0129bd9d2aa71a879a0fdd77ee353eddbe",
-        "assessed_at": "2026-12-15T03:15:07.8393776+00:00",
+        "assessed_at": "2026-12-16T04:08:08.6864093+00:00",
         "source_updated_at": "2026-12-14T14:08:11Z",
         "scores": {
           "feature_behavior": 5,
           "architecture": 5,
           "completeness": 5,
-          "volume": null
+          "volume": 5
         }
       }
     },
@@ -390776,11 +390776,21 @@ window.BOARD_INDEX = {
         "type": "approve",
         "label": "Approve"
       },
+      "needs_revalidation": false,
       "assessment": {
         "policy": "pr-readiness-v1",
-        "decision": "needs_revalidation"
-      },
-      "needs_revalidation": false
+        "phase": "post_review",
+        "decision": "nothing_to_post",
+        "head_sha": "7e9344ce40f2842b14202457c1704658c26b625d",
+        "assessed_at": "2026-12-16T04:10:12.8733724+00:00",
+        "source_updated_at": "2026-12-16T03:20:34Z",
+        "scores": {
+          "feature_behavior": 5,
+          "architecture": 5,
+          "completeness": 4,
+          "volume": 5
+        }
+      }
     },
     {
       "id": "pr-52880",
