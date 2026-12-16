@@ -8,6 +8,7 @@ function Invoke-ScopedAssessmentDataGeneration {
         [Parameter(Mandatory)][string]$CandidateDataPath,
         [Parameter(Mandatory)][string]$LiveMetadataPath,
         [string]$ValidationReceiptPath,
+        [string]$FinalityWithdrawalReceiptPath,
         [switch]$IncludeCmdPal,
         [switch]$ValidateOnly
     )
@@ -26,6 +27,18 @@ function Invoke-ScopedAssessmentDataGeneration {
     }
     if ($ValidationReceiptPath -and ($receipt.schemaVersion -ne 1 -or $receipt.validator -cne 'Test-PrAssessment.ps1' -or
         $receipt.assessments -isnot [Array])) { throw 'A strict assessment validation receipt is required.' }
+    $withdrawals = @()
+    if ($FinalityWithdrawalReceiptPath) {
+        $withdrawalReceipt = Get-Content -LiteralPath $FinalityWithdrawalReceiptPath -Raw | ConvertFrom-Json -DateKind String
+        $withdrawals = @($withdrawalReceipt.assessments)
+        if (-not $ValidationReceiptPath -or $withdrawalReceipt.schemaVersion -ne 1 -or
+            $withdrawalReceipt.operation -cne 'withdraw_invalid_assessment_finality' -or
+            $withdrawalReceipt.assessments -isnot [Array] -or $withdrawals.Count -ne $Numbers.Count -or
+            @($withdrawals.number | Sort-Object -Unique).Count -ne $Numbers.Count -or
+            @($withdrawals | Where-Object { $_.number -notin $Numbers }).Count) {
+            throw 'Finality withdrawal requires strict validation and one explicit receipt per selected assessment.'
+        }
+    }
     $originals = [ordered]@{}
     $outputs = [ordered]@{}
     $written = [Collections.Generic.List[string]]::new()
@@ -95,7 +108,16 @@ function Invoke-ScopedAssessmentDataGeneration {
         }
         $target = Join-Path $data "assessments\$number.json"
         $oldText = & $readOriginal $target
-        if ($oldText) { Assert-PrAssessmentReplacement $r ($oldText | ConvertFrom-Json -DateKind String) }
+        $withdrawal = @($withdrawals | Where-Object number -EQ $number)
+        if ($withdrawal.Count) {
+            if (-not $oldText) { throw 'Finality withdrawal requires an existing independent assessment.' }
+            $review = (& $readOriginal (Join-Path $data "items\$number.json")) | ConvertFrom-Json -DateKind String
+        }
+        if ($oldText) {
+            $replacement = @{ Candidate = $r; Existing = ($oldText | ConvertFrom-Json -DateKind String) }
+            if ($withdrawal.Count) { $replacement.FinalityWithdrawal = $withdrawal[0]; $replacement.ReviewArtifact = $review }
+            Assert-PrAssessmentReplacement @replacement
+        }
         # A legacy current final score is protected too, until migration has produced a sidecar.
         if (-not $oldText -and $rows[0].review_readiness.phase -eq 'post_review' -and
             $rows[0].review_readiness.head_sha -ceq $r.head_sha -and

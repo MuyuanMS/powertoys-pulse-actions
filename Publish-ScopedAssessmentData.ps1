@@ -5,6 +5,7 @@ param(
     [Parameter(Mandatory)][string]$CandidateDataPath,
     [Parameter(Mandatory)][string]$LiveMetadataPath,
     [string]$ValidationReceiptPath,
+    [string]$FinalityWithdrawalReceiptPath,
     [switch]$IncludeCmdPal,
     [switch]$ValidateOnly
 )
