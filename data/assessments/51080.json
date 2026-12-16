@@ -1,44 +1,50 @@
 {
   "schema_version": 1,
   "policy": "pr-readiness-v1",
-  "phase": "post_review",
-  "head_sha": "b90472a8a7b7a97ddc5aca591ddc662513c082a9",
-  "assessed_at": "2026-12-14T01:39:41.6220194Z",
-  "source_updated_at": "2026-11-27T12:58:46Z",
-  "decision": "eligible",
-  "proposal_digest": "f5061737aa67555d5e6853e37fd2db38c32a6d3a8194542adff0880438d0fb7e",
+  "phase": "preflight",
+  "head_sha": "6caf3c7bc1caf9aae6b2015119c10374b28f723b",
+  "assessed_at": "2026-12-16T02:11:52.7877684+00:00",
+  "source_updated_at": "2026-12-15T14:21:55Z",
+  "decision": "awaiting_review",
+  "proposal_digest": null,
   "maintainer_summary": null,
   "dimensions": {
     "feature_behavior": {
       "score": 5,
-      "rationale": "Interrupted saves and transient read locks should not silently destroy settings or the only unreadable copy.",
+      "rationale": "Preserves the established settings contract: failed saves should not truncate valid settings, brief sharing failures should not lose settings, and unreadable content should remain recoverable. The current source keeps public signatures, JSON serialization, upgrade/default policy and the throwing versus logging save APIs; linked reports establish the existing data-loss symptoms. No new maintainer agreement is presumed.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/pull/51080",
-        "https://github.com/microsoft/PowerToys/pull/51080/files"
+        "https://github.com/microsoft/PowerToys/blob/6caf3c7bc1caf9aae6b2015119c10374b28f723b/src/settings-ui/Settings.UI.Library/SettingsUtils.cs#L81-L225",
+        "https://github.com/microsoft/PowerToys/blob/6caf3c7bc1caf9aae6b2015119c10374b28f723b/src/settings-ui/Settings.UI.Library/SettingsUtils.cs#L264-L398",
+        "https://github.com/microsoft/PowerToys/issues/37996",
+        "https://github.com/microsoft/PowerToys/issues/32342#issuecomment-2046240659"
       ],
       "needed": null
     },
     "architecture": {
       "score": 4,
-      "rationale": "Keeps SettingsUtils APIs and uses adjacent temporary-file publication, bounded retries and reparse write-through; metadata semantics remain ordinary review work.",
+      "rationale": "A bounded change inside the existing SettingsUtils/IFile and SettingPath boundary: both save APIs retain one core path; same-directory temporary publication, bounded retries and a corruption sidecar require no new service, persistence schema or module-specific API. Last-write notification and symbolic-link write-through address existing integration contracts. Replacement metadata and failure-edge semantics remain ordinary review decisions, not an agreed redesign.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/pull/51080",
-        "https://github.com/microsoft/PowerToys/pull/51080/files"
+        "https://github.com/microsoft/PowerToys/blob/6caf3c7bc1caf9aae6b2015119c10374b28f723b/src/settings-ui/Settings.UI.Library/SettingsUtils.cs#L278-L398",
+        "https://github.com/microsoft/PowerToys/blob/6caf3c7bc1caf9aae6b2015119c10374b28f723b/src/settings-ui/Settings.UI.Library/Utilities/Helper.cs#L56-L96",
+        "https://github.com/microsoft/PowerToys/blob/6caf3c7bc1caf9aae6b2015119c10374b28f723b/src/common/SettingsAPI/FileWatcher.cpp#L23-L50"
       ],
       "needed": null
     },
     "completeness": {
       "score": 4,
-      "rationale": "Shared save/read paths, flush/rename/cleanup/watch notification and test sources implement the core; retained atomic suggestions are not presumed correct.",
+      "rationale": "Core implementation and integration are present at this head: atomic shared saves with flush/cleanup, bounded reads and rename retries, unreadable-copy handling in both default-loading overloads, and watcher notification. Eleven focused fault-injection test methods plus the updated strict EnvironmentVariables persistence fixture cover the new write boundary and CLI SaveSettingsOrThrow failure contract. Remaining platform/metadata/contention edge cases are localized review work; reported test results are not treated as independently executed validation.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/pull/51080",
-        "https://github.com/microsoft/PowerToys/pull/51080/files"
+        "https://github.com/microsoft/PowerToys/blob/6caf3c7bc1caf9aae6b2015119c10374b28f723b/src/settings-ui/Settings.UI.Library/SettingsUtils.cs#L107-L225",
+        "https://github.com/microsoft/PowerToys/blob/6caf3c7bc1caf9aae6b2015119c10374b28f723b/src/settings-ui/Settings.UI.Library/SettingsUtils.cs#L233-L398",
+        "https://github.com/microsoft/PowerToys/blob/6caf3c7bc1caf9aae6b2015119c10374b28f723b/src/settings-ui/Settings.UI.UnitTests/ModelsTests/SettingsUtilsTests.cs#L116-L468",
+        "https://github.com/microsoft/PowerToys/blob/6caf3c7bc1caf9aae6b2015119c10374b28f723b/src/settings-ui/Settings.UI.UnitTests/ViewModelTests/EnvironmentVariables.cs#L153-L316",
+        "https://github.com/microsoft/PowerToys/pull/51080"
       ],
       "needed": null
     },
     "volume": {
-      "score": 4,
-      "rationale": "The metadata call/helper pair remains wholly new as one atomic group; the backup read and write retries are distinct additional comments. No threads/reviews exist; automated intake/CI, CLA and author pings are excluded.",
+      "score": null,
+      "rationale": "Pending the actual current-head final proposal bundle and digest, complete atomic-group duplicate adjudication and binding to the live root audit. Fresh complete upstream pages contain no review threads, submitted reviews or inline comments; four issue comments are non-finding notices/responses. An older-head review cannot supply the current proposal count or digest.",
       "evidence": [
         "https://github.com/microsoft/PowerToys/pull/51080"
       ],
@@ -46,39 +52,7 @@
     }
   },
   "agreements": [],
-  "volume": {
-    "raw_proposed": 4,
-    "distinct_new": 4,
-    "existing_unresolved_automatic": 0,
-    "combined": 4,
-    "proposals": [
-      {
-        "id": "preserve-settings-metadata-call",
-        "decision": "new",
-        "reason": "Distinct required member of an intact wholly new atomic group; not duplicated in live existing feedback.",
-        "duplicate_of": null
-      },
-      {
-        "id": "preserve-settings-metadata-helper",
-        "decision": "new",
-        "reason": "Distinct required member of an intact wholly new atomic group; not duplicated in live existing feedback.",
-        "duplicate_of": null
-      },
-      {
-        "id": "retry-unreadable-settings-recovery-read",
-        "decision": "new",
-        "reason": "Distinct new change request, not duplicated by another active proposal or existing feedback.",
-        "duplicate_of": null
-      },
-      {
-        "id": "retry-corrupt-copy-on-transient-lock",
-        "decision": "new",
-        "reason": "Distinct new change request, not duplicated by another active proposal or existing feedback.",
-        "duplicate_of": null
-      }
-    ],
-    "existing_comments": []
-  },
+  "volume": null,
   "number": 51080,
   "kind": "pr_assessment"
 }

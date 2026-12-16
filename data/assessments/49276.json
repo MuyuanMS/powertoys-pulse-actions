@@ -2,55 +2,56 @@
   "schema_version": 1,
   "policy": "pr-readiness-v1",
   "phase": "preflight",
-  "head_sha": "d66f2c58c84d673cabbd4775613b961917885dce",
-  "assessed_at": "2026-12-14T01:17:35.0985336+00:00",
-  "source_updated_at": "2026-12-11T20:24:44Z",
+  "head_sha": "9541635f2d9152d9a9b4ce7418464d501f1fd302",
+  "assessed_at": "2026-12-16T02:14:33.4746428+00:00",
+  "source_updated_at": "2026-12-15T21:55:27Z",
   "decision": "awaiting_review",
   "maintainer_summary": null,
   "dimensions": {
     "feature_behavior": {
       "score": 5,
-      "rationale": "The scoped behavior follows explicit maintainer direction: groups of remappings selected in the Keyboard Manager editor, by hotkey, or by keyboard recognition; new mappings belong to the selected profile. This is one active remap profile, not simultaneous per-device remapping or Windows layout switching. The current source implements that scope and documents the ordinary-key trigger and identical-model limitations. Stable profile IDs with separate display-name metadata were expressly agreed; later UI refinement does not reverse the accepted feature direction.",
+      "rationale": "Implements the explicitly discussed scope: one active remapping profile, manual selection, cycle hotkey and opt-in keyboard recognition, not simultaneous per-device remapping or Windows layout switching. Maintainer discussion explicitly supports profiles, editor placement and stable identity with display-name metadata. Raw Input limitations, same-model identity sharing and hard-copy duplication are disclosed rather than a claim to solve the broader linked layout request.",
       "evidence": [
         "https://github.com/microsoft/PowerToys/pull/49276#issuecomment-5523654116",
         "https://github.com/microsoft/PowerToys/pull/49276#issuecomment-5536111767",
         "https://github.com/microsoft/PowerToys/pull/49276#issuecomment-5779305867",
-        "https://github.com/microsoft/PowerToys/blob/d66f2c58c84d673cabbd4775613b961917885dce/src/modules/keyboardmanager/KeyboardManagerEngineLibrary/KeyboardManager.cpp#L118-L233",
-        "https://github.com/microsoft/PowerToys/issues/1460#issuecomment-1186378982"
+        "https://github.com/microsoft/PowerToys/pull/49276",
+        "https://github.com/microsoft/PowerToys/blob/9541635f2d9152d9a9b4ce7418464d501f1fd302/src/modules/keyboardmanager/KeyboardManagerEngineLibrary/KeyboardManager.cpp#L118-L233"
       ],
       "needed": null
     },
     "architecture": {
       "score": 4,
-      "rationale": "The implementation extends the existing activeConfiguration-to-profile-file model, shared editor membership store, named reload event and native remap handlers rather than adding a parallel cache or input driver. Raw Input requests a switch; the hook-thread gate stages and applies the replacement while preserving held-key handling. Stable filename IDs and separate display metadata match the agreed model. Broader cross-process settings-writer coordination was explicitly deferred by the maintainer. Gate/worker synchronization and the recent upstream integration remain bounded review details within this architecture, not evidence of an unagreed redesign.",
+      "rationale": "Retains activeConfiguration, per-profile native JSON and the existing shared editor membership model. Device assignment and display metadata are sidecars; profile switching stages State for safe hook-thread adoption and checked settings replacement precedes reload. Maintainer explicitly deferred universal Settings synchronization and deletion/in-flight-switch coordination to broader design work. New thread/hook/store boundaries remain normal substantive review concerns; agreement is not a blanket concurrency certification.",
       "evidence": [
         "https://github.com/microsoft/PowerToys/pull/49276#issuecomment-5779305867",
         "https://github.com/microsoft/PowerToys/pull/49276#pullrequestreview-6022801277",
         "https://github.com/microsoft/PowerToys/pull/49276#pullrequestreview-6085393849",
-        "https://github.com/microsoft/PowerToys/blob/d66f2c58c84d673cabbd4775613b961917885dce/src/modules/keyboardmanager/KeyboardManagerEngineLibrary/ProfileSwapGate.cpp#L60-L121",
-        "https://github.com/microsoft/PowerToys/blob/d66f2c58c84d673cabbd4775613b961917885dce/src/modules/keyboardmanager/KeyboardManagerEngineLibrary/KeyboardManager.cpp#L575-L705",
-        "https://github.com/microsoft/PowerToys/blob/d66f2c58c84d673cabbd4775613b961917885dce/src/modules/keyboardmanager/KeyboardManagerEditorUI/Settings/ProfileManager.cs#L300-L336"
+        "https://github.com/microsoft/PowerToys/blob/9541635f2d9152d9a9b4ce7418464d501f1fd302/src/modules/keyboardmanager/KeyboardManagerEngineLibrary/ProfileSwapGate.h",
+        "https://github.com/microsoft/PowerToys/blob/9541635f2d9152d9a9b4ce7418464d501f1fd302/src/modules/keyboardmanager/KeyboardManagerEditorUI/Settings/ProfileManager.cs#L300-L430"
       ],
       "needed": null
     },
     "completeness": {
       "score": 4,
-      "rationale": "The core is implemented across engine switching, profile create/copy/delete, keyboard assignments, editor reload and dialog targeting, legacy disabled-row migration, backup/restore, DSC and bug-report redaction, with focused regression fixtures in the changed source. Display-name storage is present; its UI and broader writer coordination are scoped follow-ups rather than absent core foundations. The current merge retains both service-availability and profile-target checks after delete confirmation, and carries elevated-shortcut approvals into replacement tables. This source assessment does not certify executable tests or UI behavior; hook/worker integration still requires ordinary final review and validation.",
+      "rationale": "Core engine, editor create/switch/delete and assignment flows, stable-id metadata, migration, backup/restore, DSC, settings-save preservation, report redaction and focused regression fixtures are present in the complete 86-file authored change. The latest merge preserves captured dialog targets in the coordinator prepare callback and service-then-profile delete checks. Four new profile dialogs still bypass the upstream modal coordinator, a localized integration gap, not missing foundations. Rename/cycle-hotkey UX and broader coordination remain explicitly scoped follow-ups. Author-reported builds/tests are not independently reproduced.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/blob/d66f2c58c84d673cabbd4775613b961917885dce/src/modules/keyboardmanager/KeyboardManagerEditorUI/Settings/ProfileManager.cs#L385-L585",
-        "https://github.com/microsoft/PowerToys/blob/d66f2c58c84d673cabbd4775613b961917885dce/src/modules/keyboardmanager/KeyboardManagerEditorUI/Settings/SettingsManager.cs#L733-L793",
-        "https://github.com/microsoft/PowerToys/blob/d66f2c58c84d673cabbd4775613b961917885dce/src/settings-ui/Settings.UI.Library/SettingsBackupAndRestoreUtils.cs",
-        "https://github.com/microsoft/PowerToys/blob/d66f2c58c84d673cabbd4775613b961917885dce/src/dsc/v3/PowerToys.DSC/Models/KeyboardManager/KeyboardManagerSettingsInput.cs",
-        "https://github.com/microsoft/PowerToys/blob/d66f2c58c84d673cabbd4775613b961917885dce/tools/BugReportTool/BugReportTool/Main.cpp",
-        "https://github.com/microsoft/PowerToys/blob/d66f2c58c84d673cabbd4775613b961917885dce/src/modules/keyboardmanager/KeyboardManagerEngineTest/ProfileSwapGateTests.cpp#L492-L548",
-        "https://github.com/microsoft/PowerToys/pull/49276#issuecomment-7633639422"
+        "https://github.com/microsoft/PowerToys/pull/49276/files",
+        "https://github.com/microsoft/PowerToys/pull/49276#issuecomment-7751116784",
+        "https://github.com/microsoft/PowerToys/pull/49276#issuecomment-5779305867",
+        "https://github.com/microsoft/PowerToys/pull/49276#pullrequestreview-6022801277",
+        "https://github.com/microsoft/PowerToys/blob/9541635f2d9152d9a9b4ce7418464d501f1fd302/src/modules/keyboardmanager/KeyboardManagerEditorUI/Pages/MainPage.xaml.cs#L1132-L1180",
+        "https://github.com/microsoft/PowerToys/blob/9541635f2d9152d9a9b4ce7418464d501f1fd302/src/settings-ui/Settings.UI.Library/SettingsBackupAndRestoreUtils.cs"
       ],
       "needed": null
     },
     "volume": {
       "score": null,
-      "rationale": "Pending a completed substantive review of this head and its validated final proposal bundle. The current in-progress review item with an empty proposal array is not a completed zero-finding review, so final new-comment and combined volume remain unestablished.",
-      "evidence": [],
+      "rationale": "Pending an actual supported final current-head proposal bundle, digest and atomic-group duplicate audit. All 58 issue comments, 44 submitted reviews, 72 inline comments and 42 native threads/replies were read and reconciled; all native threads are resolved. Independent automated findings in older review bodies remain explicitly audited with comment-specific Bot provenance and current source counterevidence, not silently erased by summary text, author says fixed, or outdated status. Known review artifacts are old-head neutral/in-progress records and cannot supply current final proposals.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/pull/49276",
+        "https://github.com/microsoft/PowerToys/pull/49276#issuecomment-7751116784"
+      ],
       "needed": null
     }
   },
@@ -61,7 +62,7 @@
       "scope": [
         "behavior"
       ],
-      "evidence": "Specifies profiles as groups of remappings, manual/shortcut/keyboard recognition selection, creation into the active profile and profile duplication; asks rather than decides the sharing semantics."
+      "evidence": "Explicit profile model: groups of remappings selected in UI, by shortcut or keyboard recognition; new mapping belongs to the active profile."
     },
     {
       "maintainer": "niels9001",
@@ -69,7 +70,7 @@
       "scope": [
         "behavior"
       ],
-      "evidence": "Explicitly places profile management in the Keyboard Manager editor, not Settings, and offers later UX tweaks."
+      "evidence": "Explicitly places profiles in the Keyboard Manager editor, with later UX adjustments."
     },
     {
       "maintainer": "niels9001",
@@ -78,24 +79,15 @@
         "behavior",
         "architecture"
       ],
-      "evidence": "Explicitly agrees to display-name metadata in this PR and proposes a separate UI PR targeting it. This supports stable-ID/name separation, not approval of every later implementation detail."
+      "evidence": "Explicitly agrees to display name as metadata in this PR, extensible to later properties, and a separate UI PR targeting this one."
     },
     {
       "maintainer": "moooyo",
       "url": "https://github.com/microsoft/PowerToys/pull/49276#pullrequestreview-6022801277",
       "scope": [
-        "behavior",
         "architecture"
       ],
-      "evidence": "Explicitly permits the remaining Settings synchronization (#4) and deletion/in-flight-switch coordination (#7) to wait for a broader design follow-up while requiring dialog targeting and localized correctness fixes here; the later November 27 review reconfirms that scope."
-    },
-    {
-      "maintainer": "moooyo",
-      "url": "https://github.com/microsoft/PowerToys/pull/49276#issuecomment-7579031446",
-      "scope": [
-        "behavior"
-      ],
-      "evidence": "Says LGTM and requests conflict resolution and another review. This is historical scoped support before the subsequent merges, not current-head approval or completed current-head review."
+      "evidence": "Explicitly defers remaining Settings synchronization (#4) and deletion/in-flight-switch coordination (#7) to broader design follow-up; other listed correctness items still required here."
     }
   ],
   "volume": null,
