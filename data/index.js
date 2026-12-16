@@ -88,7 +88,7 @@ window.BOARD_INDEX = {
     "open_prs": 279,
     "open_issues": 11218,
     "community": 10345,
-    "artifacts": 2267,
+    "artifacts": 2268,
     "assessments": 155
   },
   "impact": {
@@ -2365,7 +2365,8 @@ window.BOARD_INDEX = {
     52763,
     52876,
     52765,
-    52875
+    52875,
+    52880
   ],
   "items": [
     {
@@ -390757,34 +390758,37 @@ window.BOARD_INDEX = {
       "kind": "pr",
       "number": 52880,
       "url": "https://github.com/microsoft/PowerToys/pull/52880",
-      "title": "Update YamlDotNet to 18.1.1",
       "author": "crutkas",
       "state": "open",
-      "is_draft": false,
       "is_community": false,
       "mine": false,
       "is_cmdpal": false,
-      "track": null,
-      "stage": null,
-      "owes": "us",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": false,
-      "agent_status": "none",
       "issue_type": null,
-      "proposed_open": 0,
-      "primary_action": null,
-      "labels": [
-        "Ready for review"
-      ],
       "assignees": [],
       "created_at": "2026-12-16T03:09:35Z",
-      "updated_at": "2026-12-16T03:20:40Z",
       "comments": 1,
       "priority": null,
       "review_decision": null,
       "ci_state": null,
       "merge_state": null,
+      "track": "review",
+      "stage": "review_ready",
+      "owes": "us",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": true,
+      "agent_status": "review",
+      "title": "Update YamlDotNet to 18.1.1",
+      "updated_at": "2026-12-16T03:20:40Z",
+      "is_draft": false,
+      "labels": [
+        "Ready for review"
+      ],
+      "proposed_open": 0,
+      "primary_action": {
+        "type": "approve",
+        "label": "Approve"
+      },
       "assessment": {
         "policy": "pr-readiness-v1",
         "phase": "preflight",
@@ -390798,7 +390802,8 @@ window.BOARD_INDEX = {
           "completeness": 4,
           "volume": null
         }
-      }
+      },
+      "needs_revalidation": false
     },
     {
       "id": "pr-52879",
