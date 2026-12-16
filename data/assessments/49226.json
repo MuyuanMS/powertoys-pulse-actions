@@ -1,16 +1,17 @@
 {
   "schema_version": 1,
   "policy": "pr-readiness-v1",
-  "phase": "preflight",
+  "phase": "post_review",
   "head_sha": "64b8ac7f887f040a9cee1f1f2103ef8a84185a65",
-  "assessed_at": "2026-12-14T01:13:03.6672189+00:00",
+  "assessed_at": "2026-12-16T05:37:29.2304876+00:00",
   "source_updated_at": "2026-12-12T19:21:36Z",
-  "decision": "awaiting_review",
+  "decision": "eligible",
+  "proposal_digest": "3ad0fec814ccc38d0a705433ef6ee518f5facf10e6598877a7625bee9d8f6e07",
   "maintainer_summary": null,
   "dimensions": {
     "feature_behavior": {
       "score": 4,
-      "rationale": "Optional theme-adaptive module tray icons follow the established enhancement direction. niels9001 supported that direction while requesting suitable dark/light artwork and separate PRs; this is not approval of every implementation detail. The Mouse Without Borders option defaults off and preserves the existing color path when disabled. Master-toggle fan-out and status-overlay behavior remain bounded review details.",
+      "rationale": "Optional module tray icons remain within the enhancement direction supported by niels9001, with suitable light/dark artwork and separate PRs requested. The supported review identifies that the advertised master toggle names consumers absent at this head; narrowing the advertised scope is a bounded correction, not evidence against the accepted feature direction. No blanket approval of master-toggle details is inferred.",
       "evidence": [
         "https://github.com/microsoft/PowerToys/issues/48389#issuecomment-4918353032",
         "https://github.com/microsoft/PowerToys/blob/64b8ac7f887f040a9cee1f1f2103ef8a84185a65/src/settings-ui/Settings.UI.Library/MouseWithoutBordersProperties.cs#L53-L58",
@@ -21,7 +22,7 @@
     },
     "architecture": {
       "score": 4,
-      "rationale": "Uses the existing Settings UI view-model/settings serialization flow and Mouse Without Borders settings reload callback, with UI-thread tray refresh and a disposable shared registry theme listener. System-theme icon selection matches the runner's existing design. The included common foundation and cross-module fan-out extend existing settings/notification mechanisms rather than replace the module architecture; lifetime, synchronization and sibling-module integration remain reviewable implementation decisions.",
+      "rationale": "Settings serialization, reload callbacks, UI-thread refresh and the shared theme listener remain within the existing module architecture. The supported review demonstrates JSON fan-out without corresponding Awake, ZoomIt and PowerDisplay consumers. Aligning that producer/consumer contract or limiting scope is a localized architectural integration decision; no replacement architecture or previously accepted redesign is assumed.",
       "evidence": [
         "https://github.com/microsoft/PowerToys/blob/64b8ac7f887f040a9cee1f1f2103ef8a84185a65/src/modules/MouseWithoutBorders/App/Class/Setting.cs#L75-L188",
         "https://github.com/microsoft/PowerToys/blob/64b8ac7f887f040a9cee1f1f2103ef8a84185a65/src/common/ManagedCommon/ThemeListener.cs",
@@ -33,19 +34,22 @@
     },
     "completeness": {
       "score": 4,
-      "rationale": "The core Mouse Without Borders path is present: serialized option, bound settings control, file reload effect, startup/theme-change refresh, listener disposal, copied icon assets and focused reload tests. Shared foundation code is included in this diff despite the declared dependency on PR #49221. Final artwork is explicitly still placeholder, and cross-module inheritance plus persistence/theme-switch verification remain localized follow-up work; this is not a claim of runtime or merge readiness.",
+      "rationale": "The core Mouse Without Borders option, settings binding/reload, tray refresh/listener lifecycle, icon files and reload tests are present. The supported review establishes missing consumers for three additionally advertised modules and misleading module-only wording. Restricting the advertised consumer list and separating module wording is an available localized correction; it does not require rebuilding the core feature. Final artwork and the separate startup/fan-out failure-path checks remain outstanding. This score is not a native-validation, clean-review or merge-readiness claim.",
       "evidence": [
         "https://github.com/microsoft/PowerToys/pull/49226",
         "https://github.com/microsoft/PowerToys/pull/49226/files",
         "https://github.com/microsoft/PowerToys/blob/64b8ac7f887f040a9cee1f1f2103ef8a84185a65/src/modules/MouseWithoutBorders/MouseWithoutBorders.UnitTests/SettingsReloadTests.cs",
         "https://github.com/microsoft/PowerToys/blob/64b8ac7f887f040a9cee1f1f2103ef8a84185a65/src/settings-ui/Settings.UI/ViewModels/MouseWithoutBordersViewModel.cs#L119-L130",
-        "https://github.com/microsoft/PowerToys/pull/49221#pullrequestreview-4897926501"
+        "https://github.com/microsoft/PowerToys/pull/49221#pullrequestreview-4897926501",
+        "https://github.com/microsoft/PowerToys/blob/64b8ac7f887f040a9cee1f1f2103ef8a84185a65/src/settings-ui/Settings.UI.Library/AwakeProperties.cs",
+        "https://github.com/microsoft/PowerToys/blob/64b8ac7f887f040a9cee1f1f2103ef8a84185a65/src/modules/ZoomIt/ZoomIt/ZoomItSettings.h#L90-L164",
+        "https://github.com/microsoft/PowerToys/blob/64b8ac7f887f040a9cee1f1f2103ef8a84185a65/src/modules/powerdisplay/PowerDisplay/Helpers/TrayIconService.cs#L110-L150"
       ],
       "needed": null
     },
     "volume": {
-      "score": null,
-      "rationale": "Pending an actual validated current-head review proposal payload. The current review checkpoint is pending, not a completed review; absence of upstream review threads does not establish zero proposed findings.",
+      "score": 5,
+      "rationale": "The final supported proposal contains one distinct new companion finding. Complete upstream review-thread, standalone-review and issue-comment inventories contain no unresolved automatic review findings; the two automated issue comments are CI/intake notices. Combined feedback volume is one. Private unvalidated literal drafts are not part of this proposal.",
       "evidence": [
         "https://github.com/microsoft/PowerToys/pull/49226"
       ],
@@ -62,7 +66,21 @@
       "evidence": "Supports the value of theme-adaptive monochrome icons, requests suitable light/dark artwork with design-team involvement and separate PRs. Covers the feature direction only, not the current master-toggle fan-out implementation or an architectural redesign."
     }
   ],
-  "volume": null,
+  "volume": {
+    "raw_proposed": 1,
+    "distinct_new": 1,
+    "existing_unresolved_automatic": 0,
+    "combined": 1,
+    "proposals": [
+      {
+        "id": "match-advertised-tray-consumers",
+        "decision": "new",
+        "reason": "One coherent advertised-consumer contract finding; no upstream thread, submitted review or issue-comment finding duplicates it. Its scope includes the General consumer list and misleading reuse of that list by the module-only setting.",
+        "duplicate_of": null
+      }
+    ],
+    "existing_comments": []
+  },
   "number": 49226,
   "kind": "pr_assessment"
 }

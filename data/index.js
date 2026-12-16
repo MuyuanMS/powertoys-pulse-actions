@@ -8562,16 +8562,16 @@ window.BOARD_INDEX = {
       },
       "assessment": {
         "policy": "pr-readiness-v1",
-        "phase": "preflight",
-        "decision": "awaiting_review",
+        "phase": "post_review",
+        "decision": "eligible",
         "head_sha": "64b8ac7f887f040a9cee1f1f2103ef8a84185a65",
-        "assessed_at": "2026-12-14T01:13:03.6672189+00:00",
+        "assessed_at": "2026-12-16T05:37:29.2304876+00:00",
         "source_updated_at": "2026-12-12T19:21:36Z",
         "scores": {
           "feature_behavior": 4,
           "architecture": 4,
           "completeness": 4,
-          "volume": null
+          "volume": 5
         }
       }
     },
@@ -386102,21 +386102,21 @@ window.BOARD_INDEX = {
         "type": "post_review",
         "label": "Post general instruction-consistency comment"
       },
+      "needs_revalidation": false,
       "assessment": {
         "policy": "pr-readiness-v1",
-        "phase": "preflight",
-        "decision": "awaiting_review",
+        "phase": "post_review",
+        "decision": "eligible",
         "head_sha": "b6d4d6c2e8d27500d22326baa733f36a50e5963f",
-        "assessed_at": "2026-12-15T03:02:15.4603073+00:00",
+        "assessed_at": "2026-12-16T05:38:44.3488498+00:00",
         "source_updated_at": "2026-12-14T13:05:45Z",
         "scores": {
           "feature_behavior": 4,
           "architecture": 5,
           "completeness": 4,
-          "volume": null
+          "volume": 5
         }
-      },
-      "needs_revalidation": false
+      }
     },
     {
       "issue_type": null,
@@ -389830,7 +389830,17 @@ window.BOARD_INDEX = {
       },
       "assessment": {
         "policy": "pr-readiness-v1",
-        "decision": "needs_revalidation"
+        "phase": "post_review",
+        "decision": "nothing_to_post",
+        "head_sha": "ebc543028a10eefd0e2c8ff4af63709802184ce8",
+        "assessed_at": "2026-12-16T05:35:34.2244352+00:00",
+        "source_updated_at": "2026-12-16T03:19:46Z",
+        "scores": {
+          "feature_behavior": 4,
+          "architecture": 5,
+          "completeness": 5,
+          "volume": 5
+        }
       }
     },
     {
