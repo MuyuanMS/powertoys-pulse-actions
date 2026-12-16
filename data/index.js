@@ -88,7 +88,7 @@ window.BOARD_INDEX = {
     "open_prs": 280,
     "open_issues": 11218,
     "community": 10345,
-    "artifacts": 2292,
+    "artifacts": 2293,
     "assessments": 155
   },
   "impact": {
@@ -2390,7 +2390,8 @@ window.BOARD_INDEX = {
     52836,
     52832,
     52833,
-    52838
+    52838,
+    52840
   ],
   "items": [
     {
@@ -389727,16 +389728,7 @@ window.BOARD_INDEX = {
       }
     },
     {
-      "track": null,
-      "stage": null,
-      "owes": "us",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": false,
-      "agent_status": "none",
       "issue_type": null,
-      "proposed_open": 0,
-      "primary_action": null,
       "priority": null,
       "review_decision": null,
       "ci_state": null,
@@ -389745,21 +389737,33 @@ window.BOARD_INDEX = {
       "kind": "pr",
       "number": 52840,
       "url": "https://github.com/microsoft/PowerToys/pull/52840",
-      "title": "Build: update HelixToolkit to 2.27.3",
       "author": "crutkas",
       "state": "open",
-      "is_draft": false,
       "is_community": false,
       "mine": false,
       "is_cmdpal": false,
+      "assignees": [],
+      "created_at": "2026-12-15T06:59:20Z",
+      "comments": 1,
+      "track": "review",
+      "stage": "review_ready",
+      "owes": "maintainer",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": true,
+      "agent_status": "review",
+      "title": "Build: update HelixToolkit to 2.27.3",
+      "updated_at": "2026-12-16T03:19:46Z",
+      "is_draft": false,
       "labels": [
         "Product-File Explorer",
         "Ready for review"
       ],
-      "assignees": [],
-      "created_at": "2026-12-15T06:59:20Z",
-      "updated_at": "2026-12-16T03:19:46Z",
-      "comments": 1,
+      "proposed_open": 0,
+      "primary_action": {
+        "type": "approve",
+        "label": "Approve"
+      },
       "assessment": {
         "policy": "pr-readiness-v1",
         "decision": "needs_revalidation"
@@ -390033,6 +390037,18 @@ window.BOARD_INDEX = {
       "review_decision": null,
       "ci_state": null,
       "merge_state": null,
+      "id": "pr-52874",
+      "kind": "pr",
+      "number": 52874,
+      "url": "https://github.com/microsoft/PowerToys/pull/52874",
+      "author": "crutkas",
+      "state": "open",
+      "is_community": false,
+      "mine": false,
+      "is_cmdpal": false,
+      "assignees": [],
+      "created_at": "2026-12-16T00:53:11Z",
+      "comments": 1,
       "track": "review",
       "stage": "review_ready",
       "owes": "maintainer",
@@ -390040,30 +390056,17 @@ window.BOARD_INDEX = {
       "waiting_since": null,
       "has_artifact": true,
       "agent_status": "review",
+      "title": "Update System.Reactive to 7.0.0",
+      "updated_at": "2026-12-16T03:20:31Z",
+      "is_draft": false,
+      "labels": [
+        "Ready for review"
+      ],
       "proposed_open": 0,
       "primary_action": {
         "type": "approve",
         "label": "Approve"
       },
-      "needs_revalidation": false,
-      "id": "pr-52874",
-      "kind": "pr",
-      "number": 52874,
-      "url": "https://github.com/microsoft/PowerToys/pull/52874",
-      "title": "Update System.Reactive to 7.0.0",
-      "author": "crutkas",
-      "state": "open",
-      "is_draft": false,
-      "is_community": false,
-      "mine": false,
-      "is_cmdpal": false,
-      "labels": [
-        "Ready for review"
-      ],
-      "assignees": [],
-      "created_at": "2026-12-16T00:53:11Z",
-      "updated_at": "2026-12-16T03:20:31Z",
-      "comments": 1,
       "assessment": {
         "policy": "pr-readiness-v1",
         "phase": "post_review",
@@ -390077,7 +390080,8 @@ window.BOARD_INDEX = {
           "completeness": 4,
           "volume": 5
         }
-      }
+      },
+      "needs_revalidation": false
     },
     {
       "issue_type": null,
@@ -390085,6 +390089,18 @@ window.BOARD_INDEX = {
       "review_decision": null,
       "ci_state": null,
       "merge_state": null,
+      "id": "pr-52871",
+      "kind": "pr",
+      "number": 52871,
+      "url": "https://github.com/microsoft/PowerToys/pull/52871",
+      "author": "crutkas",
+      "state": "open",
+      "is_community": false,
+      "mine": false,
+      "is_cmdpal": false,
+      "assignees": [],
+      "created_at": "2026-12-16T00:01:24Z",
+      "comments": 1,
       "track": "review",
       "stage": "review_ready",
       "owes": "us",
@@ -390092,30 +390108,17 @@ window.BOARD_INDEX = {
       "waiting_since": null,
       "has_artifact": true,
       "agent_status": "review",
+      "title": "Update System.Reactive to 6.1.0",
+      "updated_at": "2026-12-16T03:20:28Z",
+      "is_draft": false,
+      "labels": [
+        "Ready for review"
+      ],
       "proposed_open": 0,
       "primary_action": {
         "type": "approve",
         "label": "Approve PR"
       },
-      "needs_revalidation": false,
-      "id": "pr-52871",
-      "kind": "pr",
-      "number": 52871,
-      "url": "https://github.com/microsoft/PowerToys/pull/52871",
-      "title": "Update System.Reactive to 6.1.0",
-      "author": "crutkas",
-      "state": "open",
-      "is_draft": false,
-      "is_community": false,
-      "mine": false,
-      "is_cmdpal": false,
-      "labels": [
-        "Ready for review"
-      ],
-      "assignees": [],
-      "created_at": "2026-12-16T00:01:24Z",
-      "updated_at": "2026-12-16T03:20:28Z",
-      "comments": 1,
       "assessment": {
         "policy": "pr-readiness-v1",
         "phase": "post_review",
@@ -390129,7 +390132,8 @@ window.BOARD_INDEX = {
           "completeness": 5,
           "volume": 5
         }
-      }
+      },
+      "needs_revalidation": false
     },
     {
       "issue_type": null,
@@ -390137,6 +390141,18 @@ window.BOARD_INDEX = {
       "review_decision": null,
       "ci_state": null,
       "merge_state": null,
+      "id": "pr-52870",
+      "kind": "pr",
+      "number": 52870,
+      "url": "https://github.com/microsoft/PowerToys/pull/52870",
+      "author": "crutkas",
+      "state": "open",
+      "is_community": false,
+      "mine": false,
+      "is_cmdpal": false,
+      "assignees": [],
+      "created_at": "2026-12-15T23:35:10Z",
+      "comments": 1,
       "track": "review",
       "stage": "review_ready",
       "owes": "us",
@@ -390144,30 +390160,17 @@ window.BOARD_INDEX = {
       "waiting_since": null,
       "has_artifact": true,
       "agent_status": "review",
+      "title": "Update SharpCompress to 0.50.12",
+      "updated_at": "2026-12-16T03:20:25Z",
+      "is_draft": false,
+      "labels": [
+        "Ready for review"
+      ],
       "proposed_open": 0,
       "primary_action": {
         "type": "approve",
         "label": "Approve PR (as me)"
       },
-      "needs_revalidation": false,
-      "id": "pr-52870",
-      "kind": "pr",
-      "number": 52870,
-      "url": "https://github.com/microsoft/PowerToys/pull/52870",
-      "title": "Update SharpCompress to 0.50.12",
-      "author": "crutkas",
-      "state": "open",
-      "is_draft": false,
-      "is_community": false,
-      "mine": false,
-      "is_cmdpal": false,
-      "labels": [
-        "Ready for review"
-      ],
-      "assignees": [],
-      "created_at": "2026-12-15T23:35:10Z",
-      "updated_at": "2026-12-16T03:20:25Z",
-      "comments": 1,
       "assessment": {
         "policy": "pr-readiness-v1",
         "phase": "post_review",
@@ -390181,7 +390184,8 @@ window.BOARD_INDEX = {
           "completeness": 5,
           "volume": 5
         }
-      }
+      },
+      "needs_revalidation": false
     },
     {
       "issue_type": null,
