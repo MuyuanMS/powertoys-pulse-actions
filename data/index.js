@@ -5848,50 +5848,36 @@ window.BOARD_INDEX = {
       "review_decision": "REVIEW_REQUIRED",
       "ci_state": null,
       "merge_state": "BLOCKED",
+      "id": "pr-51392",
+      "kind": "pr",
+      "number": 51392,
+      "url": "https://github.com/microsoft/PowerToys/pull/51392",
+      "author": "wandugu",
+      "state": "open",
+      "is_community": true,
+      "mine": false,
+      "is_cmdpal": false,
+      "assignees": [
+        "LegendaryBlair"
+      ],
+      "created_at": "2026-10-18T17:29:28Z",
+      "comments": 6,
       "track": "review",
-      "stage": "review_in_progress",
+      "stage": "completed_no_action",
       "owes": "us",
       "pending_author": false,
       "waiting_since": null,
       "has_artifact": true,
       "agent_status": "review",
-      "proposed_open": 0,
-      "primary_action": null,
-      "review_readiness": {
-        "policy": "pr-readiness-v1",
-        "phase": "preflight",
-        "decision": "awaiting_review",
-        "head_sha": "8e544067a68aefbcecb87e117a2f5bb0dcf2818d",
-        "assessed_at": "2026-12-10T08:02:56.4310800+00:00",
-        "source_updated_at": "2026-11-10T07:29:04Z",
-        "scores": {
-          "feature_behavior": 5,
-          "architecture": 5,
-          "completeness": 4,
-          "volume": null
-        }
-      },
-      "id": "pr-51392",
-      "kind": "pr",
-      "number": 51392,
-      "url": "https://github.com/microsoft/PowerToys/pull/51392",
       "title": "[MouseWithoutBorders] Fix InputInjector startup probe and fall back to SendInput on COMException",
-      "author": "wandugu",
-      "state": "open",
+      "updated_at": "2026-11-10T07:29:04Z",
       "is_draft": false,
-      "is_community": true,
-      "mine": false,
-      "is_cmdpal": false,
       "labels": [
         "Product-Mouse Without Borders",
         "Ready for review"
       ],
-      "assignees": [
-        "LegendaryBlair"
-      ],
-      "created_at": "2026-10-18T17:29:28Z",
-      "updated_at": "2026-11-10T07:29:04Z",
-      "comments": 6,
+      "proposed_open": 0,
+      "primary_action": null,
       "assessment": {
         "policy": "pr-readiness-v1",
         "phase": "post_review",
@@ -5905,7 +5891,8 @@ window.BOARD_INDEX = {
           "completeness": 4,
           "volume": 5
         }
-      }
+      },
+      "needs_revalidation": false
     },
     {
       "issue_type": null,
