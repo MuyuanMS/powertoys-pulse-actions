@@ -387586,16 +387586,16 @@ window.BOARD_INDEX = {
       "comments": 2,
       "assessment": {
         "policy": "pr-readiness-v1",
-        "phase": "preflight",
-        "decision": "awaiting_review",
+        "phase": "post_review",
+        "decision": "nothing_to_post",
         "head_sha": "3b064dbad7653a4a12be33c3b7c969de9b592d76",
-        "assessed_at": "2026-12-14T03:18:17.6819024+00:00",
+        "assessed_at": "2026-12-16T04:44:17.3390581+00:00",
         "source_updated_at": "2026-12-12T19:00:53Z",
         "scores": {
           "feature_behavior": 5,
           "architecture": 5,
           "completeness": 5,
-          "volume": null
+          "volume": 5
         }
       }
     },
