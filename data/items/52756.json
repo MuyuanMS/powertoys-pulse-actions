@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 3,
+  "number": 52756,
+  "kind": "pr",
+  "repository": "microsoft/PowerToys",
+  "title": "Color Picker: replace reflection {Binding} with compiled x:Bind",
+  "url": "https://github.com/microsoft/PowerToys/pull/52756",
+  "track": "review",
+  "stage": "awaiting_review_approval",
+  "owes": "maintainer",
+  "pending_author": false,
+  "generated_at": "2026-12-16T03:22:28.3736957+00:00",
+  "evaluated_at": "2026-12-16T03:22:28.3736957+00:00",
+  "source_updated_at": "2026-12-12T19:01:20Z",
+  "head_sha": "4af3060584ac9ff95be0396a7d5205f380f482c8",
+  "proposed_comments": [
+    {
+      "id": "empty-history-binding-lifecycle-test",
+      "title": "Add regression coverage for the empty-history binding lifecycle",
+      "kind": "inline",
+      "in_diff": true,
+      "path": "src/modules/colorPicker/ColorPickerUI/Views/ColorEditorView.xaml.cs",
+      "line": 141,
+      "side": "RIGHT",
+      "body": "### Add regression coverage for the empty-history binding lifecycle\n\n**Severity:** `low`\n\n`ColorEditorViewTests` currently tests only static helpers, and `ColorEditorViewModelTests` does not construct the view, so neither exercises this new identity guard or the compiled TwoWay selection binding. The manual empty-editor and selection comparisons are useful counterevidence to a current defect, but do not leave an automated regression test for this initialization ordering.\n\nPlease add a focused WinUI-hosted test that:\n\n1. Assigns the editor's `DataContext` while history is empty, before the view is loaded, then loads, unloads and reloads the same view/model.\n2. Adds the first history color and asserts that initialization completes without exceptions and the displayed selection/color agrees with the model.\n3. Adds a second color, changes selection through the UI and verifies the model, then changes `SelectedColorIndex` through the model and verifies the UI.\n\nExercise the actual view and generated bindings rather than only testing the `ReferenceEquals` condition or the model in isolation.",
+      "severity": "low",
+      "disposition": "proposed",
+      "confidence": {
+        "score": 88,
+        "rationale": "Complete exact-head module test-source inventory has no real-view lifecycle coverage; current helper/model tests cannot exercise generated bindings. This is a narrowly scoped test gap, not a reproduced product defect."
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "post-review-52756-lifecycle-test",
+      "type": "post_review",
+      "label": "Post the regression-test coverage comment",
+      "review": {
+        "event": "COMMENT"
+      }
+    }
+  ]
+}

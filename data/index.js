@@ -88,7 +88,7 @@ window.BOARD_INDEX = {
     "open_prs": 275,
     "open_issues": 11218,
     "community": 10345,
-    "artifacts": 2257,
+    "artifacts": 2258,
     "assessments": 147
   },
   "impact": {
@@ -2355,7 +2355,8 @@ window.BOARD_INDEX = {
     52870,
     52754,
     52868,
-    52755
+    52755,
+    52756
   ],
   "items": [
     {
@@ -387955,16 +387956,7 @@ window.BOARD_INDEX = {
       }
     },
     {
-      "track": null,
-      "stage": null,
-      "owes": "us",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": false,
-      "agent_status": "none",
       "issue_type": null,
-      "proposed_open": 0,
-      "primary_action": null,
       "priority": null,
       "review_decision": null,
       "ci_state": null,
@@ -387973,23 +387965,35 @@ window.BOARD_INDEX = {
       "kind": "pr",
       "number": 52756,
       "url": "https://github.com/microsoft/PowerToys/pull/52756",
-      "title": "Color Picker: replace reflection {Binding} with compiled x:Bind",
       "author": "niels9001",
       "state": "open",
-      "is_draft": false,
       "is_community": false,
       "mine": false,
       "is_cmdpal": false,
+      "assignees": [],
+      "created_at": "2026-12-12T12:05:51Z",
+      "comments": 2,
+      "track": "review",
+      "stage": "awaiting_review_approval",
+      "owes": "maintainer",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": true,
+      "agent_status": "review",
+      "title": "Color Picker: replace reflection {Binding} with compiled x:Bind",
+      "updated_at": "2026-12-12T19:01:20Z",
+      "is_draft": false,
       "labels": [
         "Needs-Author-Feedback",
         "Needs-Triage",
         "Product-Color Picker",
         "Needs-Team-Response"
       ],
-      "assignees": [],
-      "created_at": "2026-12-12T12:05:51Z",
-      "updated_at": "2026-12-12T19:01:20Z",
-      "comments": 2,
+      "proposed_open": 1,
+      "primary_action": {
+        "type": "post_review",
+        "label": "Post the regression-test coverage comment"
+      },
       "assessment": {
         "policy": "pr-readiness-v1",
         "phase": "preflight",
