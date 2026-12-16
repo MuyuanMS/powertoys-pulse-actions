@@ -9035,27 +9035,18 @@ window.BOARD_INDEX = {
       "mine": false,
       "is_cmdpal": false,
       "labels": [
-        "Product-FancyZones"
+        "Product-FancyZones",
+        "Ready for review"
       ],
       "assignees": [
         "MuyuanMS"
       ],
       "created_at": "2025-09-05T20:57:29Z",
-      "updated_at": "2026-08-31T11:24:48Z",
-      "comments": 4,
+      "updated_at": "2026-12-16T07:53:49Z",
+      "comments": 7,
       "assessment": {
         "policy": "pr-readiness-v1",
-        "phase": "preflight",
-        "decision": "awaiting_review",
-        "head_sha": "f0d6c56baab7843e38eff6e8c92dbca5e7b70450",
-        "assessed_at": "2026-12-16T07:11:58.1907554Z",
-        "source_updated_at": "2026-08-31T11:24:48Z",
-        "scores": {
-          "feature_behavior": 4,
-          "architecture": 4,
-          "completeness": 4,
-          "volume": null
-        }
+        "decision": "needs_revalidation"
       }
     },
     {
@@ -391234,7 +391225,6 @@ window.BOARD_INDEX = {
       "comments": 0
     }
   ],
-  "pr_inventory_updated_at": "2026-12-16T07:28:16.8023444+00:00",
   "assessment_numbers": [
     52257,
     52256,
@@ -391391,5 +391381,6 @@ window.BOARD_INDEX = {
     52876,
     52875,
     52880
-  ]
+  ],
+  "pr_inventory_updated_at": "2026-12-16T08:15:44.2935023+00:00"
 };
