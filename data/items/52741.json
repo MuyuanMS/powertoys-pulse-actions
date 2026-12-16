@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 5,
+  "number": 52741,
+  "kind": "pr",
+  "repository": "microsoft/PowerToys",
+  "title": "Render SVG files with Cimbalino.Resvg",
+  "url": "https://github.com/microsoft/PowerToys/pull/52741",
+  "track": "review",
+  "stage": "awaiting_review_approval",
+  "owes": "us",
+  "pending_author": false,
+  "generated_at": "2026-12-16T02:42:24.2210208+00:00",
+  "evaluated_at": "2026-12-16T02:42:24.2210208+00:00",
+  "source_updated_at": "2026-12-15T16:04:52Z",
+  "head_sha": "5dbc4efee08915f09a269d6ee2db11c929ece5e4",
+  "proposed_comments": [
+    {
+      "kind": "inline",
+      "body": "### Ship the native renderer's dependency notices\r\n\r\n**Severity:** `medium`\r\n\r\n**Affected code:** `NOTICE.md`'s resvg entry and `installer/PowerToysSetupVNext/generateAllFileComponents.ps1` / `Core.wxs`.\r\n\r\n**Problem:** This entry refers to `THIRD-PARTY-NOTICES.txt`, but Cimbalino.Resvg.NativeAssets.Windows 0.3.0 puts that file at the NuGet package root, separately from both runtime DLLs, with no build/content rule to copy it. The installer harvest includes DLLs but not `.txt` files, and the explicit notice component installs only the repository's `NOTICE.md`. That file does not contain, for example, the package's arrayref/David Roundy or Rust standard-library attributions.\r\n\r\n**Why it matters:** Distributing `resvg_net.dll` therefore loses dependency copyright/license material supplied with that binary; naming a file that remains in the NuGet cache does not deliver those notices to users.\r\n\r\n**Suggested change:**\r\n1. Make the native package's complete dependency-notice text part of the shipped notice materials, either by incorporating it into the existing installed `NOTICE.md`, or by explicitly copying and installing a dedicated notice file.\r\n2. Keep the notice tied to the selected native package version, and cover both Windows x64 and ARM64 payloads. Updating this reference sentence or enabling `.txt` harvesting alone is insufficient if the package-root file is never copied.\r\n\r\n**Verification:** The published 0.3.0 archive contains the notice at its root and the two DLLs under `runtimes/`, while the current installer source does not select that notice. After the change, check the distributable's file list and included notice text against the native package for both architectures; the dependency notices must accompany the shipped DLL, not just exist in a restore cache.",
+      "in_diff": true,
+      "line": 470,
+      "confidence": {
+        "score": 97,
+        "rationale": "Actual version-pinned release archive, missing concrete attribution examples and exact installer-source contract agree; no product execution assumption is needed for this delivery-path finding."
+      },
+      "side": "RIGHT",
+      "severity": "medium",
+      "path": "NOTICE.md",
+      "title": "Ship native renderer dependency notices",
+      "id": "pr52741-native-dependency-notices",
+      "disposition": "proposed"
+    }
+  ],
+  "actions": [
+    {
+      "type": "post_review",
+      "id": "review-pr52741-notices",
+      "review": {
+        "event": "COMMENT"
+      },
+      "label": "Post dependency-notice review comment"
+    }
+  ]
+}
