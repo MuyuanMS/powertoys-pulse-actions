@@ -388194,21 +388194,21 @@ window.BOARD_INDEX = {
         "type": "approve",
         "label": "Approve"
       },
+      "needs_revalidation": false,
       "assessment": {
         "policy": "pr-readiness-v1",
-        "phase": "preflight",
-        "decision": "awaiting_review",
+        "phase": "post_review",
+        "decision": "nothing_to_post",
         "head_sha": "b316b2f85e9d0c72cbddae8183b437274c41a089",
-        "assessed_at": "2026-12-14T02:48:24.0416239+00:00",
+        "assessed_at": "2026-12-16T06:51:21.6723575+00:00",
         "source_updated_at": "2026-12-12T19:00:15Z",
         "scores": {
           "feature_behavior": 5,
           "architecture": 5,
           "completeness": 5,
-          "volume": null
+          "volume": 5
         }
-      },
-      "needs_revalidation": false
+      }
     },
     {
       "track": null,
