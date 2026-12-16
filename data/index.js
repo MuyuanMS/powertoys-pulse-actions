@@ -3209,7 +3209,7 @@ window.BOARD_INDEX = {
         "phase": "preflight",
         "decision": "awaiting_review",
         "head_sha": "5ba308952ec00a307f27011f79092f8a093a7cd8",
-        "assessed_at": "2026-12-10T08:02:56.4310800+00:00",
+        "assessed_at": "2026-12-16T07:50:39.7226472Z",
         "source_updated_at": "2026-11-25T08:22:33Z",
         "scores": {
           "feature_behavior": 4,
