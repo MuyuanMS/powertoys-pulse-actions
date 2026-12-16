@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 2,
+  "number": 52803,
+  "kind": "pr",
+  "repository": "microsoft/PowerToys",
+  "title": "Notifications: move Keyboard Manager toast to shared library and add per-utility toast headers",
+  "url": "https://github.com/microsoft/PowerToys/pull/52803",
+  "track": "review",
+  "stage": "awaiting_review_approval",
+  "generated_at": "2026-12-16T04:33:38.8260429+00:00",
+  "evaluated_at": "2026-12-16T04:33:38.8260429+00:00",
+  "source_updated_at": "2026-12-14T15:52:37Z",
+  "head_sha": "0e6205c2c06e3b7705c87d45129d676e46d93e38",
+  "needs_revalidation": false,
+  "proposed_comments": [
+    {
+      "id": "utility-header-cold-start",
+      "kind": "inline",
+      "in_diff": true,
+      "path": "src/runner/main.cpp",
+      "line": 470,
+      "start_line": 469,
+      "side": "RIGHT",
+      "title": "Open utility Settings when PowerToys is not already running",
+      "severity": "medium",
+      "body": "### Open utility Settings when PowerToys is not already running\r\n\r\n**Affected code:** `src/runner/main.cpp`: `toast_notification_handler`, `open_menu_from_another_instance`, and `WinMain`.\r\n\r\n**Problem:** A valid header URI such as `powertoys://open_settings/FancyZones/` calls the instance-only helper and then returns `exit_success`. That helper only locates `PToyTrayIconWindow` and posts a message. If PowerToys has exited, there is no tray window to receive it, and `WinMain` immediately returns without starting the runner.\r\n\r\n**Why it matters:** A retained notification's new utility header cannot open its Settings page when PowerToys is not running, despite this being the header's advertised action.\r\n\r\n**Suggested change:**\r\n- Keep the existing handoff when a running instance is available.\r\n- Otherwise, carry the already validated page into normal runner/Settings startup, as the `--open-settings=<Page>` path does. Preserve rejection of invalid page names and avoid falling through into the update-notification case.\r\n\r\n**Verification:** The current control flow returns from `WinMain` before reaching normal argument parsing or `runner(...)`. Verify the corrected header action with an existing runner, after exiting PowerToys, and with an invalid page name.",
+      "confidence": {
+        "rationale": "Exact current source shows that the new validated per-page URI route uses an existing-window-only helper, then unconditionally exits before normal runner startup. The running-instance path and invalid-page guard were checked separately.",
+        "score": 94
+      }
+    }
+  ],
+  "actions": [
+    {
+      "label": "Post review",
+      "review": {
+        "event": "COMMENT"
+      },
+      "note": "One inline review comment.",
+      "type": "post_review",
+      "id": "post-review-52803"
+    }
+  ]
+}
