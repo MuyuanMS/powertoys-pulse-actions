@@ -387786,16 +387786,16 @@ window.BOARD_INDEX = {
       "comments": 3,
       "assessment": {
         "policy": "pr-readiness-v1",
-        "phase": "preflight",
-        "decision": "awaiting_review",
+        "phase": "post_review",
+        "decision": "nothing_to_post",
         "head_sha": "e55653195107002108cdb26239ab297229ab03a7",
-        "assessed_at": "2026-12-15T03:19:48.7648411+00:00",
+        "assessed_at": "2026-12-16T04:38:04.1862379+00:00",
         "source_updated_at": "2026-12-14T14:06:43Z",
         "scores": {
           "feature_behavior": 5,
           "architecture": 5,
           "completeness": 5,
-          "volume": null
+          "volume": 5
         }
       }
     },
@@ -387891,16 +387891,16 @@ window.BOARD_INDEX = {
       "comments": 3,
       "assessment": {
         "policy": "pr-readiness-v1",
-        "phase": "preflight",
-        "decision": "awaiting_review",
+        "phase": "post_review",
+        "decision": "nothing_to_post",
         "head_sha": "84bdc51addb23ff78d8c5cae02f65bf1723c4c1f",
-        "assessed_at": "2026-12-15T03:19:02.2110940+00:00",
+        "assessed_at": "2026-12-16T04:37:04.4542768+00:00",
         "source_updated_at": "2026-12-14T14:05:56Z",
         "scores": {
           "feature_behavior": 5,
           "architecture": 5,
           "completeness": 4,
-          "volume": null
+          "volume": 5
         }
       }
     },
@@ -387943,16 +387943,16 @@ window.BOARD_INDEX = {
       "comments": 2,
       "assessment": {
         "policy": "pr-readiness-v1",
-        "phase": "preflight",
-        "decision": "awaiting_review",
+        "phase": "post_review",
+        "decision": "nothing_to_post",
         "head_sha": "21387a13121117b58c617939dd4feb85100473bd",
-        "assessed_at": "2026-12-14T03:00:05.3910912+00:00",
+        "assessed_at": "2026-12-16T04:34:52.9560645+00:00",
         "source_updated_at": "2026-12-12T19:03:22Z",
         "scores": {
           "feature_behavior": 5,
           "architecture": 5,
           "completeness": 5,
-          "volume": null
+          "volume": 5
         }
       }
     },
