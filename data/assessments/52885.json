@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "policy": "pr-readiness-v1",
+  "phase": "preflight",
+  "head_sha": "8f62dcab09dedf8a49c047a0805239b80f926b51",
+  "assessed_at": "2026-12-16T11:03:28.4286922+00:00",
+  "source_updated_at": "2026-12-16T10:14:13Z",
+  "decision": "hold",
+  "maintainer_summary": "The regression-layering direction preserves product behavior and has substantial native coverage. Before treating the UI-test migration as complete, retain affected discovered regressions or integrate an executable replacement covering validation/accessibility recovery. Four existing automatic review roots remain unresolved; final additional-feedback volume is pending.",
+  "dimensions": {
+    "feature_behavior": {
+      "score": 5,
+      "rationale": "Preserves established PowerRename behavior: ordinary construction still reads the saved regex backend, the extracted Select All loop preserves item order and reference lifetime, and component-only startup/theming changes are default-off. Existing unchanged-name preview semantics are retained rather than redefined.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/blob/8f62dcab09dedf8a49c047a0805239b80f926b51/src/modules/powerrename/lib/PowerRenameRegEx.cpp#L449-L490",
+        "https://github.com/microsoft/PowerToys/blob/8f62dcab09dedf8a49c047a0805239b80f926b51/src/modules/powerrename/PowerRenameUILib/PowerRenameXAML/MainWindow.xaml.cpp#L1040-L1057",
+        "https://github.com/microsoft/PowerToys/blob/8f62dcab09dedf8a49c047a0805239b80f926b51/src/modules/powerrename/PowerRenameUILib/PowerRenameUI.vcxproj#L25-L101"
+      ],
+      "needed": null
+    },
+    "architecture": {
+      "score": 4,
+      "rationale": "Uses the existing regex, item/manager, Settings ViewModel and WinUI handler boundaries. Explicit construction and a module-local selection helper are bounded test seams, not a product redesign; the separate component build is isolated. Its missing execution integration is a completeness issue rather than evidence that the production architecture needs replacement.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/blob/8f62dcab09dedf8a49c047a0805239b80f926b51/src/modules/powerrename/PowerRenameUILib/PowerRenameSelectionCommands.h",
+        "https://github.com/microsoft/PowerToys/blob/8f62dcab09dedf8a49c047a0805239b80f926b51/src/modules/powerrename/PowerRenameUILib/PowerRenameUI.vcxproj#L62-L101",
+        "https://github.com/microsoft/PowerToys/blob/8f62dcab09dedf8a49c047a0805239b80f926b51/src/settings-ui/Settings.UI.UnitTests/ViewModelTests/PowerRename.cs"
+      ],
+      "needed": null
+    },
+    "completeness": {
+      "score": 2,
+      "rationale": "Substantive native and Settings tests are present, but the central regression migration removes discovered UI coverage before its component replacement has reproducible execution and result-checking integration. The default-off fixture requires an external owned-fixture controller, and the deleted invalid-regex test also covers visible validation and accessible Search HelpText recovery absent from that fixture. This is a missing replacement foundation, not a penalty for ordinary assertion defects or test volume.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/pull/52885#discussion_r4944116953",
+        "https://github.com/microsoft/PowerToys/blob/8f62dcab09dedf8a49c047a0805239b80f926b51/src/modules/powerrename/unittests/PowerRenameScopeComponentTests.cpp#L103-L116",
+        "https://github.com/microsoft/PowerToys/blob/8f62dcab09dedf8a49c047a0805239b80f926b51/src/modules/powerrename/PowerRenameUILib/PowerRenameUI.vcxproj#L84-L101",
+        "https://github.com/microsoft/PowerToys/blob/8f62dcab09dedf8a49c047a0805239b80f926b51/src/settings-ui/PowerRename.Settings.XamlTestHost/README.md#L50-L61",
+        "https://github.com/microsoft/PowerToys/pull/52885/files",
+        "https://github.com/microsoft/PowerToys/issues/40663"
+      ],
+      "needed": "Retain the affected discovered UI regression cases until executable replacement coverage preserves the removed preview, Apply, validation and accessibility recovery requirements, or integrate a reproducible owned-fixture controller with automated execution and result checking for that replacement."
+    },
+    "volume": {
+      "score": null,
+      "rationale": "Pending a final validated proposal scope. Four live unresolved automatic inline roots are established, but the remaining proposed feedback is not finalized; an incomplete review cannot establish a final new-comment count.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/pull/52885#pullrequestreview-6368980557",
+        "https://github.com/microsoft/PowerToys/pull/52885#discussion_r4944116953",
+        "https://github.com/microsoft/PowerToys/pull/52885#discussion_r4944117084",
+        "https://github.com/microsoft/PowerToys/pull/52885#discussion_r4944117182",
+        "https://github.com/microsoft/PowerToys/pull/52885#discussion_r4944117377"
+      ],
+      "needed": null
+    }
+  },
+  "agreements": [],
+  "volume": null,
+  "number": 52885,
+  "kind": "pr_assessment"
+}
