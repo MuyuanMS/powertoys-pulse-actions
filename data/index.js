@@ -88,7 +88,7 @@ window.BOARD_INDEX = {
     "open_prs": 275,
     "open_issues": 11218,
     "community": 10345,
-    "artifacts": 2253,
+    "artifacts": 2254,
     "assessments": 143
   },
   "impact": {
@@ -2351,7 +2351,8 @@ window.BOARD_INDEX = {
     52869,
     52871,
     52874,
-    52753
+    52753,
+    52870
   ],
   "items": [
     {
@@ -390117,16 +390118,7 @@ window.BOARD_INDEX = {
       }
     },
     {
-      "track": null,
-      "stage": null,
-      "owes": "us",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": false,
-      "agent_status": "none",
       "issue_type": null,
-      "proposed_open": 0,
-      "primary_action": null,
       "priority": null,
       "review_decision": null,
       "ci_state": null,
@@ -390135,20 +390127,33 @@ window.BOARD_INDEX = {
       "kind": "pr",
       "number": 52870,
       "url": "https://github.com/microsoft/PowerToys/pull/52870",
-      "title": "Update SharpCompress to 0.50.12",
       "author": "crutkas",
       "state": "open",
-      "is_draft": false,
       "is_community": false,
       "mine": false,
       "is_cmdpal": false,
+      "assignees": [],
+      "created_at": "2026-12-15T23:35:10Z",
+      "comments": 1,
+      "track": "review",
+      "stage": "review_ready",
+      "owes": "us",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": true,
+      "agent_status": "review",
+      "title": "Update SharpCompress to 0.50.12",
+      "updated_at": "2026-12-15T23:35:30Z",
+      "is_draft": false,
       "labels": [
         "Ready for review"
       ],
-      "assignees": [],
-      "created_at": "2026-12-15T23:35:10Z",
-      "updated_at": "2026-12-15T23:35:30Z",
-      "comments": 1
+      "proposed_open": 0,
+      "primary_action": {
+        "type": "approve",
+        "label": "Approve PR (as me)"
+      },
+      "needs_revalidation": false
     },
     {
       "issue_type": null,
