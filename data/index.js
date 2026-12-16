@@ -5247,16 +5247,16 @@ window.BOARD_INDEX = {
       "comments": 8,
       "assessment": {
         "policy": "pr-readiness-v1",
-        "phase": "post_review",
-        "decision": "nothing_to_post",
+        "phase": "preflight",
+        "decision": "awaiting_review",
         "head_sha": "c041f4ae8fbb6a93f187d25ac748c72392e8ed9c",
-        "assessed_at": "2026-12-16T05:59:40.9091963+00:00",
+        "assessed_at": "2026-12-16T10:36:34.4964610+00:00",
         "source_updated_at": "2026-12-15T12:14:06Z",
         "scores": {
           "feature_behavior": 5,
           "architecture": 5,
           "completeness": 4,
-          "volume": 5
+          "volume": null
         }
       }
     },
