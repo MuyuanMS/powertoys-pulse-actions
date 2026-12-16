@@ -390479,16 +390479,16 @@ window.BOARD_INDEX = {
       "comments": 1,
       "assessment": {
         "policy": "pr-readiness-v1",
-        "phase": "preflight",
-        "decision": "needs_context",
+        "phase": "post_review",
+        "decision": "nothing_to_post",
         "head_sha": "5236512cfa218018f39b3f1dd32809197dcff582",
-        "assessed_at": "2026-12-16T03:41:20.0282150+00:00",
+        "assessed_at": "2026-12-16T04:34:00.1726687+00:00",
         "source_updated_at": "2026-12-16T03:28:42Z",
         "scores": {
-          "feature_behavior": 3,
+          "feature_behavior": 4,
           "architecture": 4,
           "completeness": 4,
-          "volume": null
+          "volume": 5
         }
       }
     },
