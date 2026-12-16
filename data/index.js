@@ -9014,8 +9014,8 @@ window.BOARD_INDEX = {
       "created_at": "2025-09-05T20:57:29Z",
       "comments": 7,
       "track": "review",
-      "stage": "review_in_progress",
-      "owes": "us",
+      "stage": "completed_no_action",
+      "owes": "none",
       "pending_author": false,
       "waiting_since": null,
       "has_artifact": true,
@@ -9033,7 +9033,7 @@ window.BOARD_INDEX = {
         "policy": "pr-readiness-v1",
         "decision": "needs_revalidation"
       },
-      "needs_revalidation": true
+      "needs_revalidation": false
     },
     {
       "id": "issue-17518",
