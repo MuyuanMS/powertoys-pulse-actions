@@ -88,7 +88,7 @@ window.BOARD_INDEX = {
     "open_prs": 280,
     "open_issues": 11218,
     "community": 10345,
-    "artifacts": 2296,
+    "artifacts": 2300,
     "assessments": 155
   },
   "impact": {
@@ -2394,7 +2394,11 @@ window.BOARD_INDEX = {
     52840,
     52841,
     52842,
-    52845
+    52845,
+    52720,
+    52721,
+    52726,
+    52846
   ],
   "items": [
     {
@@ -388521,16 +388525,7 @@ window.BOARD_INDEX = {
       "comments": 1
     },
     {
-      "track": null,
-      "stage": null,
-      "owes": "us",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": false,
-      "agent_status": "none",
       "issue_type": null,
-      "proposed_open": 0,
-      "primary_action": null,
       "priority": null,
       "review_decision": null,
       "ci_state": null,
@@ -388539,21 +388534,30 @@ window.BOARD_INDEX = {
       "kind": "pr",
       "number": 52726,
       "url": "https://github.com/microsoft/PowerToys/pull/52726",
-      "title": "[Peek] Fix Space activation in newly opened File Explorer windows",
       "author": "xantorres",
       "state": "open",
-      "is_draft": false,
       "is_community": true,
       "mine": false,
       "is_cmdpal": false,
+      "assignees": [],
+      "created_at": "2026-12-11T13:54:43Z",
+      "comments": 1,
+      "track": "review",
+      "stage": "review_in_progress",
+      "owes": "us",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": true,
+      "agent_status": "review",
+      "title": "[Peek] Fix Space activation in newly opened File Explorer windows",
+      "updated_at": "2026-12-11T13:55:03Z",
+      "is_draft": false,
       "labels": [
         "Product-Peek",
         "Ready for review"
       ],
-      "assignees": [],
-      "created_at": "2026-12-11T13:54:43Z",
-      "updated_at": "2026-12-11T13:55:03Z",
-      "comments": 1,
+      "proposed_open": 0,
+      "primary_action": null,
       "assessment": {
         "policy": "pr-readiness-v1",
         "phase": "preflight",
@@ -388567,19 +388571,11 @@ window.BOARD_INDEX = {
           "completeness": 4,
           "volume": null
         }
-      }
+      },
+      "needs_revalidation": true
     },
     {
-      "track": null,
-      "stage": null,
-      "owes": "us",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": false,
-      "agent_status": "none",
       "issue_type": null,
-      "proposed_open": 0,
-      "primary_action": null,
       "priority": null,
       "review_decision": null,
       "ci_state": null,
@@ -388588,22 +388584,31 @@ window.BOARD_INDEX = {
       "kind": "pr",
       "number": 52721,
       "url": "https://github.com/microsoft/PowerToys/pull/52721",
-      "title": "Build(deps): Bump check-spelling/check-spelling from 0.0.26 to 0.0.27",
       "author": "dependabot",
       "state": "open",
-      "is_draft": false,
       "is_community": true,
       "mine": false,
       "is_cmdpal": false,
+      "assignees": [],
+      "created_at": "2026-12-11T08:51:54Z",
+      "comments": 2,
+      "track": "review",
+      "stage": "review_in_progress",
+      "owes": "us",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": true,
+      "agent_status": "review",
+      "title": "Build(deps): Bump check-spelling/check-spelling from 0.0.26 to 0.0.27",
+      "updated_at": "2026-12-11T08:52:17Z",
+      "is_draft": false,
       "labels": [
         "dependencies",
         "github_actions",
         "Ready for review"
       ],
-      "assignees": [],
-      "created_at": "2026-12-11T08:51:54Z",
-      "updated_at": "2026-12-11T08:52:17Z",
-      "comments": 2,
+      "proposed_open": 0,
+      "primary_action": null,
       "assessment": {
         "policy": "pr-readiness-v1",
         "phase": "preflight",
@@ -388617,19 +388622,11 @@ window.BOARD_INDEX = {
           "completeness": 4,
           "volume": null
         }
-      }
+      },
+      "needs_revalidation": true
     },
     {
-      "track": null,
-      "stage": null,
-      "owes": "us",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": false,
-      "agent_status": "none",
       "issue_type": null,
-      "proposed_open": 0,
-      "primary_action": null,
       "priority": null,
       "review_decision": null,
       "ci_state": null,
@@ -388638,22 +388635,31 @@ window.BOARD_INDEX = {
       "kind": "pr",
       "number": 52720,
       "url": "https://github.com/microsoft/PowerToys/pull/52720",
-      "title": "Build(deps): Bump actions/setup-node from 7.1.0 to 7.2.0",
       "author": "dependabot",
       "state": "open",
-      "is_draft": false,
       "is_community": true,
       "mine": false,
       "is_cmdpal": false,
+      "assignees": [],
+      "created_at": "2026-12-11T08:51:42Z",
+      "comments": 4,
+      "track": "review",
+      "stage": "review_in_progress",
+      "owes": "us",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": true,
+      "agent_status": "review",
+      "title": "Build(deps): Bump actions/setup-node from 7.1.0 to 7.2.0",
+      "updated_at": "2026-12-11T21:22:46Z",
+      "is_draft": false,
       "labels": [
         "dependencies",
         "github_actions",
         "Ready for review"
       ],
-      "assignees": [],
-      "created_at": "2026-12-11T08:51:42Z",
-      "updated_at": "2026-12-11T21:22:46Z",
-      "comments": 4,
+      "proposed_open": 0,
+      "primary_action": null,
       "assessment": {
         "policy": "pr-readiness-v1",
         "phase": "preflight",
@@ -388667,7 +388673,8 @@ window.BOARD_INDEX = {
           "completeness": 4,
           "volume": null
         }
-      }
+      },
+      "needs_revalidation": true
     },
     {
       "issue_type": null,
@@ -389972,16 +389979,7 @@ window.BOARD_INDEX = {
       }
     },
     {
-      "track": null,
-      "stage": null,
-      "owes": "us",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": false,
-      "agent_status": "none",
       "issue_type": null,
-      "proposed_open": 0,
-      "primary_action": null,
       "priority": null,
       "review_decision": null,
       "ci_state": null,
@@ -389990,25 +389988,38 @@ window.BOARD_INDEX = {
       "kind": "pr",
       "number": 52846,
       "url": "https://github.com/microsoft/PowerToys/pull/52846",
-      "title": "Update Microsoft.Web.WebView2 to 1.0.4370.26",
       "author": "crutkas",
       "state": "open",
-      "is_draft": false,
       "is_community": false,
       "mine": false,
       "is_cmdpal": false,
+      "assignees": [],
+      "created_at": "2026-12-15T09:43:00Z",
+      "comments": 1,
+      "track": "review",
+      "stage": "review_ready",
+      "owes": "us",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": true,
+      "agent_status": "review",
+      "title": "Update Microsoft.Web.WebView2 to 1.0.4370.26",
+      "updated_at": "2026-12-16T03:20:02Z",
+      "is_draft": false,
       "labels": [
         "Product-Keyboard Manager",
         "Ready for review"
       ],
-      "assignees": [],
-      "created_at": "2026-12-15T09:43:00Z",
-      "updated_at": "2026-12-16T03:20:02Z",
-      "comments": 1,
+      "proposed_open": 0,
+      "primary_action": {
+        "type": "approve",
+        "label": "Approve PR"
+      },
       "assessment": {
         "policy": "pr-readiness-v1",
         "decision": "needs_revalidation"
-      }
+      },
+      "needs_revalidation": false
     },
     {
       "track": null,
