@@ -88,7 +88,7 @@ window.BOARD_INDEX = {
     "open_prs": 279,
     "open_issues": 11218,
     "community": 10345,
-    "artifacts": 2262,
+    "artifacts": 2264,
     "assessments": 151
   },
   "impact": {
@@ -2360,7 +2360,9 @@ window.BOARD_INDEX = {
     52757,
     52758,
     52759,
-    52760
+    52760,
+    52762,
+    52763
   ],
   "items": [
     {
@@ -387646,16 +387648,7 @@ window.BOARD_INDEX = {
       }
     },
     {
-      "track": null,
-      "stage": null,
-      "owes": "us",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": false,
-      "agent_status": "none",
       "issue_type": null,
-      "proposed_open": 0,
-      "primary_action": null,
       "priority": null,
       "review_decision": null,
       "ci_state": null,
@@ -387664,21 +387657,33 @@ window.BOARD_INDEX = {
       "kind": "pr",
       "number": 52763,
       "url": "https://github.com/microsoft/PowerToys/pull/52763",
-      "title": "Settings: use x:Bind for the Mouse Without Borders device matrix ItemsSource",
       "author": "niels9001",
       "state": "open",
-      "is_draft": false,
       "is_community": false,
       "mine": false,
       "is_cmdpal": false,
+      "assignees": [],
+      "created_at": "2026-12-12T14:47:50Z",
+      "comments": 2,
+      "track": "review",
+      "stage": "review_ready",
+      "owes": "maintainer",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": true,
+      "agent_status": "review",
+      "title": "Settings: use x:Bind for the Mouse Without Borders device matrix ItemsSource",
+      "updated_at": "2026-12-12T19:01:51Z",
+      "is_draft": false,
       "labels": [
         "Needs-Author-Feedback",
         "Product-Settings"
       ],
-      "assignees": [],
-      "created_at": "2026-12-12T14:47:50Z",
-      "updated_at": "2026-12-12T19:01:51Z",
-      "comments": 2,
+      "proposed_open": 0,
+      "primary_action": {
+        "type": "approve",
+        "label": "Approve"
+      },
       "assessment": {
         "policy": "pr-readiness-v1",
         "phase": "preflight",
@@ -387692,19 +387697,11 @@ window.BOARD_INDEX = {
           "completeness": 5,
           "volume": null
         }
-      }
+      },
+      "needs_revalidation": false
     },
     {
-      "track": null,
-      "stage": null,
-      "owes": "us",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": false,
-      "agent_status": "none",
       "issue_type": null,
-      "proposed_open": 0,
-      "primary_action": null,
       "priority": null,
       "review_decision": null,
       "ci_state": null,
@@ -387713,21 +387710,33 @@ window.BOARD_INDEX = {
       "kind": "pr",
       "number": 52762,
       "url": "https://github.com/microsoft/PowerToys/pull/52762",
-      "title": "Settings: replace {Binding} with x:Bind on the General page",
       "author": "niels9001",
       "state": "open",
-      "is_draft": false,
       "is_community": false,
       "mine": false,
       "is_cmdpal": false,
+      "assignees": [],
+      "created_at": "2026-12-12T14:31:26Z",
+      "comments": 3,
+      "track": "review",
+      "stage": "review_ready",
+      "owes": "us",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": true,
+      "agent_status": "review",
+      "title": "Settings: replace {Binding} with x:Bind on the General page",
+      "updated_at": "2026-12-14T14:06:43Z",
+      "is_draft": false,
       "labels": [
         "Needs-Author-Feedback",
         "Product-Settings"
       ],
-      "assignees": [],
-      "created_at": "2026-12-12T14:31:26Z",
-      "updated_at": "2026-12-14T14:06:43Z",
-      "comments": 3,
+      "proposed_open": 0,
+      "primary_action": {
+        "type": "approve",
+        "label": "Approve"
+      },
       "assessment": {
         "policy": "pr-readiness-v1",
         "phase": "preflight",
@@ -387741,7 +387750,8 @@ window.BOARD_INDEX = {
           "completeness": 5,
           "volume": null
         }
-      }
+      },
+      "needs_revalidation": false
     },
     {
       "issue_type": null,
