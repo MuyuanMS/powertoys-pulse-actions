@@ -1,59 +1,85 @@
 {
   "schema_version": 1,
   "policy": "pr-readiness-v3",
-  "phase": "preflight",
+  "phase": "post_review",
   "head_sha": "89e876182eead26184412965749a5b2a34cf2857",
-  "assessed_at": "2026-12-17T05:19:13.9679047+00:00",
+  "assessed_at": "2026-12-17T10:34:37.8781378Z",
   "source_updated_at": "2026-12-17T04:56:18Z",
-  "decision": "awaiting_review",
+  "decision": "eligible",
+  "proposal_digest": "13b3e26aedb3f11052ddec3bc5fc505161b718d4d617f7d66f58adb37bee6f6f",
   "maintainer_summary": null,
   "dimensions": {
     "feature_behavior": {
       "score": 4,
-      "rationale": "Adds two bounded date-replacement tokens for seconds and milliseconds since the Unix epoch, within the existing file-time replacement feature and the concrete use case in issue #51302. Existing calendar tokens and escaping remain in the same pipeline. The linked issue is a user request, not maintainer approval; neither the unchecked communication checklist nor the automated triage is treated as agreement. This is a localized extension of established token behavior rather than a new product workflow.",
+      "rationale": "Retains the preflight score: seconds/milliseconds epoch tokens are a bounded extension of existing file-time replacements, matching the concrete timezone-agnostic use case in issue #51302. The final source-grounded requests correct DST information loss, negative fractional seconds and adjacent expansion within that intent; they do not establish conflicting product direction. The issue is a user request, not maintainer approval. Author checkboxes and automated triage are not agreement.",
       "evidence": [
         "https://github.com/microsoft/PowerToys/issues/51302",
         "https://github.com/microsoft/PowerToys/pull/52914",
-        "https://github.com/microsoft/PowerToys/blob/89e876182eead26184412965749a5b2a34cf2857/src/modules/powerrename/lib/Helpers.cpp#L393-L525",
-        "https://github.com/microsoft/PowerToys/blob/89e876182eead26184412965749a5b2a34cf2857/src/modules/powerrename/PowerRenameUILib/PowerRenameXAML/MainWindow.xaml.cpp#L187-L217"
+        "https://github.com/microsoft/PowerToys/blob/89e876182eead26184412965749a5b2a34cf2857/src/modules/powerrename/lib/Helpers.cpp#L393-L525"
       ],
       "needed": null
     },
     "architecture": {
-      "score": 5,
-      "rationale": "Uses the established GetDatedFileName sequential replacement pipeline, the existing local SYSTEMTIME input, PatternSnippet cheat-sheet collection, localized resource map, and current native helper test class. No new service, dependency, persistence format, ownership boundary, or architectural redesign is introduced. Epoch conversion accuracy remains an implementation review question, not an unagreed architecture change.",
+      "score": 4,
+      "rationale": "Revises preflight 5 to 4: final adjudication establishes that the local-SYSTEMTIME-only GetTime/PutFileTime boundary discards the original UTC instant during a repeated DST hour. An inverse-call edit cannot recover it; preserving UTC requires coordinated item/interface/replacement changes while retaining legacy local date fields. This is a bounded integration decision inside the established PowerRename pipeline, not evidence of an unagreed service, ownership or product redesign. The precise remedy is not selected or claimed maintainer-approved. The earlier implication that epoch accuracy was solely a helper implementation detail is withdrawn.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/blob/89e876182eead26184412965749a5b2a34cf2857/src/modules/powerrename/lib/Helpers.cpp#L393-L525",
-        "https://github.com/microsoft/PowerToys/blob/89e876182eead26184412965749a5b2a34cf2857/src/modules/powerrename/lib/PowerRenameItem.cpp#L99-L128",
-        "https://github.com/microsoft/PowerToys/blob/89e876182eead26184412965749a5b2a34cf2857/src/modules/powerrename/lib/PowerRenameRegEx.cpp#L462-L472",
-        "https://github.com/microsoft/PowerToys/blob/89e876182eead26184412965749a5b2a34cf2857/src/modules/powerrename/PowerRenameUILib/PowerRenameXAML/MainWindow.xaml.cpp#L187-L217"
+        "https://github.com/microsoft/PowerToys/blob/89e876182eead26184412965749a5b2a34cf2857/src/modules/powerrename/lib/PowerRenameItem.cpp#L96-L134",
+        "https://github.com/microsoft/PowerToys/blob/89e876182eead26184412965749a5b2a34cf2857/src/modules/powerrename/lib/PowerRenameInterfaces.h#L70-L83",
+        "https://github.com/microsoft/PowerToys/blob/89e876182eead26184412965749a5b2a34cf2857/src/modules/powerrename/lib/Renaming.cpp#L126-L132",
+        "https://github.com/microsoft/PowerToys/blob/89e876182eead26184412965749a5b2a34cf2857/src/modules/powerrename/lib/Helpers.cpp#L507-L520"
       ],
       "needed": null
     },
     "completeness": {
       "score": 4,
-      "rationale": "Core seconds/milliseconds substitution, longer-token ordering, two discoverable cheat-sheet entries, localizable explanations, and four focused helper tests are present in the five-file diff. Existing isFileTimeUsed already recognizes the $T prefix, which covers both new tokens; the absence of a detection-function edit is not evidence of missing integration. DST ambiguity, epoch boundaries, and end-to-end rename coverage remain bounded review/validation questions. Source inspection establishes reviewable implementation, not a passing build or UI result.",
+      "rationale": "Retains preflight 4: core seconds/milliseconds substitutions, cheat-sheet entries, localizable explanations and focused tests exist. Existing $T file-time detection covers both new tokens. Final adjudication confirms three concrete reviewable gaps, including coordinated retention of UTC for repeated local hours, floor conversion before the epoch and adjacent token expansion. These require author corrections and regression tests but do not make the implementation merely scaffold or establish missing substantial foundations. Source/model validation of prose requests is not native execution, a tested fix or clean approval.",
       "evidence": [
         "https://github.com/microsoft/PowerToys/blob/89e876182eead26184412965749a5b2a34cf2857/src/modules/powerrename/lib/Helpers.cpp#L296-L319",
         "https://github.com/microsoft/PowerToys/blob/89e876182eead26184412965749a5b2a34cf2857/src/modules/powerrename/lib/Helpers.cpp#L507-L522",
         "https://github.com/microsoft/PowerToys/blob/89e876182eead26184412965749a5b2a34cf2857/src/modules/powerrename/unittests/HelpersTests.cpp#L833-L886",
-        "https://github.com/microsoft/PowerToys/blob/89e876182eead26184412965749a5b2a34cf2857/src/modules/powerrename/PowerRenameUILib/Strings/en-us/Resources.resw#L261-L266",
-        "https://github.com/microsoft/PowerToys/pull/52914/files"
+        "https://github.com/microsoft/PowerToys/blob/89e876182eead26184412965749a5b2a34cf2857/src/modules/powerrename/PowerRenameUILib/Strings/en-us/Resources.resw#L261-L266"
       ],
       "needed": null
     },
     "volume": {
-      "score": null,
-      "rationale": "Pending the independent review lane final matching-head proposal payload and its proposal_digest. All current upstream issue comments, submitted reviews, review comments, and review threads were read; the only issue comment is an Azure Pipelines intake notice, not an independent finding. The absence of existing finding roots does not establish zero final proposals.",
+      "score": 5,
+      "rationale": "The actual final matching-head proposal payload contains three distinct author requests, all new: preserving UTC through the pipeline, flooring negative fractional seconds and expanding adjacent tokens. Fresh complete pagination found no submitted reviews, inline comments or review threads. The sole PR issue comment is an explicitly identified Azure Pipelines intake notice, not a finding. Thus three new proposals plus zero existing unresolved automatic finding roots equals three, scoring 5 under v3. This is not a zero-finding review.",
       "evidence": [
+        "https://github.com/microsoft/PowerToys/pull/52914",
         "https://github.com/microsoft/PowerToys/pull/52914#issuecomment-7795620368",
-        "https://github.com/microsoft/PowerToys/pull/52914/files"
+        "https://github.com/microsoft/PowerToys/blob/89e876182eead26184412965749a5b2a34cf2857/src/modules/powerrename/lib/Helpers.cpp#L507-L520"
       ],
       "needed": null
     }
   },
   "agreements": [],
-  "volume": null,
+  "volume": {
+    "raw_proposed": 3,
+    "distinct_new": 3,
+    "existing_unresolved_automatic": 0,
+    "combined": 3,
+    "proposals": [
+      {
+        "id": "preserve-utc-file-time",
+        "decision": "new",
+        "reason": "Unique request to retain the original UTC instant across the local-time-only boundary. Neither other proposal restores discarded offset/instant information, and complete upstream discussion contains no matching finding.",
+        "duplicate_of": null
+      },
+      {
+        "id": "floor-negative-unix-seconds",
+        "decision": "new",
+        "reason": "Independent signed-division boundary error, even with an unambiguous UTC instant and one token. Neither retaining UTC nor fixing token scanning corrects truncation toward zero; no existing upstream finding matches.",
+        "duplicate_of": null
+      },
+      {
+        "id": "expand-adjacent-timestamps",
+        "decision": "new",
+        "reason": "Independent non-overlapping prefix-consumption defect for repeated tokens, including shorter-token corruption of an unexpanded TSMS. Correct UTC and arithmetic do not fix matching; no existing upstream finding matches.",
+        "duplicate_of": null
+      }
+    ],
+    "existing_comments": []
+  },
   "number": 52914,
   "kind": "pr_assessment"
 }

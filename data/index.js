@@ -386239,11 +386239,11 @@ window.BOARD_INDEX = {
         "label": "Post keyboard-access review comment"
       },
       "assessment": {
-        "policy": "pr-readiness-v1",
+        "policy": "pr-readiness-v3",
         "phase": "preflight",
         "decision": "awaiting_review",
         "head_sha": "c6214336f40d9f906e27b279dc543ab8cffa9a4e",
-        "assessed_at": "2026-12-10T08:02:56.4310800+00:00",
+        "assessed_at": "2026-12-17T10:44:21.3270230Z",
         "source_updated_at": "2026-12-09T17:40:23Z",
         "scores": {
           "feature_behavior": 4,
@@ -387083,22 +387083,22 @@ window.BOARD_INDEX = {
         "type": "post_review",
         "label": "Post debug-invariant review comment"
       },
+      "needs_revalidation": false,
       "assessment": {
         "policy": "pr-readiness-v3",
-        "phase": "preflight",
-        "decision": "needs_context",
+        "phase": "post_review",
+        "decision": "eligible",
         "head_sha": "b7cc39219b086bcfdb1c8ff4265698c586524781",
-        "assessed_at": "2026-12-17T04:36:24.5385782+00:00",
+        "assessed_at": "2026-12-17T10:43:38.4125998+00:00",
         "source_updated_at": "2026-12-16T20:26:31Z",
         "scores": {
           "feature_behavior": 3,
           "architecture": 4,
           "completeness": 4,
-          "volume": null
+          "volume": 5
         },
-        "eligibility_scope": "standard"
-      },
-      "needs_revalidation": false
+        "eligibility_scope": "localized_feedback"
+      }
     },
     {
       "track": null,
@@ -387362,11 +387362,22 @@ window.BOARD_INDEX = {
         "type": "post_review",
         "label": "Post general regression-test request"
       },
+      "needs_revalidation": false,
       "assessment": {
-        "policy": "pr-readiness-v1",
-        "decision": "needs_revalidation"
-      },
-      "needs_revalidation": false
+        "policy": "pr-readiness-v3",
+        "phase": "post_review",
+        "decision": "eligible",
+        "head_sha": "969ba7e459ea234f93f0fb9a580437bceb798264",
+        "assessed_at": "2026-12-17T10:39:13.7654201Z",
+        "source_updated_at": "2026-12-12T20:31:49Z",
+        "scores": {
+          "feature_behavior": 5,
+          "architecture": 4,
+          "completeness": 5,
+          "volume": 5
+        },
+        "eligibility_scope": "standard"
+      }
     },
     {
       "issue_type": null,
@@ -390018,22 +390029,22 @@ window.BOARD_INDEX = {
         "type": "post_review",
         "label": "Post pending-deletion row-target review"
       },
+      "needs_revalidation": false,
       "assessment": {
         "policy": "pr-readiness-v3",
-        "phase": "preflight",
-        "decision": "awaiting_review",
+        "phase": "post_review",
+        "decision": "eligible",
         "head_sha": "ee20e6b1dcc7570dff571e4947511b00c5cb3809",
-        "assessed_at": "2026-12-17T10:09:11.1376772+00:00",
+        "assessed_at": "2026-12-17T10:33:59.9204998+00:00",
         "source_updated_at": "2026-12-17T09:16:09Z",
         "scores": {
           "feature_behavior": 4,
           "architecture": 4,
           "completeness": 4,
-          "volume": null
+          "volume": 5
         },
         "eligibility_scope": "standard"
-      },
-      "needs_revalidation": false
+      }
     },
     {
       "issue_type": null,
@@ -391058,22 +391069,22 @@ window.BOARD_INDEX = {
         "type": "post_review",
         "label": "Post three timestamp correctness requests"
       },
+      "needs_revalidation": false,
       "assessment": {
         "policy": "pr-readiness-v3",
-        "phase": "preflight",
-        "decision": "awaiting_review",
+        "phase": "post_review",
+        "decision": "eligible",
         "head_sha": "89e876182eead26184412965749a5b2a34cf2857",
-        "assessed_at": "2026-12-17T05:19:13.9679047+00:00",
+        "assessed_at": "2026-12-17T10:34:37.8781378Z",
         "source_updated_at": "2026-12-17T04:56:18Z",
         "scores": {
           "feature_behavior": 4,
-          "architecture": 5,
+          "architecture": 4,
           "completeness": 4,
-          "volume": null
+          "volume": 5
         },
         "eligibility_scope": "standard"
-      },
-      "needs_revalidation": false
+      }
     },
     {
       "track": null,
