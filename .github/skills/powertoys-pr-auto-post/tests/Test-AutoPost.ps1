@@ -193,7 +193,8 @@ function gh {
     if ($method -ne 'GET') {
         $global:AutoPostTestState.writes++
         $inputIndex = [Array]::IndexOf($arguments, '--input')
-        $payload = Read-JsonFile $arguments[$inputIndex + 1]
+        if ($inputIndex -lt 0 -or $arguments[$inputIndex + 1] -cne '-') { throw 'JSON requests must use stdin.' }
+        $payload = ($input -join "`n") | ConvertFrom-Json
         if ($endpoint -eq 'repos/microsoft/PowerToys/pulls/42/reviews' -and $method -eq 'POST') {
             $global:AutoPostTestState.remoteReview = [pscustomobject]@{ id = 99; state = 'PENDING'; commit_id = $payload.commit_id; body = $payload.body;
                 html_url = 'https://github.com/microsoft/PowerToys/pull/42#pullrequestreview-99'; user = [pscustomobject]@{ login = 'poster' } }

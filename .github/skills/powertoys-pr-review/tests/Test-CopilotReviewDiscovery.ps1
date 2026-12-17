@@ -36,6 +36,7 @@ function Reset-Fixture([switch]$Request) {
     $fixture.moveOnPost = $false
     $fixture.failAfterPost = $false
     $fixture.postCount = 0
+    $fixture.payloads = [Collections.Generic.List[object]]::new()
     $fixture.recordRequest = $false
     $fixture.sleepCount = 0
     $fixture.threadFailure = $false
@@ -84,8 +85,10 @@ function gh {
         if ($arguments -notcontains '--method' -or $arguments -notcontains 'POST') {
             throw 'Request must explicitly use POST.'
         }
-        $inputPath = $arguments[[array]::IndexOf($arguments, '--input') + 1]
-        $payload = Get-Content -LiteralPath $inputPath -Raw | ConvertFrom-Json
+        $inputSource = $arguments[[array]::IndexOf($arguments, '--input') + 1]
+        if ($inputSource -cne '-') { throw 'JSON requests must use stdin, not caller-directory scratch files.' }
+        $payload = ($input -join "`n") | ConvertFrom-Json
+        $fixture.payloads.Add($payload)
         if (@($payload.reviewers).Count -ne 1 -or $payload.reviewers[0] -ne 'copilot-pull-request-reviewer[bot]') {
             throw 'Wrong requested reviewer.'
         }
@@ -148,6 +151,11 @@ function Assert-Fails([scriptblock]$Action, [string]$Pattern, [string]$Message) 
 
 $savedExitCode = $global:LASTEXITCODE
 try {
+    Reset-Fixture
+    $jsonBody = "Quoted `"text`", backslash \ and Unicode café.`nSecond line."
+    Invoke-GhJsonInput -Endpoint 'repos/example/PowerToys/pulls/860/requested_reviewers' `
+        -Payload @{ reviewers = @('copilot-pull-request-reviewer[bot]'); body = $jsonBody } | Out-Null
+    Assert-True ($fixture.payloads.Count -eq 1 -and $fixture.payloads[0].body -ceq $jsonBody) 'JSON stdin preserves Unicode, escapes and multiline text without requiring a writable caller directory.'
     Reset-Fixture
     Assert-Fails {
         & (Join-Path $scripts 'Request-CopilotReview.ps1') -ForkRepo example/PowerToys -PRNumber 860

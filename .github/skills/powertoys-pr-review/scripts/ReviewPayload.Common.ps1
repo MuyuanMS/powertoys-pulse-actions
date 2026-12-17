@@ -329,25 +329,18 @@ function Invoke-GhJsonInput {
         [ValidateSet('POST', 'PATCH', 'PUT', 'DELETE')][string]$Method = 'POST'
     )
 
-    $inputPath = Join-Path (Get-Location).Path ("powertoys-pr-review-{0}.json" -f [guid]::NewGuid())
-    try {
-        $Payload | ConvertTo-Json -Depth 30 | Set-Content -LiteralPath $inputPath -Encoding utf8
-        $output = & gh api $Endpoint --method $Method --input $inputPath
-        if ($LASTEXITCODE -ne 0) {
-            throw "GitHub API request failed: $Method $Endpoint"
-        }
-
-        if ([string]::IsNullOrWhiteSpace($output)) {
-            return $null
-        }
-
-        return $output | ConvertFrom-Json
+    $OutputEncoding = [System.Text.UTF8Encoding]::new($false)
+    $payloadJson = $Payload | ConvertTo-Json -Depth 30
+    $output = $payloadJson | & gh api $Endpoint --method $Method --input -
+    if ($LASTEXITCODE -ne 0) {
+        throw "GitHub API request failed: $Method $Endpoint"
     }
-    finally {
-        if (Test-Path -LiteralPath $inputPath) {
-            Remove-Item -LiteralPath $inputPath
-        }
+
+    if ([string]::IsNullOrWhiteSpace($output)) {
+        return $null
     }
+
+    return $output | ConvertFrom-Json
 }
 
 function Get-GhPagedItems {

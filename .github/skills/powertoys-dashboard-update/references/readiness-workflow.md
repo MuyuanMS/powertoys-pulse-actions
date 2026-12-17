@@ -61,6 +61,14 @@ The lanes have separate public records, not just separate worker queues:
   in each PR row's `assessment`; `artifact_numbers` still describes review/issue
   items only.
 
+Before delivering a new policy version, verify that the destination Pulse
+sync/reader supports that policy's count bands, decision and scoped exception,
+not merely its JSON shape. A v1-only consumer cannot ingest v3.
+An unpublished matching reader patch is not deployment evidence: until promoted,
+retain v3 candidates privately with assessment-delivery pending. Do not relabel
+them as v1/v2, discard uncertainty or block independent review publication.
+Record data-commit delivery and live dashboard ingestion separately.
+
 Before publication, reread the live head/discussion and latest independent
 assessment. Use `Set-PrAssessment.ps1` to produce a separate candidate, then
 `Test-PrAssessment.ps1` and `Publish-ScopedAssessmentData.ps1` with explicit
@@ -107,9 +115,13 @@ Canonical **data** still targets `MuyuanMS/powertoys-pulse-actions` `main`.
 Do not weaken the canonical target guard or install over the dry-run policy.
 
 Use the requested source checkout, not the canonical checkout's old installer:
+take the path from the current authorized private source receipt, not a copied
+path from an earlier trial. An old protected trial may differ from the current
+development worktree. A source change needs a newly verified upgrade receipt,
+not overwriting the old run's receipt or silently choosing another checkout.
 
 ```powershell
-$Source = 'C:\PowerToysPulseAutoPost\readiness-development'
+$Source = '<explicitly authorized skill-source checkout>'
 $init = Join-Path $Source '.github\skills\powertoys-dashboard-update\scripts\Initialize-PrReadinessSkills.ps1'
 $skills = & $init -SourcePath $Source -ReceiptPath <private-run-receipt.json>
 $ReviewSkill = $skills.review_skill
