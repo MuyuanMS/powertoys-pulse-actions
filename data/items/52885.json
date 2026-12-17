@@ -6,14 +6,49 @@
   "title": "PowerRename: Make engine and selection tests deterministic",
   "url": "https://github.com/microsoft/PowerToys/pull/52885",
   "track": "review",
-  "stage": "needs_validation",
+  "stage": "review_with_findings",
   "owes": "us",
   "pending_author": false,
-  "generated_at": "2026-12-16T11:00:30.0530501+00:00",
-  "evaluated_at": "2026-12-16T11:00:30.0530501+00:00",
+  "generated_at": "2026-12-17T11:07:39.5402395+00:00",
+  "evaluated_at": "2026-12-17T11:07:39.5402395+00:00",
   "source_updated_at": "2026-12-16T10:14:13Z",
   "head_sha": "8f62dcab09dedf8a49c047a0805239b80f926b51",
-  "needs_revalidation": true,
-  "proposed_comments": [],
-  "actions": []
+  "needs_revalidation": false,
+  "proposed_comments": [
+    {
+      "id": "uppercase-planning-locale-contract",
+      "kind": "inline",
+      "title": "Make the uppercase fixture's locale contract explicit",
+      "severity": "medium",
+      "path": "src/modules/powerrename/unittests/PowerRenamePlanningTests.cpp",
+      "line": 912,
+      "start_line": 912,
+      "side": "RIGHT",
+      "in_diff": true,
+      "body": "### Make the uppercase fixture's locale contract explicit\r\n\r\n**Severity:** `medium`\r\n\r\n**Affected code:** `src/modules/powerrename/unittests/PowerRenamePlanningTests.cpp`, `ScopeCaseAndNoMatchTuples`, the `PLAN-03/upper` row.\r\n\r\n**Problem:** This row unconditionally expects `HI WORLD.TXT` from `Hi World.txt`, but `DoRename` reaches `GetTransformedFileName`, which selects `std::locale(\"\")` and applies `towupper`. Selecting both regex backends does not constrain the locale used by this formatting step.\r\n\r\n**Why it matters:** On an environment whose `i` casing differs from that expectation, the oracle may disagree with the production path even when planning is correct. The test should distinguish a planning regression from a locale-dependent formatting result.\r\n\r\n**Suggested change:**\r\n- Make this row's expected casing consistent with its intended contract: use locale-neutral input for a planning-only fixture, or define the expected result for the locale actually used by the formatter.\r\n- Preserve the production helper's user-locale behavior; setting a locale only before `DoRename` is insufficient because the helper selects the default again.\r\n\r\n**Verification:** Please check `ScopeCaseAndNoMatchTuples` with both regex backends in English- and Turkish-default environments, recording the effective locale and actual candidate while retaining the status, eligibility and index assertions. This would establish the fixture's cross-locale contract rather than assuming it from backend selection.",
+      "disposition": "proposed",
+      "confidence": {
+        "score": 90,
+        "rationale": "The unconditional expected string, exact-string assertion and default-locale/towupper caller path are explicit in pinned source; the request is conditional and does not claim measured Turkish behavior or a certified replacement."
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "post-review-52885-locale-contract",
+      "type": "post_review",
+      "label": "Review fixture locale contract",
+      "note": "One conditional inline review comment; no executable code suggestion.",
+      "primary": true,
+      "review": {
+        "event": "COMMENT",
+        "head_sha": "8f62dcab09dedf8a49c047a0805239b80f926b51",
+        "repository": "microsoft/PowerToys",
+        "pr": 52885,
+        "comment_ids": [
+          "uppercase-planning-locale-contract"
+        ]
+      }
+    }
+  ]
 }
