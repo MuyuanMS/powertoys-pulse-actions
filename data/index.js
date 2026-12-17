@@ -388677,8 +388677,8 @@ window.BOARD_INDEX = {
       ],
       "assignees": [],
       "created_at": "2026-12-10T16:41:56Z",
-      "updated_at": "2026-12-17T03:42:02Z",
-      "comments": 5,
+      "updated_at": "2026-12-17T03:45:06Z",
+      "comments": 6,
       "assessment": {
         "policy": "pr-readiness-v1",
         "decision": "needs_revalidation"
@@ -390847,6 +390847,20 @@ window.BOARD_INDEX = {
       }
     },
     {
+      "track": null,
+      "stage": null,
+      "owes": "us",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": false,
+      "agent_status": "none",
+      "issue_type": null,
+      "proposed_open": 0,
+      "primary_action": null,
+      "priority": null,
+      "review_decision": null,
+      "ci_state": null,
+      "merge_state": null,
       "id": "pr-52909",
       "kind": "pr",
       "number": 52909,
@@ -390858,6 +390872,15 @@ window.BOARD_INDEX = {
       "is_community": false,
       "mine": false,
       "is_cmdpal": false,
+      "labels": [
+        "Ready for review"
+      ],
+      "assignees": [],
+      "created_at": "2026-12-16T19:51:58Z",
+      "updated_at": "2026-12-16T22:48:48Z",
+      "comments": 1
+    },
+    {
       "track": null,
       "stage": null,
       "owes": "us",
@@ -390868,19 +390891,10 @@ window.BOARD_INDEX = {
       "issue_type": null,
       "proposed_open": 0,
       "primary_action": null,
-      "labels": [
-        "Ready for review"
-      ],
-      "assignees": [],
-      "created_at": "2026-12-16T19:51:58Z",
-      "updated_at": "2026-12-16T22:48:48Z",
-      "comments": 1,
       "priority": null,
       "review_decision": null,
       "ci_state": null,
-      "merge_state": null
-    },
-    {
+      "merge_state": null,
       "id": "pr-52905",
       "kind": "pr",
       "number": 52905,
@@ -390892,6 +390906,17 @@ window.BOARD_INDEX = {
       "is_community": false,
       "mine": false,
       "is_cmdpal": false,
+      "labels": [
+        "Product-PowerToys Run",
+        "Run-Plugin",
+        "Ready for review"
+      ],
+      "assignees": [],
+      "created_at": "2026-12-16T16:18:43Z",
+      "updated_at": "2026-12-17T00:31:23Z",
+      "comments": 2
+    },
+    {
       "track": null,
       "stage": null,
       "owes": "us",
@@ -390902,21 +390927,10 @@ window.BOARD_INDEX = {
       "issue_type": null,
       "proposed_open": 0,
       "primary_action": null,
-      "labels": [
-        "Product-PowerToys Run",
-        "Run-Plugin",
-        "Ready for review"
-      ],
-      "assignees": [],
-      "created_at": "2026-12-16T16:18:43Z",
-      "updated_at": "2026-12-17T00:31:23Z",
-      "comments": 2,
       "priority": null,
       "review_decision": null,
       "ci_state": null,
-      "merge_state": null
-    },
-    {
+      "merge_state": null,
       "id": "pr-52902",
       "kind": "pr",
       "number": 52902,
@@ -390928,6 +390942,16 @@ window.BOARD_INDEX = {
       "is_community": false,
       "mine": false,
       "is_cmdpal": false,
+      "labels": [
+        "Product-General",
+        "Ready for review"
+      ],
+      "assignees": [],
+      "created_at": "2026-12-16T14:44:42Z",
+      "updated_at": "2026-12-16T19:44:29Z",
+      "comments": 0
+    },
+    {
       "track": null,
       "stage": null,
       "owes": "us",
@@ -390938,20 +390962,10 @@ window.BOARD_INDEX = {
       "issue_type": null,
       "proposed_open": 0,
       "primary_action": null,
-      "labels": [
-        "Product-General",
-        "Ready for review"
-      ],
-      "assignees": [],
-      "created_at": "2026-12-16T14:44:42Z",
-      "updated_at": "2026-12-16T19:44:29Z",
-      "comments": 0,
       "priority": null,
       "review_decision": null,
       "ci_state": null,
-      "merge_state": null
-    },
-    {
+      "merge_state": null,
       "id": "pr-52901",
       "kind": "pr",
       "number": 52901,
@@ -390963,16 +390977,6 @@ window.BOARD_INDEX = {
       "is_community": false,
       "mine": false,
       "is_cmdpal": false,
-      "track": null,
-      "stage": null,
-      "owes": "us",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": false,
-      "agent_status": "none",
-      "issue_type": null,
-      "proposed_open": 0,
-      "primary_action": null,
       "labels": [
         "Product-Workspaces",
         "Ready for review",
@@ -390981,11 +390985,7 @@ window.BOARD_INDEX = {
       "assignees": [],
       "created_at": "2026-12-16T14:11:21Z",
       "updated_at": "2026-12-17T03:33:44Z",
-      "comments": 0,
-      "priority": null,
-      "review_decision": null,
-      "ci_state": null,
-      "merge_state": null
+      "comments": 0
     }
   ],
   "assessment_numbers": [
@@ -391141,5 +391141,5 @@ window.BOARD_INDEX = {
     52880,
     52885
   ],
-  "pr_inventory_updated_at": "2026-12-17T03:42:42.4826079+00:00"
+  "pr_inventory_updated_at": "2026-12-17T03:47:52.7561800+00:00"
 };
