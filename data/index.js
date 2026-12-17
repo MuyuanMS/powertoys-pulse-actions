@@ -6449,14 +6449,14 @@ window.BOARD_INDEX = {
       "updated_at": "2026-12-16T00:33:58Z",
       "comments": 6,
       "assessment": {
-        "policy": "pr-readiness-v1",
+        "policy": "pr-readiness-v3",
         "phase": "preflight",
-        "decision": "hold",
+        "decision": "needs_context",
         "head_sha": "0981f6d2c2b52178905feb288eabe250f643ae43",
-        "assessed_at": "2026-12-16T02:29:10.2892807+00:00",
+        "assessed_at": "2026-12-17T11:18:24.2716139+00:00",
         "source_updated_at": "2026-12-16T00:33:58Z",
         "scores": {
-          "feature_behavior": 2,
+          "feature_behavior": 3,
           "architecture": 4,
           "completeness": 4,
           "volume": null
