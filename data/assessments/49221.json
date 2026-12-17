@@ -1,57 +1,65 @@
 {
   "schema_version": 1,
-  "policy": "pr-readiness-v1",
+  "policy": "pr-readiness-v3",
   "phase": "preflight",
   "head_sha": "9e4cc94561c6625f2f097acbd2af738cc0c99479",
-  "assessed_at": "2026-12-16T05:00:02.7158044+00:00",
+  "assessed_at": "2026-12-17T04:59:12.9169300+00:00",
   "source_updated_at": "2026-12-12T19:21:36Z",
   "decision": "awaiting_review",
   "maintainer_summary": null,
   "dimensions": {
     "feature_behavior": {
       "score": 4,
-      "rationale": "Extends the existing Windows-system-theme monochrome tray preference to module icons, matching the tracking issue and niels9001's support for that feature split into separate PRs. The description explicitly permits subsequent per-module changes and excludes Command Palette from the master setting. The exact master-toggle edge cases remain ordinary review details, not evidence of conflict with accepted product direction; final icon-design quality is a separate module-asset consideration.",
+      "rationale": "Extends the established optional runner monochrome-icon behavior to a shared module foundation. The tracking issue requests theme-matching module icons and a maintainer supports that direction subject to suitable light/dark assets and splitting the work. The current PR explicitly scopes module implementations into companion PRs and excludes Command Palette from General fan-out. The existing member review calls this scope coherent but requests correctness and first-run fixes; it is not blanket approval of exact master-toggle or migration semantics. Those are bounded reviewable details rather than evidence of an unagreed material product redesign.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/pull/49221",
+        "https://github.com/microsoft/PowerToys/issues/48389",
         "https://github.com/microsoft/PowerToys/issues/48389#issuecomment-4918353032",
-        "https://github.com/microsoft/PowerToys/blob/9e4cc94561c6625f2f097acbd2af738cc0c99479/src/runner/tray_icon.cpp#L415-L447",
-        "https://github.com/microsoft/PowerToys/blob/9e4cc94561c6625f2f097acbd2af738cc0c99479/src/settings-ui/Settings.UI/Strings/en-us/Resources.resw#L6884-L6890"
+        "https://github.com/microsoft/PowerToys/pull/49221#pullrequestreview-4897926501",
+        "https://github.com/microsoft/PowerToys/blob/9e4cc94561c6625f2f097acbd2af738cc0c99479/src/runner/tray_icon.cpp#L565-L606",
+        "https://github.com/microsoft/PowerToys/blob/9e4cc94561c6625f2f097acbd2af738cc0c99479/src/settings-ui/Settings.UI/ViewModels/GeneralViewModel.cs#L392-L409",
+        "https://github.com/microsoft/PowerToys/pull/49221"
       ],
       "needed": null
     },
     "architecture": {
       "score": 4,
-      "rationale": "Uses the existing common native/managed theme helpers and listener model, SettingsUtils persistence, Settings IPC/named-event notifications, and the same ZoomIt SaveSettingsJson interop already used by ZoomItViewModel. The new fan-out coordinates existing module boundaries rather than replacing their configuration architecture. Master-versus-module ordering, initialization and notification sequencing are bounded reviewable contracts; no scoped redesign approval is inferred from the product endorsement.",
+      "rationale": "Uses the existing common managed/native theme layers, system-theme registry value, Settings view-model setter, module JSON settings, IPC/named events, and ZoomIt interop. Source inspection confirms the runner already uses system-theme change notifications and the General setting already exists. The new owned-handle helper contract and additive system-theme watcher fit those layers; no host, process-isolation, or persistence-platform redesign is introduced. Maintainer support for split delivery does not certify the particular fan-out implementation. Partial-construction cleanup and notification/save ordering remain localized review/validation matters, not reasons to invent architectural rejection.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/blob/9e4cc94561c6625f2f097acbd2af738cc0c99479/src/common/Themes/icon_helpers.cpp#L6-L42",
-        "https://github.com/microsoft/PowerToys/blob/9e4cc94561c6625f2f097acbd2af738cc0c99479/src/common/ManagedCommon/ThemeListener.cs#L15-L79",
-        "https://github.com/microsoft/PowerToys/blob/9e4cc94561c6625f2f097acbd2af738cc0c99479/src/settings-ui/Settings.UI.Library/ThemeAdaptiveTrayIconFanOut.cs#L15-L187",
-        "https://github.com/microsoft/PowerToys/blob/9e4cc94561c6625f2f097acbd2af738cc0c99479/src/settings-ui/Settings.UI/ViewModels/ZoomItViewModel.cs#L141-L146",
-        "https://github.com/microsoft/PowerToys/blob/9e4cc94561c6625f2f097acbd2af738cc0c99479/src/settings-ui/Settings.UI/ViewModels/ZoomItViewModel.cs#L1382-L1385"
+        "https://github.com/microsoft/PowerToys/blob/9e4cc94561c6625f2f097acbd2af738cc0c99479/src/common/ManagedCommon/ThemeAdaptiveTrayIconHelper.cs#L16-L55",
+        "https://github.com/microsoft/PowerToys/blob/9e4cc94561c6625f2f097acbd2af738cc0c99479/src/common/ManagedCommon/ThemeListener.cs#L14-L77",
+        "https://github.com/microsoft/PowerToys/blob/9e4cc94561c6625f2f097acbd2af738cc0c99479/src/common/Themes/icon_helpers.h#L12-L24",
+        "https://github.com/microsoft/PowerToys/blob/9e4cc94561c6625f2f097acbd2af738cc0c99479/src/common/Themes/theme_helpers.cpp#L12-L20",
+        "https://github.com/microsoft/PowerToys/blob/9e4cc94561c6625f2f097acbd2af738cc0c99479/src/settings-ui/Settings.UI.Library/ThemeAdaptiveTrayIconFanOut.cs#L24-L128",
+        "https://github.com/microsoft/PowerToys/blob/9e4cc94561c6625f2f097acbd2af738cc0c99479/src/runner/tray_icon.cpp#L442-L448",
+        "https://github.com/microsoft/PowerToys/issues/48389#issuecomment-4918353032"
       ],
       "needed": null
     },
     "completeness": {
       "score": 4,
-      "rationale": "The nine-file foundation contains native and managed owned-handle loaders, system-theme notifications, General settings wiring, localized accessible UI and module fan-out. The prior review's ownership, padding and accessible-name changes are present in this head. Its never-configured-module case remains localized: PatchModuleSettingsFile still skips absent files. Module consumers and final icon assets are explicitly split into dependent PRs, so their absence is not a missing foundation in this PR. No runtime, build or UI validation is claimed.",
+      "rationale": "This deliberately split foundation contains both helper implementations, managed system-theme notifications, General setter integration, fan-out to four module settings shapes, existing runtime notification mechanisms, localized card text and an accessible toggle name. Module-specific icon assets and consumers belong to the explicitly identified dependent PRs, not missing scaffold in this foundation. Current source includes seven earlier requested ownership, padding and accessibility changes; the missing-settings inheritance concern remains open. The core is reviewable, with localized first-run/upgrade, save-failure, malformed-properties, ZoomIt ordering and card-enablement obligations still requiring the independent review lane. Existing tests/build claims and companion recordings were not rerun or treated as exact-head proof; this score is not a clean-review or runtime sign-off.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/pull/49221",
+        "https://github.com/microsoft/PowerToys/blob/9e4cc94561c6625f2f097acbd2af738cc0c99479/src/settings-ui/Settings.UI.Library/ThemeAdaptiveTrayIconFanOut.cs#L31-L181",
+        "https://github.com/microsoft/PowerToys/blob/9e4cc94561c6625f2f097acbd2af738cc0c99479/src/settings-ui/Settings.UI/ViewModels/GeneralViewModel.cs#L392-L409",
+        "https://github.com/microsoft/PowerToys/blob/9e4cc94561c6625f2f097acbd2af738cc0c99479/src/settings-ui/Settings.UI/ViewModels/GeneralViewModel.cs#L1061-L1077",
+        "https://github.com/microsoft/PowerToys/blob/9e4cc94561c6625f2f097acbd2af738cc0c99479/src/settings-ui/Settings.UI/SettingsXAML/Views/GeneralPage.xaml#L231-L240",
         "https://github.com/microsoft/PowerToys/pull/49221#pullrequestreview-4897926501",
-        "https://github.com/microsoft/PowerToys/blob/9e4cc94561c6625f2f097acbd2af738cc0c99479/src/common/ManagedCommon/ThemeAdaptiveTrayIconHelper.cs#L18-L55",
-        "https://github.com/microsoft/PowerToys/blob/9e4cc94561c6625f2f097acbd2af738cc0c99479/src/settings-ui/Settings.UI.Library/ThemeAdaptiveTrayIconFanOut.cs#L132-L149",
-        "https://github.com/microsoft/PowerToys/blob/9e4cc94561c6625f2f097acbd2af738cc0c99479/src/settings-ui/Settings.UI/ViewModels/GeneralViewModel.cs#L392-L407",
-        "https://github.com/microsoft/PowerToys/blob/9e4cc94561c6625f2f097acbd2af738cc0c99479/src/settings-ui/Settings.UI/SettingsXAML/Views/GeneralPage.xaml#L231-L239"
+        "https://github.com/microsoft/PowerToys/pull/49222",
+        "https://github.com/microsoft/PowerToys/pull/49224",
+        "https://github.com/microsoft/PowerToys/pull/49225",
+        "https://github.com/microsoft/PowerToys/pull/49226"
       ],
       "needed": null
     },
     "volume": {
       "score": null,
-      "rationale": "The strictly validated delivered supported subset contains one distinct new ThemeListener cleanup finding and no atomic companions. Final volume is pending only comment-specific automation provenance for eight unresolved independent findings in submitted review 4897926501. Its API says it is not a native Copilot review, but does not establish whether other automation posted it; a human login is insufficient. Source-addressed findings were not treated as resolved. Remaining private literal and native validation is not a prerequisite for this independently supported subset.",
+      "rationale": "Pending provenance reconciliation for the eight independent findings in the existing non-dismissed top-level requested-changes review. All live review-thread, reply, inline-comment, submitted-review and issue-comment pages were read. There are no inline threads, but that does not make overall-review findings disappear. The author name and member association do not establish whether those findings were automatic; source changes alone are not thread resolution. The genuine matching-head saved one-comment proposal bundle is bound to its retained digest and is distinct from those eight topics, but unresolved automatic volume cannot be established. No zero, final count, or post-review score is inferred.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/pull/49221",
-        "https://github.com/microsoft/PowerToys/pull/49221#pullrequestreview-4897926501"
+        "https://github.com/microsoft/PowerToys/pull/49221#pullrequestreview-4897926501",
+        "https://github.com/microsoft/PowerToys/pull/49221#pullrequestreview-5928409150",
+        "https://github.com/microsoft/PowerToys/pull/49221"
       ],
-      "needed": "Establish comment-specific manual or automated provenance for submitted review 4897926501 and its eight independent findings, or obtain a supported resolution/dismissal state, then compute final upstream automatic volume."
+      "needed": null
     }
   },
   "agreements": [
@@ -61,7 +69,7 @@
       "scope": [
         "behavior"
       ],
-      "evidence": "Supports the value of monochrome module tray icons and proposes separate PRs, while reserving UX asset quality for design-team work. This is not approval of global settings ownership, a particular fan-out implementation, or placeholder icon assets."
+      "evidence": "Supports the value of theme-matching module tray icons, asks for suitable light/dark monochrome assets and separate PRs. Covers broad feature direction only, not the exact General master semantics, implementation, completed assets or merge approval."
     }
   ],
   "volume": null,

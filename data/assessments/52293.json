@@ -1,46 +1,49 @@
 {
   "schema_version": 1,
-  "policy": "pr-readiness-v1",
-  "phase": "post_review",
-  "head_sha": "043dce0d86b1224999a528f66a45676652464583",
-  "assessed_at": "2026-12-15T10:36:11.6485897+00:00",
-  "source_updated_at": "2026-12-15T06:54:24Z",
-  "decision": "nothing_to_post",
-  "proposal_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+  "policy": "pr-readiness-v3",
+  "phase": "preflight",
+  "head_sha": "4f7040d343c7a6966164382b28691278444a0890",
+  "assessed_at": "2026-12-17T04:52:01.8594664+00:00",
+  "source_updated_at": "2026-12-16T19:06:04Z",
+  "decision": "awaiting_review",
   "maintainer_summary": null,
   "dimensions": {
     "feature_behavior": {
       "score": 4,
-      "rationale": "A module-focused build/run inner loop fits the established developer tooling purpose.",
+      "rationale": "An additive developer-only build/assemble/run entry point implements the scoped single- and multi-module workflow described in issue #52279. It reuses existing module outputs and build configuration options, defaults to excluding test projects with an explicit opt-in, and documents NoLaunch and installed-runner restrictions. It does not change shipped module behavior. This is within established build tooling intent, not evidence of explicit maintainer approval; the discussion contains no maintainer direction agreement.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/pull/52293",
-        "https://github.com/microsoft/PowerToys/pull/52293/files"
+        "https://github.com/microsoft/PowerToys/issues/52279",
+        "https://github.com/microsoft/PowerToys/blob/4f7040d343c7a6966164382b28691278444a0890/tools/build/run-module.ps1#L1-L69",
+        "https://github.com/microsoft/PowerToys/blob/4f7040d343c7a6966164382b28691278444a0890/tools/build/BUILD-GUIDELINES.md#L37-L47"
       ],
       "needed": null
     },
     "architecture": {
       "score": 4,
-      "rationale": "The wrapper reuses existing project discovery/build helpers and additive runtime layout machinery, without changing the product build graph.",
+      "rationale": "The wrapper stays within tools/build and composes the existing VS environment, repository discovery, SolutionDir, restore/build and platform helpers. Optional tokenized ArgumentList parameters are appended to the shared helper signatures while retaining the legacy ExtraArgs interface and positional slots. It uses existing runner and managed-app output layouts rather than changing the build graph, packaging, or runtime architecture. Remaining native invocation and platform verification is bounded validation, not an unresolved architectural redesign.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/pull/52293",
-        "https://github.com/microsoft/PowerToys/pull/52293/files"
+        "https://github.com/microsoft/PowerToys/blob/4f7040d343c7a6966164382b28691278444a0890/tools/build/build-common.ps1#L68-L144",
+        "https://github.com/microsoft/PowerToys/blob/4f7040d343c7a6966164382b28691278444a0890/tools/build/run-module.ps1#L85-L101",
+        "https://github.com/microsoft/PowerToys/blob/4f7040d343c7a6966164382b28691278444a0890/tools/build/run-module.ps1#L189-L223"
       ],
       "needed": null
     },
     "completeness": {
       "score": 4,
-      "rationale": "Module selection, test exclusion, essentials, layout assembly, launch and docs are implemented. Ownership, selected-platform paths and argument-boundary corrections remain localized.",
+      "rationale": "The core flow is present end to end in source: normalize and resolve module names, discover projects and optionally tests, restore/build with per-project SolutionDir, build missing essentials, copy an additive platform-specific runner layout, and optionally launch. Documentation and the existing build wrapper hint are integrated. Current source implements the four historical corrections, each with a direct author reply. Focused mocked evidence is limited and is not full build/runtime certification; ARM/native MSBuild validation remains unproven, but no missing core foundation is established. The whitespace-module positional-binding observation does not establish a supported-invocation defect and is not treated as an author action.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/pull/52293",
-        "https://github.com/microsoft/PowerToys/pull/52293/files"
+        "https://github.com/microsoft/PowerToys/blob/4f7040d343c7a6966164382b28691278444a0890/tools/build/run-module.ps1#L72-L236",
+        "https://github.com/microsoft/PowerToys/blob/4f7040d343c7a6966164382b28691278444a0890/tools/build/build.ps1#L100-L109",
+        "https://github.com/microsoft/PowerToys/pull/52293#issuecomment-7781744118",
+        "https://github.com/microsoft/PowerToys/pull/52293#discussion_r4951476586",
+        "https://github.com/microsoft/PowerToys/pull/52293#discussion_r4951588318"
       ],
       "needed": null
     },
     "volume": {
-      "score": 4,
-      "rationale": "Rebound to the actual deduplicated current review: 0 distinct new proposals plus 4 unresolved explicitly attributable automatic roots gives combined volume 4. Fresh complete thread states and marker provenance were verified. Posted/withdrawn proposals, summaries, ordinary human feedback and replies are excluded; atomic groups remain wholly posted.",
+      "score": null,
+      "rationale": "Pending an actual substantive matching-head final review payload. The current artifact is an in-progress neutral status correction preserving already-posted history, not a completed zero-finding review. Complete live discussion inventory finds four unresolved automatic root comments; author replies and outdated status do not resolve them. No additional author request is supported by this assessment. Do not infer a final volume score or approval from that private inventory.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/pull/52293",
         "https://github.com/microsoft/PowerToys/pull/52293#discussion_r4925441344",
         "https://github.com/microsoft/PowerToys/pull/52293#discussion_r4925441365",
         "https://github.com/microsoft/PowerToys/pull/52293#discussion_r4925441371",
@@ -50,35 +53,7 @@
     }
   },
   "agreements": [],
-  "volume": {
-    "raw_proposed": 0,
-    "distinct_new": 0,
-    "existing_unresolved_automatic": 4,
-    "combined": 4,
-    "proposals": [],
-    "existing_comments": [
-      {
-        "url": "https://github.com/microsoft/PowerToys/pull/52293#discussion_r4925441344",
-        "is_resolved": false,
-        "automation_evidence": "Explicit exact-head powertoys-pulse marker in the root body; fresh complete reviewThreads response confirms isResolved=false. User identity is not used to infer authorship."
-      },
-      {
-        "url": "https://github.com/microsoft/PowerToys/pull/52293#discussion_r4925441365",
-        "is_resolved": false,
-        "automation_evidence": "Explicit exact-head powertoys-pulse marker in the root body; fresh complete reviewThreads response confirms isResolved=false. User identity is not used to infer authorship."
-      },
-      {
-        "url": "https://github.com/microsoft/PowerToys/pull/52293#discussion_r4925441371",
-        "is_resolved": false,
-        "automation_evidence": "Explicit exact-head powertoys-pulse marker in the root body; fresh complete reviewThreads response confirms isResolved=false. User identity is not used to infer authorship."
-      },
-      {
-        "url": "https://github.com/microsoft/PowerToys/pull/52293#discussion_r4925441385",
-        "is_resolved": false,
-        "automation_evidence": "Explicit exact-head powertoys-pulse marker in the root body; fresh complete reviewThreads response confirms isResolved=false. User identity is not used to infer authorship."
-      }
-    ]
-  },
+  "volume": null,
   "number": 52293,
   "kind": "pr_assessment"
 }

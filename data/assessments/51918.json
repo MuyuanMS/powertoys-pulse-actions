@@ -1,50 +1,56 @@
 {
   "schema_version": 1,
-  "policy": "pr-readiness-v1",
+  "policy": "pr-readiness-v3",
   "phase": "preflight",
   "head_sha": "d6fd359a5a30806e5d742174c1beb3037895d5b9",
-  "assessed_at": "2026-12-16T05:07:33.5423424Z",
+  "assessed_at": "2026-12-17T04:53:02.8400141+00:00",
   "source_updated_at": "2026-11-23T12:41:56Z",
-  "decision": "hold",
-  "maintainer_summary": null,
+  "decision": "needs_context",
+  "maintainer_summary": "Logging-policy applicability remains unresolved; no demonstrated disclosure or accepted prohibition is inferred. The implementation is localized and complete. Final volume is pending root-specific automation provenance, independently of the retained code review and any human approval decision.",
   "dimensions": {
     "feature_behavior": {
-      "score": 2,
-      "rationale": "Full exception logging reintroduces message/inner/remote data where existing pairing paths deliberately log type only; a member explicitly questions undoing that minimization.",
+      "score": 3,
+      "rationale": "The PR intentionally expands the GenerateNewKey failure log from exception type to full exception text while preserving request/state handling. An unanswered current-head reviewer asks whether type-only pairing logs from the earlier storage hardening were intentional. The other load/connect catches remain type-only, while connection-helper failures already log full exceptions. Neither the linked hardening description/discussion nor the retained source adjudication establishes an accepted suppression requirement or concrete disclosure defect. This leaves applicability of the logging-policy intent unclear, not a proven conflict or required author fix.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/pull/51918",
-        "https://github.com/microsoft/PowerToys/pull/51918/files"
+        "https://github.com/microsoft/PowerToys/pull/51918#discussion_r4665952881",
+        "https://github.com/microsoft/PowerToys/blob/d6fd359a5a30806e5d742174c1beb3037895d5b9/src/settings-ui/Settings.UI/ViewModels/MouseWithoutBordersViewModel.cs#L409-L419",
+        "https://github.com/microsoft/PowerToys/blob/d6fd359a5a30806e5d742174c1beb3037895d5b9/src/settings-ui/Settings.UI/ViewModels/MouseWithoutBordersViewModel.cs#L455-L511",
+        "https://github.com/microsoft/PowerToys/blob/d6fd359a5a30806e5d742174c1beb3037895d5b9/src/settings-ui/Settings.UI/ViewModels/MouseWithoutBordersViewModel.cs#L602-L619",
+        "https://github.com/microsoft/PowerToys/blob/d6fd359a5a30806e5d742174c1beb3037895d5b9/src/settings-ui/Settings.UI/ViewModels/MouseWithoutBordersViewModel.cs#L663-L674",
+        "https://github.com/microsoft/PowerToys/pull/51305"
       ],
-      "needed": "Obtain scoped agreement for diagnostic fields that preserve pairing-data minimization, or keep type/HResult-only diagnostics rather than arbitrary exception text."
+      "needed": "Clarify the intended diagnostic fields for this key-generation catch with the relevant maintainer/original hardening author, or supply an existing scoped logging-policy decision. This assessment uncertainty is not a code-defect claim or a gate on the independent review lane."
     },
     "architecture": {
       "score": 5,
-      "rationale": "The change stays inside the existing logger call and does not redesign pairing.",
+      "rationale": "The complete one-file diff keeps the established ViewModel catch and ManagedCommon logger. The pinned logger supports plain-text exception formatting; this change adds no logger framework, RPC contract, key store, permission change, project or dependency. Existing pairing and transport architecture remains unchanged.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/pull/51918",
-        "https://github.com/microsoft/PowerToys/pull/51918/files"
+        "https://github.com/microsoft/PowerToys/pull/51918/files",
+        "https://github.com/microsoft/PowerToys/blob/d6fd359a5a30806e5d742174c1beb3037895d5b9/src/settings-ui/Settings.UI/ViewModels/MouseWithoutBordersViewModel.cs#L455-L511",
+        "https://github.com/microsoft/PowerToys/blob/d6fd359a5a30806e5d742174c1beb3037895d5b9/src/common/ManagedCommon/Logger.cs#L132-L162"
       ],
       "needed": null
     },
     "completeness": {
       "score": 5,
-      "rationale": "The proposed logging change itself is complete; the hold concerns its logging contract, not missing code.",
+      "rationale": "The scoped outcome is fully implemented: the key-generation failure catch now records full exception details, and the complete diff otherwise adds only two blank lines. Semaphore handling, generation/timeout, stale-state checks, error flag and finally notifications are preserved. Other pairing paths are outside the explicitly scoped change; their differing policy informs intent uncertainty, not missing implementation. No new runtime or build validation is claimed by this assessment.",
       "evidence": [
         "https://github.com/microsoft/PowerToys/pull/51918",
-        "https://github.com/microsoft/PowerToys/pull/51918/files"
+        "https://github.com/microsoft/PowerToys/pull/51918/files",
+        "https://github.com/microsoft/PowerToys/blob/d6fd359a5a30806e5d742174c1beb3037895d5b9/src/settings-ui/Settings.UI/ViewModels/MouseWithoutBordersViewModel.cs#L455-L511"
       ],
       "needed": null
     },
     "volume": {
       "score": null,
-      "rationale": "Fresh complete upstream discussion remains equivalent to the prior source-backed assessment. The actual current final reviewed bundle has zero active proposals, zero standalone proposed findings and zero atomic groups. Its sole upstream submitted review has an empty body; two issue comments are CI/intake notices. One substantive upstream root remains unresolved with unestablished automatic-versus-manual provenance. Its root and enclosing review contain no positive automation attribution; a User account and absent attribution do not establish manual origin. Final volume is pending that root-specific evidence, not zero. Existing review validation is reused and does not require a new cloud request or build.",
+      "rationale": "The genuine retained current-head final review has zero active proposals, zero standalone proposals and zero atomic groups, with the original strict receipt and proposal digest verified privately. All live review roots/replies, submitted reviews and issue comments were read across all pages: the sole review body is empty, the two issue comments are CI/intake notices, and one substantive upstream root remains unresolved with unestablished automatic-versus-manual provenance. Its User identity and absent app/automation markers are not manual-origin proof. Final combined automatic-root volume therefore remains pending, not zero.",
       "evidence": [
         "https://github.com/microsoft/PowerToys/pull/51918#discussion_r4665952881",
         "https://github.com/microsoft/PowerToys/pull/51918#pullrequestreview-6021871406",
         "https://github.com/microsoft/PowerToys/pull/51918#issuecomment-6638325085",
         "https://github.com/microsoft/PowerToys/pull/51918#issuecomment-6638336468"
       ],
-      "needed": "Establish automatic-versus-manual provenance for discussion_r4665952881 / review 6021871406 using an attributable generation/posting record or explicit author statement; otherwise recheck its actual resolution state."
+      "needed": "Establish root-specific automatic-versus-manual provenance for discussion_r4665952881 / review 6021871406 with attributable evidence, or observe actual thread resolution before final counting."
     }
   },
   "agreements": [],

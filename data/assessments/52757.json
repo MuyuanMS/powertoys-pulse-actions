@@ -1,67 +1,66 @@
 {
   "schema_version": 1,
-  "policy": "pr-readiness-v1",
-  "phase": "post_review",
+  "policy": "pr-readiness-v3",
+  "phase": "preflight",
   "head_sha": "7d11411ea1cc898b315049dccc0a93c2e8459dc1",
-  "assessed_at": "2026-12-16T06:21:30.1270819Z",
-  "source_updated_at": "2026-12-12T19:01:13Z",
-  "decision": "nothing_to_post",
-  "proposal_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-  "maintainer_summary": null,
+  "assessed_at": "2026-12-17T04:22:45.5863776+00:00",
+  "source_updated_at": "2026-12-16T22:28:20Z",
+  "decision": "awaiting_review",
+  "maintainer_summary": "The scoped compiled-binding refactor has its core implementation and follows the existing module design. Two current unresolved reviewer concerns address OneTime binding lifetime and the redundant visibility converter; the top-level changes-requested review repeats them. Source counterevidence is retained, not used to dismiss those concerns. This assessment is not a completed public review, clean verdict or approval; final feedback volume remains pending.",
   "dimensions": {
     "feature_behavior": {
-      "score": 5,
-      "rationale": "Preserves Registry Preview behavior: the same tree names/icons, value text, clipboard commands and preview predicates remain connected to the existing RegistryKey/RegistryValue models. The author explicitly scopes this as a no-behavior-change binding refactor; the complete diff changes template binding evaluation and list attachment, not registry interpretation or user actions.",
+      "score": 4,
+      "rationale": "The two-file change is a scoped conversion of existing Registry Preview tree/value presentation and clipboard/preview bindings, not a new product feature. The same model commands, value properties and key-selection flow remain; ItemsSource is still replaced after ClearTable. The author explicitly describes no intended behavior change. Current collaborator requests about OneTime lifetime and redundant conversion remain substantive bounded review details, not independently proven regressions or a conflicting product direction. No new runtime equivalence or approval is claimed.",
       "evidence": [
+        "https://github.com/microsoft/PowerToys/pull/52757/files",
         "https://github.com/microsoft/PowerToys/pull/52757#issuecomment-7657908448",
-        "https://github.com/microsoft/PowerToys/blob/7d11411ea1cc898b315049dccc0a93c2e8459dc1/src/modules/registrypreview/RegistryPreviewUILib/RegistryPreviewMainPage.xaml#L165-L318",
-        "https://github.com/microsoft/PowerToys/blob/7d11411ea1cc898b315049dccc0a93c2e8459dc1/src/modules/registrypreview/RegistryPreviewUILib/RegistryValue.xaml.cs#L19-L80"
+        "https://github.com/microsoft/PowerToys/blob/7d11411ea1cc898b315049dccc0a93c2e8459dc1/src/modules/registrypreview/RegistryPreviewUILib/RegistryPreviewMainPage.Events.cs#L429-L452",
+        "https://github.com/microsoft/PowerToys/blob/7d11411ea1cc898b315049dccc0a93c2e8459dc1/src/modules/registrypreview/RegistryPreviewUILib/RegistryValue.xaml.cs#L23-L79",
+        "https://github.com/microsoft/PowerToys/pull/52757#discussion_r4947549035"
       ],
       "needed": null
     },
     "architecture": {
-      "score": 5,
-      "rationale": "Uses the established WinUI page, node-mode TreeView, toolkit DataGrid, models and commands rather than redesigning them. Typed x:Bind extends the page existing compiled ItemsSource binding; OneWay follows TreeViewNode.Content and OneTime matches the non-notifying RegistryValue rows. Direct ItemsSource attachment follows the existing ClearTable null assignment. The bound Type column is deliberately preserved, avoiding a toolkit/clipboard architecture change.",
+      "score": 4,
+      "rationale": "The implementation retains the existing TreeViewNode/RegistryKey tree, RegistryValue objects, toolkit DataGrid, commands and refresh pipeline. Typed templates cast node Content to the existing model, and the grid receives the same rebuilt list directly rather than through an explicit Binding Source. There is no material redesign or new service/lifecycle foundation. The unresolved reviewer objections to binding Mode and the pre-existing converter are localized implementation choices within this architecture, not sufficient evidence for a score-3 architectural-agreement gap. The plain non-notifying row model and clear/repopulate source path are counterevidence to treating OneTime alone as an established design conflict; they do not dispose the reviewer concerns.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/blob/7d11411ea1cc898b315049dccc0a93c2e8459dc1/src/modules/registrypreview/RegistryPreviewUILib/RegistryPreviewMainPage.xaml#L165-L318",
-        "https://github.com/microsoft/PowerToys/blob/7d11411ea1cc898b315049dccc0a93c2e8459dc1/src/modules/registrypreview/RegistryPreviewUILib/RegistryPreviewMainPage.Events.cs#L411-L452",
-        "https://github.com/microsoft/PowerToys/blob/7d11411ea1cc898b315049dccc0a93c2e8459dc1/src/modules/registrypreview/RegistryPreviewUILib/RegistryPreviewMainPage.Utilities.cs#L932-L939",
-        "https://github.com/microsoft/PowerToys/pull/52757#issuecomment-7657908448"
+        "https://github.com/microsoft/PowerToys/blob/7d11411ea1cc898b315049dccc0a93c2e8459dc1/src/modules/registrypreview/RegistryPreviewUILib/RegistryPreviewMainPage.xaml#L165-L186",
+        "https://github.com/microsoft/PowerToys/blob/7d11411ea1cc898b315049dccc0a93c2e8459dc1/src/modules/registrypreview/RegistryPreviewUILib/RegistryPreviewMainPage.xaml#L209-L314",
+        "https://github.com/microsoft/PowerToys/blob/7d11411ea1cc898b315049dccc0a93c2e8459dc1/src/modules/registrypreview/RegistryPreviewUILib/RegistryKey.xaml.cs#L16-L38",
+        "https://github.com/microsoft/PowerToys/blob/7d11411ea1cc898b315049dccc0a93c2e8459dc1/src/modules/registrypreview/RegistryPreviewUILib/RegistryValue.xaml.cs#L15-L79",
+        "https://github.com/microsoft/PowerToys/blob/7d11411ea1cc898b315049dccc0a93c2e8459dc1/src/modules/registrypreview/RegistryPreviewUILib/RegistryPreviewMainPage.Utilities.cs#L753-L758",
+        "https://github.com/microsoft/PowerToys/pull/52757#pullrequestreview-6381544592"
       ],
       "needed": null
     },
     "completeness": {
-      "score": 5,
-      "rationale": "The scoped conversion includes typed tree and grid templates, icon URI adaptation, context-menu commands, preview enablement/visibility and the event-driven grid repopulation path. Parsing completes row properties before storing them, and refresh reconstructs the tree and selected rows. The remaining Type-column reflection bindings are a documented toolkit integration exception, not missing core work. Existing resources/project integration remain intact. Author-reported baseline/UI evidence is contextual only, not independently certified execution or merge approval.",
+      "score": 4,
+      "rationale": "Both changed-file diffs were read completely: the tree and two value templates have typed compiled bindings, the icon source uses the existing absolute URI string, and the list-repopulation handler is integrated. The deliberately retained Type-column Binding and its style setter menu are present; this is a working-scope refactor rather than scaffolding or missing core integration. The current binding-mode and converter threads still require normal review disposition. The author supplies detailed before/after validation, but it is reported evidence, not an independently executed test in this assessment; prior no-action evidence predates the new review and is not promoted into completed review or approval.",
       "evidence": [
         "https://github.com/microsoft/PowerToys/pull/52757/files",
-        "https://github.com/microsoft/PowerToys/blob/7d11411ea1cc898b315049dccc0a93c2e8459dc1/src/modules/registrypreview/RegistryPreviewUILib/RegistryPreviewMainPage.Utilities.cs#L599-L611",
-        "https://github.com/microsoft/PowerToys/blob/7d11411ea1cc898b315049dccc0a93c2e8459dc1/src/modules/registrypreview/RegistryPreviewUILib/RegistryPreviewMainPage.Utilities.cs#L123-L153",
-        "https://github.com/microsoft/PowerToys/blob/7d11411ea1cc898b315049dccc0a93c2e8459dc1/src/modules/registrypreview/RegistryPreviewUILib/RegistryPreviewMainPage.xaml#L251-L318",
-        "https://github.com/microsoft/PowerToys/pull/52757#issuecomment-7657908448"
+        "https://github.com/microsoft/PowerToys/blob/7d11411ea1cc898b315049dccc0a93c2e8459dc1/src/modules/registrypreview/RegistryPreviewUILib/RegistryPreviewMainPage.xaml#L209-L314",
+        "https://github.com/microsoft/PowerToys/blob/7d11411ea1cc898b315049dccc0a93c2e8459dc1/src/modules/registrypreview/RegistryPreviewUILib/RegistryValue.xaml.cs#L17-L60",
+        "https://github.com/microsoft/PowerToys/blob/7d11411ea1cc898b315049dccc0a93c2e8459dc1/src/modules/registrypreview/RegistryPreviewUILib/RegistryPreviewMainPage.Events.cs#L429-L452",
+        "https://github.com/microsoft/PowerToys/pull/52757#issuecomment-7657908448",
+        "https://github.com/microsoft/PowerToys/pull/52757#discussion_r4947549035",
+        "https://github.com/microsoft/PowerToys/pull/52757#discussion_r4954190498"
       ],
       "needed": null
     },
     "volume": {
-      "score": 5,
-      "rationale": "The final current-head source-adjudicated no-supported-author-change disposition supports zero new proposals in the actual neutral completed artifact. Complete live upstream pagination finds no review threads or submitted review bodies; the two issue comments are an explicitly AI-generated validation report and an automated intake notice, neither an independent finding. Combined final volume is zero. This does not claim a clean review, green CI, approval or merge readiness.",
+      "score": null,
+      "rationale": "Pending an actual matching finalized:true proposal payload plus a complete live automatic-root provenance audit. Complete pagination found two unresolved substantive inline roots and a changes-requested review body repeating those concerns. Their User/COLLABORATOR identity and is_copilot_code_review=false do not establish manual versus automatic authorship. The automated intake notice and expressly AI-generated author validation report are not code findings. The older completed_no_action artifact has empty proposals/actions, no finalized:true contract and an older discussion timestamp; it is not final zero-volume evidence.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/pull/52757",
-        "https://github.com/microsoft/PowerToys/pull/52757#issuecomment-7657908448",
-        "https://github.com/microsoft/PowerToys/pull/52757#issuecomment-7657922058"
+        "https://github.com/microsoft/PowerToys/pull/52757#discussion_r4947549035",
+        "https://github.com/microsoft/PowerToys/pull/52757#discussion_r4954190498",
+        "https://github.com/microsoft/PowerToys/pull/52757#pullrequestreview-6381544592",
+        "https://github.com/microsoft/PowerToys/pull/52757#issuecomment-7657908448"
       ],
       "needed": null
     }
   },
   "agreements": [],
-  "volume": {
-    "raw_proposed": 0,
-    "distinct_new": 0,
-    "existing_unresolved_automatic": 0,
-    "combined": 0,
-    "proposals": [],
-    "existing_comments": []
-  },
+  "volume": null,
   "number": 52757,
   "kind": "pr_assessment"
 }

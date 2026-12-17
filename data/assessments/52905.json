@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "policy": "pr-readiness-v3",
+  "phase": "preflight",
+  "head_sha": "fb4fa7e9eae6c25965f256cc19f9615466e5094c",
+  "assessed_at": "2026-12-17T03:27:39.9634108+00:00",
+  "source_updated_at": "2026-12-17T00:31:23Z",
+  "decision": "awaiting_review",
+  "maintainer_summary": null,
+  "dimensions": {
+    "feature_behavior": {
+      "score": 4,
+      "rationale": "Restores responsive incremental Run results described in the linked Calculator stall reports. Indexer performs no work in its initial Query but can block in delayed search; separate phase slots let the next initial phase complete without changing query syntax or the wait-for-slow-results setting. This is established responsiveness intent, not evidence of new maintainer approval. Non-returning initial plugins and intentionally waiting for slow results remain expressly outside the fix.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/issues/52747",
+        "https://github.com/microsoft/PowerToys/issues/52705",
+        "https://github.com/microsoft/PowerToys/blob/fb4fa7e9eae6c25965f256cc19f9615466e5094c/src/modules/launcher/Plugins/Microsoft.Plugin.Indexer/Main.cs#L89-L128",
+        "https://github.com/microsoft/PowerToys/blob/fb4fa7e9eae6c25965f256cc19f9615466e5094c/src/modules/launcher/Plugins/Microsoft.Plugin.Indexer/Main.cs#L186-L191",
+        "https://github.com/microsoft/PowerToys/blob/fb4fa7e9eae6c25965f256cc19f9615466e5094c/src/modules/launcher/PowerLauncher/ViewModel/MainViewModel.cs#L667-L799",
+        "https://github.com/microsoft/PowerToys/pull/52905"
+      ],
+      "needed": null
+    },
+    "architecture": {
+      "score": 4,
+      "rationale": "A bounded refinement of the existing launcher query gate: the same asynchronous SemaphoreSlim leases are now keyed by plugin and phase, preserving cancellation, same-phase serialization, QuerySession generations, and the initial-before-delayed barrier within each query. The concurrency bound becomes two executing calls per plugin, not unbounded workers. Earlier source already allowed cross-query overlap before the gate existed. The discussion proposes a single-lock streaming alternative, but the author explains its remaining delayed-phase blockage and UI churn; the current source confirms the phase barrier and whole-list publication. No explicit maintainer decision approving the new split or prohibiting it was found, and none is inferred from silence or the earlier merge.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/blob/fb4fa7e9eae6c25965f256cc19f9615466e5094c/src/modules/launcher/PowerLauncher/ViewModel/PluginQueryExecutionGate.cs#L14-L65",
+        "https://github.com/microsoft/PowerToys/blob/fb4fa7e9eae6c25965f256cc19f9615466e5094c/src/modules/launcher/PowerLauncher/ViewModel/MainViewModel.cs#L237-L263",
+        "https://github.com/microsoft/PowerToys/blob/fb4fa7e9eae6c25965f256cc19f9615466e5094c/src/modules/launcher/PowerLauncher/ViewModel/MainViewModel.cs#L903-L949",
+        "https://github.com/microsoft/PowerToys/pull/52905#issuecomment-7788139369",
+        "https://github.com/microsoft/PowerToys/pull/48394",
+        "https://github.com/microsoft/PowerToys/blob/18edd52239e2cda5b2534c0594535b99f13cb3e9/src/modules/launcher/PowerLauncher/ViewModel/MainViewModel.cs#L606-L700"
+      ],
+      "needed": null
+    },
+    "completeness": {
+      "score": 4,
+      "rationale": "Core production integration is present: QueryPluginAsync supplies the actual phase and existing plugin invocation to the extracted execution helper, and lease release remains protected on cancellation and exceptions. Added tests cover cross-phase progress, same-phase serialization, later-query initial and unrelated delayed progress, canceled delayed waiters, and releasing a plugin lease after canceling the query-concurrency wait. The latest head has already restored Results.Clear before initial execution, addressing the resolved event-result loss report. OneNote shared mutable caching is real in source and tracked separately; this evidence does not establish that every cross-phase consumer is safe, but it does not show missing foundational integration. Assessment is source-only: author and prior reviewer test claims were read, not rerun or treated as exact-head validation.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/blob/fb4fa7e9eae6c25965f256cc19f9615466e5094c/src/modules/launcher/PowerLauncher/ViewModel/MainViewModel.cs#L710-L765",
+        "https://github.com/microsoft/PowerToys/blob/fb4fa7e9eae6c25965f256cc19f9615466e5094c/src/modules/launcher/PowerLauncher/ViewModel/MainViewModel.cs#L903-L949",
+        "https://github.com/microsoft/PowerToys/blob/fb4fa7e9eae6c25965f256cc19f9615466e5094c/src/modules/launcher/Wox.Test/MainViewModelQueryTest.cs#L144-L388",
+        "https://github.com/microsoft/PowerToys/pull/52905#discussion_r4951884139",
+        "https://github.com/microsoft/PowerToys/pull/52905#discussion_r4954591008",
+        "https://github.com/microsoft/PowerToys/blob/fb4fa7e9eae6c25965f256cc19f9615466e5094c/src/modules/launcher/Plugins/Microsoft.PowerToys.Run.Plugin.OneNote/Main.cs#L99-L141",
+        "https://github.com/microsoft/PowerToys/blob/fb4fa7e9eae6c25965f256cc19f9615466e5094c/src/modules/launcher/PowerLauncher/Plugin/PluginManager.cs#L251-L270",
+        "https://github.com/microsoft/PowerToys/issues/52913"
+      ],
+      "needed": null
+    },
+    "volume": {
+      "score": null,
+      "rationale": "Pending the actual matching-head proposal payload and a contemporaneous complete unresolved automatic-feedback audit bound to it. All live discussion pages were read: two threads are resolved, including the rejected OneNote suggestion; none is unresolved in this snapshot. No matching proposal item is present in the inspected dashboard. Resolved threads and an empty current inventory are not a zero-proposal review, and account names alone do not establish automation provenance.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/pull/52905#discussion_r4951884139",
+        "https://github.com/microsoft/PowerToys/pull/52905#discussion_r4951884154",
+        "https://github.com/microsoft/PowerToys/pull/52905#discussion_r4955377031",
+        "https://github.com/microsoft/PowerToys/pull/52905#issuecomment-7788139369"
+      ],
+      "needed": null
+    }
+  },
+  "agreements": [],
+  "volume": null,
+  "number": 52905,
+  "kind": "pr_assessment"
+}
