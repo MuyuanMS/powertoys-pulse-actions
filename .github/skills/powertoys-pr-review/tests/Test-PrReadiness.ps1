@@ -18,8 +18,9 @@ function New-Assessment {
     $r
 }
 function Set-Decision($R) { $R | Add-Member decision (Get-PrReadinessDecision $R) -Force }
-function New-Final($Artifact, [int]$New, [int]$Existing) {
+function New-Final($Artifact, [int]$New, [int]$Existing, [string]$Policy = 'pr-readiness-v1') {
     $r = New-Assessment
+    $r.policy = $Policy
     $r.phase = 'post_review'
     $Artifact.proposed_comments = @(for ($i=0; $i -lt $New; $i++) {
         [pscustomobject]@{ id = "c$i"; disposition = 'proposed'; body = "Finding $i"; kind = 'inline' }
@@ -33,9 +34,10 @@ function New-Final($Artifact, [int]$New, [int]$Existing) {
         })
     }
     $n = $New+$Existing
-    $r.dimensions.volume.score = if ($n -le 3) { 5 } elseif ($n -le 5) { 4 } elseif ($n -le 10) { 3 } elseif ($n -le 20) { 2 } else { 1 }
+    $limit = if ($Policy -eq 'pr-readiness-v3') { 4 } else { 5 }
+    $r.dimensions.volume.score = if ($n -le 3) { 5 } elseif ($n -le $limit) { 4 } elseif ($n -le 10) { 3 } elseif ($n -le 20) { 2 } else { 1 }
     $r.dimensions.volume.evidence = @('https://github.com/microsoft/PowerToys/pull/123')
-    if ($n -gt 5) {
+    if ($n -gt $limit) {
         $r.dimensions.volume.needed = 'Resolve existing feedback and decide which complete review to communicate.'
         $r.maintainer_summary = 'Independent findings exceed the automatic comment budget; maintainer triage needed.'
     }
@@ -79,6 +81,22 @@ try {
         $expected = if ($count -le 10) { 'eligible' } else { 'hold' }
         Assert ($r.decision -eq $expected -and @(Get-PrReadinessErrors $r $a).Count -eq 0) "v2 bounded volume at $count"
     }
+    Assert ((Get-Content (Join-Path $review 'assets\readiness-preflight.example.json') -Raw | ConvertFrom-Json).policy -eq 'pr-readiness-v3') 'new assessments explicitly select the four-comment policy'
+    foreach ($case in @(@(0,5),@(3,5),@(4,4),@(5,3),@(10,3),@(11,2),@(20,2),@(21,1))) {
+        $newCount = if ($case[0] -eq 0) { 0 } else { 1 }
+        $r = New-Final $a $newCount ($case[0] - $newCount) 'pr-readiness-v3'
+        $expected = if ($case[0] -eq 0) { 'nothing_to_post' } elseif ($case[0] -le 4) { 'eligible' } else { 'hold' }
+        Assert ($r.dimensions.volume.score -eq $case[1] -and $r.decision -eq $expected -and
+            @(Get-PrReadinessErrors $r $a).Count -eq 0) "v3 counts new plus existing roots without changing historical policies: $($case[0])"
+    }
+    $r = New-Final $a 1 4 'pr-readiness-v3'
+    $r.dimensions.volume.score = 4; Set-Decision $r
+    Assert (@(Get-PrReadinessErrors $r $a) -match 'count thresholds') 'v3 cannot use a legacy score4 to approve five comments'
+    $r = New-Final $a 1 4 'pr-readiness-v3'
+    $r.maintainer_summary = ''
+    Assert (@(Get-PrReadinessErrors $r $a) -match 'consolidated') 'five-comment v3 holds retain a consolidated summary'
+    $r = New-Final $a 1 4
+    Assert ($r.decision -eq 'eligible' -and @(Get-PrReadinessErrors $r $a).Count -eq 0) 'v1 five-comment records retain their historical decision'
     $r = New-Final $a 1 7; $r.policy = 'pr-readiness-v2'
     $r.dimensions.architecture.score = 3; $r.dimensions.architecture.needed = 'Resolve the scoped design decision.'
     Set-Decision $r
@@ -108,6 +126,15 @@ try {
         $public.dimensions.architecture.score -eq 3 -and $public.dimensions.architecture.needed) 'scoped public projection retains the uncertainty and exact finding evidence'
     $a | Add-Member review_readiness $r -Force
     Assert ((Get-PrReadinessSummary $a).eligibility_scope -eq 'localized_feedback') 'index distinguishes limited feedback eligibility'
+    $v3 = Copy-Value $r; $v3.policy = 'pr-readiness-v3'
+    $v3.dimensions.volume.score = 3
+    $v3.dimensions.volume.needed = 'Resolve existing automatic roots before adding the complete new feedback.'
+    Set-Decision $v3
+    Assert ($v3.decision -eq 'hold' -and @(Get-PrReadinessErrors $v3 $a).Count -eq 0) 'v3 localized scope cannot bypass the volume hold at five comments'
+    $v3.volume.existing_comments = @($v3.volume.existing_comments | Select-Object -First 2)
+    $v3.volume.existing_unresolved_automatic = 2; $v3.volume.combined = 4
+    $v3.dimensions.volume.score = 4; Set-Decision $v3
+    Assert ($v3.decision -eq 'eligible' -and @(Get-PrReadinessErrors $v3 $a).Count -eq 0) 'v3 retains source-proven local scope within the four-comment cap'
     foreach ($case in @('missing-finding', 'duplicate-finding', 'unpinned-source', 'missing-rebuttal', 'missing-summary', 'wrong-dimension')) {
         $bad = Copy-Value $r
         switch ($case) {

@@ -1,6 +1,6 @@
 $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot '..\scripts\PublicPrArtifact.ps1')
-$root = Join-Path ([IO.Path]::GetTempPath()) "pulse-public-$([guid]::NewGuid().ToString('N'))"
+$root = Join-Path (Get-Location).Path ".pulse-public-$([guid]::NewGuid().ToString('N'))"
 $dashboard = Join-Path $root 'dashboard'
 $private = Join-Path $root 'private'
 $items = Join-Path $dashboard 'data\items'
@@ -55,6 +55,18 @@ try {
     $projected = ConvertTo-PublicPrArtifact $ready
     Assert-True ($projected.actions[0].type -eq 'post_review' -and $projected.proposed_comments[0].id -eq 'fix') 'validated review payload is preserved'
     Assert-True ($projected.validation.suggestion_patch.applied_comment_ids[0] -eq 'fix') 'literal-patch evidence is preserved'
+    $nested = $ready | ConvertTo-Json -Depth 20 | ConvertFrom-Json
+    $nested.proposed_comments[0] | Add-Member reviewQuality @{ command_receipts = @('C:\Users\private\receipt.json') }
+    $nested.proposed_comments[0] | Add-Member confidence @{ score = 95; rationale = 'Direct source evidence.'; evidence_path = 'C:\Users\private\proof.json' }
+    $nested.proposed_comments[0] | Add-Member selection_group @{ id='pair'; title='One correction'; position=1; total=2; atomic=$true; private_log='private.log' }
+    $nested.actions[0].review | Add-Member command_receipts @('private-receipt.json')
+    $nested.actions[0] | Add-Member internalEvidence @{ path='C:\Users\private\action.json' }
+    $nested | Add-Member author_wait_evidence @(@{ kind='maintainer_request'; created_at='2026-10-22T00:00:00Z'; resolved=$false; private_receipt='private.json' })
+    $safeNested = ConvertTo-PublicPrArtifact $nested
+    Assert-True (($safeNested | ConvertTo-Json -Depth 20) -notmatch 'private|command_receipts|reviewQuality|internalEvidence') 'nested comments, actions and author-wait records cannot carry private proof fields'
+    Assert-True ($safeNested.proposed_comments[0].confidence.score -eq 95 -and
+        $safeNested.proposed_comments[0].selection_group.atomic -and
+        $safeNested.author_wait_evidence[0].kind -eq 'maintainer_request') 'recognized confidence, atomic selection and author-wait fields survive nested projection'
     $failure = ''
     try { Get-PrivatePrStatePath $dashboard (Join-Path $dashboard 'private') | Out-Null } catch { $failure = $_.Exception.Message }
     Assert-True ($failure -match 'outside') 'private receipts cannot be stored inside the published repository'
@@ -116,6 +128,8 @@ try {
     $operator.proposed_comments = @(@{id='operator';kind='inline';in_diff=$true
         body='Resume the worker after the cloud request cap; use the shared build slot.'})
     Assert-True (@(Get-PublicPrReviewContentErrors $operator).Count -gt 0) 'operator instructions cannot be disguised as a finding'
+    $operator.proposed_comments[0].body = 'Proof is saved at C:\Users\private\.copilot\receipt.json.'
+    Assert-True ([bool](@(Get-PublicPrReviewContentErrors $operator) -match 'private local path')) 'author-facing bodies cannot expose retained private receipt paths'
     $actionable = $assessment | ConvertTo-Json -Depth 20 | ConvertFrom-Json
     $actionable.actions[0].review.body_prefix = @'
 **Affected code:** `src/example.cs:Save`.

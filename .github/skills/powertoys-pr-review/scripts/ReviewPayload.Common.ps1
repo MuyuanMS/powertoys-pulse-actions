@@ -300,7 +300,7 @@ function Test-SuggestionRangeIsMinimal {
 }
 
 function Invoke-GhGet {
-    param([Parameter(Mandatory)][string]$Endpoint)
+    param([Parameter(Mandatory)][string]$Endpoint, [switch]$RequireArray)
 
     $output = & gh api $Endpoint
     if ($LASTEXITCODE -ne 0) {
@@ -308,10 +308,18 @@ function Invoke-GhGet {
     }
 
     if ([string]::IsNullOrWhiteSpace($output)) {
+        if ($RequireArray) { throw "Empty GitHub collection response: $Endpoint" }
         return $null
     }
 
-    return $output | ConvertFrom-Json
+    $parsed = $output | ConvertFrom-Json -NoEnumerate
+    if ($RequireArray) {
+        if ($null -eq $parsed -or $parsed -isnot [array]) {
+            throw "Expected a GitHub collection array: $Endpoint"
+        }
+        return ,$parsed
+    }
+    return $parsed
 }
 
 function Invoke-GhJsonInput {
@@ -321,7 +329,7 @@ function Invoke-GhJsonInput {
         [ValidateSet('POST', 'PATCH', 'PUT', 'DELETE')][string]$Method = 'POST'
     )
 
-    $inputPath = Join-Path ([IO.Path]::GetTempPath()) ("powertoys-pr-review-{0}.json" -f [guid]::NewGuid())
+    $inputPath = Join-Path (Get-Location).Path ("powertoys-pr-review-{0}.json" -f [guid]::NewGuid())
     try {
         $Payload | ConvertTo-Json -Depth 30 | Set-Content -LiteralPath $inputPath -Encoding utf8
         $output = & gh api $Endpoint --method $Method --input $inputPath
@@ -348,7 +356,7 @@ function Get-GhPagedItems {
     $items = [System.Collections.Generic.List[object]]::new()
     for ($page = 1; ; $page++) {
         $separator = if ($Endpoint.Contains('?')) { '&' } else { '?' }
-        $batch = @(Invoke-GhGet -Endpoint "$Endpoint${separator}per_page=100&page=$page")
+        $batch = Invoke-GhGet -Endpoint "$Endpoint${separator}per_page=100&page=$page" -RequireArray
         foreach ($item in $batch) {
             $items.Add($item)
         }
@@ -952,7 +960,9 @@ function Get-ApprovedReviewPlan {
 
 function Test-CopilotRefusalBody {
     param([string]$Body)
-    $Body -match '(?is)\b(?:cannot|can.t|unable to|could not|couldn.t) (?:review|analy[sz]e) (?:this|the|these) (?:pull request|changes|diff)\b.{0,400}\b(?:limit|too many|too large|unsupported|not supported|unavailable|disabled)\b'
+    # Only an unambiguous refusal sentence is automatic fallback evidence.
+    # A quoted warning or multi-paragraph review may also contain real analysis.
+    $Body.Trim() -match '(?is)^(?:(?:I|Copilot)\s+)?(?:cannot|can.t|(?:(?:am|is|was)\s+)?unable to|could not|couldn.t) (?:review|analy[sz]e) (?:this|the|these) (?:pull request|changes|diff)\b[^.!?\r\n]{0,400}\b(?:limit|too many|too large|unsupported|not supported|unavailable|disabled)\b[^.!?\r\n]*[.!]?$'
 }
 
 function Get-CopilotRequestState {

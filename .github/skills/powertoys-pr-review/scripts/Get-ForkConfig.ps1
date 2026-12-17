@@ -17,6 +17,14 @@ param(
 
 $ErrorActionPreference = 'Stop'
 
+function Get-ActiveForkLogin {
+    $login = & gh api user --jq '.login'
+    if ($LASTEXITCODE -ne 0 -or [string]::IsNullOrWhiteSpace([string]$login)) {
+        throw 'Cannot read the active GitHub identity. Supply a process-local GH_TOKEN with access to the chosen personal fork, then retry discovery; no global auth change is required.'
+    }
+    return ([string]$login).Trim()
+}
+
 if (-not $ClonePath) {
     $ClonePath = @(
         'C:\PowerToys',
@@ -40,10 +48,7 @@ if (-not $ForkRepo -and $forkRemoteRow) {
     $ForkRepo = "$remoteOwner/PowerToys"
 }
 if (-not $ForkRepo) {
-    $currentLogin = (gh api user --jq '.login').Trim()
-    if (-not $currentLogin) {
-        throw "Could not resolve the GitHub login. Run 'gh auth login' first."
-    }
+    $currentLogin = Get-ActiveForkLogin
     $ForkRepo = "$currentLogin/PowerToys"
 }
 
@@ -56,15 +61,7 @@ if (-not $repoInfo -or -not $repoInfo.isFork) {
 $forkOwner = ([string]$repoInfo.nameWithOwner -split '/', 2)[0]
 $writePermissions = @('ADMIN', 'MAINTAIN', 'WRITE')
 if ([string]$repoInfo.viewerPermission -notin $writePermissions) {
-    $activeLogin = (gh api user --jq '.login').Trim()
-    if ($activeLogin -ne $forkOwner) {
-        gh auth switch --user $forkOwner | Out-Null
-        $repoInfo = gh repo view $ForkRepo --json nameWithOwner,isFork,viewerPermission 2>$null |
-            ConvertFrom-Json
-    }
-}
-if ([string]$repoInfo.viewerPermission -notin $writePermissions) {
-    throw "The active GitHub account cannot write '$ForkRepo'. Set POWERTOYS_FORK_REPO to a writable fork or authenticate its owner."
+    throw "The active GitHub identity cannot write '$ForkRepo'. Supply a process-local GH_TOKEN authorized for this personal fork or set POWERTOYS_FORK_REPO to a writable fork, then retry discovery. No global GitHub account was switched."
 }
 
 $forkRemote = if ($forkRemoteRow) {
@@ -78,7 +75,7 @@ $config = [pscustomobject]@{
     ForkRepo   = [string]$repoInfo.nameWithOwner
     ForkRemote = $forkRemote
     ClonePath  = $ClonePath
-    AuthUser   = (gh api user --jq '.login').Trim()
+    AuthUser   = Get-ActiveForkLogin
 }
 Write-Host "Fork owner: $forkOwner | repo: $($config.ForkRepo) | remote: $forkRemote | clone: $ClonePath | auth: $($config.AuthUser)"
 return $config

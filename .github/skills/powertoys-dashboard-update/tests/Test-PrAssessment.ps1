@@ -227,6 +227,26 @@ try {
     Write-Json $scoped $candidatePath
     Assert ($scoped.decision -eq 'eligible' -and (Invoke-Publish -ValidateOnly).validated_only) 'standalone scoped eligibility passes the actual assessment publisher without certifying review quality'
     Assert ((Get-PrAssessmentSummary $scoped -ReviewArtifact $review).eligibility_scope -eq 'localized_feedback') 'standalone index projection preserves limited eligibility scope'
+    foreach ($existingCount in @(2, 3)) {
+        $budget = Copy-Value $final
+        $budget.dimensions.architecture.score = 4
+        $budget.dimensions.architecture.needed = $null
+        $budget.volume.existing_comments = @(for ($i = 0; $i -lt $existingCount; $i++) {
+            @{url="https://github.com/microsoft/PowerToys/pull/1000#discussion_r$(500+$i)"
+                is_resolved=$false; automation_evidence='Unresolved live Pulse root with provenance marker'}
+        })
+        $budget.volume.existing_unresolved_automatic = $existingCount
+        $budget.volume.combined = 2 + $existingCount
+        $budget.dimensions.volume.score = if ($existingCount -eq 2) { 4 } else { 3 }
+        $budget.dimensions.volume.needed = if ($existingCount -eq 3) { 'Resolve existing automatic feedback without splitting the atomic proposal pair.' } else { $null }
+        $budget.maintainer_summary = if ($existingCount -eq 3) { 'Two new atomic comments plus three unresolved automatic roots exceed the four-comment budget.' } else { $null }
+        $budget.decision = Get-PrReadinessDecision $budget
+        Write-Json $budget $candidatePath
+        $expected = if ($existingCount -eq 2) { 'eligible' } else { 'hold' }
+        Assert ($budget.policy -eq 'pr-readiness-v3' -and $budget.decision -eq $expected -and
+            (Invoke-Publish -ValidateOnly).validated_only) "independent v3 publisher preserves four/five comment boundary: $($budget.volume.combined)"
+        Assert ((Get-PrAssessmentSummary $budget -ReviewArtifact $review).decision -eq $expected) 'dashboard index preserves the actual v3 decision rather than recalculating it from legacy bands'
+    }
     Write-Json $final $candidatePath
     $withoutDigest = Copy-Value $final; $withoutDigest.PSObject.Properties.Remove('proposal_digest')
     $withoutDigestPath = Join-Path $root 'without-digest.json'; Write-Json $withoutDigest $withoutDigestPath

@@ -44,6 +44,10 @@ $actualHead = (& git -C $CandidateRepository rev-parse HEAD).Trim()
 if ($LASTEXITCODE -ne 0 -or $actualHead -cne [string]$pr.headSha) { throw 'Candidate HEAD must be the pinned upstream head.' }
 $files = @(Get-ReviewCandidateFiles $pr.headSha $items $CandidateRepository)
 function Assert-ExactCandidate {
+    $currentHead = (& git -C $CandidateRepository rev-parse HEAD).Trim()
+    if ($LASTEXITCODE -ne 0 -or $currentHead -cne [string]$pr.headSha) {
+        throw 'Candidate HEAD changed from the pinned upstream head.'
+    }
     $changed = @(& git -C $CandidateRepository diff --name-only HEAD --)
     if ($LASTEXITCODE -ne 0) { throw 'Cannot inspect candidate changes.' }
     if (@($changed | Where-Object { $_ -cnotin @($files.path) }).Count) { throw 'Candidate includes changes outside the literal suggestions.' }

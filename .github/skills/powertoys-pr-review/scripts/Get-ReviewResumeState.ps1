@@ -64,11 +64,14 @@ foreach ($number in $PRNumber) {
     $branchExists = $false
     $localBranchExists = $false
     $branchSha = ''
-    $refOutput = & gh api "repos/$($config.ForkRepo)/git/ref/heads/$expectedBranch" 2>$null
+    $refOutput = & gh api "repos/$($config.ForkRepo)/git/ref/heads/$expectedBranch" 2>&1
     if ($LASTEXITCODE -eq 0 -and -not [string]::IsNullOrWhiteSpace($refOutput)) {
         $ref = $refOutput | ConvertFrom-Json
         $branchExists = $true
         $branchSha = [string]$ref.object.sha
+    }
+    elseif ($LASTEXITCODE -ne 0 -and ($refOutput -join "`n") -notmatch '\b404\b') {
+        throw "Cannot discover mirror branch for PR ${number}: $($refOutput -join "`n")"
     }
     & git -C $config.ClonePath show-ref --verify --quiet "refs/heads/$expectedBranch"
     if ($LASTEXITCODE -eq 0) {
@@ -131,8 +134,22 @@ foreach ($number in $PRNumber) {
     $requestsUsed = [Math]::Max($requestsUsed, $observedRequests)
     $requestStatus = $null
     if ($reviewPullRequestExists) {
+        $statusParameters = @{}
+        if ($saved.request -and
+            [string]$saved.request.fork_repo -eq [string]$config.ForkRepo -and
+            [int]$saved.request.fork_pr -eq [int]$reviewPullRequest.number -and
+            [string]$saved.request.head_sha -ceq $branchSha) {
+            if ($saved.request.requested_at) {
+                $statusParameters.RequestedAt = [datetimeoffset]$saved.request.requested_at
+            }
+            if ($saved.request.after_review_id) {
+                $statusParameters.AfterReviewId = [long]$saved.request.after_review_id
+            }
+        }
         $requestStatus = & (Join-Path $PSScriptRoot 'Get-CopilotReviewStatus.ps1') `
-            -ForkRepo $config.ForkRepo -PRNumber $reviewPullRequest.number -HeadSha $branchSha -RequestsUsed $requestsUsed
+            -ForkRepo $config.ForkRepo -PRNumber $reviewPullRequest.number -HeadSha $branchSha `
+            -RequestsUsed $requestsUsed @statusParameters
+        $requestsUsed = [Math]::Max($requestsUsed, $requestStatus.RequestsUsed)
         $reviews = @(Get-GhPagedItems -Endpoint "repos/$($config.ForkRepo)/pulls/$($reviewPullRequest.number)/reviews")
         $copilotReviews = @(
             $reviews |
@@ -174,8 +191,14 @@ foreach ($number in $PRNumber) {
     if ($resumeAction -eq 'resume-review-loop' -and $requestStatus.NextAction -eq 'request_copilot') {
         $resumeAction = 'request-copilot-review'
     }
-    if ($resumeAction -eq 'finalize-review-limit' -and $requestStatus.NextAction -eq 'check_saved_review') {
-        $resumeAction = 'wait-copilot-review'
+    if ($resumeAction -eq 'finalize-review-limit') {
+        if ($requestStatus.NextAction -eq 'process_review') {
+            $resumeAction = 'resume-review-loop'
+        } elseif ($requestStatus.NextAction -eq 'check_saved_review') {
+            $resumeAction = 'wait-copilot-review'
+        } elseif ($requestStatus.NextAction -eq 'reconcile_fork_head') {
+            $resumeAction = 'reconcile-fork-head'
+        }
     }
 
     $results.Add([pscustomobject]@{

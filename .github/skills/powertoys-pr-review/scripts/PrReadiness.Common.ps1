@@ -15,9 +15,9 @@ function Get-PrReadinessFeedbackScopeErrors {
     if ($scope.unresolved_dimensions -isnot [Array] -or $scope.findings -isnot [Array]) {
         'Scoped feedback requires explicit dimension and finding arrays.'
     }
-    if ($r.policy -cne 'pr-readiness-v2' -or $r.phase -cne 'post_review' -or
+    if ($r.policy -cnotin @('pr-readiness-v2', 'pr-readiness-v3') -or $r.phase -cne 'post_review' -or
         $scope.kind -cne 'localized_existing_behavior') {
-        'Scoped feedback requires final v2 localized_existing_behavior evidence.'
+        'Scoped feedback requires final v2/v3 localized_existing_behavior evidence.'
     }
     $uncertain = @(@('feature_behavior', 'architecture', 'completeness') |
         Where-Object { $r.dimensions.$_.score -eq 3 })
@@ -74,7 +74,7 @@ function Get-PrReadinessDecision {
 function Get-PrReadinessErrors {
     param([Parameter(Mandatory)]$Readiness, [Parameter(Mandatory)]$Artifact)
     $r = $Readiness
-    if ($r.schema_version -ne 1 -or $r.policy -cnotin @('pr-readiness-v1', 'pr-readiness-v2')) { 'Unsupported review_readiness schema/policy.' }
+    if ($r.schema_version -ne 1 -or $r.policy -cnotin @('pr-readiness-v1', 'pr-readiness-v2', 'pr-readiness-v3')) { 'Unsupported review_readiness schema/policy.' }
     if (($r | ConvertTo-Json -Depth 60 -Compress) -match '(?i)[a-z]:\\\\|\\\\\\\\[^\\]|(?:token|secret|password)\s*[=:]') {
         'Readiness must not contain local paths or credential-like text.'
     }
@@ -183,12 +183,13 @@ function Get-PrReadinessErrors {
             }
             $identities[$url] = @($identities[$url]) + @($findingId)
         }
-        $expected = if ($v.combined -le 3) { 5 } elseif ($v.combined -le 5) { 4 } elseif ($v.combined -le 10) { 3 } elseif ($v.combined -le 20) { 2 } else { 1 }
+        $fourScoreLimit = if ($r.policy -ceq 'pr-readiness-v3') { 4 } else { 5 }
+        $expected = if ($v.combined -le 3) { 5 } elseif ($v.combined -le $fourScoreLimit) { 4 } elseif ($v.combined -le 10) { 3 } elseif ($v.combined -le 20) { 2 } else { 1 }
         if ($r.dimensions.volume.score -ne $expected) { 'Readiness volume score does not follow count thresholds.' }
         if ($r.proposal_digest -cne (Get-PrReadinessProposalDigest $Artifact)) {
             'Readiness proposal_digest does not match the current proposed-comment bundle.'
         }
-        if ($v.combined -gt 5 -and [string]::IsNullOrWhiteSpace([string]$r.maintainer_summary)) {
+        if ($v.combined -gt $fourScoreLimit -and [string]::IsNullOrWhiteSpace([string]$r.maintainer_summary)) {
             'Excessive volume requires a consolidated maintainer summary.'
         }
     }
@@ -203,7 +204,7 @@ function Get-PrReadinessSummary {
     if (-not $Artifact.review_readiness) { return $null }
     $r = $Artifact.review_readiness
     if (@(Get-PrReadinessErrors $r $Artifact).Count) {
-        return [pscustomobject]@{ policy = 'pr-readiness-v1'; decision = 'needs_revalidation' }
+        return [pscustomobject]@{ policy = $r.policy; decision = 'needs_revalidation' }
     }
     if ($CurrentSourceUpdatedAt) {
         try {

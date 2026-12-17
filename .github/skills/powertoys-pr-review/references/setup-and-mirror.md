@@ -21,6 +21,12 @@ contract in `copilot-review-loop.md`; preserve consumed request counts.
 
 For a batch, pass every number in one call. Discovery is account-independent: it resolves the authenticated teammate's own PowerToys repository and finds durable `pr-iterate/<number>` branches, review PRs, local worktrees, Copilot review timestamps, commits, and unresolved threads. Follow its `resumeAction`; do not re-mirror an existing branch.
 
+Discovery never switches the shared host's global GitHub account. If the
+active identity cannot write the chosen personal fork, supply an authorized
+process-local `GH_TOKEN` or select a writable `POWERTOYS_FORK_REPO`, then retry
+discovery. This is a repairable authentication/configuration error, not a
+terminal PR exception or permission to create another mirror automatically.
+
 For a saved outstanding request, also run `Get-CopilotReviewStatus.ps1` with its
 fork PR, fork `HeadSha`, original `RequestedAt` and optional `AfterReviewId`.
 This read-only check traverses all review pages. Consume an arrived result
@@ -67,8 +73,8 @@ schema-version-2 `review-data.json` from the current head.
 and saved base/scope. Reuse an unchanged valid lane; a resume alone is not a
 reason to rebase, invalidate a pending request or rebuild. If the actual
 upstream head/base requires mirror recovery, preserve history and use Step 2's
-sync/rebase/scope checks. The coordinator syncs shared fork main once, not each
-worker independently. Do not guess through unresolved rebase conflicts.
+sync/merge/scope checks. The coordinator syncs shared fork main once, not each
+worker independently. Do not guess through unresolved merge conflicts.
 
 For teammates migrating from an older skill version, follow [migration-and-resume.md](./migration-and-resume.md). Never publish an old decisions file; regenerate and reapprove the validated public payload.
 
@@ -106,13 +112,17 @@ Given PR number `N` from `microsoft/PowerToys`:
    git push <FORK_REMOTE> pr-iterate/N
    ```
 4. Create a PR in the fork (`<FORK_REPO>`):
-   - **Title**: `[PR N] <original title>` (number without `#`).
-   - **Description**: sanitized summary combining the original description and linked issue(s) — **replace every `#<number>` with plain text** like "PR 12345" — plus a header `> Mirrored from microsoft/PowerToys PR N for review iteration`.
+   - **Title**: `[PR N] <sanitized title>` (number without `#`); sanitize the original title too.
+   - **Description**: a sanitized summary of the original description and linked issue(s). Replace hash/GH references and qualified shorthand with plain text like "PR 12345"; replace upstream links/autolinks with plain descriptions. Do not copy raw bodies. Add `> Mirrored from microsoft/PowerToys PR N for review iteration`.
    - Base branch: `main`.
    - **Label**: apply `pr-review` so this skill's fork PRs are distinguishable from those created by other skills (e.g. `powertoys-issue-to-pr`) in the same fork. Ensure the label exists first (idempotent):
    ```powershell
+   $referenceGuard = '<dashboard-update-skill>\scripts\Assert-NoUpstreamReferences.ps1'
+   $mirrorTitle = '[PR N] <sanitized title>'
+   $mirrorBody = '<sanitized description>'
+   & $referenceGuard -Title $mirrorTitle -Body $mirrorBody
    gh label create pr-review --repo <FORK_REPO> --color 1D76DB --description "Fork PR created by the powertoys-pr-review skill" --force
-   gh pr create --repo <FORK_REPO> --head pr-iterate/N --base main --title "[PR N] <sanitized title>" --body "<sanitized description>" --label pr-review
+   gh pr create --repo <FORK_REPO> --head pr-iterate/N --base main --title $mirrorTitle --body $mirrorBody --label pr-review
    ```
 
 > Never use `#<number>` in a fork PR title/body — it notifies the upstream thread. Use plain numbers.
@@ -121,18 +131,23 @@ This boundary also applies to fork comments, commit messages and auxiliary
 publication PRs. Before writing or pushing, run the sibling dashboard-update
 skill's `scripts/Assert-NoUpstreamReferences.ps1` on the final title,
 body/comment and commit messages. It rejects numeric hash references,
-`GH-<number>` and upstream PR/issue URLs. A source URL belongs in private
+`GH-<number>`, qualified upstream commit shorthand and upstream URLs
+(including API links and autolinks). A source URL belongs in private
 evidence or the canonical artifact, not auxiliary GitHub metadata.
+Guard the exact final values at every write, including later title/body edits,
+replies, close comments and each newly authored topic commit message. This
+does not authorize rewriting inherited author commits: retain their messages
+and history unchanged. Do not amend/rebase inherited history to remove references.
 
 ## Step 2: Create local worktree
 
 1. `cd <CLONE_PATH>`
-2. Sync the clone's main with upstream first, then push it to the fork (run [scripts/Sync-ForkMain.ps1](../scripts/Sync-ForkMain.ps1) or):
+2. Sync the clone's main with upstream first, then push it to the fork using
+   [scripts/Sync-ForkMain.ps1](../scripts/Sync-ForkMain.ps1). It stops on each
+   failed native operation; do not continue a failed fetch/checkout/fast-forward
+   with an unconditional push:
    ```powershell
-   git fetch origin main
-   git checkout main
-   git merge origin/main --ff-only
-   git push <FORK_REMOTE> main
+   & '<review-skill>\scripts\Sync-ForkMain.ps1' -ClonePath <CLONE_PATH> -ForkRemote <FORK_REMOTE>
    ```
 3. Create the worktree with the repo's existing script:
    ```powershell
@@ -145,27 +160,35 @@ evidence or the canonical artifact, not auxiliary GitHub metadata.
    git submodule update --init --recursive
    ```
 
-## Step 2b: Sync the PR branch with latest main
+## Step 2b: Safely synchronize a stale PR branch
 
-**Mandatory before any build or review.** The PR branch must be rebased on the latest main to avoid stale-dependency issues and to ensure Copilot reviews against current main.
+Before a new lane's build or review, verify its base and changed-file scope.
+Reuse an unchanged valid lane on resume; do not invalidate an outstanding
+request just to refresh main. When synchronization is actually required,
+preserve inherited author history and all existing review commits.
 
-1. Rebase in the worktree:
+1. Fetch and merge in the worktree, using a guarded new merge message:
    ```powershell
    cd <worktree-path>
    git fetch origin main
-   git rebase origin/main
+   if ($LASTEXITCODE -ne 0) { throw 'Fetch failed; do not merge or push.' }
+   $syncMessage = 'Synchronize review branch with upstream main'
+   & $referenceGuard -CommitMessages @($syncMessage)
+   git merge origin/main -m $syncMessage
+   if ($LASTEXITCODE -ne 0) { throw 'Merge incomplete; resolve before pushing.' }
    ```
-2. If the rebase conflicts:
+2. If the merge conflicts:
    - **Resolve if confident** — you understand both sides and can preserve the PR's intent plus main's changes, regardless of file count.
    - **Stop if uncertain** — if any conflict needs a design decision you cannot make confidently, **stop and ask the user**, explaining the conflict and the decision needed.
-   - Then `git rebase --continue`.
-3. Update submodules after rebase: `git submodule update --init --recursive`.
-4. Force-push the rebased branch to the fork:
+   - Guard the final merge message before completing the merge commit.
+3. Update submodules after merge: `git submodule update --init --recursive`.
+4. Push normally; never force-push or rewrite inherited author history:
    ```powershell
-   git push <FORK_REMOTE> pr-iterate/N --force-with-lease
+   git push <FORK_REMOTE> pr-iterate/N
    ```
-   If force-push is blocked by repo rules, push to a new branch name (e.g., `pr-iterate/N-v2`) and update the fork PR accordingly.
-5. **Re-sync the fork's main** (rebase moved the branch forward, but the fork's main may be stale):
+   If the remote advanced, fetch and reconcile without discarding its commits.
+   Use an isolated recovery lane above if shared main cannot be updated safely.
+5. **Re-sync the fork's main** if its base remains stale and the update is safe:
    ```powershell
    cd <CLONE_PATH>
    git push <FORK_REMOTE> main
@@ -174,15 +197,15 @@ evidence or the canonical artifact, not auxiliary GitHub metadata.
 
 ## Step 2c: Validate the fork PR diff matches the original scope
 
-Prevents meaningless Copilot reviews caused by diff bloat. After rebase and push, the fork PR diff may include hundreds of unrelated files if the fork's `main` is behind upstream.
+Prevents meaningless Copilot reviews caused by diff bloat. After synchronization and push, the fork PR diff may include hundreds of unrelated files if the fork's `main` is behind upstream.
 
 1. Get the original PR's changed files (ground truth): `gh pr view N --repo microsoft/PowerToys --json files --jq '.files[].path'`.
 2. Get the fork PR's changed files: `gh pr view <fork_pr_number> --repo <FORK_REPO> --json files --jq '.files[].path'`.
 3. The fork PR should contain **only** files from the original PR (possibly fewer if conflicts were resolved differently, but never MORE unrelated files).
 4. **If the fork PR has significantly more files** (e.g., 10+ extra files not in the original):
    a. Sync the fork's main (run [Sync-ForkMain.ps1](../scripts/Sync-ForkMain.ps1)).
-   b. Close the stale fork PR: `gh pr close <fork_pr_number> --repo <FORK_REPO> --comment "Closing: diff was bloated due to stale base. Recreating after syncing main."`
-   c. Force-push the rebased branch (or a new `-v2` branch if force-push is blocked).
+   b. If replacement is required, guard the final close comment with `& $referenceGuard -Body $closeComment`, then close the stale fork PR with `gh pr close <fork_pr_number> --repo <FORK_REPO> --comment $closeComment`.
+   c. Preserve the existing branch; push the synchronized branch normally or use a new isolated recovery branch. Never force-push inherited history.
    d. Create a new fork PR against the now-synced main (Step 1's `gh pr create`, including `--label pr-review`).
    e. Re-validate: repeat 1–3.
 5. Once the diff is validated, derive and checkpoint the focused validation

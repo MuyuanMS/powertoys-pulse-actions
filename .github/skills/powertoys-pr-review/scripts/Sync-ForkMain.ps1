@@ -26,9 +26,13 @@ $ErrorActionPreference = 'Stop'
 Push-Location $ClonePath
 try {
     git fetch $UpstreamRemote main
+    if ($LASTEXITCODE -ne 0) { throw "Cannot fetch $UpstreamRemote main; fork main was not pushed." }
     git checkout main
+    if ($LASTEXITCODE -ne 0) { throw 'Cannot check out main; fork main was not pushed.' }
     git merge "$UpstreamRemote/main" --ff-only
+    if ($LASTEXITCODE -ne 0) { throw 'Cannot fast-forward main; preserve divergent history and use an isolated review base.' }
     git push $ForkRemote main
+    if ($LASTEXITCODE -ne 0) { throw "Cannot push main to $ForkRemote; fork main is not synchronized." }
     Write-Host "Synced main from $UpstreamRemote and pushed to $ForkRemote."
 }
 finally {

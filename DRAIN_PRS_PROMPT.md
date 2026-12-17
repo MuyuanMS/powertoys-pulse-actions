@@ -13,6 +13,8 @@ Preserve an existing explicitly non-CmdPal scope unless I request expansion.
 
 Fast-forward a clean dedicated main checkout, run Install-Skills.ps1 -Update,
 then Install-Skills.ps1 -VerifyOnly, and reload the rewritten skill suite.
+For an explicitly authorized unpublished trial, use its initializer/source-hash
+receipt instead; never overwrite it with canonical-main skills.
 Record its revision and update existing workers at a safe checkpoint.
 
 Load powertoys-dashboard-update and follow its PR-only drain path. Execute
@@ -21,7 +23,8 @@ Assessment and cloud review have independent queues and parallel worker pools.
 Low/missing scores never stop cloud review. Reuse valid current reviews for
 scoring only; publish either lane's result and refill after a completion/wait.
 Use powertoys-pr-review for each worker, not inherited old review instructions.
-No issue work, no nested workers, no local-review substitution.
+No issue work or nested workers. Confirmed technical cloud limitations use the
+skill's single local pass, never convenience substitution or indefinite parking.
 
 Update this session's existing schedules without duplicating them:
 the regular schedule keeps its cadence and covers all areas when no drain is

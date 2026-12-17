@@ -58,6 +58,11 @@ Use `Get-StalePrReviewQueue.ps1` for PR discovery and
 report it. Refill after completion even when the queue has not changed.
 Cloud waits use read-only status checks, not occupied heavy workers.
 Compilations share one exclusive build slot.
+Start independent assignments concurrently when agents are available: normal
+plans default to three review plus two assessment workers; drains to six plus
+two. Honor each lane's actual capacity and existing owners, refill on waits,
+and keep publication serialized. Do not satisfy a parallel plan with a serial
+full-PR loop or duplicate workers.
 Both normal delta and drain PRs use the same worker loop: at most three total
 cloud requests, localized fixes, then validation and drafting, with grounded
 architectural early exit. Selection and deadline differ, not review policy.

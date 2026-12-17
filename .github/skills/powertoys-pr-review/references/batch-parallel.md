@@ -16,6 +16,11 @@ convergence requirement. Clean, cap and architecture outcomes all return.
   cap/architecture exits is allowed; it never waits for clean convergence.
 - No nested workers. Direct batches normally use three workers, up to five
   when appropriate; dashboard runs use their planner's configured cap.
+  Start independent runnable PRs concurrently when agents are available; this
+  is an execution instruction, not a reason to run the whole batch serially.
+  Never start another worker for a PR already active in the same lane. Review
+  and assessment may inspect the same pin independently, but only the review
+  worker mutates its isolated fork worktree.
 
 ## Dispatch and handoff
 
@@ -32,7 +37,10 @@ Each returns the worker outcome contract with exact upstream/request identities.
 If subagents are unavailable, pipeline requests/waits in the coordinator:
 prepare/request ready PRs, process arrived results, serialize validation.
 Do not wait for one PR's entire loop before requesting another ready PR.
-Use one run-level wake mechanism, not a separate schedule for every PR.
+Use one already authorized run-level wake mechanism, not a separate schedule for
+every PR. Creating schedules needs separate authorization. If no wake is
+available, return the saved pending identity and exact next check honestly;
+continue other runnable PRs instead of claiming automatic resumption.
 Dashboard assessment workers are a separate pool, not a preliminary batch.
 Their queue may differ and low/missing scores never delay these cloud workers.
 On either lane's completion, publish that validated result and grab the next

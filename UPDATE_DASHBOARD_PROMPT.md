@@ -14,6 +14,8 @@ Fast-forward a clean dedicated main checkout; preserve dirty/divergent work
 by using a separate checkout. Run Install-Skills.ps1 -Update and
 Install-Skills.ps1 -VerifyOnly. Reload the current entry points and record the
 suite revision; do not keep old in-memory procedural instructions.
+For an explicitly authorized unpublished trial, use its initializer/source-hash
+receipt instead; never overwrite it with canonical-main skills.
 
 Use powertoys-dashboard-update's normal-update path. It owns selection,
 dispatch and publication. PR workers use only powertoys-pr-review's worker

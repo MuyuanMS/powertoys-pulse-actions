@@ -117,6 +117,15 @@ New/changed postable content requires this receipt through the scoped publisher.
 Unchanged historical public artifacts remain readable; old flags are not
 silently certified or upgraded. Assessments still publish independently.
 
+Command receipts remain immutable during dashboard projection. The validator
+maps only projected non-literal `review-body:<action-id>` introductions back
+to the producer's reserved `review-context` receipt identity; literal finding
+IDs, digests and complete atomic groups must remain unchanged. Candidate HEAD
+is rechecked after command execution as well as before it.
+Public projection allowlists nested comment/action metadata and author-wait
+records; retained command receipts and private quality evidence never belong
+in those public objects.
+
 The coordinator retains the private bundle and verifies remote artifact bytes.
 Do not upload only a public `"passed"` flag and discard its proof. Readiness
 eligibility, finding postability, upstream authorization and human merge approval

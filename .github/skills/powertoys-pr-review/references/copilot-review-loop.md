@@ -62,6 +62,10 @@ increment it. Include `-StateJsonPath` when discovering resume state so requests
 on older lanes/heads remain consumed.
 If the command fails after submission may have occurred, recover GitHub/history
 before any retry. A failed caller is not proof that no request was sent.
+Re-run the reader rather than blindly repeating the requester: native pending
+or accepted timeline work is resumed without another POST. If history is
+temporarily unavailable or inconclusive, retain an explicit recovery hold;
+do not manufacture a fresh zero-count request.
 
 **Three total requests**, including initial request and timeout/no-analysis
 attempts, across preserved lanes, sessions and upstream head changes.
@@ -110,6 +114,27 @@ resolve addressed/rejected threads. Never resolve an unfixed real design flaw
 solely to manufacture a clean count. If thread resolution fails, keep the
 actual unresolved state; minimizing a comment is not resolving its thread.
 
+Guard each **new** topic/merge commit message and each final reply before the
+write. Do not quote unsanitized bot text, original titles, issue links or
+upstream qualified shorthand in replies or messages:
+
+```powershell
+$referenceGuard = '<dashboard-update-skill>\scripts\Assert-NoUpstreamReferences.ps1'
+$message = 'Correct lifetime handling in the reviewed change'
+& $referenceGuard -CommitMessages @($message)
+git commit -m $message
+if ($LASTEXITCODE -ne 0) { throw 'Topic commit failed; do not push.' }
+& $referenceGuard -CommitMessages @((git log -1 --format=%B) -join "`n")
+# Before sending a reply through the existing thread API:
+& $referenceGuard -Body $replyBody
+# Pass that exact $replyBody to the reply payload; do not append raw source text.
+```
+
+Inherited author commits are exempt from message rewriting, not a reason to
+copy their unsafe text into new writes. Preserve their existing history.
+Before each push, guard the recorded messages of every newly authored topic or
+merge commit, including hook-added text; never scan-and-rewrite inherited commits.
+
 Suppressed/internal candidates are advisory: inspect available important
 correctness/crash/security/data-loss concerns, ignore speculative style noise.
 They do not count as published comments or independently force another round.
@@ -127,6 +152,12 @@ They do not count as published comments or independently force another round.
 | Third request timed out or has no analysis | `finalize_review_limit`: read all available reviews/findings once, validate and finish supported output. No repeated stale/re-request loop, invented clean result or erased findings. |
 | Confirmed cloud technical inability | One local pass, normal grounding/literal quality gates, then finalization; preserve actual cloud history. |
 | Actual external/API/build failure | Preserve work and exact error/remediation; coordinator repairs or independently adjudicates an exception. |
+
+A capped timeout needs one final successful paginated read at or after its
+ten-minute deadline before finalization. A pre-deadline cached status cannot
+exclude a late third response. Consume a submitted third/late review first;
+then finalize, without ever issuing a fourth request. If that final read fails,
+retain its exact recoverable error rather than declaring the review empty.
 
 A review with supported findings is useful output even without clean
 convergence. The cap ends new requests, not the review's finalization work.

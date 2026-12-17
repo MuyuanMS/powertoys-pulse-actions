@@ -24,7 +24,7 @@ if ($RequireReviewQuality -and (-not $RequireFindingGrounding -or -not $Numbers)
 if ($OutputReceiptPath -and (-not $Numbers -or -not $RequireFindingGrounding)) {
   throw 'A publication receipt requires explicit -Numbers and -RequireFindingGrounding.'
 }
-if ($OutputReceiptPath) {
+if ($OutputReceiptPath -or $RequireReviewQuality) {
   . (Join-Path $PSScriptRoot 'ArtifactValidationReceipt.ps1')
 }
 $validatedReceiptRecords = [System.Collections.Generic.List[object]]::new()
@@ -199,6 +199,10 @@ foreach ($path in @($paths)) {
     foreach ($reason in @(Get-PublicPrReviewContentErrors $artifact)) {
       $errors.Add($reason)
     }
+    if ($RequireReviewQuality -and
+        (Get-ArtifactContentDigest $artifact) -cne (Get-ArtifactContentDigest (ConvertTo-PublicPrArtifact $artifact))) {
+      $errors.Add("$prefix contains non-public PR fields; sanitize before strict publication validation")
+    }
     foreach ($field in @('blockers', 'workflow', 'summary', 'status', 'next_action', 'fork_pr', 'fork_branch', 'fork_issue')) {
       if ($artifact.PSObject.Properties[$field]) {
         $errors.Add("$prefix contains private PR operator field '$field'; run Sanitize-ActionData.ps1 before publication")
@@ -265,12 +269,17 @@ foreach ($path in @($paths)) {
             [pscustomobject]@{
               id = $_.id; kind = $_.kind; body = $_.body; path = $_.path
               side = $_.side; line = $_.line; startLine = $_.start_line
+              selectionGroup = $_.selection_group
             }
           })
           $qualityItems += @($groundedItems | Where-Object { $_.id -like 'review-body:*' })
+          $receiptItemIdMap = @{}
+          foreach ($context in @($qualityItems | Where-Object { $_.id -like 'review-body:*' })) {
+            $receiptItemIdMap[[string]$context.id] = 'review-context'
+          }
           foreach ($message in Test-ReviewQuality -Items $qualityItems `
             -Quality $records[0].reviewQuality -HeadSha $artifact.head_sha `
-            -CheckSources -SourceRepository $SourceRepository) {
+            -CheckSources -SourceRepository $SourceRepository -ReceiptItemIdMap $receiptItemIdMap) {
             $errors.Add("$prefix $message")
           }
         }

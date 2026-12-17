@@ -14,9 +14,13 @@ branches, commits, receipts and request counts.
 Default new PR-only drains include all areas. Use `-ExcludeCmdPal` only for an
 explicit non-CmdPal scope, consistently on discovery and final verification.
 Drain mode has no selection limit/deadline; it does not enable issue work.
-Default six active distinct-PR workers, explicit maximum eight; no nested
-workers. Resume idle workers for the same PR only. Idle agents are not capacity.
-Assessment has its own two-worker pool and may use a different PR selection.
+Default six active distinct-PR review workers, explicit maximum eight; no nested
+workers. Normal bounded runs use their planner's default three review workers,
+not the drain default. Resume idle workers for the same PR only. Idle agents are not capacity.
+Assessment has its own two-worker pool and may use a different PR selection:
+normal default is three review plus two assessment workers, drain is six plus two.
+These are caps, not targets: start only actual assignments, and never multiply
+the pool by launching an additional worker for a PR already running in that lane.
 Scores, including hold/needs_context, never stop cloud review.
 
 Run `Get-StalePrReviewQueue.ps1 -Dashboard <canonical-main> -AsJson`.
@@ -135,7 +139,10 @@ honest validation holds. Missing automatic requests use `request_copilot`.
 
 On cloud wait or build-slot wait, persist state and release the worker.
 Immediately use the slot for another PR. If every remaining PR is waiting,
-confirm a real next wake, not just a promise to resume.
+confirm a real next wake, not just a promise to resume. Use an existing authorized
+observer/callback; this instruction does not authorize creating schedules.
+If none is available, return honest pending state with the exact next check,
+not a completed drain or a fabricated automatic resume.
 
 `needs_validation` and `waiting_validation` are validation phases, not generic
 review resumes. Explicit `compilation_pending`, `current_run_pending_compilation`

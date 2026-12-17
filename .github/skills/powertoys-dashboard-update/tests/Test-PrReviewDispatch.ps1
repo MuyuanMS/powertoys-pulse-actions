@@ -1,6 +1,6 @@
 $ErrorActionPreference = 'Stop'
 $planner = Join-Path $PSScriptRoot '..\scripts\Get-PrReviewDispatchPlan.ps1'
-$root = Join-Path ([IO.Path]::GetTempPath()) "powertoys-dispatch-$([guid]::NewGuid().ToString('N'))"
+$root = Join-Path $PSScriptRoot "powertoys-dispatch-$([guid]::NewGuid().ToString('N'))"
 New-Item -ItemType Directory -Path $root | Out-Null
 $script:assertions = 0
 $head = 'a' * 40
@@ -158,11 +158,16 @@ try {
     Assert-True ((Plan @($queue[0]) @($rows[0])).coordinator_actions[0].action -eq 'check_saved_review') 'third saved request is not abandoned when assignment empties'
     $recentRequest = $rows[0].request.requested_at
     $rows[0].request.requested_at = $now.AddMinutes(-11).ToString('o')
-    Assert-True ((Plan @($queue[0]) @($rows[0])).assignments[0].action -eq 'finalize_review_limit') 'third timed-out request finalizes instead of polling forever'
+    Assert-True ((Plan @($queue[0]) @($rows[0])).coordinator_actions[0].action -eq 'check_saved_review') 'third timeout gets a final read when the saved check predates its deadline'
+    $rows[0].review.next_action = 'finalize_review_limit'
+    $rows[0].review.checked_at = $now.ToString('o')
+    Assert-True ((Plan @($queue[0]) @($rows[0])).assignments[0].action -eq 'finalize_review_limit') 'fresh final read ends the third timeout without indefinite polling'
     $rows[0].review.submitted = $true
     Assert-True ((Plan @($queue[0]) @($rows[0])).assignments[0].action -eq 'process_review') 'a late third result is still read before capped finalization'
     $rows[0].review.submitted = $false
     $rows[0].request.requested_at = $recentRequest
+    $rows[0].review.Remove('next_action')
+    $rows[0].review.checked_at = $now.AddMinutes(-3).ToString('o')
     Assert-True ((Plan @($queue[0]) @($rows[0]) 3).coordinator_actions[0].action -eq
         (Plan @($queue[0]) @($rows[0]) 6).coordinator_actions[0].action) 'normal delta and drain use the same saved-request transition'
     $rows[0].review.submitted = $true
@@ -200,6 +205,22 @@ try {
     $completedRow = $rows[0] | ConvertTo-Json -Depth 12 | ConvertFrom-Json -DateKind String
     $rows[0].review.request_pending = $true
     Assert-True ((Plan @($queue[0]) @($rows[0])).completed_no_action_count -eq 0) 'completion marker cannot abandon a still-pending cloud request'
+    $rows[0].review.cloud_unavailable = $true
+    $rows[0].review.cloud_limitation = 'changed_file_limit'
+    $rows[0].review.checked_at = $now.ToString('o')
+    $rows[0].local_review = @{ completed = $true; head_sha = $head }
+    $localNoAction = Plan @($queue[0]) @($rows[0])
+    Assert-True ($localNoAction.completed_no_action_count -eq 1 -and
+        $localNoAction.assignments.Count -eq 0 -and
+        $localNoAction.completed_no_action_assessments[0].disposition.approval -eq $false) 'completed local zero-finding outcome is acknowledged once even if the refused provider leaves a pending assignment'
+    $rows[0].review.Remove('cloud_unavailable')
+    $rows[0].review.Remove('cloud_limitation')
+    $rows[0].local_review = $null
+    $rows[0].review.next_action = 'finalize_review_limit'
+    $rows[0].request.requested_at = $now.AddMinutes(-11).ToString('o')
+    Assert-True ((Plan @($queue[0]) @($rows[0])).completed_no_action_count -eq 1) 'successfully final-read capped no-action output cannot be parked by a leftover provider assignment'
+    $rows[0].request.requested_at = $recentRequest
+    $rows[0].review.Remove('next_action')
     $rows[0].review.request_pending = $false
     $queue[0].updated_at = $now.AddMinutes(1).ToString('o')
     Assert-True ((Plan @($queue[0]) @($rows[0])).assignments[0].action -eq 'revalidate_context') 'new same-head discussion reopens only focused no-action context'
@@ -396,6 +417,30 @@ try {
         -AssessmentQueueJsonPath $separateQueue -StateJsonPath (Join-Path $root 'state.json') `
         -MaxConcurrency 1 -MaxAssessmentConcurrency 2 -Now $now
     Assert-True ($parallel.assignments.Count -eq 0 -and $parallel.assessment_assignments.Count -eq 2) 'a full cloud pool cannot consume independent assessment capacity or force identical PR selection'
+    $laneInput = @{
+        stale_prs = @(1..5 | ForEach-Object { @{ number = $_; live_head_sha = $head } })
+        assessment_prs = @(90..93 | ForEach-Object { @{ number = $_; live_head_sha = $head } })
+    }
+    $laneRows = @(
+        @{ number = 1; head_sha = $head; phase = 'queued'; worker_status = 'running'; worker_id = 'review-owner' }
+        @{ number = 90; head_sha = $head; worker_status = 'idle'; assessment = @{ worker_status = 'running'; worker_id = 'assessment-owner' } }
+    )
+    $laneParameters = @{
+        QueueInput = $laneInput; StateJsonPath = (Join-Path $root 'state.json')
+        MaxConcurrency = 3; MaxAssessmentConcurrency = 2; BuildOwnerNumber = 99; Now = $now
+    }
+    @{ prs = $laneRows } | ConvertTo-Json -Depth 8 | Set-Content $laneParameters.StateJsonPath
+    $parallel = & $planner @laneParameters
+    Assert-True ($parallel.assignments.Count -eq 2 -and $parallel.assessment_assignments.Count -eq 1 -and
+        $parallel.assignments.number -notcontains 1 -and $parallel.assessment_assignments.number -notcontains 90) 'both bounded lanes refill concurrently without duplicating running owners while compilation is reserved'
+    $laneRows[1].assessment.worker_id = 'review-owner'
+    @{ prs = $laneRows } | ConvertTo-Json -Depth 8 | Set-Content $laneParameters.StateJsonPath
+    Assert-Fails { & $planner @laneParameters } 'multiply assigned assessment worker_id'
+    $laneRows[1].assessment.worker_id = 'assessment-owner'
+    $laneParameters.MaxAssessmentConcurrency = 1
+    $laneRows += @{ number = 91; head_sha = $head; worker_status = 'idle'; assessment = @{ worker_status = 'running'; worker_id = 'second-assessment' } }
+    @{ prs = $laneRows } | ConvertTo-Json -Depth 8 | Set-Content $laneParameters.StateJsonPath
+    Assert-Fails { & $planner @laneParameters } 'exceed MaxAssessmentConcurrency'
     $assessmentRows = @(
         @{number=90;head_sha=$head;phase='queued';worker_status='idle';assessment=@{
             head_sha=$head;source_updated_at=$now.ToString('o');phase='finalizing';worker_status='idle';result_path='saved-assessment.json'

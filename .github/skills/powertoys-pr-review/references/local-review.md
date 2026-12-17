@@ -4,6 +4,9 @@ Use only for confirmed cloud technical inability: a live GitHub `changed_files`
 count above 500, or an exact matching-head Copilot refusal with no inline
 analysis. `Get-CopilotReviewStatus.ps1` retains the refusal identity/body digest
 and exhausts its comments. A startup warning with real comments is not a refusal.
+Automatic refusal recognition is deliberately limited to an unambiguous refusal
+sentence. Quoted warnings or bodies containing other analysis must be assessed,
+not silently discarded; retain ambiguous provider output for explicit adjudication.
 Other explicit provider limitations need the same actual service evidence and
 reviewer adjudication; do not turn an auth/API failure, missing compiler,
 ordinary wait, low assessment or inconvenient result into local fallback.
@@ -42,3 +45,7 @@ A local-only zero-finding result is **not** `review_ready`/human-approve evidenc
 Return a completed, grounded no-action disposition without an approval action;
 the coordinator acknowledges it once. Incomplete source/validation stays a
 specific private hold; never fabricate a defect or silently declare full coverage.
+An obsolete provider assignment does not require another local pass or keep a
+completed fallback parked: retain the confirmed limitation and same-head local
+completion audit alongside the no-action acknowledgment. This exception does
+not abandon a genuinely supported, young cloud request.

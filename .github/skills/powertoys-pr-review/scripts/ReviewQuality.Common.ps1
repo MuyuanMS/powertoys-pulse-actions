@@ -163,7 +163,8 @@ function Get-ReviewCommandReceiptErrors {
 }
 
 function Test-ReviewQuality {
-    param([object[]]$Items, $Quality, [string]$HeadSha, [switch]$CheckSources, [string]$SourceRepository)
+    param([object[]]$Items, $Quality, [string]$HeadSha, [switch]$CheckSources, [string]$SourceRepository,
+        [hashtable]$ReceiptItemIdMap = @{})
     if ($Quality.version -ne 1 -or $Quality.head_sha -cne $HeadSha -or
         $Quality.method -notin @('cloud', 'local_single_pass') -or
         $Quality.completion_reason -notin @('adjudicated', 'converged', 'request_cap', 'cloud_unavailable')) {
@@ -179,6 +180,14 @@ function Test-ReviewQuality {
         ($Quality.completion_reason -ne 'cloud_unavailable' -or
             [string]::IsNullOrWhiteSpace([string]$Quality.coverage_evidence))) {
         'Local review requires coverage evidence and cannot claim cloud convergence.'
+    }
+    foreach ($id in $ReceiptItemIdMap.Keys) {
+        $mappedItems = @($Items | Where-Object id -CEQ $id)
+        if ($id -cnotlike 'review-body:*' -or $ReceiptItemIdMap[$id] -cne 'review-context' -or
+            $mappedItems.Count -ne 1 -or [string]$mappedItems[0].body -match '```suggestion') {
+            'Only a projected non-literal review introduction may retain the review-context receipt identity.'
+            return
+        }
     }
     $receiptCache = @{}
     foreach ($item in $Items) {
@@ -202,10 +211,22 @@ function Test-ReviewQuality {
             try {
                 if (-not $receiptCache.ContainsKey([string]$path)) {
                     $r = Read-JsonFile ([string]$path)
-                    $selected = @($Items | Where-Object { [string]$_.id -cin @($r.applied_item_ids) })
-                    if ($selected.Count -ne @($r.applied_item_ids).Count -or
+                    $selected = @($Items | Where-Object {
+                        $receiptId = if ($ReceiptItemIdMap.ContainsKey([string]$_.id)) { $ReceiptItemIdMap[[string]$_.id] } else { $_.id }
+                        [string]$receiptId -cin @($r.applied_item_ids)
+                    })
+                    $selectedIds = @($selected | ForEach-Object {
+                        if ($ReceiptItemIdMap.ContainsKey([string]$_.id)) { $ReceiptItemIdMap[[string]$_.id] } else { $_.id }
+                    } | Sort-Object -Unique)
+                    if ($selectedIds.Count -ne @($r.applied_item_ids).Count -or
                         @($r.applied_item_ids | Select-Object -Unique).Count -ne @($r.applied_item_ids).Count) {
                         throw 'Command receipt has unknown or duplicate item IDs.'
+                    }
+                    foreach ($group in @($Items | Where-Object { $_.selectionGroup.atomic } | Group-Object { $_.selectionGroup.id })) {
+                        $chosen = @($selected | Where-Object { $_.id -cin @($group.Group.id) })
+                        if ($chosen.Count -and $chosen.Count -ne $group.Count) {
+                            throw 'Command receipt covers only part of an atomic group.'
+                        }
                     }
                     $selectedDigest = Get-ReviewLiteralDigest $HeadSha $selected
                     $files = if ($CheckSources) { @(Get-ReviewCandidateFiles $HeadSha $selected $SourceRepository) } else { $null }
@@ -216,7 +237,8 @@ function Test-ReviewQuality {
                 }
                 $entry = $receiptCache[[string]$path]
                 $entry.errors
-                if ([string]$item.id -cnotin @($entry.receipt.applied_item_ids)) {
+                $itemReceiptId = if ($ReceiptItemIdMap.ContainsKey([string]$item.id)) { $ReceiptItemIdMap[[string]$item.id] } else { $item.id }
+                if ([string]$itemReceiptId -cnotin @($entry.receipt.applied_item_ids)) {
                     "Finding '$($item.id)' cites a command receipt for other items."
                 } elseif (-not $entry.errors.Count) { $kinds += [string]$entry.receipt.validation_kind }
             } catch { "Cannot verify finding '$($item.id)' receipt: $($_.Exception.Message)" }

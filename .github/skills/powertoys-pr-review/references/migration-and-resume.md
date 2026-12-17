@@ -40,6 +40,7 @@ Send:
 | `resume-review-loop` | Steps 5–6 using the discovered latest review timestamp and unresolved threads |
 | `request-copilot-review` | No automatic request exists; explicitly request once with reconciled allowance |
 | `wait-copilot-review` | Resume the genuinely in-flight saved third request without occupying a worker |
+| `reconcile-fork-head` | Reconcile moved fork identity before consuming evidence or finalizing |
 | `finalize-review-limit` | Read all known findings, finish validation and draft once; do not request again or claim clean |
 | `local-review-once` | Follow `local-review.md` for one complete pinned-head pass after confirmed technical inability |
 | `validate-and-draft-local` | Reuse the completed same-head local pass; finish its exact-literal checks and drafts |
@@ -67,5 +68,9 @@ and refuses a saturated result rather than treating truncated history as zero.
 Preserve the saved lifetime ledger, including other former fork configurations.
 Unmatched automatic review/request observations consume allowance conservatively;
 do not reset the cap because one kind of native event is missing.
+Pass the saved request's fork head, timestamp and baseline ID to status reads;
+discovery preserves these when the saved fork/PR/head matches. At the cap, an
+arrived review is still `resume-review-loop`, not a skipped final response.
+The final timeout check must postdate the third request's wait deadline.
 Reconcile legacy file-limit/cap exceptions once under the current state reader;
 old text alone neither proves fallback nor justifies an indefinite parked state.

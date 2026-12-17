@@ -30,10 +30,19 @@ foreach ($url in @(
     'https://github.com/microsoft/PowerToys/pull/51982',
     'http://github.com/microsoft/PowerToys/issues/12345#issuecomment-1',
     'https://www.GITHUB.com/MICROSOFT/powertoys/pull/51982',
-    'github.com/microsoft/PowerToys/pull/51982'
+    'github.com/microsoft/PowerToys/pull/51982',
+    'https://github.com/microsoft/PowerToys/commit/abcdef0123456789',
+    'https://api.github.com/repos/microsoft/PowerToys/pulls/51982',
+    'https://github.com/microsoft/PowerToys/discussions/51982',
+    'https://github.com/microsoft/PowerToys',
+    'https://github.com/microsoft%2FPowerToys/pull/51982'
 )) {
     Assert-Rejected @{ Body = "[Original]($url)" } 'Body'
 }
+Assert-Rejected @{ CommitMessages = @('Follow up microsoft/PowerToys@abcdef0') } 'CommitMessages[0]'
+Assert-Rejected @{ Body = 'See &#35;51982' } 'Body'
+& $guard -Body 'https://github.com/microsoft/PowerToysOther/pull/12'
+$assertions++
 Assert-Rejected @{ Title = 'Review gh-51982' } 'Title'
 Assert-Rejected @{
     Body = 'https://github.com/example/project/pull/123'

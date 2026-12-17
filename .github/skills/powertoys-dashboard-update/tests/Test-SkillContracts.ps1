@@ -77,9 +77,14 @@ foreach ($prompt in @('DRAIN_PRS_PROMPT.md', 'UPDATE_DASHBOARD_PROMPT.md')) {
     $text = Get-Content (Join-Path $repository $prompt) -Raw
     Assert-True (($text -split '\r?\n').Count -le 50) "$prompt delegates policy instead of duplicating it"
     Assert-True ($text.Contains('Install-Skills.ps1 -VerifyOnly')) "$prompt verifies the complete installed suite"
+    Assert-True ($text -match 'unpublished trial' -and $text -match 'never overwrite it with canonical-main') "$prompt preserves explicitly authorized unpublished skill sources"
 }
 $launchPrompt = Get-Content (Join-Path $repository '.github\prompts\powertoys-pr-loop-review.prompt.md') -Raw
 Assert-True ($launchPrompt -match 'three total' -and $launchPrompt -match 'architectural') 'direct-review launcher does not resurrect the old unbounded convergence loop'
+Assert-True ($launchPrompt -match 'No fresh zero-comment rerun is required' -and
+    $launchPrompt -match 'single local pass') 'direct launcher preserves adjudicated completion and confirmed technical fallback'
+$drainPrompt = Get-Content (Join-Path $repository 'DRAIN_PRS_PROMPT.md') -Raw
+Assert-True ($drainPrompt -match 'single local pass' -and $drainPrompt -notmatch 'no local-review substitution') 'drain launcher cannot override the technical fallback with a blanket ban'
 
 $contracts = @(
     Get-Item (Join-Path $skills 'powertoys-dashboard-update\SKILL.md')

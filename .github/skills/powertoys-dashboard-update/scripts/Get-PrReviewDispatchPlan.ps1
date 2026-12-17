@@ -138,6 +138,21 @@ $seen = @{}
         $row.current_run_pending_compilation -eq $true -or
         $row.needs_build_slot -eq $true
     )
+    $confirmedCloudUnavailable = $row.review.cloud_unavailable -eq $true -and
+        $row.review.head_matches -eq $true -and $row.review.checked_at -and
+        ($row.review.cloud_limitation -eq 'changed_file_limit' -or
+            ($row.review.cloud_limitation -eq 'provider_refusal' -and
+                $row.review.cloud_limitation_evidence.review_id -gt 0 -and
+                $row.review.cloud_limitation_evidence.body_sha256 -cmatch '^[a-f0-9]{64}$' -and
+                $row.review.cloud_limitation_evidence.url))
+    $localPassCompleted = $row.local_review.completed -eq $true -and
+        [string]$row.local_review.head_sha -ceq [string]$pr.live_head_sha
+    $cappedWaitFinished = [int]$row.round -ge 3 -and
+        $row.review.next_action -eq 'finalize_review_limit' -and
+        $row.review.head_matches -eq $true -and $row.review.checked_at -and
+        (-not $row.request.requested_at -or
+            [datetimeoffset]$row.review.checked_at -ge
+                ([datetimeoffset]$row.request.requested_at).AddMinutes(10))
     if ($row -and [string]$row.head_sha -ne [string]$pr.live_head_sha) {
         $action = 'reconcile_updated_head'
         $rank = 1
@@ -150,7 +165,8 @@ $seen = @{}
         if ($disposition.number -eq $number -and
             [string]$disposition.head_sha -eq [string]$pr.live_head_sha -and
             $disposition.assessment_complete -eq $true -and
-            $row.review.request_pending -ne $true -and
+            ($row.review.request_pending -ne $true -or $cappedWaitFinished -or
+                ($confirmedCloudUnavailable -and $localPassCompleted)) -and
             $disposition.outcome -eq 'no_supported_author_change' -and
             $disposition.clean_review -eq $false -and $disposition.approval -eq $false -and
             -not [string]::IsNullOrWhiteSpace([string]$disposition.assessment_evidence) -and
@@ -163,15 +179,8 @@ $seen = @{}
         }
         $action = 'revalidate_context'
         $rank = 2
-    } elseif (-not $pendingValidation -and $row.review.cloud_unavailable -eq $true -and
-        $row.review.head_matches -eq $true -and $row.review.checked_at -and
-        ($row.review.cloud_limitation -eq 'changed_file_limit' -or
-            ($row.review.cloud_limitation -eq 'provider_refusal' -and
-                $row.review.cloud_limitation_evidence.review_id -gt 0 -and
-                $row.review.cloud_limitation_evidence.body_sha256 -cmatch '^[a-f0-9]{64}$' -and
-                $row.review.cloud_limitation_evidence.url))) {
-        $action = if ($row.local_review.completed -eq $true -and
-            [string]$row.local_review.head_sha -ceq [string]$pr.live_head_sha) { 'finalize_artifact' } else { 'local_review_once' }
+    } elseif (-not $pendingValidation -and $confirmedCloudUnavailable) {
+        $action = if ($localPassCompleted) { 'finalize_artifact' } else { 'local_review_once' }
         $rank = 0
     } elseif ($row.operator_exception -and -not $pendingValidation -and
         $row.phase -notin @('waiting_copilot', 'reviewing_findings', 'finalizing') -and
@@ -225,31 +234,26 @@ $seen = @{}
                 if ($row.review.head_matches -eq $false) {
                     $action = 'reconcile_fork_head'
                     $rank = 1
-                } elseif ($row.review.cloud_unavailable -eq $true -and
-                    ($row.review.cloud_limitation -eq 'changed_file_limit' -or
-                        ($row.review.cloud_limitation -eq 'provider_refusal' -and
-                            $row.review.cloud_limitation_evidence.review_id -gt 0 -and
-                            $row.review.cloud_limitation_evidence.body_sha256 -cmatch '^[a-f0-9]{64}$' -and
-                            $row.review.cloud_limitation_evidence.url)) -and
-                    $row.review.head_matches -eq $true -and $row.review.checked_at) {
-                    $action = if ($row.local_review.completed -eq $true -and
-                        [string]$row.local_review.head_sha -ceq [string]$pr.live_head_sha) {
+                } elseif ($confirmedCloudUnavailable) {
+                    $action = if ($localPassCompleted) {
                         'finalize_artifact'
                     } else { 'local_review_once' }
                     $rank = 0
                 } elseif ($row.review.submitted -eq $true) {
                     $action = 'process_review'
                     $rank = 1
-                } elseif ([int]$row.round -ge 3 -and
-                    $row.review.next_action -eq 'finalize_review_limit' -and
-                    $row.review.head_matches -eq $true -and $row.review.checked_at) {
+                } elseif ($cappedWaitFinished) {
                     $action = 'finalize_review_limit'
                     $rank = 0
                 } elseif ([int]$row.round -ge 3 -and
                     $row.request.requested_at -and
                     [datetimeoffset]$row.request.requested_at -le $Now.AddMinutes(-10)) {
-                    $action = 'finalize_review_limit'
-                    $rank = 0
+                    $checks.Add([pscustomobject]@{
+                        number = $number
+                        action = 'check_saved_review'
+                        request = $row.request
+                    })
+                    continue prLoop
                 } elseif ($row.review.next_action -eq 'request_copilot' -and
                     $row.review.head_matches -eq $true -and $row.review.checked_at -and
                     [int]$row.round -lt 3) {

@@ -1,4 +1,4 @@
-# Four-dimension PR readiness (pr-readiness-v2; v1 readable)
+# Four-dimension PR readiness (pr-readiness-v3; v1/v2 readable)
 
 Use this independent assessment before or after drafting/reusing a review.
 It assesses the PR and expected feedback volume, **not individual AI comment
@@ -45,7 +45,9 @@ bug-fix-only scope, weighted five-score rubric or posting authority.
    `isOutdated` or an author saying "fixed" is not thread resolution. If counts
    or automation provenance cannot be established, retain preflight/pending
    volume and explain the missing evidence rather than invent a passing score.
-9. First three >=4, volume >=3 and at least one new comment => v2 `eligible`.
+9. First three >=4, volume >=4 and at least one new comment => v3 `eligible`.
+   The combined deduplicated budget is four, including existing unresolved
+   automatic roots; it is not four additional comments per run.
    A score 3 can qualify only through the per-finding scoped exception below,
    never by averaging. This is NOT `ready_to_publish`. Zero new comments =>
    `nothing_to_post`; a clean-review approval recommendation still follows the
@@ -67,7 +69,7 @@ in public GitHub comment bodies. No independent schedule is required.
 | `feature_behavior` | Preserves established behavior or explicit scoped maintainer agreement | Within established intent; bounded normal-review details | Intent/agreement applicability unclear | Material new behavior without established agreement | Conflicts with explicit accepted direction |
 | `architecture` | Established architecture or explicitly agreed redesign | Within accepted architecture; bounded decisions | Architectural impact/agreement unclear | Material redesign without agreement | Conflicts with explicit architectural decision |
 | `completeness` | Core outcome, integration and essential considerations present | Core present; localized reviewable gaps | Insufficient evidence | Substantial foundations/integration missing | Mainly scaffold; core largely missing |
-| `volume` | 0–3 comments | 4–5 | 6–10 | 11–20 | 21+ |
+| `volume` | 0–3 comments | 4 | 5–10 | 11–20 | 21+ |
 
 Novelty, size or multiple ordinary defects alone are not penalties. A "bug fix"
 label alone is not evidence of intended behavior. Findings can guide source
@@ -80,17 +82,19 @@ approval and CI-trigger commands are not agreement. Reuse earlier decisions
 only when they cover current scope; product agreement is not architectural
 approval. A score 4 can follow clearly established intent without new approval.
 
-If volume exceeds five, or completeness is 1/2, retain **one private-to-GitHub
+If volume exceeds four, or completeness is 1/2, retain **one private-to-GitHub
 maintainer summary on the dashboard** for human triage. Never discard findings,
 split batches or pack unrelated issues together to evade the cap.
 
 ## Calibrated cutoff and compatibility
 
-New assessments use `policy: pr-readiness-v2` with unchanged schema version 1.
+New assessments use `policy: pr-readiness-v3` with unchanged schema version 1.
 Keep behavior, architecture and completeness >=4 for the standard path: score 3
 still means missing direction context, not an adequate direction decision.
-Allow volume 3 (6-10 combined comments), with the mandatory consolidated summary
-above five; 11+ remains a hold.
+Keep volume >=4: four combined comments score 4, while five through ten score 3
+and remain a hold with a consolidated summary. The earlier provisional v2
+ten-comment allowance is not the active rule. Neither direction agreement nor
+the localized exception can relax this four-comment budget.
 No averaging, truncation, regrouping or dropping unresolved automatic roots.
 
 The 186-record calibration snapshot had 16 eligible, 80 nothing-to-post,
@@ -116,7 +120,7 @@ usefulness than source proof, counterevidence and the literal-validation gate.
 
 ### Narrow score-3 exception: localized feedback only
 
-Only a final v2 record may supply `feedback_scope`:
+Only a final v2/v3 record may supply `feedback_scope`:
 
 ```json
 {
@@ -136,7 +140,7 @@ new proposal exactly once, preserving complete atomic groups. Each needs source
 line evidence pinned to this assessment's head, a substantive explanation of why
 the finding is valid regardless of **all** listed open decisions, and disposition
 of the strongest relevant rebuttal. Include one consolidated dashboard summary
-even below six comments, retaining the specific open direction decisions.
+even within the four-comment budget, retaining the specific open direction decisions.
 Keep each score 3 and its `needed` clarification; never raise scores to use this
 path. Index summaries label this `eligibility_scope: localized_feedback`.
 
@@ -144,15 +148,17 @@ The exception permits only concrete regressions/corrections in existing behavior
 not a proposed product direction, speculative redesign, missing foundational
 implementation, or an unanswered rebuttal about that very finding. It cannot
 override any first-three score 1/2, absent score, unknown final volume, or the
-ten-comment limit. If evidence cannot establish independence for every proposed
+policy's comment limit (four for v3). If evidence cannot establish independence for every proposed
 finding, retain `needs_context`; do not drop findings/groups to obtain eligibility.
 The validator checks the binding/coverage, not the truth of those judgments.
 Comment-quality validation and separate posting authority still apply unchanged.
 
 `pr-readiness-v1` retains its original all-four >=4 rule and five-comment budget.
+`pr-readiness-v2` retains its original first-three >=4/volume >=3 standard path,
+five-comment score-4 boundary, ten-comment budget and localized exception.
 Do not change existing policy fields/scores/decisions or mark old records green
-without a fresh pinned assessment. Explicitly emitted v2 records use the new
-cutoff; readers/validators retain the policy in projections. Neither version
+without a fresh pinned assessment. Explicitly emitted v3 records use the new
+cutoff; readers/validators retain the policy in projections. None of these versions
 certifies individual comment quality or changes the independent auto-post policy.
 
 ## Artifact handoff

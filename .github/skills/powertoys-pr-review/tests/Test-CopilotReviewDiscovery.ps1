@@ -29,12 +29,14 @@ function Reset-Fixture([switch]$Request) {
     $fixture.pending = @()
     $fixture.failEndpoint = ''
     $fixture.malformed = $false
+    $fixture.collectionResponse = $null
     $fixture.posted = $false
     $fixture.completeOnPost = $false
     $fixture.completeOnSleep = $false
     $fixture.moveOnPost = $false
     $fixture.failAfterPost = $false
     $fixture.postCount = 0
+    $fixture.recordRequest = $false
     $fixture.sleepCount = 0
     $fixture.threadFailure = $false
     $fixture.threadStalledCursor = $false
@@ -89,6 +91,13 @@ function gh {
         }
         $fixture.postCount++
         $fixture.posted = $true
+        if ($fixture.recordRequest) {
+            $fixture.timeline += @{
+                id = 200; event = 'review_requested'
+                created_at = [datetimeoffset]::UtcNow.ToString('o')
+                requested_reviewer = @{ login = 'copilot-pull-request-reviewer[bot]' }
+            }
+        }
         if ($fixture.completeOnPost) {
             $fixture.reviews += New-Review 102 -At ([datetimeoffset]::UtcNow)
         }
@@ -100,6 +109,7 @@ function gh {
     }
     if ($endpoint -match '^repos/example/PowerToys/pulls/860/reviews\?per_page=100&page=(\d+)$') {
         if ($fixture.malformed) { return 'not-json' }
+        if ($null -ne $fixture.collectionResponse) { return $fixture.collectionResponse }
         $page = [int]$Matches[1]
         $batch = @($fixture.reviews | Select-Object -Skip (($page - 1) * 100) -First 100)
         return (ConvertTo-Json -InputObject $batch -Depth 5 -Compress)
@@ -265,6 +275,11 @@ try {
     Reset-Fixture
     $fixture.malformed = $true
     Assert-Fails { Read-Status } 'JSON' 'Malformed JSON fails explicitly.'
+    foreach ($response in @('', 'null', '{"message":"partial response"}')) {
+        Reset-Fixture
+        $fixture.collectionResponse = $response
+        Assert-Fails { Read-Status } '(Empty GitHub collection|Expected a GitHub collection array)' 'Missing or non-array collections cannot fabricate a clean/pending review.'
+    }
 
     Reset-Fixture -Request
     $fixture.completeOnPost = $true
@@ -277,6 +292,12 @@ try {
     $result = Send-Request
     Assert-True (-not $result.Submitted -and $fixture.postCount -eq 1 -and $fixture.sleepCount -eq 0) 'Bounded no-result check returns resume state without polling.'
     Reset-Fixture -Request
+    $fixture.recordRequest = $true
+    $result = Send-Request
+    $recovered = Send-Request -Used $result.RequestsUsed
+    Assert-True ($fixture.postCount -eq 1 -and $recovered.RequestObserved -and
+        $recovered.RequestsUsed -eq 1) 'Explicit recovery for a missing automatic request is idempotent once native acceptance is observable.'
+    Reset-Fixture -Request
     $fixture.completeOnSleep = $true
     $result = Send-Request 1
     Assert-True ($result.Submitted -and $fixture.sleepCount -eq 1 -and $fixture.postCount -eq 1) 'Subsequent poll also uses complete pagination.'
@@ -286,6 +307,13 @@ try {
     Reset-Fixture -Request
     $fixture.failAfterPost = $true
     Assert-Fails { Send-Request } 'GitHub API request failed' 'Polling failure is not reported as a review timeout.'
+    Reset-Fixture -Request
+    $fixture.recordRequest = $true
+    $fixture.failAfterPost = $true
+    Assert-Fails { Send-Request } 'GitHub API request failed' 'Post-acceptance read failure remains an explicit recoverable error.'
+    $fixture.failAfterPost = $false
+    $recovered = Send-Request -Used 1
+    Assert-True ($fixture.postCount -eq 1 -and $recovered.RequestObserved) 'Recovery after an accepted request and failed read does not issue another request.'
     Reset-Fixture -Request
     $fixture.moveOnPost = $true
     Assert-Fails { Send-Request } 'Fork head moved' 'Head movement during a request requires reconciliation.'
@@ -308,6 +336,13 @@ try {
     Assert-True ($status.CloudUnavailable -and $status.CloudLimitation -eq 'provider_refusal' -and
         $status.CloudLimitationEvidence.review_id -eq 101) 'Actual matching-head provider refusal with no inline comments permits the local pass.'
     Assert-True ((Send-Request -Used 1).NextAction -eq 'local_review_once' -and $fixture.postCount -eq 0) 'Refused review is not repeatedly requested.'
+    $refusalBody = $fixture.reviews[0].body
+    $fixture.reviews[0].body += "`n`nFinding: the shutdown callback accesses released state."
+    Assert-True (-not (Read-Status).CloudUnavailable -and
+        (Read-Status).NextAction -eq 'process_review') 'A refusal phrase alongside substantive body analysis is not automatic local-fallback evidence.'
+    $fixture.reviews[0].body = "The old log said: $refusalBody"
+    Assert-True (-not (Read-Status).CloudUnavailable) 'Quoting a provider warning does not prove that the matching review itself refused.'
+    $fixture.reviews[0].body = $refusalBody
     $fixture.reviewComments = @(1..101 | ForEach-Object { @{ id = $_; body = 'Concrete finding' } })
     $status = Read-Status
     Assert-True (-not $status.CloudUnavailable -and $status.NextAction -eq 'process_review' -and

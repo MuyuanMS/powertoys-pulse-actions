@@ -468,20 +468,22 @@ not eligible. The four named
 dimensions are `feature_behavior`, `architecture`, `completeness`, `volume`.
 Each dimension has `score` (integer 1–5), `rationale`, public upstream GitHub
 `evidence` URLs, and `needed` (required below that policy's cutoff). Only preflight
-volume is unscored/null. No weighted average. V2 normally requires the first three
->=4 and volume >=3 (at most ten combined comments); v1 retains all four >=4.
-Only final v2 may provide `feedback_scope.kind: localized_existing_behavior`
+volume is unscored/null. No weighted average. V3 normally requires the first three
+>=4 and volume >=4 (at most four combined comments). Existing v1 retains all
+four >=4 and five comments; v2 retains volume >=3 and ten comments.
+Only final v2/v3 may provide `feedback_scope.kind: localized_existing_behavior`
 to permit localized feedback despite score 3. Its `unresolved_dimensions` must
 exactly list the first-three score-3 dimensions, and `findings` must cover every
 distinct new proposal exactly once by `id`. Each row requires
 `independence_rationale`, `counterevidence_disposition`, and upstream `evidence`
 including source-line URLs pinned to this `head_sha`. A consolidated summary
 is mandatory, and each uncertain dimension retains score 3 and `needed`.
-No scoped exception can override a first-three 1/2, absent score or volume >10.
+No scoped exception can override a first-three 1/2, absent score or that policy's
+volume limit (four comments in v3).
 This certifies neither direction agreement nor finding correctness.
 
-The object contains `schema_version: 1`, `policy: "pr-readiness-v2"` for new
-assessments (existing `"pr-readiness-v1"` remains valid without reinterpretation),
+The object contains `schema_version: 1`, `policy: "pr-readiness-v3"` for new
+assessments (existing `"pr-readiness-v1"`/`"pr-readiness-v2"` remain valid without reinterpretation),
 `phase: "preflight" | "post_review"`, exact `head_sha`, `assessed_at`,
 `source_updated_at` pinning its own assessed PR context, `dimensions`, `agreements`,
 `volume`, optional `maintainer_summary`, and derived `decision`.
@@ -498,8 +500,10 @@ findings sharing one submitted review permalink: each such row must have a
 distinct stable `finding_id` (1–128 ASCII letters, digits, `.`, `_`, `:`, `-`).
 Do not mix whole-review and per-finding entries, invent permalinks, or split
 inline roots into extra findings. Keep per-finding adjudication evidence.
-The combined count scores 5/4/3/2/1 for 0–3/4–5/6–10/
-11–20/21+. Atomic groups cannot be partially selected. `proposal_digest`
+V3 combined counts score 5/4/3/2/1 for 0–3/4/5–10/11–20/21+.
+V1/v2 retain 0–3/4–5/6–10/11–20/21+. V3 requires a consolidated summary
+above four comments; the older policies retain the above-five boundary.
+Atomic groups cannot be partially selected. `proposal_digest`
 binds post-review readiness to all active comments (not posted or withdrawn).
 Foundational incompleteness (1/2) and excess volume require a consolidated
 maintainer summary. This is dashboard evidence, not a postable review body.
