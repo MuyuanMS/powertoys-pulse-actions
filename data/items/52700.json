@@ -5,45 +5,13 @@
   "title": "data: log enabled modules on PT startup",
   "url": "https://github.com/microsoft/PowerToys/pull/52700",
   "track": "review",
-  "stage": "awaiting_review_approval",
+  "stage": "completed_no_action",
   "owes": "us",
   "pending_author": false,
-  "generated_at": "2026-12-17T04:42:21.6411121+00:00",
-  "evaluated_at": "2026-12-17T04:42:21.6411121+00:00",
-  "source_updated_at": "2026-12-17T03:51:51Z",
-  "head_sha": "05594f61b06df1846aec24c699b9f5f84bed905e",
-  "proposed_comments": [
-    {
-      "id": "enabled-cohort-before-startup-outcome",
-      "kind": "inline",
-      "title": "Keep the enabled cohort independent of startup success",
-      "severity": "medium",
-      "path": "src/runner/powertoy_module.cpp",
-      "line": 136,
-      "side": "RIGHT",
-      "in_diff": true,
-      "body": "### Keep the enabled cohort independent of startup success\r\n\r\n**Severity:** `medium`\r\n\r\n**Affected code:** `src/runner/powertoy_module.cpp:get_module_state_snapshot`, the snapshot tests, and `DATA_AND_PRIVACY.md`.\r\n\r\n**Problem:** This field uses a loaded module's post-`enable()` `is_enabled()` value rather than the enabled state already resolved from settings, defaults and policy. For example, `AltWindowCycle::enable()` stores the result of `InitializeAltWindowCycle`; when initialization fails, the module remains in `startupPlan.enabledModules` but this branch records `false`. A selected module whose DLL fails to load instead becomes `null`.\r\n\r\n**Why it matters:** The PR's funnel separates C (module enabled) from D (module started). These startup failures remove enabled devices from C rather than preserving the denominator needed to measure the C-to-D drop. Documenting reported state and testing that behavior does not recover the enabled cohort.\r\n\r\n**Suggested change:**\r\n1. Derive this event's enabled-cohort values from the resolved startup plan, independently of loading or initialization outcome.\r\n2. Keep any load/start outcome in a separate field or event, and update the schema documentation and snapshot assertions consistently.\r\n\r\n**Verification:** Cover a selected-but-unloaded module and a loaded module whose `enable()` leaves `is_enabled()` false; both should still count as enabled for C. Retain the saved-disabled, policy-disabled, native-default and unknown-key cases.",
-      "confidence": {
-        "score": 94,
-        "rationale": "Pinned startup plan/caller and AltWindowCycle failure-return path directly establish the C/D distinction; current substantive discussion corroborates the stated funnel requirement."
-      }
-    }
-  ],
-  "actions": [
-    {
-      "id": "review-enabled-cohort",
-      "type": "post_review",
-      "label": "Review enabled-cohort correction",
-      "primary": true,
-      "review": {
-        "event": "COMMENT",
-        "head_sha": "05594f61b06df1846aec24c699b9f5f84bed905e",
-        "repository": "microsoft/PowerToys",
-        "pr": 52700,
-        "comment_ids": [
-          "enabled-cohort-before-startup-outcome"
-        ]
-      }
-    }
-  ]
+  "generated_at": "2026-12-17T05:45:12.7813077+00:00",
+  "evaluated_at": "2026-12-17T05:45:12.7813077+00:00",
+  "source_updated_at": "2026-12-17T05:27:42Z",
+  "head_sha": "36fb58395c893886e0765bb787304ca0fe7a00a0",
+  "proposed_comments": [],
+  "actions": []
 }
