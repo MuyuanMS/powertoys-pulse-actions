@@ -5,14 +5,58 @@
   "title": "[Settings] Save settings files atomically, retry locked reads, keep unreadable files",
   "url": "https://github.com/microsoft/PowerToys/pull/51080",
   "track": "review",
-  "stage": "review_in_progress",
+  "stage": "awaiting_review_approval",
   "owes": "us",
   "pending_author": false,
-  "generated_at": "2026-12-16T05:54:00.7365244Z",
-  "evaluated_at": "2026-12-16T05:54:00.7365244Z",
+  "generated_at": "2026-12-17T10:35:00Z",
+  "evaluated_at": "2026-12-17T10:35:00Z",
   "source_updated_at": "2026-12-15T14:21:55Z",
   "head_sha": "6caf3c7bc1caf9aae6b2015119c10374b28f723b",
-  "needs_revalidation": true,
-  "proposed_comments": [],
-  "actions": []
+  "proposed_comments": [
+    {
+      "id": "preserve-existing-settings-dacl",
+      "kind": "companion",
+      "title": "Preserve the existing settings file's DACL when saving",
+      "severity": "medium",
+      "in_diff": false,
+      "out_of_diff_reason": "This request spans the replacement policy in SettingsUtils and its fault-injection and strict owned-file test doubles; it is one coordinated change, not a replacement for a single diff line.",
+      "body": "**Affected code:** `src/settings-ui/Settings.UI.Library/SettingsUtils.cs`, `WriteFileAtomically`; `src/settings-ui/Settings.UI.UnitTests/ViewModelTests/EnvironmentVariables.cs`, `PreferencePersistsToOwnedFileAndFreshReaderRecreatesLaunchIntent`.\n\n**Problem:** For an existing regular file, the new save path creates a separate temporary file and calls `Move(temporaryPath, path, true)`. It does not preserve the existing destination's DACL. A settings file with explicit permissions different from its parent can therefore acquire the temporary file's permissions after a save, unlike the previous in-place write. The symbolic-link guard does not cover this case.\n\n**Why it matters:** Saving settings should not silently discard a deliberately restricted file's permissions. Creating the temporary file in the same directory makes the rename same-volume; it does not copy the destination's explicit DACL onto that file.\n\n**Suggested change:**\n- Preserve the existing destination's DACL as part of the atomic replacement policy. A metadata-preserving replacement API such as `IFile.Replace` is a possible direction; retain initial creation and handle destination appearance/disappearance without an overwrite fallback that discards permissions.\n- Update the file-operation test doubles together, including the strict, path-mapped owned-file test, rather than changing the production call in isolation. Keep the symbolic-link behavior and explicit last-write notification intact.\n\n**Verification:** Add an owned-file regression with a non-inherited DACL and assert that it survives an update. Cover initial creation, destination appearance/disappearance and replacement failure, then run `SettingsUtilsTests` and `PreferencePersistsToOwnedFileAndFreshReaderRecreatesLaunchIntent`. These are requested acceptance checks, not a claim that a replacement implementation has been tested.",
+      "confidence": {
+        "score": 88,
+        "rationale": "The regular-file path creates a separate file and moves it over the destination without transferring the destination DACL; the reparse-point guard does not cover ordinary files."
+      }
+    },
+    {
+      "id": "recover-unreadable-settings-without-losing-backup",
+      "kind": "companion",
+      "title": "Handle failures in the new unreadable-file preservation path",
+      "severity": "medium",
+      "in_diff": false,
+      "out_of_diff_reason": "The recovery result, both default-loading callers and recovery fault-injection tests need a coherent failure policy; independent one-line retries do not address backup failure after retry exhaustion.",
+      "body": "**Affected code:** `src/settings-ui/Settings.UI.Library/SettingsUtils.cs`, `KeepUnreadableSettings` and both `GetSettingsOrDefault` overloads; `src/settings-ui/Settings.UI.UnitTests/ModelsTests/SettingsUtilsTests.cs`.\n\n**Problem:** The new backup path calls `ReadAllBytes` and `.corrupt` `WriteAllBytes` without the bounded retry used by the primary read and save. If either call encounters a brief sharing violation, the helper catches and logs it, returns normally, and the caller proceeds to save defaults. If that save succeeds after the brief lock clears, the original unreadable bytes are replaced without a new recovery copy. The initial read's retry cannot cover a later failure in these separate operations.\n\n**Why it matters:** This leaves a gap in the new promise to keep unreadable settings before replacing them. The default-save behavior predates this PR; the concern is the new preservation path's failure handling, not a claim that this PR introduced the old fallback.\n\n**Suggested change:**\n- Apply bounded transient-file-in-use handling to both recovery operations, and make preservation failure distinguishable from successful preservation or an intentionally skipped empty file.\n- Have both default-loading callers handle that outcome explicitly. If a nonempty unreadable file could not be preserved, avoid persisting defaults over the only remaining copy; returning defaults in memory can remain a separate decision.\n- Cover this as one recovery-policy change, including the callers and fault-injection tests, rather than treating two isolated retry edits as a complete fix.\n\n**Verification:** Inject one sharing violation on the recovery `ReadAllBytes` and separately on the `.corrupt` `WriteAllBytes`, after an initial parse failure; verify that recovery succeeds before defaults are persisted. Also inject persistent backup failure with the source still writable, and verify that the source bytes are retained. Exercise both overloads and retain the existing empty/zero-filled-file behavior. These are requested tests; no current-head fault-injection run is claimed.",
+      "confidence": {
+        "score": 88,
+        "rationale": "Both recovery I/O calls execute directly inside a logging-only catch; both default-loading overloads continue to SaveSettings after the helper returns."
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "review-settings-persistence-contract",
+      "type": "post_review",
+      "label": "Post two general PR comments",
+      "note": "Posts the selected findings as separate general PR comments; no inline code suggestions.",
+      "primary": true,
+      "review": {
+        "event": "COMMENT",
+        "head_sha": "6caf3c7bc1caf9aae6b2015119c10374b28f723b",
+        "repository": "microsoft/PowerToys",
+        "pr": 51080,
+        "comment_ids": [
+          "preserve-existing-settings-dacl",
+          "recover-unreadable-settings-without-losing-backup"
+        ]
+      }
+    }
+  ]
 }

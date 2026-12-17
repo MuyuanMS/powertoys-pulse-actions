@@ -8,8 +8,8 @@
   "stage": "awaiting_review_approval",
   "owes": "maintainer",
   "pending_author": false,
-  "generated_at": "2026-12-16T02:20:45.9208696+00:00",
-  "evaluated_at": "2026-12-16T02:20:45.9208696+00:00",
+  "generated_at": "2026-12-17T10:25:27Z",
+  "evaluated_at": "2026-12-17T10:25:27Z",
   "source_updated_at": "2026-12-12T19:21:36Z",
   "head_sha": "9e4cc94561c6625f2f097acbd2af738cc0c99479",
   "needs_revalidation": false,
@@ -17,39 +17,54 @@
     {
       "id": "theme-listener-partial-initialization",
       "kind": "inline",
-      "severity": "medium",
       "title": "Dispose a partially initialized ThemeListener",
-      "in_diff": true,
+      "severity": "medium",
       "path": "src/common/ManagedCommon/ThemeListener.cs",
       "line": 46,
       "side": "RIGHT",
+      "in_diff": true,
       "body": "### Clean up ThemeListener when construction fails\r\n\r\n**Severity:** `medium`\r\n\r\n**Affected code:** `src/common/ManagedCommon/ThemeListener.cs`, `ThemeListener()`; its existing consumer is `src/modules/peek/Peek.UI/PeekXAML/MainWindow.xaml.cs`, `MainWindow()`.\r\n\r\n**Problem:** The constructor starts `appThemeWatcher` before constructing and starting `systemThemeWatcher`, with no exception cleanup around those operations. If the first start succeeds and the second watcher construction or `Start()` throws, construction exits without disposing the already-started watcher.\r\n\r\n**Why it matters:** Peek catches the constructor exception, but the assignment to its `themeListener` field never completes. Its later `themeListener?.Dispose()` therefore cannot release resources acquired by the failed constructor. The new second watcher adds a failure point after a live first subscription has been established.\r\n\r\n**Suggested change:**\r\n1. Make the two-watcher initialization exception-safe, tracking each watcher as soon as it is created.\r\n2. On initialization failure, unsubscribe and dispose every watcher acquired so far. Attempt cleanup of both even if one cleanup fails, and preserve the original initialization exception.\r\n3. Retain the successful initialization and normal disposal behavior.\r\n\r\n**Verification:** The constructor and Peek caller source demonstrate the missing cleanup path; no runtime fault-injection result is claimed. Add a focused test that makes the second watcher fail after the first starts, asserts all acquired watchers are cleaned up, and confirms the original exception propagates. Also cover successful initialization and a cleanup operation that throws.",
       "disposition": "proposed",
       "confidence": {
-        "rationale": "Exact constructor and existing Peek caller show no partial-construction cleanup; runtime frequency and a replacement implementation have not been tested.",
-        "score": 96
+        "score": 96,
+        "rationale": "Exact constructor and existing Peek caller show no partial-construction cleanup; runtime frequency and a replacement implementation have not been tested."
+      }
+    },
+    {
+      "id": "49221-zoomit-order",
+      "kind": "inline",
+      "title": "Order ZoomIt refresh after successful settings application",
+      "severity": "medium",
+      "path": "src/settings-ui/Settings.UI/ViewModels/GeneralViewModel.cs",
+      "line": 406,
+      "start_line": 405,
+      "side": "RIGHT",
+      "in_diff": true,
+      "body": "### Order ZoomIt refresh after successful settings application\n\n**Severity:** `medium`\n\n**Affected code:** `GeneralViewModel.ShowThemeAdaptiveTrayIcon`, `ApplyZoomItThemeAdaptiveTrayIconViaInterop`, and `ThemeAdaptiveTrayIconFanOut.ApplyZoomIt`.\n\n**Problem:** `ApplyToModules` invokes the ZoomIt `refresh_settings` callback before the next statement calls the interop save. In contrast, `ZoomItViewModel.NotifySettingsChanged` saves through its interop delegate before requesting a refresh. The new path therefore notifies the module without first establishing that the requested registry update has completed. Catching an interop exception afterward cannot retract that notification.\n\n**Why it matters:** The refresh can be requested while the previous settings are still in place. Whether this produces a visible stale icon depends on when the running module handles the request; this is an ordering concern established from source, not a reproduced timing failure. Also, `TryGetPatchedZoomItSettingsPath` checks only file existence, not whether this fan-out successfully patched it.\n\n**Suggested change:**\n1. Carry an explicit successful ZoomIt patch result from the fan-out to the caller rather than rediscovering any existing path.\n2. Apply that result through the interop save, and dispatch the ZoomIt refresh only after successful persistence and interop application. Do not send it on either failure; preserve the independent handling of the other modules.\n\n**Verification:** The caller, callback dispatch, existence check and existing save-then-refresh path were traced at this revision. No runtime race or replacement implementation is claimed tested. Add focused ordering/failure tests covering a successful patch and interop save, a failed patch, and a failed interop save.",
+      "disposition": "proposed",
+      "confidence": {
+        "score": 92,
+        "rationale": "The caller and callback dispatch establish refresh-before-interop ordering directly. The request is limited to the success/ordering contract; visible timing effects and the replacement implementation remain untested."
       }
     }
   ],
   "actions": [
     {
-      "note": "One source-grounded review comment. Draft only; explicit approval required.",
-      "requiresApproval": true,
-      "primary": true,
       "id": "post-review-49221",
       "type": "post_review",
+      "label": "Review watcher cleanup and ZoomIt update ordering",
+      "note": "Two source-grounded author requests. Draft only; explicit approval required.",
+      "primary": true,
       "review": {
-        "pullRequest": 49221,
         "event": "COMMENT",
         "head_sha": "9e4cc94561c6625f2f097acbd2af738cc0c99479",
-        "repository": "microsoft/PowerToys"
-      },
-      "label": "Review ThemeListener construction cleanup",
-      "confirm": true
+        "repository": "microsoft/PowerToys",
+        "pullRequest": 49221
+      }
     }
   ],
   "freshness": {
-    "checkpoint_at": "2026-12-16T02:20:45.9208696+00:00"
+    "checkpoint_at": "2026-12-17T10:25:27Z"
   },
   "validation": {
     "upstream_head": {
