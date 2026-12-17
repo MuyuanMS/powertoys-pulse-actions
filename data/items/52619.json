@@ -5,14 +5,39 @@
   "title": "GrabAndMove: move and resize windows with touch screen and touchpad g…",
   "url": "https://github.com/microsoft/PowerToys/pull/52619",
   "track": "review",
-  "stage": "review_in_progress",
+  "stage": "review_drafted",
   "owes": "us",
   "pending_author": false,
-  "generated_at": "2026-12-16T05:53:50.9459089Z",
-  "evaluated_at": "2026-12-16T05:53:50.9459089Z",
-  "source_updated_at": "2026-12-15T14:17:34Z",
+  "generated_at": "2026-12-17T10:19:25.5467372+00:00",
+  "evaluated_at": "2026-12-17T10:19:25.5467372+00:00",
+  "source_updated_at": "2026-12-16T20:26:31Z",
   "head_sha": "b7cc39219b086bcfdb1c8ff4265698c586524781",
-  "needs_revalidation": true,
-  "proposed_comments": [],
-  "actions": []
+  "needs_revalidation": false,
+  "proposed_comments": [
+    {
+      "id": "52619-buttonless-invariant",
+      "kind": "inline",
+      "title": "Allow intentional buttonless moves in the debug invariant",
+      "severity": "low",
+      "path": "src/modules/GrabAndMove/GrabAndMove/main.cpp",
+      "line": 3084,
+      "side": "RIGHT",
+      "in_diff": true,
+      "body": "### Allow intentional buttonless moves in the debug invariant\r\n\r\n**Severity:** `low`\r\n\r\nBoth `TouchpadMoveHost::BeginMove` and `TouchMoveHost::BeginMove` intentionally pass `MouseButton::None`, and `BeginInteraction` stores an active move with that button value. The unchanged `ValidateInputState` nevertheless requires a non-`None` button for every non-idle interaction, so a `CompleteHook` call observing this valid state takes the invariant-failure diagnostic branch in Debug builds.\r\n\r\nPlease update `ValidateInputState` to admit the intentional active, buttonless move while retaining the target/action checks and the concrete-button requirements for pending mouse interactions and mouse resize. Otherwise normal use of these input paths generates misleading invariant diagnostics. This is debug output, not an assertion crash or a release-build failure.\r\n\r\nFor verification, check that active buttonless moves are accepted and that pending buttonless interactions, buttonless mouse resize, and non-idle interactions without a target remain invalid.",
+      "confidence": {
+        "score": 98,
+        "rationale": "Both exact upstream callers establish the state rejected by the existing predicate; the claim is limited to the debug diagnostic branch."
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "pr52619-source-diagnostic-review",
+      "type": "post_review",
+      "label": "Post debug-invariant review comment",
+      "review": {
+        "event": "COMMENT"
+      }
+    }
+  ]
 }

@@ -1,17 +1,51 @@
 {
   "number": 52768,
   "kind": "pr",
+  "repository": "microsoft/PowerToys",
   "title": "File Locksmith: move the locking process finder into a shared library",
   "url": "https://github.com/microsoft/PowerToys/pull/52768",
   "track": "review",
-  "stage": "assessment_complete",
-  "owes": "none",
+  "stage": "awaiting_pr_approval",
+  "owes": "maintainer",
   "pending_author": false,
-  "generated_at": "2026-12-15T03:13:57.1206326+00:00",
-  "evaluated_at": "2026-12-15T03:13:57.1206326+00:00",
+  "generated_at": "2026-12-17T10:08:20.4620665+00:00",
+  "evaluated_at": "2026-12-17T10:08:20.4620665+00:00",
   "source_updated_at": "2026-12-12T20:31:49Z",
   "head_sha": "969ba7e459ea234f93f0fb9a580437bceb798264",
-  "needs_revalidation": true,
-  "proposed_comments": [],
-  "actions": []
+  "needs_revalidation": false,
+  "proposed_comments": [
+    {
+      "id": "exported-dll-delayed-worker-lifetime",
+      "kind": "companion",
+      "title": "Cover the exported DLL's delayed-worker lifetime",
+      "severity": "medium",
+      "in_diff": false,
+      "out_of_diff_reason": "One general regression-test request spans the exported entry point, static worker ownership and separate native/managed test hosts; it is not a localized production replacement.",
+      "body": "### Cover the exported DLL's delayed-worker lifetime\n\n**Severity:** `medium`\n\n**Affected code:** `src/common/LockingProcessFinder/LockingProcessFinderNative/LockingProcessFinderApi.cpp` (`pin_module`, `LockingProcessFinder_FindProcessesRecursive`), `src/common/LockingProcessFinder/LockingProcessFinderLib/NtdllExtensions.cpp` (`FileNameQueryWorker`), and `src/modules/FileLocksmith/FileLocksmithCLI/tests/NtdllExtensionsTests.cpp`.\n\n**Problem:** The extraction introduces an unloadable native DLL, but `HandlesSurvivesAbandonedWorkers` calls the static finder and pins its own test module in `PinTestModule`. It therefore cannot catch a regression in the new exported entry point's DLL pinning. The managed finder tests exercise ordinary scans, not a deliberately delayed worker surviving a caller's unload attempt.\n\n**Why it matters:** A timed-out query releases the caller's block reference and leaves the worker to resume and clean up later. Reference-counting that heap block protects its storage, not the DLL instructions the worker must execute. The current exported scan correctly calls `pin_module` before scanning, using `FROM_ADDRESS | PIN`; this is not a report that pinning is missing or that unloading currently fails. The consequence if that protection regresses is a native host accessing unmapped code when a delayed worker resumes.\n\n**Suggested change:**\n1. Add a focused native-host regression that loads `PowerToys.LockingProcessFinder.Native.dll` with `LoadLibrary`, resolves the exported scan/free functions, and uses a deterministic test seam to stall one handle-query worker until the scan abandons it and returns.\n2. Free the returned result, release the caller's ordinary DLL reference with `FreeLibrary`, and verify that the DLL remains mapped before releasing the stalled worker. Do not separately pin the finder DLL in the host, since that would mask the behavior under test.\n3. After unblocking the query, assert worker completion and final handle/block cleanup. Establish test sensitivity to missing exported-DLL pinning in an isolated child-process test variant.\n\n**Verification:** Please include the focused Windows test result and the observed ordering above. This is a conditional validation request, not a reproduced unload crash; ordinary scan results and a self-pinned static-library test do not establish this exported-DLL lifetime boundary.",
+      "disposition": "proposed",
+      "confidence": {
+        "score": 88,
+        "rationale": "Direct current-head source proves the worker may outlive the caller and the existing static test independently pins a different containing module; a focused boundary regression is warranted. No confidence is assigned to an unobserved current crash."
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "post-lifetime-regression-request",
+      "type": "post_review",
+      "label": "Post general regression-test request",
+      "note": "Posts one separate general PR comment requesting the focused DLL lifetime regression; not an approval or a reproduced crash report.",
+      "primary": true,
+      "review": {
+        "event": "COMMENT",
+        "head_sha": "969ba7e459ea234f93f0fb9a580437bceb798264",
+        "repository": "microsoft/PowerToys",
+        "pr": 52768,
+        "comment_ids": [
+          "exported-dll-delayed-worker-lifetime"
+        ],
+        "body_prefix": ""
+      }
+    }
+  ]
 }

@@ -6,13 +6,79 @@
   "title": "Add unix timestamp",
   "url": "https://github.com/microsoft/PowerToys/pull/52914",
   "track": "review",
-  "stage": "review_in_progress",
+  "stage": "review_findings",
+  "owes": "us",
   "pending_author": false,
-  "generated_at": "2026-12-17T05:31:35.7591102+00:00",
-  "evaluated_at": "2026-12-17T05:31:35.7591102+00:00",
+  "generated_at": "2026-12-17T10:16:29.2899096+00:00",
+  "evaluated_at": "2026-12-17T10:16:29.2899096+00:00",
   "source_updated_at": "2026-12-17T04:56:18Z",
   "head_sha": "89e876182eead26184412965749a5b2a34cf2857",
-  "needs_revalidation": true,
-  "proposed_comments": [],
-  "actions": []
+  "needs_revalidation": false,
+  "proposed_comments": [
+    {
+      "id": "preserve-utc-file-time",
+      "kind": "inline",
+      "title": "Preserve the UTC instant before converting to local fields",
+      "severity": "medium",
+      "path": "src/modules/powerrename/lib/Helpers.cpp",
+      "line": 510,
+      "side": "RIGHT",
+      "in_diff": true,
+      "body": "### Preserve the UTC instant for Unix tokens\r\n\r\n**Severity:** `medium`\r\n\r\n`CPowerRenameItem::GetTime` converts the selected UTC `FILETIME` to local `SYSTEMTIME` fields, and `Renaming.cpp` passes only those fields through `PutFileTime`. Converting them back here cannot recover the original instant during the repeated hour at the end of daylight saving time. For example, in Pacific time, both `2024-11-03T08:30:00Z` and `2024-11-03T09:30:00Z` have local fields `2024-11-03 01:30:00`, but their Unix seconds are `1730622600` and `1730626200`. A conversion given the same fields cannot recover both, so at least one timestamp loses its intended value.\r\n\r\nPlease retain the original UTC instant through the item/replacement pipeline for `$TS` and `$TSMS`, while keeping the existing local fields for the other date tokens. Add a regression that passes both instants through that pipeline and keeps their Unix values distinct; the existing nonambiguous March test does not cover this case.",
+      "confidence": {
+        "score": 99,
+        "rationale": "The item-to-replacement interface retains local SYSTEMTIME fields only; inversion cannot distinguish two instants in a repeated local hour."
+      }
+    },
+    {
+      "id": "floor-negative-unix-seconds",
+      "kind": "inline",
+      "title": "Round negative fractional Unix seconds down",
+      "severity": "medium",
+      "path": "src/modules/powerrename/lib/Helpers.cpp",
+      "line": 518,
+      "side": "RIGHT",
+      "in_diff": true,
+      "body": "### Round negative fractional Unix seconds down\r\n\r\n**Severity:** `medium`\r\n\r\n`unixMilliseconds / 1000` uses signed integer division, which truncates toward zero. For an instant at `1969-12-31T23:59:59.500Z`, the milliseconds calculation is `-500`, but this expression gives `$TS = 0` rather than the containing Unix second `-1`. The selected file-time path has no post-1970 restriction, so the new seconds token is inconsistent with the milliseconds token for pre-epoch fractional seconds.\r\n\r\nPlease use a floor-based conversion for negative timestamps with a nonzero millisecond remainder. Add boundary cases around the epoch, including `-1500`, `-1000`, `-500`, `-1`, `0`, and positive milliseconds, and check both tokens so exact negative seconds remain unchanged.",
+      "confidence": {
+        "score": 98,
+        "rationale": "C++ signed integer division truncates toward zero; the exact expression maps -500 milliseconds to 0 rather than the containing Unix second -1."
+      }
+    },
+    {
+      "id": "expand-adjacent-timestamps",
+      "kind": "inline",
+      "title": "Expand adjacent occurrences before the shorter token",
+      "severity": "medium",
+      "path": "src/modules/powerrename/lib/Helpers.cpp",
+      "line": 519,
+      "start_line": 515,
+      "side": "RIGHT",
+      "in_diff": true,
+      "body": "### Expand adjacent occurrences before the shorter token\r\n\r\n**Severity:** `medium`\r\n\r\nThe regex prefix consumes the character before each token. Non-overlapping matching then resumes after that whole match, so an adjacent identical token cannot reuse the preceding character. With the March test values, the `$TS` pass on `$TS$TS` leaves `1710513045$TS`. For `$TSMS$TSMS`, the milliseconds pass skips the second occurrence, and the later `$TS` pass can replace its prefix, leaving `17105130451231710513045MS`. Ordering the longer token first is necessary but does not prevent this.\r\n\r\nPlease expand every unescaped occurrence, including adjacent equal tokens, before allowing the shorter-token pass to consume any remaining `$TSMS` prefix. Add regressions for both repeated forms and both mixed orders, while preserving the existing `$$TS` and `$$TSMS` escape behavior.",
+      "confidence": {
+        "score": 98,
+        "rationale": "Each regex consumes its preceding non-dollar character and matching resumes after the whole match; adjacent identical tokens cannot share that character."
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "post-review-52914",
+      "type": "post_review",
+      "label": "Post three timestamp correctness requests",
+      "primary": true,
+      "review": {
+        "event": "COMMENT",
+        "head_sha": "89e876182eead26184412965749a5b2a34cf2857",
+        "repository": "microsoft/PowerToys",
+        "pr": 52914,
+        "comment_ids": [
+          "preserve-utc-file-time",
+          "floor-negative-unix-seconds",
+          "expand-adjacent-timestamps"
+        ]
+      }
+    }
+  ]
 }

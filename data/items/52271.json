@@ -1,21 +1,50 @@
 {
   "number": 52271,
   "kind": "pr",
+  "repository": "microsoft/PowerToys",
   "title": "Add shared copy-selection helper and migrate Advanced Paste auto-copy to it",
   "url": "https://github.com/microsoft/PowerToys/pull/52271",
   "track": "review",
-  "stage": "review_in_progress",
+  "stage": "review_with_findings",
   "owes": "us",
   "pending_author": false,
-  "generated_at": "2026-12-16T05:51:58.3583504Z",
-  "evaluated_at": "2026-12-16T05:51:58.3583504Z",
+  "generated_at": "2026-12-17T10:18:08.3682798+00:00",
+  "evaluated_at": "2026-12-17T10:18:08.3682798+00:00",
   "source_updated_at": "2026-12-15T08:49:11Z",
   "head_sha": "1356ba0158519f7d811a4803bdb3fd2c02913c97",
-  "needs_revalidation": true,
-  "proposed_comments": [],
-  "actions": [],
-  "freshness": {
-    "queued_at": "2026-12-16T05:51:58.3583504Z",
-    "checkpoint_at": "2026-12-16T05:51:58.3583504Z"
-  }
+  "needs_revalidation": false,
+  "proposed_comments": [
+    {
+      "id": "copy-poll-budget-contract",
+      "kind": "companion",
+      "title": "Specify and cover non-divisible clipboard polling budgets",
+      "severity": "low",
+      "in_diff": false,
+      "out_of_diff_reason": "General API-contract and regression-coverage request spanning helper documentation/control flow and the test harness; no apply-ready replacement is proposed. Exact current added-line anchors are retained privately.",
+      "body": "### Specify and cover non-divisible clipboard polling budgets\r\n\r\n**Severity:** `low`\r\n\r\n**Affected code:** `src/common/utils/copy_selection.h` (`wait_for_clipboard_change`) and `src/common/UnitTests-CommonUtils/CopySelection.Tests.cpp`.\r\n\r\n**Problem:** With an unchanged clipboard sequence and no cancellation, the loop checks `waited >= timeout` before requesting a whole polling interval. The source therefore requests 30 + 30 ms of sleep for a 50 ms timeout with a 30 ms interval, and 30 ms for a 10 ms timeout. The test fake discards the requested duration and only counts sleep calls; the existing deadline test uses the evenly divisible 150/30 ms case.\r\n\r\n**Why it matters:** The shared helper exposes independently configurable timeout and polling values, but does not state that its nominal clipboard timeout can be rounded up by a polling interval. Advanced Paste's current 150/30 ms settings divide evenly and are not a demonstrated regression. This is a requested-sleep-budget issue, not a claim about a hard wall-clock deadline or measured live-input latency.\r\n\r\n**Suggested change:**\r\n- Please make the intended non-divisible-timeout contract explicit: if `clipboard_timeout` bounds requested polling sleep, honor the remaining budget; if rounding up is intentional, document that behavior.\r\n- Record requested durations in the fake and add regression cases for 50/30 ms and 10/30 ms that assert that chosen contract, rather than only the number of sleeps.\r\n- Retain coverage for the final sequence check, cancellation, and the existing 150/30 ms behavior.\r\n\r\n**Verification:** The current loop and duration-discarding fake establish this gap by source inspection. Please run the focused `CopySelectionTests` with the added duration assertions. No replacement implementation or native-test result is asserted here.",
+      "disposition": "proposed",
+      "confidence": {
+        "score": 90,
+        "rationale": "The current guard, full-interval sleep, configurable values, and duration-discarding fake are directly visible in exact pinned source. The request asks the author to define and test the edge contract, not to adopt an untested replacement or accept a production-latency claim."
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "post-review-52271-contract",
+      "type": "post_review",
+      "label": "Post general polling-contract and regression request",
+      "note": "Posts one separate general PR comment; no apply-ready code suggestion.",
+      "primary": true,
+      "review": {
+        "event": "COMMENT",
+        "head_sha": "1356ba0158519f7d811a4803bdb3fd2c02913c97",
+        "repository": "microsoft/PowerToys",
+        "pr": 52271,
+        "comment_ids": [
+          "copy-poll-budget-contract"
+        ]
+      }
+    }
+  ]
 }

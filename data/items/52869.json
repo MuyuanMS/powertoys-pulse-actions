@@ -6,14 +6,47 @@
   "title": "[Peek] Follow along in File Explorer and keep the window in place",
   "url": "https://github.com/microsoft/PowerToys/pull/52869",
   "track": "review",
-  "stage": "review_in_progress",
+  "stage": "review_proposed",
   "owes": "us",
   "pending_author": false,
-  "generated_at": "2026-12-17T04:46:33.3069206+00:00",
-  "evaluated_at": "2026-12-17T04:46:33.3069206+00:00",
-  "source_updated_at": "2026-12-16T14:37:32Z",
+  "generated_at": "2026-12-17T10:07:42.0186530+00:00",
+  "evaluated_at": "2026-12-17T10:07:42.0186530+00:00",
+  "source_updated_at": "2026-12-17T09:16:09Z",
   "head_sha": "ee20e6b1dcc7570dff571e4947511b00c5cb3809",
-  "needs_revalidation": true,
-  "proposed_comments": [],
-  "actions": []
+  "needs_revalidation": false,
+  "proposed_comments": [
+    {
+      "id": "peek-pending-delete-row-target",
+      "kind": "inline",
+      "title": "Reconcile pending deletions before applying a live row distance",
+      "severity": "medium",
+      "path": "src/modules/peek/Peek.UI/MainWindowViewModel.cs",
+      "line": 238,
+      "side": "RIGHT",
+      "in_diff": true,
+      "body": "### Reconcile pending deletions before applying a live row distance\r\n\r\n**Severity:** `medium`\r\n\r\n**Affected code:** `src/modules/peek/Peek.UI/MainWindowViewModel.cs`, `Navigate` and `DeleteItem`.\r\n\r\n**Problem:** `DeleteItem` marks the snapshot index as deleted and navigates away before its queued callback waits 200 ms and calls `DeleteFile`. Until that call, Explorer still includes the item. `GetStepsToNextRow` measures that live layout, but each step in this loop also skips the marked snapshot entry.\r\n\r\nFor example, start at the first visual item in an ungrouped four-column, 12-file view, navigate to index 3 and let navigation settle, then delete it. The immediate forward navigation reaches index 4. If Up is accepted after the 100 ms navigation throttle expires but before deletion starts, a four-position row distance traverses `4 -> 2 -> 1 -> 0 -> 11`, rather than the live row target 0. This source-level counterexample does not depend on starting in the middle or on a non-cyclic enumeration order.\r\n\r\n**Why it matters:** During the pending-delete interval, row navigation can preview and select an unrelated file instead of the file directly above it.\r\n\r\n**Suggested change:** Reconcile the pending-delete state with Explorer before applying its row distance:\r\n- Either defer row movement until the logical snapshot and live view agree, or resolve the row destination by item identity rather than consuming live offsets while skipping snapshot entries.\r\n- Keep ordinary one-item navigation and restore row movement after deletion completes or is cancelled.\r\n\r\n**Verification:** Add focused coverage for the pending-delete case above, cancellation, and Up/Down after deletion completes. The counterexample is conditional on the stated Shell layout and event ordering; it is not a reported runtime reproduction.",
+      "disposition": "proposed",
+      "confidence": {
+        "score": 91,
+        "rationale": "The delayed deletion and skip loop use inconsistent item sets; the concrete destination follows from the stated live-grid inputs, without assuming native timing was reproduced."
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "post-review-52869-pending-delete",
+      "type": "post_review",
+      "label": "Post pending-deletion row-target review",
+      "primary": true,
+      "review": {
+        "event": "COMMENT",
+        "head_sha": "ee20e6b1dcc7570dff571e4947511b00c5cb3809",
+        "repository": "microsoft/PowerToys",
+        "pr": 52869,
+        "comment_ids": [
+          "peek-pending-delete-row-target"
+        ]
+      }
+    }
+  ]
 }
