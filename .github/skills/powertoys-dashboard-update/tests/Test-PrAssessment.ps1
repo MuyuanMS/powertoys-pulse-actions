@@ -36,12 +36,13 @@ function New-Assessment([int]$Number) {
     $r | Add-Member decision (Get-PrReadinessDecision $r) -Force
     ConvertTo-PublicPrAssessment $r -Number $Number
 }
-function Invoke-Publish([int[]]$Selected = @(1000), [switch]$ValidateOnly, [switch]$Receipt) {
+function Invoke-Publish([int[]]$Selected = @(1000), [switch]$ValidateOnly, [switch]$Receipt, [string]$Withdrawal) {
     $p = @{
         Dashboard = $dashboard; Numbers = $Selected; CandidateDataPath = $candidateData
         LiveMetadataPath = $metadataPath; ValidateOnly = $ValidateOnly
     }
     if ($Receipt) { $p.ValidationReceiptPath = $receiptPath }
+    if ($Withdrawal) { $p.FinalityWithdrawalReceiptPath = $Withdrawal }
     Invoke-ScopedAssessmentDataGeneration @p
 }
 try {
@@ -268,6 +269,63 @@ try {
     Assert-Fails { Invoke-Publish } 'atomic group'
     $bad = Copy-Value $good; $bad.assessed_at = '2026-12-10T03:00:00Z'; Write-Json $bad $candidatePath
     Assert-Fails { Invoke-Publish } 'current final'
+    $withdrawalPath = Join-Path $root 'withdrawal.json'
+    $proofPath = Join-Path $root 'finality-evidence.json'
+    Write-Json @{ unsupported_final_proposal_scope = $true } $proofPath
+    $withdrawal = [pscustomobject]@{
+        schemaVersion = 1; operation = 'withdraw_invalid_assessment_finality'
+        assessments = @([pscustomobject]@{
+            number = 1000; head_sha = $bad.head_sha; source_updated_at = $bad.source_updated_at
+            reason = 'unsupported_final_proposal_scope'
+            existing_content_sha256 = Get-ArtifactContentDigest $final
+            candidate_content_sha256 = Get-ArtifactContentDigest $bad
+            evidence = @(@{ path = $proofPath; sha256 = (Get-FileHash $proofPath -Algorithm SHA256).Hash.ToLowerInvariant() })
+        })
+    }
+    $savedWithdrawalFiles = @{}
+    foreach ($path in @($indexPath, $jsPath, $receiptPath, $currentAssessmentPath, (Join-Path $dashboard 'data\items\1000.json'))) {
+        $savedWithdrawalFiles[$path] = [IO.File]::ReadAllBytes($path)
+    }
+    try {
+        Write-Json $withdrawal $withdrawalPath
+        Assert-Fails { Invoke-Publish -Withdrawal $withdrawalPath } 'requires strict validation'
+        & (Join-Path $scripts 'Test-PrAssessment.ps1') -Dashboard (Join-Path $root 'candidate') -Numbers 1000 `
+            -LiveMetadataPath $metadataPath -OutputReceiptPath $receiptPath | Out-Null
+        Assert-Fails { Invoke-Publish -Receipt -Withdrawal $withdrawalPath } 'incomplete neutral review'
+        $neutral = Copy-Value $review
+        $neutral.source_updated_at = $bad.source_updated_at
+        $neutral.stage = 'review_in_progress'; $neutral.actions = @(); $neutral.proposed_comments = @()
+        $neutral | Add-Member needs_revalidation $true -Force
+        Write-Json $neutral (Join-Path $dashboard 'data\items\1000.json')
+        $neutralHash = (Get-FileHash (Join-Path $dashboard 'data\items\1000.json')).Hash
+        $withdrawal.assessments[0].candidate_content_sha256 = '0' * 64
+        Write-Json $withdrawal $withdrawalPath
+        Assert-Fails { Invoke-Publish -Receipt -Withdrawal $withdrawalPath } 'exact existing and pending'
+        $withdrawal.assessments[0].candidate_content_sha256 = Get-ArtifactContentDigest $bad
+        $withdrawal.assessments[0].evidence[0].sha256 = '0' * 64
+        Write-Json $withdrawal $withdrawalPath
+        Assert-Fails { Invoke-Publish -Receipt -Withdrawal $withdrawalPath } 'evidence is missing or changed'
+        $withdrawal.assessments[0].evidence[0].sha256 = (Get-FileHash $proofPath -Algorithm SHA256).Hash.ToLowerInvariant()
+        Write-Json $withdrawal $withdrawalPath
+        Assert ((Invoke-Publish -Receipt -Withdrawal $withdrawalPath -ValidateOnly).validated_only) 'bound withdrawal validates without writing'
+        $neutral.stage = 'needs_validation'
+        Write-Json $neutral (Join-Path $dashboard 'data\items\1000.json')
+        $neutralHash = (Get-FileHash (Join-Path $dashboard 'data\items\1000.json')).Hash
+        Assert ((Invoke-Publish -Receipt -Withdrawal $withdrawalPath -ValidateOnly).validated_only) 'neutral validation debt also permits evidenced finality withdrawal'
+        $neutral | Add-Member primary_action @{ type = 'approve' }
+        Write-Json $neutral (Join-Path $dashboard 'data\items\1000.json')
+        Assert-Fails { Invoke-Publish -Receipt -Withdrawal $withdrawalPath } 'incomplete neutral review'
+        $neutral.PSObject.Properties.Remove('primary_action')
+        Write-Json $neutral (Join-Path $dashboard 'data\items\1000.json')
+        Assert ((Invoke-Publish -Receipt -Withdrawal $withdrawalPath).changed_files.Count -eq 3) 'explicit evidenced correction withdraws invalid finality'
+        $corrected = Get-Content $currentAssessmentPath -Raw | ConvertFrom-Json -DateKind String
+        Assert ($corrected.phase -eq 'preflight' -and $null -eq $corrected.volume -and
+            -not $corrected.PSObject.Properties['proposal_digest']) 'withdrawal retains honest pending volume without final attestation'
+        Assert ((Get-FileHash (Join-Path $dashboard 'data\items\1000.json')).Hash -ceq $neutralHash) 'withdrawal never changes review bytes'
+        Assert-Fails { Invoke-Publish -Receipt -Withdrawal $withdrawalPath } 'only to a current final-to-preflight'
+    } finally {
+        foreach ($path in $savedWithdrawalFiles.Keys) { [IO.File]::WriteAllBytes($path, $savedWithdrawalFiles[$path]) }
+    }
     Write-Json $final $candidatePath
     $migrationData = Join-Path $root 'migration'
     $legacy = Copy-Value $review

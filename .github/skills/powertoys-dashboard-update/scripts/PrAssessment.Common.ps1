@@ -134,8 +134,11 @@ function Assert-PrAssessmentManifest {
 }
 
 function Assert-PrAssessmentReplacement {
-    param([Parameter(Mandatory)]$Candidate, [Parameter(Mandatory)]$Existing)
-    if ((Get-ArtifactContentDigest $Candidate) -ceq (Get-ArtifactContentDigest $Existing)) { return }
+    param([Parameter(Mandatory)]$Candidate, [Parameter(Mandatory)]$Existing, $FinalityWithdrawal, $ReviewArtifact)
+    if ((Get-ArtifactContentDigest $Candidate) -ceq (Get-ArtifactContentDigest $Existing)) {
+        if ($FinalityWithdrawal) { throw 'Finality withdrawal applies only to a current final-to-preflight correction.' }
+        return
+    }
     $oldDate = [datetimeoffset]::MinValue
     $newDate = [datetimeoffset]::MinValue
     if (-not [datetimeoffset]::TryParse([string]$Existing.assessed_at, [ref]$oldDate) -or
@@ -152,7 +155,40 @@ function Assert-PrAssessmentReplacement {
     if ($Existing.phase -eq 'post_review' -and $Candidate.phase -eq 'preflight' -and
         $Existing.head_sha -ceq $Candidate.head_sha -and
         $Existing.source_updated_at -ceq $Candidate.source_updated_at) {
-        throw 'Cannot replace a current final assessment with preflight.'
+        if (-not $FinalityWithdrawal) { throw 'Cannot replace a current final assessment with preflight.' }
+        if ($FinalityWithdrawal.number -ne $Candidate.number -or
+            $FinalityWithdrawal.head_sha -cne $Candidate.head_sha -or
+            $FinalityWithdrawal.source_updated_at -cne $Candidate.source_updated_at -or
+            $FinalityWithdrawal.reason -cne 'unsupported_final_proposal_scope' -or
+            $FinalityWithdrawal.existing_content_sha256 -cne (Get-ArtifactContentDigest $Existing) -or
+            $FinalityWithdrawal.candidate_content_sha256 -cne (Get-ArtifactContentDigest $Candidate) -or
+            $null -ne $Candidate.volume -or $null -ne $Candidate.dimensions.volume.score -or
+            $Candidate.PSObject.Properties['proposal_digest']) {
+            throw 'Finality withdrawal must bind the exact existing and pending candidate assessments.'
+        }
+        if (-not $ReviewArtifact -or $ReviewArtifact.kind -cne 'pr' -or
+            $ReviewArtifact.number -ne $Candidate.number -or
+            $ReviewArtifact.head_sha -cne $Candidate.head_sha -or
+            $ReviewArtifact.source_updated_at -cne $Candidate.source_updated_at -or
+            $ReviewArtifact.stage -cnotin @('review_in_progress', 'needs_validation') -or
+            $ReviewArtifact.needs_revalidation -ne $true -or $ReviewArtifact.primary_action -or
+            $ReviewArtifact.actions -isnot [Array] -or $ReviewArtifact.actions.Count -or
+            $ReviewArtifact.proposed_comments -isnot [Array] -or $ReviewArtifact.proposed_comments.Count) {
+            throw 'Finality withdrawal requires the actual current incomplete neutral review.'
+        }
+        if ($FinalityWithdrawal.evidence -isnot [Array] -or -not $FinalityWithdrawal.evidence.Count) {
+            throw 'Finality withdrawal requires sealed private evidence.'
+        }
+        foreach ($proof in $FinalityWithdrawal.evidence) {
+            if ($proof.path -isnot [string] -or -not $proof.path -or
+                $proof.sha256 -cnotmatch '^[a-f0-9]{64}$' -or
+                -not (Test-Path -LiteralPath $proof.path -PathType Leaf) -or
+                (Get-FileHash -LiteralPath $proof.path -Algorithm SHA256).Hash.ToLowerInvariant() -cne $proof.sha256) {
+                throw 'Finality withdrawal evidence is missing or changed.'
+            }
+        }
+    } elseif ($FinalityWithdrawal) {
+        throw 'Finality withdrawal applies only to a current final-to-preflight correction.'
     }
 }
 

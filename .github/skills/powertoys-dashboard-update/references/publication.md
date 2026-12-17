@@ -221,6 +221,19 @@ fails closed. Preflight scores require no review artifact or retained-finding
 grounding. Final volume requires the actual matching-head proposal bundle and
 the complete discussion audit; pending evidence stays preflight/null.
 
+If actual evidence disproves a current final proposal scope, first publish its
+truthful neutral review correction. Then use `-FinalityWithdrawalReceiptPath`
+alongside the normal strict assessment receipt to publish newer preflight/null
+scores. The private JSON envelope has `schemaVersion: 1`,
+`operation: withdraw_invalid_assessment_finality`, and one `assessments` record
+per selected number: `number`, `head_sha`, `source_updated_at`,
+`reason: unsupported_final_proposal_scope`, canonical
+`existing_content_sha256`/`candidate_content_sha256` digests, and nonempty
+`evidence` entries containing `path` and file `sha256`. Exact current neutral
+review pins, sealed evidence, newer assessment time and both receipts are
+mandatory. This withdraws an invalid claim; it never completes a review,
+waives missing validation or permits ordinary final-score regression.
+
 For migration, export validated embedded `review_readiness` without changing
 the original review files. Preserve every score, rationale, agreement and
 assessment timestamp, prefer a newer valid independent record, and report
