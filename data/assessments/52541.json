@@ -1,57 +1,72 @@
 {
   "schema_version": 1,
-  "policy": "pr-readiness-v1",
+  "policy": "pr-readiness-v3",
   "phase": "preflight",
-  "head_sha": "aeaff19d3dc8f244b45badf763714fcb39c63335",
-  "assessed_at": "2026-12-16T03:17:52.1853038+00:00",
-  "source_updated_at": "2026-12-16T02:21:52Z",
+  "head_sha": "f699c33e86fa2064c965f03d1a1bffcecd7928e0",
+  "assessed_at": "2026-12-17T10:11:18.189083+00:00",
+  "source_updated_at": "2026-12-17T07:48:25Z",
   "decision": "needs_context",
-  "maintainer_summary": null,
+  "maintainer_summary": "Architecture needs context: a scoped maintainer decision is still needed for shared Host ownership, MXC/WSL isolation and persistence, host actions and installed lifetime. The latest template/picker simplification leaves those boundaries unchanged and the Part 1 core reviewable. Final volume awaits an actual matching-head finalized proposal bundle and live deduplication.",
   "dimensions": {
     "feature_behavior": {
       "score": 4,
-      "rationale": "Part 1 supplies the previously discussed non-AI Advanced Paste scripting workflow: compatible scripts are discovered through a client, receive typed clipboard/parameter input and return explicit output shapes. Runner enablement is default-off and the Host rechecks module/consumer policy and content trust before running. The linked feature discussion establishes local custom paste intent; it does not by itself approve the broader shared-host architecture. Remaining behavior choices are reviewable within this opt-in feature.",
+      "rationale": "The shipped-facing scope is an opt-in, non-AI Advanced Paste scripting workflow, an established requested direction. The adapter discovers compatible scripts, transfers typed clipboard data and parameters, and returns explicit output shapes. The module defaults off; the Host checks effective module/consumer policy and exact-content trust on execution. The broader consumer roadmap is not treated as delivered or as independently approved behavior. This is a bounded extension of established intent, not evidence of blanket maintainer approval. The new single-commit delta simplifies creation to primary input/output, keeps hand-authored descriptor/runtime parameter contracts and module-CLI argument bindings, and shortens module-specific picker labels. This is bounded authoring-UX scope within the same opt-in scripting direction; it does not establish a new architectural agreement.",
       "evidence": [
         "https://github.com/microsoft/PowerToys/pull/52541",
         "https://github.com/microsoft/PowerToys/issues/49271#issuecomment-4953410799",
+        "https://github.com/microsoft/PowerToys/pull/49034#issuecomment-4953417357",
         "https://github.com/microsoft/PowerToys/issues/32995",
-        "https://github.com/microsoft/PowerToys/blob/aeaff19d3dc8f244b45badf763714fcb39c63335/src/modules/AdvancedPaste/AdvancedPaste/Services/PowerScriptsService.cs",
-        "https://github.com/microsoft/PowerToys/blob/aeaff19d3dc8f244b45badf763714fcb39c63335/src/modules/PowerScripts/PowerScripts.Host/Program.cs",
-        "https://github.com/microsoft/PowerToys/blob/aeaff19d3dc8f244b45badf763714fcb39c63335/src/runner/main.cpp"
+        "https://github.com/microsoft/PowerToys/blob/f699c33e86fa2064c965f03d1a1bffcecd7928e0/src/modules/AdvancedPaste/AdvancedPaste/Services/PowerScriptsService.cs#L47-L92",
+        "https://github.com/microsoft/PowerToys/blob/f699c33e86fa2064c965f03d1a1bffcecd7928e0/src/modules/PowerScripts/PowerScripts.Host/Program.cs#L460-L504",
+        "https://github.com/microsoft/PowerToys/blob/f699c33e86fa2064c965f03d1a1bffcecd7928e0/src/modules/PowerScripts/PowerScripts.Host/Program.cs#L614-L665",
+        "https://github.com/microsoft/PowerToys/blob/f699c33e86fa2064c965f03d1a1bffcecd7928e0/src/modules/PowerScripts/PowerScripts.Core/ModuleState.cs#L27-L85",
+        "https://github.com/microsoft/PowerToys/blob/f699c33e86fa2064c965f03d1a1bffcecd7928e0/src/modules/PowerScripts/PowerScripts.Core/Templates/ScriptTemplates.Configured.cs",
+        "https://github.com/microsoft/PowerToys/blob/f699c33e86fa2064c965f03d1a1bffcecd7928e0/src/modules/PowerScripts/PowerScripts.Editor/UI/ViewModels/PowerScriptOperationTemplate.cs"
       ],
       "needed": null
     },
     "architecture": {
       "score": 3,
-      "rationale": "The current implementation has coherent ownership: a headless client and reusable Host centralize discovery, trust, dispatch and policy while Advanced Paste owns clipboard UX. It nevertheless introduces a cross-module execution boundary, MXC/WSL isolation and persistent shared Linux guest state, scoped out-of-container host actions, de-elevation and installer lifetime responsibilities. The design describes a selected security hybrid without a publicly attributable approval; the inspected linked approval is explicitly GPO-only. No explicit conflicting architectural decision was found, but applicability of architectural agreement remains unclear rather than established.",
+      "rationale": "The source implements coherent ownership: a headless client invokes a shared Host, the Host centralizes discovery/trust/dispatch, and Advanced Paste owns clipboard UX. However the reusable cross-module process boundary, de-elevation, fail-closed Windows MXC, persistent shared Linux guest state, scoped out-of-container host actions and installed process lifetime are substantial architectural decisions. The design document asserts a selected security hybrid without an attributable approving maintainer or public decision. The linked prior GPO approval is expressly limited to that older commit, and author descriptions or automated reviews do not establish acceptance of the present architecture. No explicit conflicting accepted architectural decision was found; applicability of agreement remains unclear. The current delta does not alter the cited Host, isolation, trust, lifetime or host-action boundaries: each cited source blob was compared with the prior head and is identical. Fully repaginated PR and linked discussions contain no new substantive architecture decision.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/blob/aeaff19d3dc8f244b45badf763714fcb39c63335/src/modules/PowerScripts/DESIGN.md",
-        "https://github.com/microsoft/PowerToys/blob/aeaff19d3dc8f244b45badf763714fcb39c63335/src/modules/PowerScripts/SECURITY-DESIGN.md",
-        "https://github.com/microsoft/PowerToys/blob/aeaff19d3dc8f244b45badf763714fcb39c63335/src/modules/PowerScripts/PowerScripts.Client/PowerScriptsHostPool.cs",
-        "https://github.com/microsoft/PowerToys/blob/aeaff19d3dc8f244b45badf763714fcb39c63335/src/modules/PowerScripts/PowerScripts.Host/HostActionWorker.cs",
-        "https://github.com/microsoft/PowerToys/blob/aeaff19d3dc8f244b45badf763714fcb39c63335/src/modules/PowerScripts/PowerScripts.Core/Security/ProcessRunner.cs",
+        "https://github.com/microsoft/PowerToys/blob/f699c33e86fa2064c965f03d1a1bffcecd7928e0/src/modules/PowerScripts/DESIGN.md#L6-L36",
+        "https://github.com/microsoft/PowerToys/blob/f699c33e86fa2064c965f03d1a1bffcecd7928e0/src/modules/PowerScripts/DESIGN.md#L97-L133",
+        "https://github.com/microsoft/PowerToys/blob/f699c33e86fa2064c965f03d1a1bffcecd7928e0/src/modules/PowerScripts/SECURITY-DESIGN.md#L3-L48",
+        "https://github.com/microsoft/PowerToys/blob/f699c33e86fa2064c965f03d1a1bffcecd7928e0/src/modules/PowerScripts/PowerScripts.Client/PowerScriptsHostPool.cs#L9-L85",
+        "https://github.com/microsoft/PowerToys/blob/f699c33e86fa2064c965f03d1a1bffcecd7928e0/src/modules/PowerScripts/PowerScripts.Core/Security/MxcLinuxSession.cs#L13-L178",
+        "https://github.com/microsoft/PowerToys/blob/f699c33e86fa2064c965f03d1a1bffcecd7928e0/src/modules/PowerScripts/PowerScripts.Core/Security/ProcessRunner.cs#L39-L112",
+        "https://github.com/microsoft/PowerToys/blob/f699c33e86fa2064c965f03d1a1bffcecd7928e0/src/modules/PowerScripts/PowerScripts.Host/HostActionWorker.cs#L14-L119",
         "https://github.com/microsoft/PowerToys/pull/49034#pullrequestreview-4625997954"
       ],
-      "needed": "Identify the maintainer decision covering the current shared Host/client ownership, Windows fail-closed sandbox policy, shared WSL container state, scoped host actions and installed process lifetime, or obtain a scoped architectural review. Earlier approval of an Advanced Paste GPO commit does not establish these decisions."
+      "needed": "Identify the scoped maintainer decision accepting the current shared Host/client ownership, Windows fail-closed isolation policy, persistent shared WSL container state, scoped host-action boundary and installed process lifetime, or obtain architectural review of those choices. Prior Advanced Paste GPO-only approval is not approval of these boundaries."
     },
     "completeness": {
       "score": 4,
-      "rationale": "The current authored diff contains the core implementation and integration rather than scaffolding: executable Host and dispatch paths, exact-content trust, scripts/settings/editor, Advanced Paste adapter and parameter/result handling, native runner registration/GPO, installer publish and payload verification, and focused host-session, policy and consumer integration test source. Future consumer adapters are explicitly outside Part 1. Source presence establishes a substantially implemented reviewable outcome, not passing runtime, containment, architecture-specific signing or installed-upgrade validation; those remain separate validation gates.",
+      "rationale": "Part 1 contains an implemented core and integration, not mainly scaffolding: descriptor discovery and validation, content-bound trust, executable Host and dispatch paths, PowerShell/Python runtimes, script manager/settings/templates, the Advanced Paste typed adapter, runner/GPO registration, self-contained packaging/signing configuration and focused regression/integration test source. Later consumer adapters are explicitly outside this PR's stated scope. Remaining CLI versioning/dependency/recipe decisions are identified rather than silently assumed settled. Source presence supports a reviewable core, not a claim that runtime containment, x64/ARM64 signing, installation/upgrade or tests have passed. The updated creation path deliberately rejects general-template parameter definitions before publishing files; module CLI templates retain their binding path. Matching test source covers parameter-free creation, rejection without publishing, editable descriptor parameters, retained CLI validation and action-label scoping. Deleted parameter-authoring UI/view-model/tests and resources match the narrowed creation scope, rather than a removed execution foundation. These tests were inspected, not executed.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/blob/aeaff19d3dc8f244b45badf763714fcb39c63335/src/modules/PowerScripts/PowerScripts.Host/Program.cs",
-        "https://github.com/microsoft/PowerToys/blob/aeaff19d3dc8f244b45badf763714fcb39c63335/src/modules/PowerScripts/PowerScripts.Core/Execution/ScriptExecutor.cs",
-        "https://github.com/microsoft/PowerToys/blob/aeaff19d3dc8f244b45badf763714fcb39c63335/src/modules/PowerScripts/PowerScripts.Core.Tests/HostSessionTests.cs",
-        "https://github.com/microsoft/PowerToys/blob/aeaff19d3dc8f244b45badf763714fcb39c63335/src/modules/AdvancedPaste/AdvancedPaste.UnitTests/ServicesTests/PowerScriptsAdapterIntegrationTests.cs",
-        "https://github.com/microsoft/PowerToys/blob/aeaff19d3dc8f244b45badf763714fcb39c63335/installer/PowerToysSetupVNext/PowerScripts.Installer.targets",
-        "https://github.com/microsoft/PowerToys/blob/aeaff19d3dc8f244b45badf763714fcb39c63335/src/modules/PowerScripts/PowerScriptsModuleInterface/dllmain.cpp"
+        "https://github.com/microsoft/PowerToys/blob/f699c33e86fa2064c965f03d1a1bffcecd7928e0/src/modules/PowerScripts/PowerScripts.Host/Program.cs#L460-L710",
+        "https://github.com/microsoft/PowerToys/blob/f699c33e86fa2064c965f03d1a1bffcecd7928e0/src/modules/PowerScripts/PowerScripts.Core/Execution/ScriptExecutor.cs#L40-L140",
+        "https://github.com/microsoft/PowerToys/blob/f699c33e86fa2064c965f03d1a1bffcecd7928e0/src/modules/PowerScripts/PowerScripts.Core/Security/TrustStore.cs#L55-L87",
+        "https://github.com/microsoft/PowerToys/blob/f699c33e86fa2064c965f03d1a1bffcecd7928e0/src/modules/PowerScripts/PowerScriptsModuleInterface/dllmain.cpp#L11-L72",
+        "https://github.com/microsoft/PowerToys/blob/f699c33e86fa2064c965f03d1a1bffcecd7928e0/installer/PowerToysSetupVNext/PowerScripts.Installer.targets#L1-L21",
+        "https://github.com/microsoft/PowerToys/blob/f699c33e86fa2064c965f03d1a1bffcecd7928e0/.pipelines/ESRPSigning_core.json",
+        "https://github.com/microsoft/PowerToys/blob/f699c33e86fa2064c965f03d1a1bffcecd7928e0/src/modules/PowerScripts/PowerScripts.Core.Tests/HostSessionTests.cs#L109-L202",
+        "https://github.com/microsoft/PowerToys/blob/f699c33e86fa2064c965f03d1a1bffcecd7928e0/src/modules/PowerScripts/PowerScripts.Core.Tests/MxcTests.cs",
+        "https://github.com/microsoft/PowerToys/blob/f699c33e86fa2064c965f03d1a1bffcecd7928e0/src/modules/AdvancedPaste/AdvancedPaste.UnitTests/ServicesTests/PowerScriptsAdapterIntegrationTests.cs#L24-L113",
+        "https://github.com/microsoft/PowerToys/pull/52541/files",
+        "https://github.com/microsoft/PowerToys/blob/f699c33e86fa2064c965f03d1a1bffcecd7928e0/src/modules/PowerScripts/PowerScripts.Core.Tests/ScriptTemplateTests.cs",
+        "https://github.com/microsoft/PowerToys/blob/f699c33e86fa2064c965f03d1a1bffcecd7928e0/src/modules/PowerScripts/PowerScripts.Core.Tests/WslRuntimeTests.cs",
+        "https://github.com/microsoft/PowerToys/blob/f699c33e86fa2064c965f03d1a1bffcecd7928e0/src/modules/PowerScripts/PowerScripts.Editor/PowerScriptsEditorXAML/Views/PowerScriptTemplatesPage.xaml.cs"
       ],
       "needed": null
     },
     "volume": {
       "score": null,
-      "rationale": "Pending the actual finalized proposal bundle and digest for this exact head. Complete live discussion has been inventoried, including standalone submitted-review concerns and individual automation provenance, but that inventory alone cannot determine new proposal count or final combined volume. An in-progress parallel review handoff and older-head artifacts are not used as a final bundle.",
+      "rationale": "Pending an actual matching-head finalized proposal bundle and its digest, plus final per-proposal deduplication. The bounded canonical source contains only an old-head review_in_progress record, not a current-head finalized zero-proposal review. All current PR issue comments, submitted reviews, inline comments and review threads were repaginated; all six automatic inline roots remain resolved and the independent top-level automatic LocalCLI lifetime concern remains inventoried. That existing-root inventory is not final combined volume, and neither review completion nor a passing volume score is inferred.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/pull/52541#pullrequestreview-6236341092"
+        "https://github.com/microsoft/PowerToys/pull/52541#pullrequestreview-6236341092",
+        "https://github.com/microsoft/PowerToys/pull/52541#pullrequestreview-6217283403",
+        "https://github.com/microsoft/PowerToys/pull/52541#discussion_r4822006139"
       ],
       "needed": null
     }
@@ -63,15 +78,7 @@
       "scope": [
         "behavior"
       ],
-      "evidence": "This is coming soon. See #49034 for updates. This establishes planned local Advanced Paste scripting behavior only; it is not acceptance of the present shared-host/isolation architecture."
-    },
-    {
-      "maintainer": "htcfreek",
-      "url": "https://github.com/microsoft/PowerToys/pull/49034#pullrequestreview-4625997954",
-      "scope": [
-        "behavior"
-      ],
-      "evidence": "gpo commit looks good to me. Approval is limited to the old Advanced Paste GPO commit; no broader product or architectural approval is inferred."
+      "evidence": "The repository collaborator says 'This is coming soon. See #49034 for updates' for non-AI Advanced Paste transforms, and links that request from the earlier proposal. This supports local scripting intent only, not current shared-host/isolation architecture approval."
     }
   ],
   "volume": null,
