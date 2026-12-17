@@ -85,11 +85,11 @@ window.BOARD_INDEX = {
     ]
   },
   "counts": {
-    "open_prs": 277,
+    "open_prs": 278,
     "open_issues": 11218,
-    "community": 10345,
-    "artifacts": 2297,
-    "assessments": 150
+    "community": 10344,
+    "artifacts": 2296,
+    "assessments": 149
   },
   "impact": {
     "as_of": "2026-11-21T15:52:25.2381377+08:00",
@@ -181,7 +181,6 @@ window.BOARD_INDEX = {
     46056,
     45972,
     44624,
-    41656,
     49119,
     35009,
     35007,
@@ -8920,48 +8919,6 @@ window.BOARD_INDEX = {
       "created_at": "2026-01-09T00:20:11Z",
       "updated_at": "2026-09-21T00:40:28Z",
       "comments": 10
-    },
-    {
-      "issue_type": null,
-      "priority": 60,
-      "review_decision": "REVIEW_REQUIRED",
-      "ci_state": null,
-      "merge_state": "BLOCKED",
-      "track": "review",
-      "stage": "completed_no_action",
-      "owes": "none",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": true,
-      "agent_status": "review",
-      "proposed_open": 0,
-      "primary_action": null,
-      "needs_revalidation": false,
-      "id": "pr-41656",
-      "kind": "pr",
-      "number": 41656,
-      "url": "https://github.com/microsoft/PowerToys/pull/41656",
-      "title": "Add AppUserModel_ID awareness to FancyZones",
-      "author": "jsclary",
-      "state": "open",
-      "is_draft": false,
-      "is_community": true,
-      "mine": false,
-      "is_cmdpal": false,
-      "labels": [
-        "Product-FancyZones",
-        "Ready for review"
-      ],
-      "assignees": [
-        "MuyuanMS"
-      ],
-      "created_at": "2025-09-05T20:57:29Z",
-      "updated_at": "2026-12-17T03:22:18Z",
-      "comments": 7,
-      "assessment": {
-        "policy": "pr-readiness-v1",
-        "decision": "needs_revalidation"
-      }
     },
     {
       "id": "issue-17518",
@@ -385944,7 +385901,7 @@ window.BOARD_INDEX = {
       ],
       "assignees": [],
       "created_at": "2026-11-23T12:24:28Z",
-      "updated_at": "2026-12-16T22:33:55Z",
+      "updated_at": "2026-12-17T08:36:03Z",
       "comments": 2,
       "assessment": {
         "policy": "pr-readiness-v1",
@@ -390955,8 +390912,78 @@ window.BOARD_INDEX = {
       "labels": [],
       "assignees": [],
       "created_at": "2026-12-17T06:24:07Z",
-      "updated_at": "2026-12-17T07:03:22Z",
+      "updated_at": "2026-12-17T08:43:01Z",
       "comments": 0
+    },
+    {
+      "id": "pr-52920",
+      "kind": "pr",
+      "number": 52920,
+      "url": "https://github.com/microsoft/PowerToys/pull/52920",
+      "title": "Revert \"Update README banner for PowerToys 0.103 (#52910)\"",
+      "author": "niels9001",
+      "state": "open",
+      "is_draft": false,
+      "is_community": false,
+      "mine": false,
+      "is_cmdpal": false,
+      "track": null,
+      "stage": null,
+      "owes": "us",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": false,
+      "agent_status": "none",
+      "issue_type": null,
+      "proposed_open": 0,
+      "primary_action": null,
+      "labels": [
+        "Ready for review"
+      ],
+      "assignees": [],
+      "created_at": "2026-12-17T08:36:14Z",
+      "updated_at": "2026-12-17T08:51:02Z",
+      "comments": 1,
+      "priority": null,
+      "review_decision": null,
+      "ci_state": null,
+      "merge_state": null
+    },
+    {
+      "id": "pr-52917",
+      "kind": "pr",
+      "number": 52917,
+      "url": "https://github.com/microsoft/PowerToys/pull/52917",
+      "title": "[Workspaces] Remove three-dots menus on MainPage and restore direct Remove / Add back button on EditorPage",
+      "author": "LegendaryBlair",
+      "state": "open",
+      "is_draft": false,
+      "is_community": false,
+      "mine": false,
+      "is_cmdpal": false,
+      "track": null,
+      "stage": null,
+      "owes": "us",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": false,
+      "agent_status": "none",
+      "issue_type": null,
+      "proposed_open": 0,
+      "primary_action": null,
+      "labels": [
+        "Product-Workspaces",
+        "Ready for review",
+        "0.103"
+      ],
+      "assignees": [],
+      "created_at": "2026-12-17T08:06:16Z",
+      "updated_at": "2026-12-17T08:48:03Z",
+      "comments": 1,
+      "priority": null,
+      "review_decision": null,
+      "ci_state": null,
+      "merge_state": null
     }
   ],
   "assessment_numbers": [
@@ -391022,7 +391049,6 @@ window.BOARD_INDEX = {
     47871,
     46056,
     45972,
-    41656,
     52291,
     52283,
     52320,
@@ -391111,5 +391137,5 @@ window.BOARD_INDEX = {
     52880,
     52885
   ],
-  "pr_inventory_updated_at": "2026-12-17T07:56:05.1890539+00:00"
+  "pr_inventory_updated_at": "2026-12-17T09:00:02.2096906+00:00"
 };
