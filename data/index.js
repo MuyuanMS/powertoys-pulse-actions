@@ -386733,7 +386733,7 @@ window.BOARD_INDEX = {
       ],
       "assignees": [],
       "created_at": "2026-12-04T08:59:12Z",
-      "updated_at": "2026-12-17T02:24:31Z",
+      "updated_at": "2026-12-17T07:48:25Z",
       "comments": 4,
       "assessment": {
         "policy": "pr-readiness-v1",
@@ -390955,7 +390955,7 @@ window.BOARD_INDEX = {
       "labels": [],
       "assignees": [],
       "created_at": "2026-12-17T06:24:07Z",
-      "updated_at": "2026-12-17T06:37:06Z",
+      "updated_at": "2026-12-17T07:03:22Z",
       "comments": 0
     }
   ],
@@ -391111,5 +391111,5 @@ window.BOARD_INDEX = {
     52880,
     52885
   ],
-  "pr_inventory_updated_at": "2026-12-17T06:52:03.3542981+00:00"
+  "pr_inventory_updated_at": "2026-12-17T07:56:05.1890539+00:00"
 };
