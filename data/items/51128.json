@@ -6,23 +6,47 @@
   "title": "Mouse Jump settings: render preview from Windows wallpaper with acrylic taskbar",
   "url": "https://github.com/microsoft/PowerToys/pull/51128",
   "track": "review",
-  "stage": "review_in_progress",
+  "stage": "review_with_findings",
   "owes": "us",
   "pending_author": false,
-  "generated_at": "2026-12-16T05:53:17.0512186+00:00",
-  "evaluated_at": "2026-10-27T17:39:07.73966+08:00",
+  "generated_at": "2026-12-17T10:52:42.0734699Z",
+  "evaluated_at": "2026-12-17T10:52:42.0734699Z",
   "source_updated_at": "2026-12-16T00:33:58Z",
   "head_sha": "0981f6d2c2b52178905feb288eabe250f643ae43",
-  "needs_revalidation": true,
-  "proposed_comments": [],
-  "actions": [],
-  "freshness": {
-    "checkpoint_at": "2026-12-16T05:53:17.0512186+00:00"
-  },
-  "validation": {
-    "upstream_head": {
-      "head_sha": "0981f6d2c2b52178905feb288eabe250f643ae43",
-      "result": "passed"
+  "needs_revalidation": false,
+  "proposed_comments": [
+    {
+      "id": "custom-persistence-contract",
+      "kind": "inline",
+      "title": "Confirm and cover the Custom preset contract",
+      "severity": "low",
+      "path": "src/settings-ui/Settings.UI/SettingsXAML/Controls/MouseJump/MouseJumpPanel.xaml.cs",
+      "line": 107,
+      "side": "RIGHT",
+      "in_diff": true,
+      "body": "### Confirm and cover the Custom preset contract\n\n**Severity:** `low`\n\n**Affected code:** `MouseJumpPanel.PreviewTypeSetting_SelectionChanged` / `ApplyPresetValues`, and `MouseUtilsViewModel.NotifyMouseJumpPropertyChanged`.\n\n**Problem:** Selecting Compact or Bezelled applies values through the settings-backed style setters; their notification path saves the configuration. Selecting Custom has no corresponding restore branch. This is replacement of the editable values, not just a preview-only selection.\n\n**Why it matters:** A previously configured Custom style is not restored by this path when the user switches back. The description explicitly intends preset loading and reports design-lead validation, so I am not assuming an independent Custom slot is the required design. However, the [December 16 discussion](https://github.com/microsoft/PowerToys/pull/51128#issuecomment-7754628993) specifically questions that persistence trade-off.\n\n**Suggested change:**\n1. Please record the intended persistence contract in response to that discussion: should preset selection replace the saved editable values, or retain an independent Custom slot?\n2. Add focused regression coverage, or record manual results, for a distinctly configured Custom style -> Compact -> Custom and Custom -> Bezelled -> Custom, including closing and reopening Settings. If the independent slot is required, preserve and restore it; if replacement is intentional, document that expectation alongside the results.\n\n**Verification:** Please include the expected and observed persisted style values for those sequences. The existing build and preview/ComboBox checks do not describe these saved-Custom round trips; this is a conditional contract/coverage request, not a claim that a runtime failure was reproduced.",
+      "disposition": "proposed",
+      "confidence": {
+        "score": 85,
+        "rationale": "High confidence in the concrete conditional clarification/coverage request, not in an unestablished independent-Custom requirement: source proves persisted setter mutation and the current discussion has no scoped author answer."
+      }
     }
-  }
+  ],
+  "actions": [
+    {
+      "id": "post-custom-contract-review",
+      "type": "post_review",
+      "label": "Post conditional Custom contract and round-trip coverage request",
+      "primary": true,
+      "review": {
+        "event": "COMMENT",
+        "head_sha": "0981f6d2c2b52178905feb288eabe250f643ae43",
+        "repository": "microsoft/PowerToys",
+        "pr": 51128,
+        "comment_ids": [
+          "custom-persistence-contract"
+        ]
+      }
+    }
+  ]
 }
