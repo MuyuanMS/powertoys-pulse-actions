@@ -8406,11 +8406,11 @@ window.BOARD_INDEX = {
       "updated_at": "2026-12-15T21:55:27Z",
       "comments": 58,
       "assessment": {
-        "policy": "pr-readiness-v1",
+        "policy": "pr-readiness-v3",
         "phase": "preflight",
         "decision": "awaiting_review",
         "head_sha": "9541635f2d9152d9a9b4ce7418464d501f1fd302",
-        "assessed_at": "2026-12-16T02:14:33.4746428+00:00",
+        "assessed_at": "2026-12-17T10:57:48.3122757Z",
         "source_updated_at": "2026-12-15T21:55:27Z",
         "scores": {
           "feature_behavior": 5,
@@ -8656,7 +8656,7 @@ window.BOARD_INDEX = {
         "phase": "preflight",
         "decision": "awaiting_review",
         "head_sha": "9e4cc94561c6625f2f097acbd2af738cc0c99479",
-        "assessed_at": "2026-12-17T04:59:12.9169300+00:00",
+        "assessed_at": "2026-12-17T11:04:13.9347125Z",
         "source_updated_at": "2026-12-12T19:21:36Z",
         "scores": {
           "feature_behavior": 4,
@@ -385421,17 +385421,17 @@ window.BOARD_INDEX = {
       "updated_at": "2026-12-15T08:49:11Z",
       "comments": 1,
       "assessment": {
-        "policy": "pr-readiness-v1",
-        "phase": "preflight",
-        "decision": "awaiting_review",
+        "policy": "pr-readiness-v3",
+        "phase": "post_review",
+        "decision": "eligible",
         "head_sha": "1356ba0158519f7d811a4803bdb3fd2c02913c97",
-        "assessed_at": "2026-12-15T09:25:17.4303069+00:00",
+        "assessed_at": "2026-12-17T10:56:00Z",
         "source_updated_at": "2026-12-15T08:49:11Z",
         "scores": {
           "feature_behavior": 4,
           "architecture": 4,
           "completeness": 4,
-          "volume": null
+          "volume": 5
         },
         "eligibility_scope": "standard"
       }
@@ -391199,6 +391199,7 @@ window.BOARD_INDEX = {
       "comments": 1
     }
   ],
+  "pr_inventory_updated_at": "2026-12-17T11:00:43.6977832+00:00",
   "assessment_numbers": [
     52257,
     52256,
@@ -391352,6 +391353,5 @@ window.BOARD_INDEX = {
     52905,
     52902,
     52914
-  ],
-  "pr_inventory_updated_at": "2026-12-17T11:00:43.6977832+00:00"
+  ]
 };
