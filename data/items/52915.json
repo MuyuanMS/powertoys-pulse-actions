@@ -9,11 +9,36 @@
   "stage": "review_in_progress",
   "owes": "none",
   "pending_author": false,
-  "generated_at": "2026-12-18T03:29:34.2886516+00:00",
-  "evaluated_at": "2026-12-18T03:29:34.2886516+00:00",
-  "source_updated_at": "2026-12-17T14:39:35Z",
-  "head_sha": "38a69508b04e9da755fc7667288fc7497717d2e2",
+  "generated_at": "2026-12-18T10:24:23.1023838+00:00",
+  "evaluated_at": "2026-12-18T10:24:23.1023838+00:00",
+  "source_updated_at": "2026-12-18T10:12:58Z",
+  "head_sha": "21ed6d533219a5685f408e87b177351ff188b0c6",
   "needs_revalidation": false,
-  "proposed_comments": [],
-  "actions": []
+  "proposed_comments": [
+    {
+      "id": "52915-owned-tsf-cleanup-contract",
+      "kind": "inline",
+      "title": "Retain the owned TSF post-state in both cleanup recipes",
+      "severity": "medium",
+      "path": ".github/skills/powertoys-verification/references/owned-fixtures.md",
+      "line": 168,
+      "side": "RIGHT",
+      "in_diff": true,
+      "body": "### Retain the owned TSF post-state in the cleanup recipes\r\n\r\n**Severity:** `medium`\r\n\r\n**Affected code:** This restoration call and the equivalent recipe in `references/power-display-fixtures.md`.\r\n\r\n**Problem:** Both recipes pass only `-ExpectedLayout`, but `Restore-PtKeyboardLayoutSnapshot` now also requires a matching `-ExpectedTsfProfile` whenever the active TSF profile differs from the original. In the shared-input-method case described immediately above, restoration therefore throws a TSF conflict even when the current HKL is the declared test-owned layout.\r\n\r\n**Why it matters:** Following the shipped cleanup instructions can leave the test-selected input profile active after the fixture exits.\r\n\r\n**Suggested change:** Extend both recipes to capture and retain the full, attributable TSF post-state when the owned layout selection occurs, then pass that recorded profile alongside the expected HKL during cleanup. Keep the new foreign-profile conflict guard; do not infer ownership from HKL alone or capture an arbitrary profile only at cleanup.\r\n\r\n**Verification:** Cover restoration from an original IME through an owned Latin selection with shared input-method selection enabled. The recorded owned profile should restore successfully; a foreign TSF profile using the same HKL must still be refused.",
+      "confidence": {
+        "score": 97,
+        "rationale": "Both actual current recipes omit the new argument; the extracted exact guard rejects that call shape on a changed TSF state and accepts the matching recorded profile. No actual desktop failure is claimed."
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "post-source-review",
+      "type": "post_review",
+      "label": "Post source-grounded cleanup recipe review",
+      "review": {
+        "event": "COMMENT"
+      }
+    }
+  ]
 }
