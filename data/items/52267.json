@@ -10,23 +10,24 @@
   "owes": "author",
   "pending_author": true,
   "waiting_since": "2026-12-02T08:43:07Z",
-  "generated_at": "2026-12-15T09:35:02.384182+00:00",
-  "evaluated_at": "2026-12-15T09:35:02.384182+00:00",
-  "source_updated_at": "2026-12-15T08:49:12Z",
-  "head_sha": "386f45c60e22e1ce30fd18bdd93a2df26415fff8",
+  "generated_at": "2026-12-18T04:09:00.996685+00:00",
+  "evaluated_at": "2026-12-18T04:09:00.996685+00:00",
+  "source_updated_at": "2026-12-18T03:54:07Z",
+  "head_sha": "563be83cf24b46ece246234b08bce64a9ad52523",
   "needs_revalidation": false,
   "proposed_comments": [
     {
       "id": "pr52267-native-timeout-budget",
+      "kind": "inline",
       "title": "Limit the final native polling delay",
       "severity": "medium",
       "path": "src/common/utils/input_injection.h",
-      "start_line": 106,
       "line": 107,
+      "start_line": 106,
       "side": "RIGHT",
-      "body": "### Limit the final native polling delay\n\n**Severity:** `medium`\n\nLimit the final requested polling delay to the remaining timeout. With a modifier held, a 5ms timeout and 10ms interval currently request 10ms of sleep; a 25ms timeout requests 30ms. The pre-sleep guard does not cap that last delay. Apply the corresponding managed change as a pair, and add native/managed regression cases for an interval larger than the timeout and a non-divisible budget.\n\n```suggestion\n            const auto delay = (std::min)(interval, timeout - waited);\n            api.sleep(delay);\n            waited += delay;\n```",
-      "kind": "inline",
       "in_diff": true,
+      "body": "### Limit the final native polling delay\n\n**Severity:** `medium`\n\nLimit the final requested polling delay to the remaining timeout. With a modifier held, a 5ms timeout and 10ms interval currently request 10ms of sleep; a 25ms timeout requests 30ms. The pre-sleep guard does not cap that last delay. Apply the corresponding managed change as a pair, and add native/managed regression cases for an interval larger than the timeout and a non-divisible budget.\n\n```suggestion\n            const auto delay = (std::min)(interval, timeout - waited);\n            api.sleep(delay);\n            waited += delay;\n```",
+      "disposition": "posted",
       "confidence": {
         "score": 96,
         "rationale": "Direct inspection shows the budget guard precedes an uncapped full-interval sleep; 5ms/10ms and 25ms/10ms requested-delay budgets therefore overshoot."
@@ -34,28 +35,23 @@
       "selection_group": {
         "id": "pr52267-timeout-budget-native-managed",
         "title": "Native and managed timeout-budget clamps",
-        "atomic": true,
         "position": 1,
-        "total": 2
-      },
-      "disposition": "posted",
-      "status": "posted",
-      "posted_comment_id": 4766827342,
-      "posted_review_id": 6147330891,
-      "posted_comment_url": "https://github.com/microsoft/PowerToys/pull/52267#discussion_r4766827342",
-      "posted_commit_sha": "0629f0014e44541525af62500e245c8220f36fdb"
+        "total": 2,
+        "atomic": true
+      }
     },
     {
       "id": "pr52267-managed-timeout-budget",
+      "kind": "inline",
       "title": "Limit the final managed polling delay",
       "severity": "medium",
       "path": "src/common/ManagedCommon/InputInjection.cs",
-      "start_line": 79,
       "line": 80,
+      "start_line": 79,
       "side": "RIGHT",
-      "body": "### Limit the final managed polling delay\n\n**Severity:** `medium`\n\nKeep the managed helper's requested-delay budget aligned with the native fix. This loop has the same 5ms/10ms and 25ms/10ms overshoot: checking the budget before a full interval does not limit the final sleep. Clamp both the requested sleep and its accumulated delay, and cover both budget shapes in the managed regression tests.\n\n```suggestion\n                var remaining = timeout - waited;\n                var delay = interval < remaining ? interval : remaining;\n                api.Sleep(delay);\n                waited += delay;\n```",
-      "kind": "inline",
       "in_diff": true,
+      "body": "### Limit the final managed polling delay\n\n**Severity:** `medium`\n\nKeep the managed helper's requested-delay budget aligned with the native fix. This loop has the same 5ms/10ms and 25ms/10ms overshoot: checking the budget before a full interval does not limit the final sleep. Clamp both the requested sleep and its accumulated delay, and cover both budget shapes in the managed regression tests.\n\n```suggestion\n                var remaining = timeout - waited;\n                var delay = interval < remaining ? interval : remaining;\n                api.Sleep(delay);\n                waited += delay;\n```",
+      "disposition": "posted",
       "confidence": {
         "score": 96,
         "rationale": "Direct inspection shows the budget guard precedes an uncapped full-interval sleep; 5ms/10ms and 25ms/10ms requested-delay budgets therefore overshoot."
@@ -63,33 +59,22 @@
       "selection_group": {
         "id": "pr52267-timeout-budget-native-managed",
         "title": "Native and managed timeout-budget clamps",
-        "atomic": true,
         "position": 2,
-        "total": 2
-      },
-      "disposition": "posted",
-      "status": "posted",
-      "posted_comment_id": 4766827366,
-      "posted_review_id": 6147330891,
-      "posted_comment_url": "https://github.com/microsoft/PowerToys/pull/52267#discussion_r4766827366",
-      "posted_commit_sha": "0629f0014e44541525af62500e245c8220f36fdb"
+        "total": 2,
+        "atomic": true
+      }
     }
   ],
   "actions": [],
-  "author_wait_evidence": {
-    "author": "MuyuanMS",
-    "url": "https://github.com/microsoft/PowerToys/pull/52267#discussion_r4766827342",
-    "created_at": "2026-12-02T08:43:07Z",
-    "review_id": 6147330891,
-    "comment_ids": [
-      4766827342,
-      4766827366
-    ],
-    "requested_evidence": "Clamp the native and managed final polling sleeps to the remaining timeout and add oversized/non-divisible-budget regression cases."
-  },
+  "author_wait_evidence": [
+    {
+      "created_at": "2026-12-02T08:43:07Z",
+      "url": "https://github.com/microsoft/PowerToys/pull/52267#discussion_r4766827342"
+    }
+  ],
   "validation": {
     "line_ending_safety": {
-      "head_sha": "386f45c60e22e1ce30fd18bdd93a2df26415fff8",
+      "head_sha": "563be83cf24b46ece246234b08bce64a9ad52523",
       "result": "passed",
       "checked_comment_ids": [
         "pr52267-native-timeout-budget",
