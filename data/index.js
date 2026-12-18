@@ -88,7 +88,7 @@ window.BOARD_INDEX = {
     "open_prs": 251,
     "open_issues": 11218,
     "community": 10345,
-    "artifacts": 2268,
+    "artifacts": 2269,
     "assessments": 127
   },
   "impact": {
@@ -2366,7 +2366,8 @@ window.BOARD_INDEX = {
     52885,
     52914,
     52905,
-    52902
+    52902,
+    52937
   ],
   "items": [
     {
@@ -389316,23 +389317,29 @@ window.BOARD_INDEX = {
       "kind": "pr",
       "number": 52937,
       "url": "https://github.com/microsoft/PowerToys/pull/52937",
-      "title": "Build: update Windows App SDK, Community Toolkit and related NuGet dependencies",
       "author": "crutkas",
       "state": "open",
-      "is_draft": false,
       "is_community": false,
       "mine": false,
       "is_cmdpal": false,
-      "track": null,
-      "stage": null,
-      "owes": "us",
+      "issue_type": null,
+      "assignees": [],
+      "created_at": "2026-12-18T00:52:20Z",
+      "comments": 2,
+      "priority": null,
+      "review_decision": null,
+      "ci_state": null,
+      "merge_state": null,
+      "track": "review",
+      "stage": "review_in_progress",
+      "owes": "none",
       "pending_author": false,
       "waiting_since": null,
-      "has_artifact": false,
-      "agent_status": "none",
-      "issue_type": null,
-      "proposed_open": 0,
-      "primary_action": null,
+      "has_artifact": true,
+      "agent_status": "review",
+      "title": "Build: update Windows App SDK, Community Toolkit and related NuGet dependencies",
+      "updated_at": "2026-12-18T02:33:49Z",
+      "is_draft": false,
       "labels": [
         "Product-Shortcut Guide",
         "Product-PowerToys Run",
@@ -389344,14 +389351,8 @@ window.BOARD_INDEX = {
         "Product-Keyboard Manager",
         "Ready for review"
       ],
-      "assignees": [],
-      "created_at": "2026-12-18T00:52:20Z",
-      "updated_at": "2026-12-18T02:33:49Z",
-      "comments": 2,
-      "priority": null,
-      "review_decision": null,
-      "ci_state": null,
-      "merge_state": null,
+      "proposed_open": 0,
+      "primary_action": null,
       "assessment": {
         "policy": "pr-readiness-v3",
         "phase": "preflight",
@@ -389366,7 +389367,8 @@ window.BOARD_INDEX = {
           "volume": null
         },
         "eligibility_scope": "standard"
-      }
+      },
+      "needs_revalidation": true
     },
     {
       "id": "pr-52936",
