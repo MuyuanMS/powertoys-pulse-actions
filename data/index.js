@@ -85,7 +85,7 @@ window.BOARD_INDEX = {
     ]
   },
   "counts": {
-    "open_prs": 251,
+    "open_prs": 252,
     "open_issues": 11218,
     "community": 10345,
     "artifacts": 2274,
@@ -8042,20 +8042,6 @@ window.BOARD_INDEX = {
       "review_decision": "CHANGES_REQUESTED",
       "ci_state": null,
       "merge_state": "DIRTY",
-      "id": "pr-49963",
-      "kind": "pr",
-      "number": 49963,
-      "url": "https://github.com/microsoft/PowerToys/pull/49963",
-      "author": "daverayment",
-      "state": "open",
-      "is_community": false,
-      "mine": false,
-      "is_cmdpal": false,
-      "assignees": [
-        "moooyo"
-      ],
-      "created_at": "2026-08-17T02:07:28Z",
-      "comments": 19,
       "track": "review",
       "stage": "awaiting_author",
       "owes": "author",
@@ -8063,17 +8049,31 @@ window.BOARD_INDEX = {
       "waiting_since": "2026-12-18T06:00:32Z",
       "has_artifact": true,
       "agent_status": "review",
+      "proposed_open": 0,
+      "primary_action": null,
+      "needs_revalidation": false,
+      "id": "pr-49963",
+      "kind": "pr",
+      "number": 49963,
+      "url": "https://github.com/microsoft/PowerToys/pull/49963",
       "title": "[Peek] Enable reusable previewers for Peek to fix flicker",
-      "updated_at": "2026-12-18T06:00:33Z",
+      "author": "daverayment",
+      "state": "open",
       "is_draft": false,
+      "is_community": false,
+      "mine": false,
+      "is_cmdpal": false,
       "labels": [
         "Area-User Interface",
         "Product-Peek",
         "Ready for review"
       ],
-      "proposed_open": 0,
-      "primary_action": null,
-      "needs_revalidation": false,
+      "assignees": [
+        "moooyo"
+      ],
+      "created_at": "2026-08-17T02:07:28Z",
+      "updated_at": "2026-12-18T06:00:33Z",
+      "comments": 19,
       "assessment": {
         "policy": "pr-readiness-v3",
         "phase": "preflight",
@@ -8298,18 +8298,6 @@ window.BOARD_INDEX = {
       "review_decision": "CHANGES_REQUESTED",
       "ci_state": null,
       "merge_state": "BLOCKED",
-      "id": "pr-49276",
-      "kind": "pr",
-      "number": 49276,
-      "url": "https://github.com/microsoft/PowerToys/pull/49276",
-      "author": "MasaYan24",
-      "state": "open",
-      "is_community": true,
-      "mine": false,
-      "is_cmdpal": false,
-      "assignees": [],
-      "created_at": "2026-07-11T21:23:17Z",
-      "comments": 59,
       "track": "review",
       "stage": "review_drafted",
       "owes": "us",
@@ -8317,19 +8305,31 @@ window.BOARD_INDEX = {
       "waiting_since": null,
       "has_artifact": true,
       "agent_status": "review",
-      "title": "[Keyboard Manager] Per-keyboard remap profiles (auto-switch + cycle hotkey)",
-      "updated_at": "2026-12-18T05:53:08Z",
-      "is_draft": false,
-      "labels": [
-        "Product-Keyboard Manager",
-        "Ready for review"
-      ],
       "proposed_open": 2,
       "primary_action": {
         "type": "post_review",
         "label": "Post two general source-grounded review comments"
       },
       "needs_revalidation": false,
+      "id": "pr-49276",
+      "kind": "pr",
+      "number": 49276,
+      "url": "https://github.com/microsoft/PowerToys/pull/49276",
+      "title": "[Keyboard Manager] Per-keyboard remap profiles (auto-switch + cycle hotkey)",
+      "author": "MasaYan24",
+      "state": "open",
+      "is_draft": false,
+      "is_community": true,
+      "mine": false,
+      "is_cmdpal": false,
+      "labels": [
+        "Product-Keyboard Manager",
+        "Ready for review"
+      ],
+      "assignees": [],
+      "created_at": "2026-07-11T21:23:17Z",
+      "updated_at": "2026-12-18T05:53:08Z",
+      "comments": 59,
       "assessment": {
         "policy": "pr-readiness-v3",
         "phase": "preflight",
@@ -385136,22 +385136,11 @@ window.BOARD_INDEX = {
       ],
       "assignees": [],
       "created_at": "2026-11-24T03:59:32Z",
-      "updated_at": "2026-11-30T05:23:00Z",
+      "updated_at": "2026-12-18T06:12:27Z",
       "comments": 2,
       "assessment": {
         "policy": "pr-readiness-v1",
-        "phase": "preflight",
-        "decision": "awaiting_review",
-        "head_sha": "1cc648165ef0312873d414c9c747f99fd880b081",
-        "assessed_at": "2026-12-16T07:52:30.324970+00:00",
-        "source_updated_at": "2026-11-30T05:23:00Z",
-        "scores": {
-          "feature_behavior": 4,
-          "architecture": 5,
-          "completeness": 4,
-          "volume": null
-        },
-        "eligibility_scope": "standard"
+        "decision": "needs_revalidation"
       }
     },
     {
@@ -386492,18 +386481,6 @@ window.BOARD_INDEX = {
       "review_decision": null,
       "ci_state": null,
       "merge_state": null,
-      "id": "pr-52529",
-      "kind": "pr",
-      "number": 52529,
-      "url": "https://github.com/microsoft/PowerToys/pull/52529",
-      "author": "niels9001",
-      "state": "open",
-      "is_community": false,
-      "mine": false,
-      "is_cmdpal": false,
-      "assignees": [],
-      "created_at": "2026-12-04T00:38:46Z",
-      "comments": 3,
       "track": "review",
       "stage": "awaiting_author",
       "owes": "author",
@@ -386511,16 +386488,28 @@ window.BOARD_INDEX = {
       "waiting_since": "2026-12-18T05:53:40Z",
       "has_artifact": true,
       "agent_status": "review",
+      "proposed_open": 0,
+      "primary_action": null,
+      "needs_revalidation": false,
+      "id": "pr-52529",
+      "kind": "pr",
+      "number": 52529,
+      "url": "https://github.com/microsoft/PowerToys/pull/52529",
       "title": "[Command Not Found] Run PowerShell scripts asynchronously to prevent Settings UI freeze",
-      "updated_at": "2026-12-18T05:53:40Z",
+      "author": "niels9001",
+      "state": "open",
       "is_draft": false,
+      "is_community": false,
+      "mine": false,
+      "is_cmdpal": false,
       "labels": [
         "Needs-Author-Feedback",
         "Product-Settings"
       ],
-      "proposed_open": 0,
-      "primary_action": null,
-      "needs_revalidation": false,
+      "assignees": [],
+      "created_at": "2026-12-04T00:38:46Z",
+      "updated_at": "2026-12-18T05:53:40Z",
+      "comments": 3,
       "assessment": {
         "policy": "pr-readiness-v3",
         "phase": "preflight",
@@ -386843,22 +386832,11 @@ window.BOARD_INDEX = {
       ],
       "assignees": [],
       "created_at": "2026-12-07T12:38:33Z",
-      "updated_at": "2026-12-15T08:22:37Z",
+      "updated_at": "2026-12-18T06:14:55Z",
       "comments": 13,
       "assessment": {
         "policy": "pr-readiness-v1",
-        "phase": "post_review",
-        "decision": "nothing_to_post",
-        "head_sha": "d5dd8088ba4b9fe075e863015832f1eacaa139c1",
-        "assessed_at": "2026-12-15T10:05:13.4129809+00:00",
-        "source_updated_at": "2026-12-15T08:22:37Z",
-        "scores": {
-          "feature_behavior": 5,
-          "architecture": 5,
-          "completeness": 5,
-          "volume": 5
-        },
-        "eligibility_scope": "standard"
+        "decision": "needs_revalidation"
       }
     },
     {
@@ -389783,9 +389761,43 @@ window.BOARD_INDEX = {
       "created_at": "2026-12-18T05:13:54Z",
       "updated_at": "2026-12-18T05:13:54Z",
       "comments": 0
+    },
+    {
+      "id": "pr-52943",
+      "kind": "pr",
+      "number": 52943,
+      "url": "https://github.com/microsoft/PowerToys/pull/52943",
+      "title": "[Runner] Avoid false malformed JSON logs for modules without get_config",
+      "author": "moooyo",
+      "state": "open",
+      "is_draft": false,
+      "is_community": false,
+      "mine": false,
+      "is_cmdpal": false,
+      "track": null,
+      "stage": null,
+      "owes": "us",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": false,
+      "agent_status": "none",
+      "issue_type": null,
+      "proposed_open": 0,
+      "primary_action": null,
+      "labels": [
+        "Product-General",
+        "Ready for review"
+      ],
+      "assignees": [],
+      "created_at": "2026-12-18T06:12:34Z",
+      "updated_at": "2026-12-18T06:18:07Z",
+      "comments": 1,
+      "priority": null,
+      "review_decision": null,
+      "ci_state": null,
+      "merge_state": null
     }
   ],
-  "pr_inventory_updated_at": "2026-12-18T06:09:50.7500217+00:00",
   "assessment_numbers": [
     52257,
     52256,
@@ -389915,5 +389927,6 @@ window.BOARD_INDEX = {
     52930,
     52929,
     52928
-  ]
+  ],
+  "pr_inventory_updated_at": "2026-12-18T06:25:50.0812088+00:00"
 };
