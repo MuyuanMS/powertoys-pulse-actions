@@ -88,7 +88,7 @@ window.BOARD_INDEX = {
     "open_prs": 252,
     "open_issues": 11218,
     "community": 10345,
-    "artifacts": 2274,
+    "artifacts": 2275,
     "assessments": 129
   },
   "impact": {
@@ -2372,7 +2372,8 @@ window.BOARD_INDEX = {
     52929,
     52930,
     52935,
-    52529
+    52529,
+    52943
   ],
   "items": [
     {
@@ -386791,6 +386792,18 @@ window.BOARD_INDEX = {
       "review_decision": null,
       "ci_state": null,
       "merge_state": null,
+      "id": "pr-52599",
+      "kind": "pr",
+      "number": 52599,
+      "url": "https://github.com/microsoft/PowerToys/pull/52599",
+      "author": "seifheakal",
+      "state": "open",
+      "is_community": true,
+      "mine": false,
+      "is_cmdpal": false,
+      "assignees": [],
+      "created_at": "2026-12-07T12:38:33Z",
+      "comments": 13,
       "track": "review",
       "stage": "review_posted",
       "owes": "maintainer",
@@ -386798,32 +386811,20 @@ window.BOARD_INDEX = {
       "waiting_since": null,
       "has_artifact": true,
       "agent_status": "review",
-      "proposed_open": 0,
-      "primary_action": null,
-      "needs_revalidation": false,
-      "id": "pr-52599",
-      "kind": "pr",
-      "number": 52599,
-      "url": "https://github.com/microsoft/PowerToys/pull/52599",
       "title": "[Advanced Paste] Keep dots in transcoded file names",
-      "author": "seifheakal",
-      "state": "open",
+      "updated_at": "2026-12-18T06:14:55Z",
       "is_draft": false,
-      "is_community": true,
-      "mine": false,
-      "is_cmdpal": false,
       "labels": [
         "Product-Advanced Paste",
         "Ready for review"
       ],
-      "assignees": [],
-      "created_at": "2026-12-07T12:38:33Z",
-      "updated_at": "2026-12-18T06:14:55Z",
-      "comments": 13,
+      "proposed_open": 0,
+      "primary_action": null,
       "assessment": {
         "policy": "pr-readiness-v1",
         "decision": "needs_revalidation"
-      }
+      },
+      "needs_revalidation": false
     },
     {
       "track": null,
@@ -389753,35 +389754,35 @@ window.BOARD_INDEX = {
       "kind": "pr",
       "number": 52943,
       "url": "https://github.com/microsoft/PowerToys/pull/52943",
-      "title": "[Runner] Avoid false malformed JSON logs for modules without get_config",
       "author": "moooyo",
       "state": "open",
-      "is_draft": false,
       "is_community": false,
       "mine": false,
       "is_cmdpal": false,
-      "track": null,
-      "stage": null,
-      "owes": "us",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": false,
-      "agent_status": "none",
       "issue_type": null,
-      "proposed_open": 0,
-      "primary_action": null,
-      "labels": [
-        "Product-General",
-        "Ready for review"
-      ],
       "assignees": [],
       "created_at": "2026-12-18T06:12:34Z",
-      "updated_at": "2026-12-18T06:18:07Z",
       "comments": 1,
       "priority": null,
       "review_decision": null,
       "ci_state": null,
       "merge_state": null,
+      "track": "review",
+      "stage": "completed_no_action",
+      "owes": "none",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": true,
+      "agent_status": "review",
+      "title": "[Runner] Avoid false malformed JSON logs for modules without get_config",
+      "updated_at": "2026-12-18T06:18:07Z",
+      "is_draft": false,
+      "labels": [
+        "Product-General",
+        "Ready for review"
+      ],
+      "proposed_open": 0,
+      "primary_action": null,
       "assessment": {
         "policy": "pr-readiness-v3",
         "phase": "preflight",
@@ -389796,7 +389797,8 @@ window.BOARD_INDEX = {
           "volume": null
         },
         "eligibility_scope": "standard"
-      }
+      },
+      "needs_revalidation": false
     }
   ],
   "pr_inventory_updated_at": "2026-12-18T06:25:50.0812088+00:00",
