@@ -1,59 +1,64 @@
 {
   "schema_version": 1,
   "policy": "pr-readiness-v3",
-  "phase": "post_review",
+  "phase": "preflight",
   "head_sha": "4ea63871ec85f96b47c2adbe2d8da175c9090a79",
-  "assessed_at": "2026-12-18T04:43:06.9576141+00:00",
-  "source_updated_at": "2026-12-17T19:47:23Z",
-  "decision": "eligible",
-  "proposal_digest": "daef169dd3bb5e32ac5b5f24a0149769a21699a763a068ccd2f357e475628e60",
-  "maintainer_summary": null,
+  "assessed_at": "2026-12-18T06:07:55.1861413+00:00",
+  "source_updated_at": "2026-12-18T05:53:40Z",
+  "decision": "awaiting_review",
+  "maintainer_summary": "The existing navigation/operation-owner proposal is already covered by an unresolved review comment. Keep the current review feedback; determine the provenance of the three unresolved findings before treating final automatic-feedback volume as known. Direction and completeness remain 5/4/4; final volume is pending.",
   "dimensions": {
     "feature_behavior": {
       "score": 5,
-      "rationale": "Restores the established expectation that Settings remains responsive during Command Not Found installation, explicitly reported in issue 52523. The existing requirements, PowerShell/preview fallback, install/uninstall scripts and GPO intent are retained; busy-state command gating and a progress indicator support that same operation rather than introduce a new module capability. Member moooyo explicitly supports this scoped direction; this is not treated as approval of every later implementation detail.",
+      "rationale": "Restores the established expectation that Settings remains responsive during Command Not Found installation, explicitly reported in issue 52523. The existing requirements, PowerShell/preview fallback, install/uninstall scripts and GPO intent are retained; busy-state command gating and a progress indicator support that same operation rather than introduce a new module capability. Member moooyo explicitly supports this scoped direction; this is not treated as approval of every later implementation detail. The same-head December 18 review explicitly confirms that moving PowerShell off the Settings thread addresses the freeze; its navigation request preserves that intent rather than rejects the feature.",
       "evidence": [
         "https://github.com/microsoft/PowerToys/issues/52523",
         "https://github.com/microsoft/PowerToys/pull/52529#issuecomment-7407146788",
         "https://github.com/microsoft/PowerToys/blob/4ea63871ec85f96b47c2adbe2d8da175c9090a79/src/settings-ui/Settings.UI/ViewModels/CmdNotFoundViewModel.cs#L189-L202",
         "https://github.com/microsoft/PowerToys/blob/4ea63871ec85f96b47c2adbe2d8da175c9090a79/src/settings-ui/Settings.UI/ViewModels/CmdNotFoundViewModel.cs#L465-L535",
-        "https://github.com/microsoft/PowerToys/blob/4ea63871ec85f96b47c2adbe2d8da175c9090a79/src/settings-ui/Settings.UI/SettingsXAML/Views/CmdNotFoundPage.xaml#L153-L169"
+        "https://github.com/microsoft/PowerToys/blob/4ea63871ec85f96b47c2adbe2d8da175c9090a79/src/settings-ui/Settings.UI/SettingsXAML/Views/CmdNotFoundPage.xaml#L153-L169",
+        "https://github.com/microsoft/PowerToys/pull/52529#pullrequestreview-6405413869"
       ],
       "needed": null
     },
     "architecture": {
       "score": 4,
-      "rationale": "The change stays inside the existing Settings page/view-model and external PowerShell-script boundary. It uses the repository RelayCommand helper, DispatcherQueue property marshaling, a local single-operation guard and asynchronous process reads/wait; it does not add a service, shared host, package or module-wide redesign. Thread dispatch, callback ordering and command lifetime remain bounded implementation-review questions. The supportive product comment is not architectural sign-off.",
+      "rationale": "The change stays inside the existing Settings page/view-model and external PowerShell-script boundary. It uses the repository RelayCommand helper, DispatcherQueue property marshaling, a local single-operation guard and asynchronous process reads/wait; it does not add a service, shared host, package or module-wide redesign. Thread dispatch, callback ordering and command lifetime remain bounded implementation-review questions. The supportive product comment is not architectural sign-off. The latest review requests retaining in-flight state across navigation and batching log updates, not replacing the Settings/script boundary or a new shared host. These remain localized lifecycle and dispatch details, not evidence of an unagreed foundational redesign.",
       "evidence": [
         "https://github.com/microsoft/PowerToys/blob/4ea63871ec85f96b47c2adbe2d8da175c9090a79/src/settings-ui/Settings.UI/ViewModels/CmdNotFoundViewModel.cs#L57-L110",
         "https://github.com/microsoft/PowerToys/blob/4ea63871ec85f96b47c2adbe2d8da175c9090a79/src/settings-ui/Settings.UI/ViewModels/CmdNotFoundViewModel.cs#L240-L332",
         "https://github.com/microsoft/PowerToys/blob/4ea63871ec85f96b47c2adbe2d8da175c9090a79/src/settings-ui/Settings.UI/ViewModels/CmdNotFoundViewModel.cs#L346-L373",
-        "https://github.com/microsoft/PowerToys/blob/4ea63871ec85f96b47c2adbe2d8da175c9090a79/src/settings-ui/Settings.UI/Helpers/RelayCommand.cs#L10-L33"
+        "https://github.com/microsoft/PowerToys/blob/4ea63871ec85f96b47c2adbe2d8da175c9090a79/src/settings-ui/Settings.UI/Helpers/RelayCommand.cs#L10-L33",
+        "https://github.com/microsoft/PowerToys/pull/52529#discussion_r4973474950",
+        "https://github.com/microsoft/PowerToys/pull/52529#discussion_r4973474957"
       ],
       "needed": null
     },
     "completeness": {
       "score": 4,
-      "rationale": "The core async process runner, constructor requirements check, all five user commands, streamed/final log updates, exception cleanup, GPO-aware busy gating and XAML progress integration are present rather than scaffold. Five focused tests cover nonblocking execution, overlap prevention, GPO, output parsing and failure recovery. Those tests inject a runner and null DispatcherQueue, leaving real dispatch/preview/process/UI interaction as localized validation concerns, not missing foundations. Author-reported builds/UI results and automated intake notices are not independent validation or proof of incompleteness.",
+      "rationale": "The core async process runner, constructor requirements check, all five user commands, streamed/final log updates, exception cleanup, GPO-aware busy gating and XAML progress integration are present rather than scaffold. Five focused tests cover nonblocking execution, overlap prevention, GPO, output parsing and failure recovery. Those tests inject a runner and null DispatcherQueue, leaving real dispatch/preview/process/UI interaction as localized validation concerns, not missing foundations. Author-reported builds/UI results and automated intake notices are not independent validation or proof of incompleteness. The three new unresolved roots concern operation lifetime, log-update batching and a bounded test invocation. These are reviewable integration/performance/test gaps with the core outcome present; they neither establish successful independent validation nor justify treating the implementation as missing its foundations.",
       "evidence": [
         "https://github.com/microsoft/PowerToys/blob/4ea63871ec85f96b47c2adbe2d8da175c9090a79/src/settings-ui/Settings.UI/ViewModels/CmdNotFoundViewModel.cs#L240-L332",
         "https://github.com/microsoft/PowerToys/blob/4ea63871ec85f96b47c2adbe2d8da175c9090a79/src/settings-ui/Settings.UI/ViewModels/CmdNotFoundViewModel.cs#L380-L535",
         "https://github.com/microsoft/PowerToys/blob/4ea63871ec85f96b47c2adbe2d8da175c9090a79/src/settings-ui/Settings.UI/SettingsXAML/Views/CmdNotFoundPage.xaml#L55-L65",
         "https://github.com/microsoft/PowerToys/blob/4ea63871ec85f96b47c2adbe2d8da175c9090a79/src/settings-ui/Settings.UI/SettingsXAML/Views/CmdNotFoundPage.xaml#L153-L169",
-        "https://github.com/microsoft/PowerToys/blob/4ea63871ec85f96b47c2adbe2d8da175c9090a79/src/settings-ui/Settings.UI.UnitTests/ViewModelTests/CmdNotFoundViewModelTests.cs#L15-L174"
+        "https://github.com/microsoft/PowerToys/blob/4ea63871ec85f96b47c2adbe2d8da175c9090a79/src/settings-ui/Settings.UI.UnitTests/ViewModelTests/CmdNotFoundViewModelTests.cs#L15-L174",
+        "https://github.com/microsoft/PowerToys/pull/52529#discussion_r4973474950",
+        "https://github.com/microsoft/PowerToys/pull/52529#discussion_r4973474957",
+        "https://github.com/microsoft/PowerToys/pull/52529#discussion_r4973474963"
       ],
       "needed": null
     },
     "volume": {
-      "score": 5,
-      "rationale": "One distinct new source-supported navigation/operation-owner finding plus zero existing unresolved automatic finding roots gives combined volume one. Complete paginated upstream review threads, inline comments and submitted reviews are empty; the three issue comments contain behavior support and two automated process notices, not independent code findings. The final review body introduces no additional proposal. This volume eligibility is not posting authority, architectural approval, a runtime reproduction or build validation.",
+      "score": null,
+      "rationale": "The sole current proposal repeats the unresolved navigation/operation-owner request already in the latest review. All discussion pages are collected, but manual-versus-automated provenance of three unresolved substantive roots is not established by the user account, lack of GitHub App attribution or non-Copilot review flag. Existing automatic-root volume and final combined volume therefore remain pending, not zero. The top-level review repeats the navigation root and adds no fourth independent finding.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/pull/52529",
-        "https://github.com/microsoft/PowerToys/pull/52529#issuecomment-7407146788",
-        "https://github.com/microsoft/PowerToys/pull/52529#issuecomment-7818641553",
-        "https://github.com/microsoft/PowerToys/pull/52529#issuecomment-7818641557"
+        "https://github.com/microsoft/PowerToys/pull/52529#pullrequestreview-6405413869",
+        "https://github.com/microsoft/PowerToys/pull/52529#discussion_r4973474950",
+        "https://github.com/microsoft/PowerToys/pull/52529#discussion_r4973474957",
+        "https://github.com/microsoft/PowerToys/pull/52529#discussion_r4973474963"
       ],
-      "needed": null
+      "needed": "Establish provenance of the three unresolved finding roots, then recompute final volume and duplicate disposition against the actual current proposal bundle."
     }
   },
   "agreements": [
@@ -66,21 +71,7 @@
       "evidence": "Repository MEMBER comment: \"good idea. I want to do it a year ago but forgot to do...\" supports eliminating the existing Command Not Found Settings freeze. It predates the current head and is used only for the unchanged responsiveness intent, not the current async implementation or architecture."
     }
   ],
-  "volume": {
-    "raw_proposed": 1,
-    "distinct_new": 1,
-    "existing_unresolved_automatic": 0,
-    "combined": 1,
-    "proposals": [
-      {
-        "id": "operation-owner-navigation",
-        "decision": "new",
-        "reason": "One source-supported operation-owner lifetime request. Fresh complete upstream threads, reviews and inline comments are empty; the three issue comments are behavior support and automated process notices, not an overlapping finding. No independent review-body proposal or atomic-group companion is hidden.",
-        "duplicate_of": null
-      }
-    ],
-    "existing_comments": []
-  },
+  "volume": null,
   "number": 52529,
   "kind": "pr_assessment"
 }
