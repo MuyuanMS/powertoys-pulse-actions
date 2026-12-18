@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "policy": "pr-readiness-v3",
+  "phase": "preflight",
+  "head_sha": "6c1650a42fd55bf509d5b052b296f7df7a8084c3",
+  "assessed_at": "2026-12-18T08:03:58Z",
+  "source_updated_at": "2026-12-18T07:52:25Z",
+  "decision": "hold",
+  "maintainer_summary": "Direction hold only: decide the incompatible two-PC upgrade policy and the new authenticated-record transport foundation. Core implementation and focused test source are present, including preservation of pairing state and service execution-context suppression. Neither automated intake nor the automated no-open-issues overview establishes maintainer agreement or executed validation. Independent review can proceed while these direction decisions and final proposal volume remain open.",
+  "dimensions": {
+    "feature_behavior": {
+      "score": 2,
+      "rationale": "This is a material wire-compatibility change, not only refreshing an existing stream: both peers must upgrade together, legacy CBC peers are rejected, and clipboard completion now requires authenticated framing. The removed implementation already generated a fresh salt and IV per connection. Preserving existing pairing keys and displaying an upgrade notice mitigate migration impact but do not establish acceptance of the incompatible rollout. The complete current discussion contains an intake notice and an automated review, not maintainer agreement on that behavior.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/pull/52944",
+        "https://github.com/microsoft/PowerToys/blob/6c1650a42fd55bf509d5b052b296f7df7a8084c3/src/modules/MouseWithoutBorders/App/Core/AuthenticatedStream.cs#L89-L149",
+        "https://github.com/microsoft/PowerToys/blob/6c1650a42fd55bf509d5b052b296f7df7a8084c3/src/modules/MouseWithoutBorders/App/Class/SocketStuff.cs#L1371-L1380",
+        "https://github.com/microsoft/PowerToys/pull/52944/files"
+      ],
+      "needed": "Establish scoped maintainer direction for the incompatible CBC-to-GCM rollout, including mixed-version operation and the expectation that both PCs upgrade together while retaining existing pairing keys."
+    },
+    "architecture": {
+      "score": 2,
+      "rationale": "The change replaces the established CryptoStream/CBC transport and application trust handshake with a bespoke duplex authenticated-record protocol: ordered two-party transcript derivation, directional keys, implicit sequence nonces, record-zero key confirmation and authenticated end markers. Message and bulk-clipboard ownership and retirement are changed together. These are substantive protocol and lifecycle design decisions without matching maintainer agreement in the current discussion. The linked accepted execution-context suppression fix is retained; its approval covers service impersonation flow, not this new protocol.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/blob/6c1650a42fd55bf509d5b052b296f7df7a8084c3/src/modules/MouseWithoutBorders/App/Core/AuthenticatedStream.cs#L89-L149",
+        "https://github.com/microsoft/PowerToys/blob/6c1650a42fd55bf509d5b052b296f7df7a8084c3/src/modules/MouseWithoutBorders/App/Core/AuthenticatedStream.cs#L211-L281",
+        "https://github.com/microsoft/PowerToys/blob/6c1650a42fd55bf509d5b052b296f7df7a8084c3/src/modules/MouseWithoutBorders/App/Class/SocketStuff.cs#L1318-L1357",
+        "https://github.com/microsoft/PowerToys/pull/36892#pullrequestreview-2567698460"
+      ],
+      "needed": "Obtain scoped maintainer direction on the custom authenticated-record protocol and connection-lifetime redesign, including whether this protocol is the intended transport foundation. Retaining the previously accepted execution-context suppression does not answer that decision."
+    },
+    "completeness": {
+      "score": 4,
+      "rationale": "The core implementation is present rather than scaffold: authenticated setup is used by both message and clipboard paths, dispatch waits for peer identification, retirement aborts sockets, clipboard payloads require exact length plus authenticated completion, and input, matrix and push callers are updated. Focused source tests cover reconnection, wrong keys, malformed identities, replay/tampering, payload completion, cancellation and persisted pairing. Existing execution-context suppression remains around service-sensitive workers. This supports a reviewable implementation with bounded rollout-documentation and end-to-end verification gaps, not a claim that the tests or two-PC service/desktop scenarios passed.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/blob/6c1650a42fd55bf509d5b052b296f7df7a8084c3/src/modules/MouseWithoutBorders/App/Class/SocketStuff.cs#L1394-L1488",
+        "https://github.com/microsoft/PowerToys/blob/6c1650a42fd55bf509d5b052b296f7df7a8084c3/src/modules/MouseWithoutBorders/App/Core/Clipboard.cs#L1165-L1206",
+        "https://github.com/microsoft/PowerToys/blob/6c1650a42fd55bf509d5b052b296f7df7a8084c3/src/modules/MouseWithoutBorders/App/Core/Receiver.cs#L314-L348",
+        "https://github.com/microsoft/PowerToys/blob/6c1650a42fd55bf509d5b052b296f7df7a8084c3/src/modules/MouseWithoutBorders/MouseWithoutBorders.UnitTests/TcpConnectionLifetimeTests.cs#L57-L275",
+        "https://github.com/microsoft/PowerToys/blob/6c1650a42fd55bf509d5b052b296f7df7a8084c3/src/modules/MouseWithoutBorders/MouseWithoutBorders.UnitTests/SettingsPersistenceTests.cs#L139-L238",
+        "https://github.com/microsoft/PowerToys/blob/6c1650a42fd55bf509d5b052b296f7df7a8084c3/src/modules/MouseWithoutBorders/App/MouseWithoutBorders.csproj"
+      ],
+      "needed": null
+    },
+    "volume": {
+      "score": null,
+      "rationale": "Pending the actual final matching-head review proposal payload, including any standalone independent findings. Fully paginated native threads, inline comments, submitted reviews and issue comments were read, but the upstream automated overview is not the independent final proposal bundle. No final count or proposal digest is asserted, and pending volume does not block the independent review lane.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/pull/52944",
+        "https://github.com/microsoft/PowerToys/pull/52944#pullrequestreview-6406663055",
+        "https://github.com/microsoft/PowerToys/pull/52944#issuecomment-7833966423"
+      ],
+      "needed": null
+    }
+  },
+  "agreements": [
+    {
+      "maintainer": "jaimecbernardo",
+      "url": "https://github.com/microsoft/PowerToys/pull/36892#pullrequestreview-2567698460",
+      "scope": [
+        "architecture"
+      ],
+      "evidence": "Accepted the existing execution-context suppression fix for service/helper stability. This PR retains that pattern; the agreement does not cover the new AES-GCM wire protocol or incompatible upgrade behavior."
+    }
+  ],
+  "volume": null,
+  "number": 52944,
+  "kind": "pr_assessment"
+}

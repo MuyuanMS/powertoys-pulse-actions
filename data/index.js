@@ -89,7 +89,7 @@ window.BOARD_INDEX = {
     "open_issues": 11218,
     "community": 10345,
     "artifacts": 2276,
-    "assessments": 129
+    "assessments": 130
   },
   "impact": {
     "as_of": "2026-11-21T15:52:25.2381377+08:00",
@@ -389236,11 +389236,22 @@ window.BOARD_INDEX = {
         "type": "post_review",
         "label": "Post three timestamp correctness requests"
       },
+      "needs_revalidation": false,
       "assessment": {
-        "policy": "pr-readiness-v1",
-        "decision": "needs_revalidation"
-      },
-      "needs_revalidation": false
+        "policy": "pr-readiness-v3",
+        "phase": "preflight",
+        "decision": "awaiting_review",
+        "head_sha": "89e876182eead26184412965749a5b2a34cf2857",
+        "assessed_at": "2026-12-18T08:03:27.0770356+00:00",
+        "source_updated_at": "2026-12-18T07:30:56Z",
+        "scores": {
+          "feature_behavior": 4,
+          "architecture": 4,
+          "completeness": 4,
+          "volume": null
+        },
+        "eligibility_scope": "standard"
+      }
     },
     {
       "issue_type": null,
@@ -389799,9 +389810,25 @@ window.BOARD_INDEX = {
       ],
       "proposed_open": 0,
       "primary_action": null,
-      "needs_revalidation": false
+      "needs_revalidation": false,
+      "assessment": {
+        "policy": "pr-readiness-v3",
+        "phase": "preflight",
+        "decision": "hold",
+        "head_sha": "6c1650a42fd55bf509d5b052b296f7df7a8084c3",
+        "assessed_at": "2026-12-18T08:03:58Z",
+        "source_updated_at": "2026-12-18T07:52:25Z",
+        "scores": {
+          "feature_behavior": 2,
+          "architecture": 2,
+          "completeness": 4,
+          "volume": null
+        },
+        "eligibility_scope": "standard"
+      }
     }
   ],
+  "pr_inventory_updated_at": "2026-12-18T08:05:23.9367513+00:00",
   "assessment_numbers": [
     52257,
     52256,
@@ -389931,7 +389958,7 @@ window.BOARD_INDEX = {
     52930,
     52929,
     52928,
-    52943
-  ],
-  "pr_inventory_updated_at": "2026-12-18T08:05:23.9367513+00:00"
+    52943,
+    52944
+  ]
 };
