@@ -5,14 +5,39 @@
   "title": "GrabAndMove: move and resize windows with touch screen and touchpad g…",
   "url": "https://github.com/microsoft/PowerToys/pull/52619",
   "track": "review",
-  "stage": "review_in_progress",
+  "stage": "awaiting_review_approval",
   "owes": "us",
   "pending_author": false,
-  "generated_at": "2026-12-18T03:11:07.2702300+00:00",
-  "evaluated_at": "2026-12-18T03:11:07.2702300+00:00",
+  "generated_at": "2026-12-18T03:45:32.1708061+00:00",
+  "evaluated_at": "2026-12-18T03:45:32.1708061+00:00",
   "source_updated_at": "2026-12-17T17:03:21Z",
   "head_sha": "c8099a897480e3722850c6013952dec84cabe92c",
-  "needs_revalidation": true,
-  "proposed_comments": [],
-  "actions": []
+  "needs_revalidation": false,
+  "proposed_comments": [
+    {
+      "id": "52619-preserve-complete-frames",
+      "kind": "inline",
+      "title": "Preserve each completed touchpad frame across the raw-input handoff",
+      "severity": "medium",
+      "path": "src/modules/GrabAndMove/GrabAndMove/InputSource.cpp",
+      "line": 385,
+      "side": "RIGHT",
+      "in_diff": true,
+      "body": "### Preserve each completed touchpad frame across the raw-input handoff\r\n\r\n**Severity:** `medium`\r\n\r\n**Affected code:** `InputSource.cpp:TouchpadMonitor::OnRawInput`, the `WM_INPUT` handler in `main.cpp`, and `TouchpadMove::OnReport`.\r\n\r\n**Problem:** `OnRawInput` iterates all `dwCount` reports and calls `PublishContacts` for each completed frame, but returns only a boolean. The window procedure calls `OnTouchpadReport` once after that loop, and the recognizer then reads only the monitor's latest state. If one packet contains a two-finger motion frame followed by an all-fingers-up frame, the lift overwrites the new coordinates before the recognizer can consume them.\r\n\r\n**Why it matters:** An active resize can finish using the previous coordinates instead of its final motion. `Cancel` already flushes the recognizer's cached drag/pinch state, but that cannot recover a frame which never crossed this handoff. This applies when multiple completed frames arrive in one packet; it does not require splitting an incomplete hybrid frame.\r\n\r\n**Suggested change:**\r\n- Preserve and deliver completed contact snapshots in order, either as they are published or through a queue drained by the caller.\r\n- Deliver the last motion before its lift/completion transition, while retaining the current assembly of partial hybrid reports. A single boolean plus the final monitor state cannot represent both transitions.\r\n\r\n**Verification:** Add a regression at the raw-input/recognizer boundary with a final two-finger movement and a lift in the same packet. Check that the last coordinates reach the resize before completion, alongside single-frame and partial-hybrid-frame cases.",
+      "confidence": {
+        "score": 96,
+        "rationale": "Exact producer, overwritten fields, single consumer notification, and cancellation cache traced on the matching upstream head. The conditional multi-frame failure is source-proven; no device prevalence or hardware reproduction is claimed."
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "pr52619-complete-frame-review",
+      "type": "post_review",
+      "label": "Post completed-frame handoff review",
+      "review": {
+        "event": "COMMENT"
+      }
+    }
+  ]
 }
