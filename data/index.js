@@ -4902,44 +4902,41 @@ window.BOARD_INDEX = {
       "review_decision": "REVIEW_REQUIRED",
       "ci_state": null,
       "merge_state": "BLOCKED",
-      "track": "review",
-      "stage": "awaiting_review_approval",
-      "owes": "us",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": true,
-      "agent_status": "review",
-      "proposed_open": 1,
-      "primary_action": {
-        "type": "post_review",
-        "label": "Post remaining unposted failure-guard suggestion"
-      },
-      "needs_revalidation": false,
       "id": "pr-51687",
       "kind": "pr",
       "number": 51687,
       "url": "https://github.com/microsoft/PowerToys/pull/51687",
-      "title": "Runner: stop recreating the autorun task on every launch",
       "author": "jackeddisciple",
       "state": "open",
-      "is_draft": false,
       "is_community": true,
       "mine": false,
       "is_cmdpal": false,
-      "labels": [
-        "Product-General",
-        "Ready for review"
-      ],
       "assignees": [
         "LegendaryBlair"
       ],
       "created_at": "2026-10-28T19:14:24Z",
-      "updated_at": "2026-12-17T14:31:55Z",
       "comments": 5,
+      "track": "review",
+      "stage": "awaiting_author",
+      "owes": "author",
+      "pending_author": true,
+      "waiting_since": "2026-12-17T14:31:52Z",
+      "has_artifact": true,
+      "agent_status": "review",
+      "title": "Runner: stop recreating the autorun task on every launch",
+      "updated_at": "2026-12-17T14:31:55Z",
+      "is_draft": false,
+      "labels": [
+        "Product-General",
+        "Ready for review"
+      ],
+      "proposed_open": 0,
+      "primary_action": null,
       "assessment": {
         "policy": "pr-readiness-v1",
         "decision": "needs_revalidation"
-      }
+      },
+      "needs_revalidation": false
     },
     {
       "issue_type": null,
