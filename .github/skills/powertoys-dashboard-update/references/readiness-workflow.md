@@ -4,6 +4,13 @@ Assessors follow the PR skill's
 [review-readiness.md](../../powertoys-pr-review/references/review-readiness.md).
 Scores are advisory metadata, not permission to request or publish a cloud review.
 
+Use its materiality test before parking a PR for context: bounded implementation
+details within established contracts can score 4 without new maintainer approval.
+Reserve score 3 for a specific material decision or missing core evidence, not
+every unanswered review question. On final score-3 bundles, evaluate the existing
+localized-feedback exception without changing the scores or weakening complete
+proposal coverage, the four-comment budget, validation or posting authority.
+
 ## Two queues, one coordinator and publisher
 
 `Get-StalePrReviewQueue.ps1` returns independent `stale_prs` (cloud/context work)
@@ -17,6 +24,11 @@ accepts `-PullRequestsJsonPath` or `-PullRequestsInput`, explicit `-Numbers`, an
 `-IncludeCmdPal`. It excludes CmdPal by default. Assess only live eligible PRs.
 Current scores are complete assessment work, even if low; `-ReassessHolds`
 explicitly reassesses them. `-RefreshVolume` refreshes current final volume.
+
+Installing clarified v3 guidance does not rescore existing records. For an
+explicitly requested calibration recheck, use a selected `-Numbers` scope with
+`-ReassessHolds` and fresh source/discussion evidence; do not bulk relabel holds,
+request another cloud review or build solely to change scores.
 
 Run plans contain independent `selected_prs` and `selected_assessments`; these
 sets need not match. Dispatch `assignments` to cloud-review workers and
@@ -99,6 +111,11 @@ compatibility check for explicitly validating a legacy embedded assessment,
 not the gate for publishing a standalone assessment. Scores and `needed` fields
 are dashboard metadata, never GitHub comment bodies or a `hold` action. Four
 green scores do not authorize posting, approval or merge.
+
+Report first-three direction/completeness results separately from feedback
+availability and publication safety. `nothing_to_post` is not a failed PR;
+pending reviews, context uncertainty, stale evidence and comment-quality holds
+are distinct categories. A low auto-post percentage is not a PR rejection rate.
 
 Legacy embedded `review_readiness` remains a read-only fallback when no
 independent record is declared. Migrate by copying validated public scores and

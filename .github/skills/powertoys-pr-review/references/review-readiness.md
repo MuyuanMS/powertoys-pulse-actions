@@ -18,8 +18,9 @@ bug-fix-only scope, weighted five-score rubric or posting authority.
    with evidence and the specific decision/foundation needed. This describes
    the assessment only; it never stops the independent cloud-review queue.
 4. Score 3 means **needs context**, not a product rejection. Read relevant
-   discussions/source in a bounded context pass. If still uncertain, return the
-   missing evidence and retry when context changes or the maintainer requests it.
+   discussions/source in a bounded context pass and apply the materiality test
+   below. If a material decision remains uncertain, return the missing evidence
+   and retry when context changes or the maintainer requests it.
    Do not repeatedly launch cloud reviews for uncertainty or suppress the PR.
 5. Before a review exists, volume is **null/pending**, not zero, regardless
    of the first three scores. Run/resume cloud review whenever a valid current
@@ -66,9 +67,9 @@ in public GitHub comment bodies. No independent schedule is required.
 
 | Dimension | 5 | 4 | 3 | 2 | 1 |
 |---|---|---|---|---|---|
-| `feature_behavior` | Preserves established behavior or explicit scoped maintainer agreement | Within established intent; bounded normal-review details | Intent/agreement applicability unclear | Material new behavior without established agreement | Conflicts with explicit accepted direction |
-| `architecture` | Established architecture or explicitly agreed redesign | Within accepted architecture; bounded decisions | Architectural impact/agreement unclear | Material redesign without agreement | Conflicts with explicit architectural decision |
-| `completeness` | Core outcome, integration and essential considerations present | Core present; localized reviewable gaps | Insufficient evidence | Substantial foundations/integration missing | Mainly scaffold; core largely missing |
+| `feature_behavior` | Preserves established behavior or explicit scoped maintainer agreement | Within established intent; bounded normal-review details | Material behavior/intent decision unresolved | Material new behavior without established agreement | Conflicts with explicit accepted direction |
+| `architecture` | Established architecture or explicitly agreed redesign | Within accepted architecture; bounded decisions | Material architectural contract/ownership decision unresolved | Material redesign without agreement | Conflicts with explicit architectural decision |
+| `completeness` | Core outcome, integration and essential considerations present | Core present; localized reviewable gaps | Evidence for core outcome/integration insufficient | Substantial foundations/integration missing | Mainly scaffold; core largely missing |
 | `volume` | 0–3 comments | 4 | 5–10 | 11–20 | 21+ |
 
 Novelty, size or multiple ordinary defects alone are not penalties. A "bug fix"
@@ -81,6 +82,59 @@ Record each agreement's maintainer, public URL, evidence and `scope` (`behavior`
 approval and CI-trigger commands are not agreement. Reuse earlier decisions
 only when they cover current scope; product agreement is not architectural
 approval. A score 4 can follow clearly established intent without new approval.
+
+## Materiality before uncertainty
+
+Apply this pass to each of the first three dimensions. Do not require a new
+maintainer approval for every implementation choice, or treat an unanswered
+review question as proof that the PR's overall direction is unsettled.
+
+1. Establish the baseline from pinned source, supported behavior, existing
+   contracts and scoped decisions. Separate an actual requirement or objection
+   from a reviewer preference, possible future consolidation or author proposal.
+   Existing accepted patterns can establish scope; silence cannot approve a
+   material new feature or redesign.
+2. If the core outcome and integration are present and a question can be
+   addressed within established product/architectural contracts, it is normally
+   a bounded review detail compatible with score 4. Missing fresh sign-off,
+   an unanswered local question, an ordinary defect or an optional refactor
+   does not by itself justify score 3. Explain the baseline and bounded scope
+   in the rationale; do not invent an agreement or claim the detail is correct.
+3. Before assigning score 3, name the **material unresolved decision** and
+   explain how its answer could change the supported behavior contract,
+   architectural boundary/ownership, or whether the core outcome is implemented.
+   Cite the relevant source/discussion and make `needed` a specific decision or
+   missing core evidence, not a generic request for maintainer approval.
+   If only a normal implementation detail remains, keep it in review rather
+   than manufacturing a direction hold.
+4. Preserve grounded score 1/2 holds for conflicting accepted direction,
+   materially unagreed new behavior/redesign or missing substantial foundations.
+   Do not promote those cases merely because some localized fixes are useful.
+   Conversely, missing build tools, runtime checks or private review receipts
+   alone do not prove that the implementation lacks its core foundations.
+   Record validation gaps honestly in their own lane; passing direction scores
+   never waive a required check or certify untested behavior.
+5. On every final assessment with a genuine score 3 and no first-three score
+   1/2, evaluate the localized feedback exception below against the actual
+   complete proposal bundle.
+   Do not stop at the PR-level uncertainty if independent corrections can be
+   proved. Keep the score, clarification and full evidence requirements; if
+   independence cannot be established, retain `needs_context` with the reason.
+
+Use these anchors, not predetermined scores for individual PRs:
+
+| Question or evidence | Treatment |
+| --- | --- |
+| Local TitleBar sizing/API choice inside an accepted UI migration | Normally bounded implementation review, not by itself unsettled architecture |
+| Local error handling, cleanup or an ordinary assertion defect within an established contract | Review the concrete defect; do not automatically downgrade overall direction/completeness |
+| Unsettled shared process/credential ownership, supported privilege boundary or a substantial renderer/dependency replacement | A material contract decision; determine applicable agreement and evidence before scoring |
+| A chosen behavior policy removes an established supported user path | A substantive behavior-contract concern, not merely missing sign-off |
+| A test-migration PR removes essential discovered regression coverage without a usable integrated replacement | A possible foundational completeness gap; inspect the replacement rather than counting added tests |
+
+A score 4 does not answer an open review question, resolve a thread, invalidate
+an author's rebuttal or authorize a conflicting comment. Read the strongest
+counterevidence and validate each finding independently. Never score to reach
+a target pass percentage or confuse readiness eligibility with merge readiness.
 
 If volume exceeds four, or completeness is 1/2, retain **one private-to-GitHub
 maintainer summary on the dashboard** for human triage. Never discard findings,
@@ -96,6 +150,12 @@ and remain a hold with a consolidated summary. The earlier provisional v2
 ten-comment allowance is not the active rule. Neither direction agreement nor
 the localized exception can relax this four-comment budget.
 No averaging, truncation, regrouping or dropping unresolved automatic roots.
+
+The materiality clarification retains policy v3, schema version 1 and all
+numeric thresholds. It does not automatically rescore existing assessments.
+On an explicitly requested calibration recheck, reassess pinned source and
+current discussion before changing a score; retain genuine decisions and holds.
+Never bulk-promote old score-3 records or rewrite their original evidence.
 
 The 186-record calibration snapshot had 16 eligible, 80 nothing-to-post,
 57 awaiting-review, 28 needs-context and 5 hold records under v1. All four
@@ -144,6 +204,9 @@ even within the four-comment budget, retaining the specific open direction decis
 Keep each score 3 and its `needed` clarification; never raise scores to use this
 path. Index summaries label this `eligibility_scope: localized_feedback`.
 
+Evaluate this path even when the overall PR is not ready for human acceptance;
+the question is whether every proposed correction remains valid whichever way
+the recorded material decisions are resolved. It is not permission to post.
 The exception permits only concrete regressions/corrections in existing behavior;
 not a proposed product direction, speculative redesign, missing foundational
 implementation, or an unanswered rebuttal about that very finding. It cannot
