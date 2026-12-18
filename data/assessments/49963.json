@@ -1,60 +1,79 @@
 {
   "schema_version": 1,
-  "policy": "pr-readiness-v1",
+  "policy": "pr-readiness-v3",
   "phase": "preflight",
-  "head_sha": "84671b79a4d286848e6f93c375a5a05932509fb3",
-  "assessed_at": "2026-12-16T07:11:36.0189429+00:00",
-  "source_updated_at": "2026-12-11T17:48:03Z",
-  "decision": "needs_context",
-  "maintainer_summary": "First-three source-backed scores are unchanged. The final unposted author-wait proposal remainder is empty, but final feedback volume cannot be established: eleven separate unresolved thread roots have unestablished automation and a separately attributable historical AI root must not be discarded just because source changed. Outdated flags and fix replies are not resolution. The architecture context score and volume uncertainty are independent of native coverage, author wait, and any separate review operation.",
+  "head_sha": "245ba0d092f494885a98790cee62721198fa2a5a",
+  "assessed_at": "2026-12-18T03:39:09.623143+00:00",
+  "source_updated_at": "2026-12-17T23:58:53Z",
+  "decision": "awaiting_review",
+  "maintainer_summary": "Current-head intent, architecture and implementation coverage each score 4. The three previously requested behavior corrections have corresponding source changes and regression-test sources; optional Source-API cleanup is deferred. Final feedback volume remains unknown because substantive current-head review coverage and comment-specific automation/resolution evidence are incomplete. This preflight assessment is neither a clean review nor merge approval.",
   "dimensions": {
     "feature_behavior": {
       "score": 4,
-      "rationale": "Removing preview flicker fits established Peek navigation; positive feedback does not establish approval of every later navigation change.",
+      "rationale": "The actual scope is smoother existing Peek navigation: retain the displayed image until its replacement is decoded, reuse image/informational previewers, and delay brief loading indicators. These implement the established reports in #34515 and #50019. Excluding ordinary folders from FileNotSupported implements #50016, with its intent explicitly explained in the current discussion. Paced key repeats and monitor/copy/focus corrections remain bounded navigation details, not a new product workflow. This is not a claim that all timing or native presentation behavior has been validated.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/pull/49963",
-        "https://github.com/microsoft/PowerToys/pull/49963/files",
         "https://github.com/microsoft/PowerToys/issues/34515",
         "https://github.com/microsoft/PowerToys/issues/50016",
-        "https://github.com/microsoft/PowerToys/issues/50019"
+        "https://github.com/microsoft/PowerToys/issues/50019",
+        "https://github.com/microsoft/PowerToys/pull/49963#issuecomment-7824112668",
+        "https://github.com/microsoft/PowerToys/blob/245ba0d092f494885a98790cee62721198fa2a5a/src/modules/peek/Peek.FilePreviewer/FilePreview.xaml.cs#L365-L410",
+        "https://github.com/microsoft/PowerToys/blob/245ba0d092f494885a98790cee62721198fa2a5a/src/modules/peek/Peek.FilePreviewer/Previewers/UnsupportedFilePreviewer/UnsupportedFilePreviewer.cs#L147-L160"
       ],
       "needed": null
     },
     "architecture": {
-      "score": 3,
-      "rationale": "Rebinding live previewer instances, double buffering and paced navigation change cancellation/ownership contracts across the preview lifecycle; current scope needs explicit architectural reconciliation.",
+      "score": 4,
+      "rationale": "This head extends the existing previewer/factory and dispatcher architecture with an explicit reusable interface, captured request/item checks, coherent source/dimension frames and a small navigation pacer. The scoped maintainer review explicitly says the frame snapshot and pacer have useful responsibilities and do not need a broader redesign. Its three specific monitor, dispatched-copy and pending-navigation asks now have corresponding production integration and focused regression-test sources. The remaining parallel Source API was explicitly optional and deferred by the author. These are bounded ownership/presentation decisions, not evidence that an unagreed replacement architecture is required; this is not merge approval.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/pull/49963",
-        "https://github.com/microsoft/PowerToys/pull/49963/files",
-        "https://github.com/microsoft/PowerToys/blob/84671b79a4d286848e6f93c375a5a05932509fb3/src/modules/peek/Peek.FilePreviewer/Previewers/Interfaces/IReusablePreviewer.cs",
-        "https://github.com/microsoft/PowerToys/blob/84671b79a4d286848e6f93c375a5a05932509fb3/src/modules/peek/Peek.UI/Models/NavigationPacer.cs",
-        "https://github.com/microsoft/PowerToys/pull/49963#pullrequestreview-5466677947"
+        "https://github.com/microsoft/PowerToys/pull/49963#pullrequestreview-5466677947",
+        "https://github.com/microsoft/PowerToys/blob/245ba0d092f494885a98790cee62721198fa2a5a/src/modules/peek/Peek.FilePreviewer/Previewers/Interfaces/IReusablePreviewer.cs#L9-L22",
+        "https://github.com/microsoft/PowerToys/blob/245ba0d092f494885a98790cee62721198fa2a5a/src/modules/peek/Peek.FilePreviewer/Models/ImagePreviewFrame.cs#L11-L36",
+        "https://github.com/microsoft/PowerToys/blob/245ba0d092f494885a98790cee62721198fa2a5a/src/modules/peek/Peek.UI/Helpers/LaunchMonitorTarget.cs#L11-L41",
+        "https://github.com/microsoft/PowerToys/blob/245ba0d092f494885a98790cee62721198fa2a5a/src/modules/peek/Peek.UI/Models/NavigationPacer.cs#L75-L112",
+        "https://github.com/microsoft/PowerToys/blob/245ba0d092f494885a98790cee62721198fa2a5a/src/modules/peek/Peek.FilePreviewer/Previewers/MediaPreviewer/ImagePreviewer.cs#L184-L195",
+        "https://github.com/microsoft/PowerToys/pull/49963#discussion_r4970814742"
       ],
-      "needed": "Confirm current rebind/cancellation/commit ownership guarantees across selection, focus, copy and window placement, including the outstanding review's scope."
+      "needed": null
     },
     "completeness": {
       "score": 4,
-      "rationale": "Reusable interfaces, concrete previewers, controls, factory, navigation/window integration and regression sources are present.",
+      "rationale": "The core is implemented, not scaffold: factory selection and reuse are wired into FilePreview; both supported reusable previewers load and commit data; double-buffered presentation keeps per-frame bounds; spinner, scaling, navigation/delete/focus and invoking-monitor paths are integrated. The project includes the control and test references, and regression sources cover fallback, stale completion, queued copy, launch-monitor selection and navigation cancellation/suspension. All 42 changed files and exact-head blobs were collected. This assesses implementation coverage, not execution success or an exhaustive clean review.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/pull/49963",
-        "https://github.com/microsoft/PowerToys/pull/49963/files",
-        "https://github.com/microsoft/PowerToys/blob/84671b79a4d286848e6f93c375a5a05932509fb3/src/modules/peek/Peek.Common.UnitTests/ReusablePreviewerTests.cs",
-        "https://github.com/microsoft/PowerToys/blob/84671b79a4d286848e6f93c375a5a05932509fb3/src/modules/peek/Peek.FilePreviewer/FilePreview.xaml.cs"
+        "https://github.com/microsoft/PowerToys/blob/245ba0d092f494885a98790cee62721198fa2a5a/src/modules/peek/Peek.FilePreviewer/FilePreview.xaml.cs#L365-L512",
+        "https://github.com/microsoft/PowerToys/blob/245ba0d092f494885a98790cee62721198fa2a5a/src/modules/peek/Peek.FilePreviewer/Controls/DoubleBufferedImageControl.xaml.cs#L102-L145",
+        "https://github.com/microsoft/PowerToys/blob/245ba0d092f494885a98790cee62721198fa2a5a/src/modules/peek/Peek.FilePreviewer/Peek.FilePreviewer.csproj",
+        "https://github.com/microsoft/PowerToys/blob/245ba0d092f494885a98790cee62721198fa2a5a/src/modules/peek/Peek.Common.UnitTests/Peek.Common.UnitTests.csproj",
+        "https://github.com/microsoft/PowerToys/blob/245ba0d092f494885a98790cee62721198fa2a5a/src/modules/peek/Peek.Common.UnitTests/ReusablePreviewerTests.cs#L461-L526",
+        "https://github.com/microsoft/PowerToys/blob/245ba0d092f494885a98790cee62721198fa2a5a/src/modules/peek/Peek.Common.UnitTests/LaunchMonitorTargetTests.cs#L15-L117",
+        "https://github.com/microsoft/PowerToys/blob/245ba0d092f494885a98790cee62721198fa2a5a/src/modules/peek/Peek.Common.UnitTests/NavigationPacerTests.cs#L51-L115"
       ],
       "needed": null
     },
     "volume": {
       "score": null,
-      "rationale": "The actual final unposted author-wait proposal bundle is established and empty: all three required requests and two optional comments from current-head review 5466677947 are already posted. Its proposal digest is privately bound. Final volume remains unknown, not zero: eleven separate unresolved thread roots lack comment-specific automation provenance, and the independent historical AI report remains in the audit despite later source fixes. All current reviews, threads, nested replies and issue-comment pages were audited; summaries, replies and intake/CI notices are excluded.",
+      "rationale": "Final feedback volume is not established. The matching-head published record is a neutral status correction, not completed substantive review coverage; its empty proposal remainder cannot prove a zero-finding review. Complete discussion pagination finds eleven unresolved inline roots whose individual automation provenance is unestablished, plus a separately attributable historical AI report requiring resolution adjudication. Resolved threads, quoted repetitions, summary bodies, intake notices and follow-up replies are excluded; outdated flags and author fix claims are not resolution. Final counts and score remain pending.",
       "evidence": [
         "https://github.com/microsoft/PowerToys/pull/49963#pullrequestreview-5466677947",
         "https://github.com/microsoft/PowerToys/pull/49963#issuecomment-5352958374",
-        "https://github.com/microsoft/PowerToys/pull/49963#issuecomment-5352988011"
+        "https://github.com/microsoft/PowerToys/pull/49963#issuecomment-5352988011",
+        "https://github.com/microsoft/PowerToys/pull/49963#issuecomment-5366918774",
+        "https://github.com/microsoft/PowerToys/pull/49963#discussion_r4227389575",
+        "https://github.com/microsoft/PowerToys/pull/49963#discussion_r4227389587",
+        "https://github.com/microsoft/PowerToys/pull/49963#discussion_r4227389595"
       ],
       "needed": null
     }
   },
-  "agreements": [],
+  "agreements": [
+    {
+      "maintainer": "moooyo",
+      "url": "https://github.com/microsoft/PowerToys/pull/49963#pullrequestreview-5466677947",
+      "scope": [
+        "architecture"
+      ],
+      "evidence": "The frame snapshot and navigation pacer have useful responsibilities and do not need a broader redesign. Scoped to these components; the same review requested three behavior corrections and is not approval."
+    }
+  ],
   "volume": null,
   "number": 49963,
   "kind": "pr_assessment"
