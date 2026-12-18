@@ -386564,22 +386564,22 @@ window.BOARD_INDEX = {
         "type": "post_review",
         "label": "Post review"
       },
+      "needs_revalidation": false,
       "assessment": {
         "policy": "pr-readiness-v3",
-        "phase": "preflight",
-        "decision": "awaiting_review",
+        "phase": "post_review",
+        "decision": "eligible",
         "head_sha": "4ea63871ec85f96b47c2adbe2d8da175c9090a79",
-        "assessed_at": "2026-12-18T03:30:18.8963700+00:00",
+        "assessed_at": "2026-12-18T04:43:06.9576141+00:00",
         "source_updated_at": "2026-12-17T19:47:23Z",
         "scores": {
           "feature_behavior": 5,
           "architecture": 4,
           "completeness": 4,
-          "volume": null
+          "volume": 5
         },
         "eligibility_scope": "standard"
-      },
-      "needs_revalidation": false
+      }
     },
     {
       "track": null,
