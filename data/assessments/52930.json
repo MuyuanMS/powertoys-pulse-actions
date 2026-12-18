@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "policy": "pr-readiness-v3",
+  "phase": "preflight",
+  "head_sha": "7ff22d2acfd745099c0b4476159af0476250746b",
+  "assessed_at": "2026-12-18T03:12:56.4764999+00:00",
+  "source_updated_at": "2026-12-17T15:55:54Z",
+  "decision": "awaiting_review",
+  "maintainer_summary": null,
+  "dimensions": {
+    "feature_behavior": {
+      "score": 5,
+      "rationale": "Restores established OneNote query behavior: fresh result objects prevent repeated action-keyword prefixes, prefix leakage into global queries and cross-query mutation, and use the current theme icon. The existing PluginManager mutates result objects in place, independently supporting the reported failure; no new search semantics are introduced.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/issues/52913",
+        "https://github.com/microsoft/PowerToys/blob/7ff22d2acfd745099c0b4476159af0476250746b/src/modules/launcher/PowerLauncher/Plugin/PluginManager.cs#L251-L270",
+        "https://github.com/microsoft/PowerToys/blob/7ff22d2acfd745099c0b4476159af0476250746b/src/modules/launcher/Plugins/Microsoft.PowerToys.Run.Plugin.OneNote/Main.cs#L117-L145",
+        "https://github.com/microsoft/PowerToys/blob/7ff22d2acfd745099c0b4476159af0476250746b/src/modules/launcher/Plugins/Microsoft.PowerToys.Run.Plugin.OneNote/Main.cs#L161-L177"
+      ],
+      "needed": null
+    },
+    "architecture": {
+      "score": 5,
+      "rationale": "Retains the established IPlugin/IDelayedExecutionPlugin integration, LazyCache service, search-text cache key, one-day expiration, OneNote provider and page-opening path. Only the cached value changes from mutable launcher results to materialized pages; the internal constructor injection and existing test-project reference pattern keep the testing seam local. No launcher scheduling redesign is part of this PR.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/blob/7ff22d2acfd745099c0b4476159af0476250746b/src/modules/launcher/Plugins/Microsoft.PowerToys.Run.Plugin.OneNote/Main.cs#L23-L65",
+        "https://github.com/microsoft/PowerToys/blob/7ff22d2acfd745099c0b4476159af0476250746b/src/modules/launcher/Plugins/Microsoft.PowerToys.Run.Plugin.OneNote/Main.cs#L87-L145",
+        "https://github.com/microsoft/PowerToys/blob/7ff22d2acfd745099c0b4476159af0476250746b/src/modules/launcher/Plugins/Microsoft.PowerToys.Run.Plugin.OneNote/Microsoft.PowerToys.Run.Plugin.OneNote.csproj#L79-L83",
+        "https://github.com/microsoft/PowerToys/blob/7ff22d2acfd745099c0b4476159af0476250746b/src/modules/launcher/Wox.Test/Wox.Test.csproj#L24-L35"
+      ],
+      "needed": null
+    },
+    "completeness": {
+      "score": 5,
+      "rationale": "Both initial cached and delayed queries construct fresh results through the same mapping, preserving title, subtitle, action, context and tooltip fields while updating icons. Four focused regression tests cover repeated prefixes, global leakage, cross-phase object identity/origin queries and theme changes; friend-assembly access and the test-project reference are included. This is source-level coverage, not a claim that tests or product execution were performed.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/blob/7ff22d2acfd745099c0b4476159af0476250746b/src/modules/launcher/Plugins/Microsoft.PowerToys.Run.Plugin.OneNote/Main.cs#L117-L177",
+        "https://github.com/microsoft/PowerToys/blob/7ff22d2acfd745099c0b4476159af0476250746b/src/modules/launcher/Wox.Test/Plugins/OneNotePluginTest.cs#L72-L166",
+        "https://github.com/microsoft/PowerToys/blob/7ff22d2acfd745099c0b4476159af0476250746b/src/modules/launcher/Wox.Test/Wox.Test.csproj#L24-L35"
+      ],
+      "needed": null
+    },
+    "volume": {
+      "score": null,
+      "rationale": "Pending an actual matching-head review proposal payload and proposal-digest binding. The complete current PR discussion contains no review threads, submitted reviews, issue comments or inline comments, but that does not establish a final new-proposal count.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/pull/52930"
+      ],
+      "needed": null
+    }
+  },
+  "agreements": [],
+  "volume": null,
+  "number": 52930,
+  "kind": "pr_assessment"
+}
