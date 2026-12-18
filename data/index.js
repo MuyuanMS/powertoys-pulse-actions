@@ -85,7 +85,7 @@ window.BOARD_INDEX = {
     ]
   },
   "counts": {
-    "open_prs": 252,
+    "open_prs": 251,
     "open_issues": 11218,
     "community": 10345,
     "artifacts": 2274,
@@ -8072,22 +8072,11 @@ window.BOARD_INDEX = {
         "moooyo"
       ],
       "created_at": "2026-08-17T02:07:28Z",
-      "updated_at": "2026-12-17T23:58:53Z",
+      "updated_at": "2026-12-18T06:00:33Z",
       "comments": 19,
       "assessment": {
-        "policy": "pr-readiness-v3",
-        "phase": "preflight",
-        "decision": "awaiting_review",
-        "head_sha": "245ba0d092f494885a98790cee62721198fa2a5a",
-        "assessed_at": "2026-12-18T03:39:09.623143+00:00",
-        "source_updated_at": "2026-12-17T23:58:53Z",
-        "scores": {
-          "feature_behavior": 4,
-          "architecture": 4,
-          "completeness": 4,
-          "volume": null
-        },
-        "eligibility_scope": "standard"
+        "policy": "pr-readiness-v1",
+        "decision": "needs_revalidation"
       }
     },
     {
@@ -8328,22 +8317,11 @@ window.BOARD_INDEX = {
       ],
       "assignees": [],
       "created_at": "2026-07-11T21:23:17Z",
-      "updated_at": "2026-12-15T21:55:27Z",
-      "comments": 58,
+      "updated_at": "2026-12-18T05:53:08Z",
+      "comments": 59,
       "assessment": {
-        "policy": "pr-readiness-v3",
-        "phase": "preflight",
-        "decision": "awaiting_review",
-        "head_sha": "9541635f2d9152d9a9b4ce7418464d501f1fd302",
-        "assessed_at": "2026-12-18T04:12:55.1700731+00:00",
-        "source_updated_at": "2026-12-15T21:55:27Z",
-        "scores": {
-          "feature_behavior": 5,
-          "architecture": 4,
-          "completeness": 4,
-          "volume": null
-        },
-        "eligibility_scope": "standard"
+        "policy": "pr-readiness-v1",
+        "decision": "needs_revalidation"
       }
     },
     {
@@ -386522,22 +386500,11 @@ window.BOARD_INDEX = {
       ],
       "assignees": [],
       "created_at": "2026-12-04T00:38:46Z",
-      "updated_at": "2026-12-17T19:47:23Z",
+      "updated_at": "2026-12-18T05:53:40Z",
       "comments": 3,
       "assessment": {
-        "policy": "pr-readiness-v3",
-        "phase": "post_review",
-        "decision": "eligible",
-        "head_sha": "4ea63871ec85f96b47c2adbe2d8da175c9090a79",
-        "assessed_at": "2026-12-18T04:43:06.9576141+00:00",
-        "source_updated_at": "2026-12-17T19:47:23Z",
-        "scores": {
-          "feature_behavior": 5,
-          "architecture": 4,
-          "completeness": 4,
-          "volume": 5
-        },
-        "eligibility_scope": "standard"
+        "policy": "pr-readiness-v1",
+        "decision": "needs_revalidation"
       }
     },
     {
@@ -389756,6 +389723,20 @@ window.BOARD_INDEX = {
       }
     },
     {
+      "track": null,
+      "stage": null,
+      "owes": "us",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": false,
+      "agent_status": "none",
+      "issue_type": null,
+      "proposed_open": 0,
+      "primary_action": null,
+      "priority": null,
+      "review_decision": null,
+      "ci_state": null,
+      "merge_state": null,
       "id": "pr-52942",
       "kind": "pr",
       "number": 52942,
@@ -389767,70 +389748,11 @@ window.BOARD_INDEX = {
       "is_community": false,
       "mine": false,
       "is_cmdpal": false,
-      "track": null,
-      "stage": null,
-      "owes": "us",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": false,
-      "agent_status": "none",
-      "issue_type": null,
-      "proposed_open": 0,
-      "primary_action": null,
       "labels": [],
       "assignees": [],
       "created_at": "2026-12-18T05:13:54Z",
       "updated_at": "2026-12-18T05:13:54Z",
-      "comments": 0,
-      "priority": null,
-      "review_decision": null,
-      "ci_state": null,
-      "merge_state": null
-    },
-    {
-      "id": "pr-52941",
-      "kind": "pr",
-      "number": 52941,
-      "url": "https://github.com/microsoft/PowerToys/pull/52941",
-      "title": "[Build] Phase 1 build config, project graph, and Sparse MSIX optimizations",
-      "author": "moooyo",
-      "state": "open",
-      "is_draft": true,
-      "is_community": false,
-      "mine": false,
-      "is_cmdpal": true,
-      "track": null,
-      "stage": null,
-      "owes": "us",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": false,
-      "agent_status": "none",
-      "issue_type": null,
-      "proposed_open": 0,
-      "primary_action": null,
-      "labels": [
-        "Product-PowerRename",
-        "Product-Image Resizer",
-        "Product-Awake",
-        "Product-Mouse Utilities",
-        "Product-Hosts File Editor",
-        "Product-File Locksmith",
-        "Product-Environment Variables",
-        "Product-Workspaces",
-        "Product-New+",
-        "Product-Command Palette",
-        "Product-Find My Mouse",
-        "Product-Keyboard Manager"
-      ],
-      "assignees": [],
-      "created_at": "2026-12-18T05:13:42Z",
-      "updated_at": "2026-12-18T05:14:09Z",
-      "comments": 0,
-      "priority": null,
-      "review_decision": null,
-      "ci_state": null,
-      "merge_state": null
+      "comments": 0
     }
   ],
   "assessment_numbers": [
@@ -389963,5 +389885,5 @@ window.BOARD_INDEX = {
     52929,
     52928
   ],
-  "pr_inventory_updated_at": "2026-12-18T05:25:19.8918551+00:00"
+  "pr_inventory_updated_at": "2026-12-18T06:09:50.7500217+00:00"
 };
