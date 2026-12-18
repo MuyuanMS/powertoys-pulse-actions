@@ -2,66 +2,55 @@
   "schema_version": 1,
   "policy": "pr-readiness-v3",
   "phase": "post_review",
-  "head_sha": "1356ba0158519f7d811a4803bdb3fd2c02913c97",
-  "assessed_at": "2026-12-17T10:56:00Z",
-  "source_updated_at": "2026-12-15T08:49:11Z",
+  "head_sha": "760a0dabf4e98b6669c63639b61c0380ca28ec37",
+  "assessed_at": "2026-12-18T04:20:12.2199734+00:00",
+  "source_updated_at": "2026-12-18T03:54:03Z",
   "decision": "eligible",
   "proposal_digest": "12060a5366d974b20efad10719a0c7c82a81fbe30e722df26ae8698cdbbb428e",
   "maintainer_summary": null,
   "dimensions": {
     "feature_behavior": {
       "score": 4,
-      "rationale": "The migration preserves established WM_COPY-then-tagged-Ctrl+C auto-copy behavior, captured target validation, best-effort unchanged-clipboard outcome and no modifier restoration. Explicit target and cancellable modifier waits implement the scoped keyboard-safety direction in issue #52255; the final deadline check and deferred diagnostics are bounded implementation differences.",
+      "rationale": "The actual five-file diff extracts the existing WM_COPY-then-tagged-Ctrl+C auto-copy path rather than introducing a new user feature. The caller retains its captured target, cancellation predicate, no-forced-modifier-release policy, two attempts, 100 ms retry and 150/30 ms polling. The extra final sequence check is bounded; no materially new product direction is required. This is source-supported intent, not inferred maintainer agreement or a live-input validation claim.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/pull/52271/files",
-        "https://github.com/microsoft/PowerToys/issues/52255",
-        "https://github.com/microsoft/PowerToys/blob/1356ba0158519f7d811a4803bdb3fd2c02913c97/src/modules/AdvancedPaste/AdvancedPasteModuleInterface/dllmain.cpp"
+        "https://github.com/microsoft/PowerToys/blob/760a0dabf4e98b6669c63639b61c0380ca28ec37/src/modules/AdvancedPaste/AdvancedPasteModuleInterface/dllmain.cpp#L544-L620",
+        "https://github.com/microsoft/PowerToys/pull/52271/files"
       ],
       "needed": null
     },
     "architecture": {
       "score": 4,
-      "rationale": "A header-only Win32 helper beside input_injection reuses the established chord abstraction and injectable system API. Advanced Paste retains its existing worker and owns logging, cancellation and target checks. This is the shared-copy-helper layer explicitly scoped in issue #52255, not a new dispatcher or hook redesign.",
+      "rationale": "A header-only common utility composes the existing input_injection helper with injectable Win32 operations and structured results; Advanced Paste supplies policy, logging and its existing request-currency check. This follows the established utility/caller separation and does not add a service, new executable or hook-thread blocking call. No scoped maintainer architecture agreement is asserted.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/issues/52255",
-        "https://github.com/microsoft/PowerToys/blob/1356ba0158519f7d811a4803bdb3fd2c02913c97/src/common/utils/copy_selection.h",
-        "https://github.com/microsoft/PowerToys/pull/52271/files"
+        "https://github.com/microsoft/PowerToys/blob/760a0dabf4e98b6669c63639b61c0380ca28ec37/src/common/utils/copy_selection.h#L11-L65",
+        "https://github.com/microsoft/PowerToys/blob/760a0dabf4e98b6669c63639b61c0380ca28ec37/src/common/utils/input_injection.h#L12-L55",
+        "https://github.com/microsoft/PowerToys/blob/760a0dabf4e98b6669c63639b61c0380ca28ec37/src/modules/AdvancedPaste/AdvancedPasteModuleInterface/dllmain.cpp#L576-L620"
       ],
       "needed": null
     },
     "completeness": {
       "score": 4,
-      "rationale": "The current diff contains the helper, production Advanced Paste migration, project/filter integration and focused fake-based tests for WM_COPY, fallback, partial sends, retries, captured targets, cancellation and held modifiers. Core implementation is present; remaining timeout-edge details are localized review work. CmdPal and ZoomIt exclusions are explained by their different call paths, not missing foundations. This source assessment does not certify execution of tests.",
+      "rationale": "The helper, real Advanced Paste integration, test project/filter entries and focused fake-based tests are present, including cancellation, target selection, modifier waiting and partial injection. The retained non-divisible polling-budget contract/duration-assertion request is a localized API/test gap, not missing foundational integration. Source inspection does not certify the author-reported builds or UI tests.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/blob/1356ba0158519f7d811a4803bdb3fd2c02913c97/src/common/UnitTests-CommonUtils/CopySelection.Tests.cpp",
-        "https://github.com/microsoft/PowerToys/blob/1356ba0158519f7d811a4803bdb3fd2c02913c97/src/common/utils/copy_selection.h",
-        "https://github.com/microsoft/PowerToys/pull/52271/files"
+        "https://github.com/microsoft/PowerToys/blob/760a0dabf4e98b6669c63639b61c0380ca28ec37/src/common/utils/copy_selection.h#L137-L286",
+        "https://github.com/microsoft/PowerToys/blob/760a0dabf4e98b6669c63639b61c0380ca28ec37/src/common/UnitTests-CommonUtils/CopySelection.Tests.cpp#L15-L390",
+        "https://github.com/microsoft/PowerToys/blob/760a0dabf4e98b6669c63639b61c0380ca28ec37/src/common/UnitTests-CommonUtils/UnitTests-CommonUtils.vcxproj#L60-L66"
       ],
       "needed": null
     },
     "volume": {
       "score": 5,
-      "rationale": "The exact current-head review contains one standalone polling-contract/test request and no inline proposals or atomic groups. Complete live pagination found no submitted reviews, inline comments or review threads, and one automated intake notice with no independent finding. The sole proposal is new, so combined feedback volume is one. This count does not certify native cloud coverage, test execution or approval.",
+      "rationale": "The exact current-head proposal bundle has one general source-contract/test request and no additional inline or overall-body finding. Complete paginated upstream review and inline-comment inventories are empty; the sole issue comment is an explicitly marked GitHub Actions intake notice, not an independent review finding. One distinct new proposal plus zero unresolved automatic roots gives a combined count of one. This count is for this actual bundle, not a claim of completed cloud coverage.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/pull/52271",
+        "https://github.com/microsoft/PowerToys/pull/52271/files",
         "https://github.com/microsoft/PowerToys/pull/52271#issuecomment-7123768948",
-        "https://github.com/microsoft/PowerToys/blob/1356ba0158519f7d811a4803bdb3fd2c02913c97/src/common/utils/copy_selection.h#L135-L153",
-        "https://github.com/microsoft/PowerToys/blob/1356ba0158519f7d811a4803bdb3fd2c02913c97/src/common/UnitTests-CommonUtils/CopySelection.Tests.cpp#L276-L283"
+        "https://github.com/microsoft/PowerToys/blob/760a0dabf4e98b6669c63639b61c0380ca28ec37/src/common/utils/copy_selection.h#L137-L155",
+        "https://github.com/microsoft/PowerToys/blob/760a0dabf4e98b6669c63639b61c0380ca28ec37/src/common/UnitTests-CommonUtils/CopySelection.Tests.cpp#L80-L88"
       ],
       "needed": null
     }
   },
-  "agreements": [
-    {
-      "maintainer": "crutkas",
-      "url": "https://github.com/microsoft/PowerToys/issues/52255",
-      "scope": [
-        "behavior",
-        "architecture"
-      ],
-      "evidence": "The maintainer-authored proposal explicitly plans a shared copy-selection helper as step 4, using bounded safe input injection and moving hotkey work off the hook. This supports that scoped layer, not a claim that every implementation detail has been approved."
-    }
-  ],
+  "agreements": [],
   "volume": {
     "raw_proposed": 1,
     "distinct_new": 1,
@@ -71,7 +60,7 @@
       {
         "id": "copy-poll-budget-contract",
         "decision": "new",
-        "reason": "The single companion proposal asks the author to define the non-divisible polling-timeout contract and test requested sleep durations. No submitted review, inline root, issue finding or other proposal duplicates it. Related contract and regression-test steps are one coherent request; no additional finding is hidden in an overall review body.",
+        "reason": "No upstream review or inline feedback exists; the only issue comment is intake-only. This single general request covers the non-divisible requested-sleep contract and corresponding duration assertions, without duplicating another proposal or prescribing an untested replacement. Prior dashboard retention and historical fork reviews are not upstream delivery.",
         "duplicate_of": null
       }
     ],
