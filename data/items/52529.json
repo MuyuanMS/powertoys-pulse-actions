@@ -6,13 +6,13 @@
   "title": "[Command Not Found] Run PowerShell scripts asynchronously to prevent Settings UI freeze",
   "url": "https://github.com/microsoft/PowerToys/pull/52529",
   "track": "review",
-  "stage": "awaiting_review_approval",
-  "owes": "maintainer",
-  "pending_author": false,
-  "waiting_since": null,
-  "generated_at": "2026-12-18T03:47:22.0852911+00:00",
-  "evaluated_at": "2026-12-18T03:47:22.0853273+00:00",
-  "source_updated_at": "2026-12-17T19:47:23Z",
+  "stage": "awaiting_author",
+  "owes": "author",
+  "pending_author": true,
+  "waiting_since": "2026-12-18T05:53:40Z",
+  "generated_at": "2026-12-18T06:08:11.7813299+00:00",
+  "evaluated_at": "2026-12-18T06:08:11.7813299+00:00",
+  "source_updated_at": "2026-12-18T05:53:40Z",
   "head_sha": "4ea63871ec85f96b47c2adbe2d8da175c9090a79",
   "needs_revalidation": false,
   "proposed_comments": [
@@ -27,22 +27,37 @@
       "side": "RIGHT",
       "in_diff": true,
       "body": "### Preserve the operation owner across page navigation\r\n\r\n**Severity:** `medium`\r\n\r\n**Affected code:** `CmdNotFoundViewModel.ExecuteOperationAsync` and the lifetime of `CmdNotFoundPage`.\r\n\r\n**Problem:** `_isOperationRunning` and `IsOperationInProgress` belong to one view-model instance, while `CmdNotFoundPage` constructs a new view model on each uncached navigation. Start a slow installation, switch to another Settings page, then return before the script finishes: the original operation continues, but the new instance has its own guard and enables its commands after its requirements check.\r\n\r\n**Why it matters:** The new page can launch a second installation while the first is still running. These scripts operate on the same PowerShell modules, and module enable/disable operations also modify the same profile. Disabling commands on the original instance does not serialize those operations across navigation.\r\n\r\n**Suggested change:** Retain the operation owner and its busy/output state independently of the page lifetime, or deliberately reuse that owner when the page is revisited. Bind the returning page to that state so it cannot launch another mutating operation until the existing one completes.\r\n\r\n**Verification:** Add a regression test that holds an installation pending, recreates/revisits the page, and confirms that another install or uninstall cannot start and the busy state remains visible. Complete the first operation and check that commands become available again.",
+      "disposition": "withdrawn",
+      "reason": "Duplicate proposal suppressed: the same operation-lifetime correction is already requested upstream. The defect remains valid; this draft was not posted verbatim.",
+      "url": "https://github.com/microsoft/PowerToys/pull/52529#discussion_r4973474950",
       "confidence": {
         "score": 94,
         "rationale": "The exact upstream constructor creates a new view model; navigation does not cache this page, and the asynchronous operation guard and busy state are instance fields. The concern is overlapping operations, not a claimed reproduced corruption."
       }
     }
   ],
-  "actions": [
+  "actions": [],
+  "author_wait_evidence": [
     {
-      "id": "post-review",
-      "type": "post_review",
-      "label": "Post review",
-      "review": {
-        "event": "COMMENT",
-        "head_sha": "4ea63871ec85f96b47c2adbe2d8da175c9090a79"
-      }
+      "kind": "maintainer_request",
+      "created_at": "2026-12-18T05:53:40Z",
+      "url": "https://github.com/microsoft/PowerToys/pull/52529#discussion_r4973474950",
+      "author_reply_found": false,
+      "resolved": false
+    },
+    {
+      "kind": "maintainer_request",
+      "created_at": "2026-12-18T05:53:40Z",
+      "url": "https://github.com/microsoft/PowerToys/pull/52529#discussion_r4973474957",
+      "author_reply_found": false,
+      "resolved": false
+    },
+    {
+      "kind": "maintainer_request",
+      "created_at": "2026-12-18T05:53:40Z",
+      "url": "https://github.com/microsoft/PowerToys/pull/52529#discussion_r4973474963",
+      "author_reply_found": false,
+      "resolved": false
     }
-  ],
-  "author_wait_evidence": []
+  ]
 }
