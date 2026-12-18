@@ -6400,11 +6400,22 @@ window.BOARD_INDEX = {
         "type": "post_review",
         "label": "Post conditional Custom contract and round-trip coverage request"
       },
+      "needs_revalidation": false,
       "assessment": {
-        "policy": "pr-readiness-v1",
-        "decision": "needs_revalidation"
-      },
-      "needs_revalidation": false
+        "policy": "pr-readiness-v3",
+        "phase": "preflight",
+        "decision": "needs_context",
+        "head_sha": "0981f6d2c2b52178905feb288eabe250f643ae43",
+        "assessed_at": "2026-12-18T03:49:55.0397630+00:00",
+        "source_updated_at": "2026-12-17T14:29:27Z",
+        "scores": {
+          "feature_behavior": 3,
+          "architecture": 4,
+          "completeness": 4,
+          "volume": null
+        },
+        "eligibility_scope": "standard"
+      }
     },
     {
       "issue_type": null,
