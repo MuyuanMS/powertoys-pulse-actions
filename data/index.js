@@ -389534,11 +389534,22 @@ window.BOARD_INDEX = {
       ],
       "proposed_open": 0,
       "primary_action": null,
+      "needs_revalidation": false,
       "assessment": {
-        "policy": "pr-readiness-v1",
-        "decision": "needs_revalidation"
-      },
-      "needs_revalidation": false
+        "policy": "pr-readiness-v3",
+        "phase": "post_review",
+        "decision": "nothing_to_post",
+        "head_sha": "c0fb3560982ec27b3349ad27b43bc4cf1413c0e1",
+        "assessed_at": "2026-12-18T07:19:06.4988511+00:00",
+        "source_updated_at": "2026-12-18T06:59:21Z",
+        "scores": {
+          "feature_behavior": 4,
+          "architecture": 5,
+          "completeness": 4,
+          "volume": 5
+        },
+        "eligibility_scope": "standard"
+      }
     },
     {
       "track": null,
@@ -389794,11 +389805,22 @@ window.BOARD_INDEX = {
       ],
       "proposed_open": 0,
       "primary_action": null,
+      "needs_revalidation": false,
       "assessment": {
-        "policy": "pr-readiness-v1",
-        "decision": "needs_revalidation"
-      },
-      "needs_revalidation": false
+        "policy": "pr-readiness-v3",
+        "phase": "post_review",
+        "decision": "nothing_to_post",
+        "head_sha": "a45b8df736be49871c23f2fa48317f3d46ec8a36",
+        "assessed_at": "2026-12-18T07:19:08.5016857+00:00",
+        "source_updated_at": "2026-12-18T06:58:37Z",
+        "scores": {
+          "feature_behavior": 5,
+          "architecture": 5,
+          "completeness": 4,
+          "volume": 5
+        },
+        "eligibility_scope": "standard"
+      }
     }
   ],
   "pr_inventory_updated_at": "2026-12-18T06:25:50.0812088+00:00",
