@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "policy": "pr-readiness-v3",
+  "phase": "preflight",
+  "head_sha": "4ea63871ec85f96b47c2adbe2d8da175c9090a79",
+  "assessed_at": "2026-12-18T03:30:18.8963700+00:00",
+  "source_updated_at": "2026-12-17T19:47:23Z",
+  "decision": "awaiting_review",
+  "maintainer_summary": null,
+  "dimensions": {
+    "feature_behavior": {
+      "score": 5,
+      "rationale": "Restores the established expectation that Settings remains responsive during Command Not Found installation, explicitly reported in issue 52523. The existing requirements, PowerShell/preview fallback, install/uninstall scripts and GPO intent are retained; busy-state command gating and a progress indicator support that same operation rather than introduce a new module capability. Member moooyo explicitly supports this scoped direction; this is not treated as approval of every later implementation detail.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/issues/52523",
+        "https://github.com/microsoft/PowerToys/pull/52529#issuecomment-7407146788",
+        "https://github.com/microsoft/PowerToys/blob/4ea63871ec85f96b47c2adbe2d8da175c9090a79/src/settings-ui/Settings.UI/ViewModels/CmdNotFoundViewModel.cs#L189-L202",
+        "https://github.com/microsoft/PowerToys/blob/4ea63871ec85f96b47c2adbe2d8da175c9090a79/src/settings-ui/Settings.UI/ViewModels/CmdNotFoundViewModel.cs#L465-L535",
+        "https://github.com/microsoft/PowerToys/blob/4ea63871ec85f96b47c2adbe2d8da175c9090a79/src/settings-ui/Settings.UI/SettingsXAML/Views/CmdNotFoundPage.xaml#L153-L169"
+      ],
+      "needed": null
+    },
+    "architecture": {
+      "score": 4,
+      "rationale": "The change stays inside the existing Settings page/view-model and external PowerShell-script boundary. It uses the repository RelayCommand helper, DispatcherQueue property marshaling, a local single-operation guard and asynchronous process reads/wait; it does not add a service, shared host, package or module-wide redesign. Thread dispatch, callback ordering and command lifetime remain bounded implementation-review questions. The supportive product comment is not architectural sign-off.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/blob/4ea63871ec85f96b47c2adbe2d8da175c9090a79/src/settings-ui/Settings.UI/ViewModels/CmdNotFoundViewModel.cs#L57-L110",
+        "https://github.com/microsoft/PowerToys/blob/4ea63871ec85f96b47c2adbe2d8da175c9090a79/src/settings-ui/Settings.UI/ViewModels/CmdNotFoundViewModel.cs#L240-L332",
+        "https://github.com/microsoft/PowerToys/blob/4ea63871ec85f96b47c2adbe2d8da175c9090a79/src/settings-ui/Settings.UI/ViewModels/CmdNotFoundViewModel.cs#L346-L373",
+        "https://github.com/microsoft/PowerToys/blob/4ea63871ec85f96b47c2adbe2d8da175c9090a79/src/settings-ui/Settings.UI/Helpers/RelayCommand.cs#L10-L33"
+      ],
+      "needed": null
+    },
+    "completeness": {
+      "score": 4,
+      "rationale": "The core async process runner, constructor requirements check, all five user commands, streamed/final log updates, exception cleanup, GPO-aware busy gating and XAML progress integration are present rather than scaffold. Five focused tests cover nonblocking execution, overlap prevention, GPO, output parsing and failure recovery. Those tests inject a runner and null DispatcherQueue, leaving real dispatch/preview/process/UI interaction as localized validation concerns, not missing foundations. Author-reported builds/UI results and automated intake notices are not independent validation or proof of incompleteness.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/blob/4ea63871ec85f96b47c2adbe2d8da175c9090a79/src/settings-ui/Settings.UI/ViewModels/CmdNotFoundViewModel.cs#L240-L332",
+        "https://github.com/microsoft/PowerToys/blob/4ea63871ec85f96b47c2adbe2d8da175c9090a79/src/settings-ui/Settings.UI/ViewModels/CmdNotFoundViewModel.cs#L380-L535",
+        "https://github.com/microsoft/PowerToys/blob/4ea63871ec85f96b47c2adbe2d8da175c9090a79/src/settings-ui/Settings.UI/SettingsXAML/Views/CmdNotFoundPage.xaml#L55-L65",
+        "https://github.com/microsoft/PowerToys/blob/4ea63871ec85f96b47c2adbe2d8da175c9090a79/src/settings-ui/Settings.UI/SettingsXAML/Views/CmdNotFoundPage.xaml#L153-L169",
+        "https://github.com/microsoft/PowerToys/blob/4ea63871ec85f96b47c2adbe2d8da175c9090a79/src/settings-ui/Settings.UI.UnitTests/ViewModelTests/CmdNotFoundViewModelTests.cs#L15-L174"
+      ],
+      "needed": null
+    },
+    "volume": {
+      "score": null,
+      "rationale": "Pending the actual finalized matching-head review/proposal bundle and its duplicate/count reconciliation. The current review lane is neutral cloud-pending, not an adjudicated zero-finding review. Live submitted reviews and review threads are empty; the two automated top-level notices are telemetry/intake process messages, not code-finding roots. These observations cannot establish final proposal volume.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/pull/52529",
+        "https://github.com/microsoft/PowerToys/pull/52529#issuecomment-7818641553",
+        "https://github.com/microsoft/PowerToys/pull/52529#issuecomment-7818641557"
+      ],
+      "needed": null
+    }
+  },
+  "agreements": [
+    {
+      "maintainer": "moooyo",
+      "url": "https://github.com/microsoft/PowerToys/pull/52529#issuecomment-7407146788",
+      "scope": [
+        "behavior"
+      ],
+      "evidence": "Repository MEMBER comment: \"good idea. I want to do it a year ago but forgot to do...\" supports eliminating the existing Command Not Found Settings freeze. It predates the current head and is used only for the unchanged responsiveness intent, not the current async implementation or architecture."
+    }
+  ],
+  "volume": null,
+  "number": 52529,
+  "kind": "pr_assessment"
+}
