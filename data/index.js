@@ -389515,8 +389515,8 @@ window.BOARD_INDEX = {
         "phase": "post_review",
         "decision": "nothing_to_post",
         "head_sha": "c0fb3560982ec27b3349ad27b43bc4cf1413c0e1",
-        "assessed_at": "2026-12-18T07:19:06.4988511+00:00",
-        "source_updated_at": "2026-12-18T06:59:21Z",
+        "assessed_at": "2026-12-18T10:19:46.5228418+00:00",
+        "source_updated_at": "2026-12-18T10:06:26Z",
         "scores": {
           "feature_behavior": 4,
           "architecture": 5,
