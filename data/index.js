@@ -85,7 +85,7 @@ window.BOARD_INDEX = {
     ]
   },
   "counts": {
-    "open_prs": 250,
+    "open_prs": 252,
     "open_issues": 11218,
     "community": 10345,
     "artifacts": 2274,
@@ -385044,18 +385044,6 @@ window.BOARD_INDEX = {
       "review_decision": "REVIEW_REQUIRED",
       "ci_state": null,
       "merge_state": "BLOCKED",
-      "id": "pr-52338",
-      "kind": "pr",
-      "number": 52338,
-      "url": "https://github.com/microsoft/PowerToys/pull/52338",
-      "author": "Agodoy31",
-      "state": "open",
-      "is_community": true,
-      "mine": false,
-      "is_cmdpal": false,
-      "assignees": [],
-      "created_at": "2026-11-24T21:23:12Z",
-      "comments": 8,
       "track": "review",
       "stage": "completed_no_action",
       "owes": "none",
@@ -385063,15 +385051,28 @@ window.BOARD_INDEX = {
       "waiting_since": null,
       "has_artifact": true,
       "agent_status": "review",
+      "proposed_open": 0,
+      "primary_action": null,
+      "needs_revalidation": false,
+      "id": "pr-52338",
+      "kind": "pr",
+      "number": 52338,
+      "url": "https://github.com/microsoft/PowerToys/pull/52338",
       "title": "[Runner] Return empty list from GetAllConflicts when no conflict exists",
-      "updated_at": "2026-12-18T04:30:27Z",
+      "author": "Agodoy31",
+      "state": "open",
       "is_draft": false,
+      "is_community": true,
+      "mine": false,
+      "is_cmdpal": false,
       "labels": [
         "Product-General",
         "Ready for review"
       ],
-      "proposed_open": 0,
-      "primary_action": null,
+      "assignees": [],
+      "created_at": "2026-11-24T21:23:12Z",
+      "updated_at": "2026-12-18T04:30:27Z",
+      "comments": 8,
       "assessment": {
         "policy": "pr-readiness-v3",
         "phase": "preflight",
@@ -385086,8 +385087,7 @@ window.BOARD_INDEX = {
           "volume": null
         },
         "eligibility_scope": "standard"
-      },
-      "needs_revalidation": false
+      }
     },
     {
       "issue_type": null,
@@ -388513,7 +388513,7 @@ window.BOARD_INDEX = {
       ],
       "assignees": [],
       "created_at": "2026-12-15T02:15:59Z",
-      "updated_at": "2026-12-18T04:17:25Z",
+      "updated_at": "2026-12-18T05:18:48Z",
       "comments": 1
     },
     {
@@ -389513,7 +389513,7 @@ window.BOARD_INDEX = {
       ],
       "assignees": [],
       "created_at": "2026-12-18T00:34:20Z",
-      "updated_at": "2026-12-18T02:38:17Z",
+      "updated_at": "2026-12-18T05:10:03Z",
       "comments": 1
     },
     {
@@ -389754,9 +389754,85 @@ window.BOARD_INDEX = {
         },
         "eligibility_scope": "standard"
       }
+    },
+    {
+      "id": "pr-52942",
+      "kind": "pr",
+      "number": 52942,
+      "url": "https://github.com/microsoft/PowerToys/pull/52942",
+      "title": "[CI] Phase 1 pipeline caching, slim PR artifacts, and nightly/installer cleanup",
+      "author": "moooyo",
+      "state": "open",
+      "is_draft": true,
+      "is_community": false,
+      "mine": false,
+      "is_cmdpal": false,
+      "track": null,
+      "stage": null,
+      "owes": "us",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": false,
+      "agent_status": "none",
+      "issue_type": null,
+      "proposed_open": 0,
+      "primary_action": null,
+      "labels": [],
+      "assignees": [],
+      "created_at": "2026-12-18T05:13:54Z",
+      "updated_at": "2026-12-18T05:13:54Z",
+      "comments": 0,
+      "priority": null,
+      "review_decision": null,
+      "ci_state": null,
+      "merge_state": null
+    },
+    {
+      "id": "pr-52941",
+      "kind": "pr",
+      "number": 52941,
+      "url": "https://github.com/microsoft/PowerToys/pull/52941",
+      "title": "[Build] Phase 1 build config, project graph, and Sparse MSIX optimizations",
+      "author": "moooyo",
+      "state": "open",
+      "is_draft": true,
+      "is_community": false,
+      "mine": false,
+      "is_cmdpal": true,
+      "track": null,
+      "stage": null,
+      "owes": "us",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": false,
+      "agent_status": "none",
+      "issue_type": null,
+      "proposed_open": 0,
+      "primary_action": null,
+      "labels": [
+        "Product-PowerRename",
+        "Product-Image Resizer",
+        "Product-Awake",
+        "Product-Mouse Utilities",
+        "Product-Hosts File Editor",
+        "Product-File Locksmith",
+        "Product-Environment Variables",
+        "Product-Workspaces",
+        "Product-New+",
+        "Product-Command Palette",
+        "Product-Find My Mouse",
+        "Product-Keyboard Manager"
+      ],
+      "assignees": [],
+      "created_at": "2026-12-18T05:13:42Z",
+      "updated_at": "2026-12-18T05:14:09Z",
+      "comments": 0,
+      "priority": null,
+      "review_decision": null,
+      "ci_state": null,
+      "merge_state": null
     }
   ],
-  "pr_inventory_updated_at": "2026-12-18T04:46:05.0747796+00:00",
   "assessment_numbers": [
     52257,
     52256,
@@ -389886,5 +389962,6 @@ window.BOARD_INDEX = {
     52930,
     52929,
     52928
-  ]
+  ],
+  "pr_inventory_updated_at": "2026-12-18T05:25:19.8918551+00:00"
 };
