@@ -88,7 +88,7 @@ window.BOARD_INDEX = {
     "open_prs": 251,
     "open_issues": 11218,
     "community": 10345,
-    "artifacts": 2274,
+    "artifacts": 2275,
     "assessments": 129
   },
   "impact": {
@@ -2372,7 +2372,8 @@ window.BOARD_INDEX = {
     52928,
     52929,
     52930,
-    52935
+    52935,
+    52529
   ],
   "items": [
     {
@@ -386527,16 +386528,7 @@ window.BOARD_INDEX = {
       "comments": 1
     },
     {
-      "track": null,
-      "stage": null,
-      "owes": "us",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": false,
-      "agent_status": "none",
       "issue_type": null,
-      "proposed_open": 0,
-      "primary_action": null,
       "priority": null,
       "review_decision": null,
       "ci_state": null,
@@ -386545,21 +386537,33 @@ window.BOARD_INDEX = {
       "kind": "pr",
       "number": 52529,
       "url": "https://github.com/microsoft/PowerToys/pull/52529",
-      "title": "[Command Not Found] Run PowerShell scripts asynchronously to prevent Settings UI freeze",
       "author": "niels9001",
       "state": "open",
-      "is_draft": false,
       "is_community": false,
       "mine": false,
       "is_cmdpal": false,
+      "assignees": [],
+      "created_at": "2026-12-04T00:38:46Z",
+      "comments": 3,
+      "track": "review",
+      "stage": "awaiting_review_approval",
+      "owes": "maintainer",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": true,
+      "agent_status": "review",
+      "title": "[Command Not Found] Run PowerShell scripts asynchronously to prevent Settings UI freeze",
+      "updated_at": "2026-12-17T19:47:23Z",
+      "is_draft": false,
       "labels": [
         "Needs-Author-Feedback",
         "Product-Settings"
       ],
-      "assignees": [],
-      "created_at": "2026-12-04T00:38:46Z",
-      "updated_at": "2026-12-17T19:47:23Z",
-      "comments": 3,
+      "proposed_open": 1,
+      "primary_action": {
+        "type": "post_review",
+        "label": "Post review"
+      },
       "assessment": {
         "policy": "pr-readiness-v3",
         "phase": "preflight",
@@ -386574,7 +386578,8 @@ window.BOARD_INDEX = {
           "volume": null
         },
         "eligibility_scope": "standard"
-      }
+      },
+      "needs_revalidation": false
     },
     {
       "track": null,
