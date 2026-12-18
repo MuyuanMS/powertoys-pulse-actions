@@ -1,61 +1,67 @@
 {
   "schema_version": 1,
   "policy": "pr-readiness-v3",
-  "phase": "post_review",
-  "head_sha": "b7cc39219b086bcfdb1c8ff4265698c586524781",
-  "assessed_at": "2026-12-17T10:43:38.4125998+00:00",
-  "source_updated_at": "2026-12-16T20:26:31Z",
-  "decision": "eligible",
-  "proposal_digest": "857bba49aaca779f34902edc0ac00f49105c8293070e16c969d88f2bd4acb748",
-  "maintainer_summary": "Touch support has maintainer support, but this original pinch-only head is not the later single-modifier, selectable drag/pinch engine-B/dropdown implementation selected in discussion. Confirm or update the intended merge target; feature_behavior remains 3. The only finalized feedback is an independent low-severity correction to the existing debug invariant for intentional active buttonless moves, not a product-direction recommendation, assertion crash or release failure. With one new proposal and no existing unresolved automatic roots, only localized feedback qualifies under v3; this is neither merge approval nor upstream posting authority.",
+  "phase": "preflight",
+  "head_sha": "c8099a897480e3722850c6013952dec84cabe92c",
+  "assessed_at": "2026-12-18T03:23:02.5756171+00:00",
+  "source_updated_at": "2026-12-17T17:03:21Z",
+  "decision": "awaiting_review",
+  "maintainer_summary": null,
   "dimensions": {
     "feature_behavior": {
-      "score": 3,
-      "rationale": "Touch/touchpad window manipulation has substantive maintainer support, but current-head applicability is unresolved. The pinned patch offers per-device move/pinch toggles and pinch-only resizing. Subsequent discussion selects a single-modifier dropdown and engine B with exclusive drag/pinch modes; the maintainer reports implementing that on a separate branch. That scoped agreement must not be transferred to this older implementation, nor treated as rejection of touch support.",
+      "score": 4,
+      "rationale": "This changed head implements the selectable, exclusive drag/pinch engine and shared-modifier settings discussed with foxmsft, rather than the older pinch-only head. The current commit list includes the explicitly selected engine-B commit and the subsequent settings update; the author confirms replacing this PR with that branch. Current settings supply independent move/resize switches and a drag/pinch dropdown, with gestures off by default. Both nonmouse hosts pass opposite-edge resize false, consistent with the explicit mouse-only direction. This resolves the prior merge-target applicability question on evidence, not by inheriting agreement or treating praise/CI as approval. Gesture/device edge cases remain ordinary review; these scoped choices are not a blanket endorsement of every behavioral detail.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/blob/b7cc39219b086bcfdb1c8ff4265698c586524781/src/settings-ui/Settings.UI/SettingsXAML/Views/GrabAndMovePage.xaml#L62-L84",
-        "https://github.com/microsoft/PowerToys/blob/b7cc39219b086bcfdb1c8ff4265698c586524781/src/modules/GrabAndMove/GrabAndMove/PinchMath.h#L26-L57",
-        "https://github.com/microsoft/PowerToys/pull/52619#issuecomment-7657099553",
         "https://github.com/microsoft/PowerToys/pull/52619#issuecomment-7775265370",
         "https://github.com/microsoft/PowerToys/pull/52619#issuecomment-7776252834",
-        "https://github.com/microsoft/PowerToys/pull/52619#issuecomment-7784678192"
+        "https://github.com/microsoft/PowerToys/pull/52619#issuecomment-7784678192",
+        "https://github.com/microsoft/PowerToys/pull/52619#issuecomment-7810768214",
+        "https://github.com/microsoft/PowerToys/pull/52619#issuecomment-7812808284",
+        "https://github.com/microsoft/PowerToys/pull/52619#issuecomment-7813118263",
+        "https://github.com/microsoft/PowerToys/blob/c8099a897480e3722850c6013952dec84cabe92c/src/settings-ui/Settings.UI/SettingsXAML/Views/GrabAndMovePage.xaml#L72-L92",
+        "https://github.com/microsoft/PowerToys/blob/c8099a897480e3722850c6013952dec84cabe92c/src/settings-ui/Settings.UI.Library/GrabAndMoveProperties.cs#L23-L30",
+        "https://github.com/microsoft/PowerToys/blob/c8099a897480e3722850c6013952dec84cabe92c/src/modules/GrabAndMove/GrabAndMove/main.cpp#L3254-L3264",
+        "https://github.com/microsoft/PowerToys/blob/c8099a897480e3722850c6013952dec84cabe92c/src/modules/GrabAndMove/GrabAndMove/main.cpp#L3471-L3480"
       ],
-      "needed": "Confirm whether this original pinch-only head is still the intended review/merge target, or update the PR to the agreed single-modifier selectable drag/pinch implementation and reassess that new head."
+      "needed": null
     },
     "architecture": {
       "score": 4,
-      "rationale": "The complete patch stays within the existing GrabAndMove process, settings path, message loop and window interaction pipeline. New HID monitoring and touch/touchpad state machines call host adapters that reuse BeginInteraction, RequestTargetUpdate and target eligibility; settings use existing model/view-model notification patterns. The touch-catching overlay and shared resize scheduling/overlay changes are substantive but bounded implementation review, not a new service or cross-module redesign. Maintainer engine-B selection is recorded only for its actual scope, not as architectural approval of this head.",
+      "rationale": "The complete current diff remains inside the GrabAndMove module, its existing process/interface, message loop, window interaction pipeline and settings model/view-model path. HID acquisition and separate touch/touchpad state machines call host adapters that reuse target eligibility and BeginInteraction/RequestTargetUpdate. Source-aware state, resize geometry, overlay pacing and asynchronous process launch are substantive but bounded implementation changes, not a new service or cross-module redesign. Engine-B selection supports that specific gesture design; it does not prove separate maintainer agreement with every overlay or lifecycle change. Those remain reviewable details rather than a demonstrated unsettled architectural direction.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/blob/b7cc39219b086bcfdb1c8ff4265698c586524781/src/modules/GrabAndMove/GrabAndMove/InputSource.cpp#L159-L178",
-        "https://github.com/microsoft/PowerToys/blob/b7cc39219b086bcfdb1c8ff4265698c586524781/src/modules/GrabAndMove/GrabAndMove/TouchMove.h#L30-L62",
-        "https://github.com/microsoft/PowerToys/blob/b7cc39219b086bcfdb1c8ff4265698c586524781/src/modules/GrabAndMove/GrabAndMove/main.cpp#L3049-L3189",
-        "https://github.com/microsoft/PowerToys/blob/b7cc39219b086bcfdb1c8ff4265698c586524781/src/modules/GrabAndMove/GrabAndMove/main.cpp#L3268-L3425",
-        "https://github.com/microsoft/PowerToys/blob/b7cc39219b086bcfdb1c8ff4265698c586524781/src/modules/GrabAndMove/GrabAndMove/main.cpp#L3890-L3934",
-        "https://github.com/microsoft/PowerToys/blob/b7cc39219b086bcfdb1c8ff4265698c586524781/src/settings-ui/Settings.UI/ViewModels/GrabAndMoveViewModel.cs#L135-L194"
+        "https://github.com/microsoft/PowerToys/pull/52619#issuecomment-7776252834",
+        "https://github.com/microsoft/PowerToys/blob/c8099a897480e3722850c6013952dec84cabe92c/src/modules/GrabAndMove/GrabAndMove/TouchMove.h#L38-L69",
+        "https://github.com/microsoft/PowerToys/blob/c8099a897480e3722850c6013952dec84cabe92c/src/modules/GrabAndMove/GrabAndMove/TouchpadMove.h#L28-L51",
+        "https://github.com/microsoft/PowerToys/blob/c8099a897480e3722850c6013952dec84cabe92c/src/modules/GrabAndMove/GrabAndMove/main.cpp#L3162-L3269",
+        "https://github.com/microsoft/PowerToys/blob/c8099a897480e3722850c6013952dec84cabe92c/src/modules/GrabAndMove/GrabAndMove/main.cpp#L3341-L3488",
+        "https://github.com/microsoft/PowerToys/blob/c8099a897480e3722850c6013952dec84cabe92c/src/modules/GrabAndMove/GrabAndMoveModuleInterface/dllmain.cpp",
+        "https://github.com/microsoft/PowerToys/blob/c8099a897480e3722850c6013952dec84cabe92c/src/settings-ui/Settings.UI/ViewModels/GrabAndMoveViewModel.cs"
       ],
       "needed": null
     },
     "completeness": {
       "score": 4,
-      "rationale": "For the submitted touch extension, core acquisition, one-finger movement, two-finger pinch geometry, gesture completion/cancellation, runtime/settings integration, localization resources and project inclusion are present across all 14 changed files. This is implemented functionality rather than scaffolding. Automated gesture/settings tests and developer documentation are not included at this head; the author reports device testing, not independent validation. The later selectable-mode implementation is a direction applicability question above, not proof that the submitted core is missing.",
+      "rationale": "All 21 changed files include implemented input acquisition, touch and touchpad move/resize state machines, exclusive drag/pinch geometry, completion/cancellation paths, settings serialization/view-model/IPC and localized controls, project inclusion, developer documentation and focused standalone tests. This is an integrated feature, not scaffolding. The source-aware debug invariant now accepts intentional buttonless touch/touchpad interactions, so the former localized diagnostic request does not survive. Tests and multi-device use are source/author evidence only: no independent compile, hardware, UI or product validation was performed for this assessment. The standalone tests do not establish exhaustive integration coverage; remaining validation and localized correctness questions are not evidence of missing core foundations.",
       "evidence": [
         "https://github.com/microsoft/PowerToys/pull/52619",
-        "https://github.com/microsoft/PowerToys/blob/b7cc39219b086bcfdb1c8ff4265698c586524781/src/modules/GrabAndMove/GrabAndMove/GrabAndMove.vcxproj#L170-L184",
-        "https://github.com/microsoft/PowerToys/blob/b7cc39219b086bcfdb1c8ff4265698c586524781/src/modules/GrabAndMove/GrabAndMove/TouchMove.cpp#L194-L442",
-        "https://github.com/microsoft/PowerToys/blob/b7cc39219b086bcfdb1c8ff4265698c586524781/src/modules/GrabAndMove/GrabAndMove/TouchpadMove.cpp#L87-L246",
-        "https://github.com/microsoft/PowerToys/blob/b7cc39219b086bcfdb1c8ff4265698c586524781/src/modules/GrabAndMove/GrabAndMove/main.cpp#L3854-L3860",
-        "https://github.com/microsoft/PowerToys/blob/b7cc39219b086bcfdb1c8ff4265698c586524781/src/modules/GrabAndMove/GrabAndMove/main.cpp#L4179-L4190",
-        "https://github.com/microsoft/PowerToys/blob/b7cc39219b086bcfdb1c8ff4265698c586524781/src/settings-ui/Settings.UI.Library/GrabAndMoveProperties.cs#L11-L39"
+        "https://github.com/microsoft/PowerToys/pull/52619#issuecomment-7810174394",
+        "https://github.com/microsoft/PowerToys/pull/52619#issuecomment-7813260623",
+        "https://github.com/microsoft/PowerToys/blob/c8099a897480e3722850c6013952dec84cabe92c/src/modules/GrabAndMove/GrabAndMove/main.cpp#L564-L568",
+        "https://github.com/microsoft/PowerToys/blob/c8099a897480e3722850c6013952dec84cabe92c/src/modules/GrabAndMove/GrabAndMove/GrabAndMove.vcxproj#L170-L187",
+        "https://github.com/microsoft/PowerToys/blob/c8099a897480e3722850c6013952dec84cabe92c/src/modules/GrabAndMove/GrabAndMove/TouchpadMove.cpp",
+        "https://github.com/microsoft/PowerToys/blob/c8099a897480e3722850c6013952dec84cabe92c/src/modules/GrabAndMove/GrabAndMove/TouchMove.cpp",
+        "https://github.com/microsoft/PowerToys/blob/c8099a897480e3722850c6013952dec84cabe92c/src/modules/GrabAndMove/Tests/GestureTests.cpp",
+        "https://github.com/microsoft/PowerToys/blob/c8099a897480e3722850c6013952dec84cabe92c/src/modules/GrabAndMove/Tests/GestureSettingsTests.cs",
+        "https://github.com/microsoft/PowerToys/blob/c8099a897480e3722850c6013952dec84cabe92c/src/modules/GrabAndMove/Tests/GestureSwitchTests.cs",
+        "https://github.com/microsoft/PowerToys/blob/c8099a897480e3722850c6013952dec84cabe92c/doc/devdocs/modules/grabandmove.md#L41-L86"
       ],
       "needed": null
     },
     "volume": {
-      "score": 5,
-      "rationale": "The actual finalized matching-head proposal contains one low-severity debug-invariant request, with no companion general finding or atomic group. Complete fresh pagination covers 21 issue comments, zero submitted reviews, zero inline comments and zero review threads. The CI and intake bot notices contain no findings; the remaining unchanged dialogue concerns demos, devices and product direction, not this invariant. One distinct new proposal plus zero existing unresolved automatic roots gives combined volume one.",
+      "score": null,
+      "rationale": "Pending the actual finalized matching-head proposal bundle and complete proposal/count adjudication. The new review is explicitly pending; its empty neutral artifact is not a substantive completed zero-finding review. Historical feedback is not copied to the changed head. A complete current upstream discussion inventory was read, but that alone cannot determine final proposed volume.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/pull/52619",
-        "https://github.com/microsoft/PowerToys/blob/b7cc39219b086bcfdb1c8ff4265698c586524781/src/modules/GrabAndMove/GrabAndMove/main.cpp#L545-L571",
-        "https://github.com/microsoft/PowerToys/blob/b7cc39219b086bcfdb1c8ff4265698c586524781/src/modules/GrabAndMove/GrabAndMove/main.cpp#L3069-L3092"
+        "https://github.com/microsoft/PowerToys/pull/52619"
       ],
       "needed": null
     }
@@ -67,7 +73,7 @@
       "scope": [
         "behavior"
       ],
-      "evidence": "Wants a single modifier (Win or Alt) to build muscle memory. Scoped behavioral direction; does not establish acceptance of the current original pinch-only controls."
+      "evidence": "Explicit preference for one modifier, Win or Alt, to train muscle memory. Applied only to the shared-modifier approach, not a claim that every modifier default has separately been accepted."
     },
     {
       "maintainer": "foxmsft",
@@ -76,46 +82,18 @@
         "behavior",
         "architecture"
       ],
-      "evidence": "Explicitly selects Engine B from the linked separate-modes branch. Latest follow-up reports adopting commit 2da5512f761d plus settings changes on foxmsft/gnm-touch. Agreement is for that alternative implementation, not a blanket approval of upstream head b7cc3921."
+      "evidence": "Explicit selection of Engine B from the separate-modes branch. Unlike the prior head, the current commit list contains 2da5512f761da4b906a29aff3049647358434827 and the following settings-dropdown commit c37db2efb8f0df517c49ff6852d38bb03de33f40. Scope is the exclusive gesture engine and selection design, not all backend changes."
+    },
+    {
+      "maintainer": "foxmsft",
+      "url": "https://github.com/microsoft/PowerToys/pull/52619#issuecomment-7813118263",
+      "scope": [
+        "behavior"
+      ],
+      "evidence": "Keep the shift-opposite resize on the mouse only. Current touch and touchpad adapters explicitly begin interactions with oppositeEdgeResize false."
     }
   ],
-  "feedback_scope": {
-    "kind": "localized_existing_behavior",
-    "unresolved_dimensions": [
-      "feature_behavior"
-    ],
-    "findings": [
-      {
-        "id": "52619-buttonless-invariant",
-        "independence_rationale": "This corrects the existing ValidateInputState diagnostic contract for the active Move/None state that both input hosts intentionally establish on the pinned head. It neither endorses this head as the merge target nor chooses pinch versus drag, modifier policy, dropdown versus toggles, or engine B. Those unresolved behavior choices do not change the pinned-head contradiction between BeginInteraction storing a legitimate target/action and the unchanged non-idle predicate rejecting its absent mouse button. The request keeps pending-mouse, mouse-resize and target/action checks rather than proposing a new gesture or broad redesign; if a later head removes the state, that head requires reassessment.",
-        "counterevidence_disposition": "The predicate is Debug-only OutputDebugStringW, not an assertion crash or release malfunction, and only emits when CompleteHook observes the active state. The final request explicitly preserves those limitations and offers no executable replacement. Gestures are opt-in and device demos do not inspect this predicate. Maintainer enthusiasm and engine-B/dropdown agreement concern a different branch and do not rebut this localized current-head diagnostic defect. Source proof and retained exact-source/data checks support only that narrow correction; no new native build, device-delivery or frequency claim is made.",
-        "evidence": [
-          "https://github.com/microsoft/PowerToys/blob/b7cc39219b086bcfdb1c8ff4265698c586524781/src/modules/GrabAndMove/GrabAndMove/main.cpp#L545-L571",
-          "https://github.com/microsoft/PowerToys/blob/b7cc39219b086bcfdb1c8ff4265698c586524781/src/modules/GrabAndMove/GrabAndMove/main.cpp#L2317-L2332",
-          "https://github.com/microsoft/PowerToys/blob/b7cc39219b086bcfdb1c8ff4265698c586524781/src/modules/GrabAndMove/GrabAndMove/main.cpp#L2591-L2601",
-          "https://github.com/microsoft/PowerToys/blob/b7cc39219b086bcfdb1c8ff4265698c586524781/src/modules/GrabAndMove/GrabAndMove/main.cpp#L3069-L3092",
-          "https://github.com/microsoft/PowerToys/blob/b7cc39219b086bcfdb1c8ff4265698c586524781/src/modules/GrabAndMove/GrabAndMove/main.cpp#L3283-L3304",
-          "https://github.com/microsoft/PowerToys/pull/52619#issuecomment-7776252834",
-          "https://github.com/microsoft/PowerToys/pull/52619#issuecomment-7784678192"
-        ]
-      }
-    ]
-  },
-  "volume": {
-    "raw_proposed": 1,
-    "distinct_new": 1,
-    "existing_unresolved_automatic": 0,
-    "combined": 1,
-    "proposals": [
-      {
-        "id": "52619-buttonless-invariant",
-        "decision": "new",
-        "reason": "The sole finalized proposal corrects the existing debug predicate's rejection of the intentional active Move/None state. No other proposal overlaps it, and none of the fully paginated upstream issue comments, reviews, inline comments or threads reports this diagnostic contradiction. No atomic group or standalone general finding exists in the actual bundle.",
-        "duplicate_of": null
-      }
-    ],
-    "existing_comments": []
-  },
+  "volume": null,
   "number": 52619,
   "kind": "pr_assessment"
 }
