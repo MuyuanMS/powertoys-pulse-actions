@@ -387665,8 +387665,8 @@ window.BOARD_INDEX = {
         "phase": "preflight",
         "decision": "awaiting_review",
         "head_sha": "7d11411ea1cc898b315049dccc0a93c2e8459dc1",
-        "assessed_at": "2026-12-17T04:22:45.5863776+00:00",
-        "source_updated_at": "2026-12-16T22:28:20Z",
+        "assessed_at": "2026-12-18T04:07:45.3400843+00:00",
+        "source_updated_at": "2026-12-18T03:43:16Z",
         "scores": {
           "feature_behavior": 4,
           "architecture": 4,
@@ -388635,8 +388635,8 @@ window.BOARD_INDEX = {
         "phase": "preflight",
         "decision": "needs_context",
         "head_sha": "69e1a4b848aa4ac0d5f3657faf0808c977738a42",
-        "assessed_at": "2026-12-17T04:16:38.225765+00:00",
-        "source_updated_at": "2026-12-16T14:26:32Z",
+        "assessed_at": "2026-12-18T04:06:33.2506748+00:00",
+        "source_updated_at": "2026-12-18T03:45:38Z",
         "scores": {
           "feature_behavior": 4,
           "architecture": 3,
