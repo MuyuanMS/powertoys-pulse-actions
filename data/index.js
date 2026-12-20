@@ -385771,6 +385771,20 @@ window.BOARD_INDEX = {
       "review_decision": null,
       "ci_state": null,
       "merge_state": null,
+      "id": "pr-52298",
+      "kind": "pr",
+      "number": 52298,
+      "url": "https://github.com/microsoft/PowerToys/pull/52298",
+      "author": "niels9001",
+      "state": "open",
+      "is_community": false,
+      "mine": false,
+      "is_cmdpal": false,
+      "assignees": [
+        "Copilot"
+      ],
+      "created_at": "2026-11-23T09:38:50Z",
+      "comments": 2,
       "track": "review",
       "stage": "awaiting_author",
       "owes": "author",
@@ -385778,34 +385792,20 @@ window.BOARD_INDEX = {
       "waiting_since": "2026-12-03T16:18:49Z",
       "has_artifact": true,
       "agent_status": "review",
-      "proposed_open": 0,
-      "primary_action": null,
-      "needs_revalidation": false,
-      "id": "pr-52298",
-      "kind": "pr",
-      "number": 52298,
-      "url": "https://github.com/microsoft/PowerToys/pull/52298",
       "title": "[Color Picker] Allow minimizing the editor and make always-on-top optional",
-      "author": "niels9001",
-      "state": "open",
+      "updated_at": "2026-12-20T13:53:50Z",
       "is_draft": false,
-      "is_community": false,
-      "mine": false,
-      "is_cmdpal": false,
       "labels": [
         "Product-Color Picker",
         "Ready for review"
       ],
-      "assignees": [
-        "Copilot"
-      ],
-      "created_at": "2026-11-23T09:38:50Z",
-      "updated_at": "2026-12-20T13:53:50Z",
-      "comments": 2,
+      "proposed_open": 0,
+      "primary_action": null,
       "assessment": {
         "policy": "pr-readiness-v1",
         "decision": "needs_revalidation"
-      }
+      },
+      "needs_revalidation": false
     },
     {
       "track": null,
