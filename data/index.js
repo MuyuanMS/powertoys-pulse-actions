@@ -88,7 +88,7 @@ window.BOARD_INDEX = {
     "open_prs": 266,
     "open_issues": 11218,
     "community": 10347,
-    "artifacts": 2273,
+    "artifacts": 2274,
     "assessments": 134
   },
   "impact": {
@@ -2371,7 +2371,8 @@ window.BOARD_INDEX = {
     52935,
     52529,
     52943,
-    52960
+    52960,
+    52953
   ],
   "items": [
     {
@@ -389997,34 +389998,35 @@ window.BOARD_INDEX = {
       "kind": "pr",
       "number": 52953,
       "url": "https://github.com/microsoft/PowerToys/pull/52953",
-      "title": "build(powerlauncher): upgrade ScipBe.Common.Office.OneNote from 3.0.1 to 3.1.1",
       "author": "crutkas",
       "state": "open",
-      "is_draft": false,
       "is_community": false,
       "mine": false,
       "is_cmdpal": false,
-      "track": null,
-      "stage": null,
-      "owes": "us",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": false,
-      "agent_status": "none",
       "issue_type": null,
-      "proposed_open": 0,
-      "primary_action": null,
-      "labels": [
-        "Ready for review"
-      ],
       "assignees": [],
       "created_at": "2026-12-18T16:08:28Z",
-      "updated_at": "2026-12-18T16:08:58Z",
       "comments": 1,
       "priority": null,
       "review_decision": null,
       "ci_state": null,
-      "merge_state": null
+      "merge_state": null,
+      "track": "review",
+      "stage": "completed_no_action",
+      "owes": "none",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": true,
+      "agent_status": "review",
+      "title": "build(powerlauncher): upgrade ScipBe.Common.Office.OneNote from 3.0.1 to 3.1.1",
+      "updated_at": "2026-12-18T16:08:58Z",
+      "is_draft": false,
+      "labels": [
+        "Ready for review"
+      ],
+      "proposed_open": 0,
+      "primary_action": null,
+      "needs_revalidation": false
     },
     {
       "id": "pr-52952",
