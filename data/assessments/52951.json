@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "policy": "pr-readiness-v3",
+  "phase": "preflight",
+  "head_sha": "357f0042c41b5452469a71866afd7482bad008dd",
+  "assessed_at": "2026-12-20T14:36:19.9435831+00:00",
+  "source_updated_at": "2026-12-18T16:17:29Z",
+  "decision": "awaiting_review",
+  "maintainer_summary": null,
+  "dimensions": {
+    "feature_behavior": {
+      "score": 5,
+      "rationale": "Restores the established Find My Mouse requirement that the spotlight follow the pointer smoothly, reported in issue 42918 and acknowledged by vanzue. The same maintainer invited the specifically described compositor-based fix. Pinned source retains activation, exclusions, virtual-screen positioning, click-through behavior, fade/zoom and settings entry points; it changes rendering hosting rather than introducing a new supported user policy. This direction score does not verify the reported latency measurements.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/issues/42918",
+        "https://github.com/microsoft/PowerToys/issues/42918#issuecomment-3446044609",
+        "https://github.com/microsoft/PowerToys/issues/42918#issuecomment-7789095037",
+        "https://github.com/microsoft/PowerToys/issues/42918#issuecomment-7840089879",
+        "https://github.com/microsoft/PowerToys/blob/357f0042c41b5452469a71866afd7482bad008dd/src/modules/MouseUtils/FindMyMouse/FindMyMouse.cpp#L510-L593"
+      ],
+      "needed": null
+    },
+    "architecture": {
+      "score": 4,
+      "rationale": "The baseline is an in-process, module-thread-owned HWND and composition visual tree. The PR replaces the local XAML-island bridge with a system compositor DesktopWindowTarget and current-thread system DispatcherQueue, an existing MouseHighlighter pattern at the same pinned head. It does not move process ownership, introduce a new dependency or change runner/settings contracts. Apartment/queue teardown and physical-pixel coordinate correctness require focused normal review within that boundary, not an unresolved product or architectural direction decision. The maintainer invitation is not claimed as approval of every implementation detail.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/blob/357f0042c41b5452469a71866afd7482bad008dd/src/modules/MouseUtils/FindMyMouse/FindMyMouse.cpp#L702-L765",
+        "https://github.com/microsoft/PowerToys/blob/357f0042c41b5452469a71866afd7482bad008dd/src/modules/MouseUtils/FindMyMouse/FindMyMouse.cpp#L996-L1038",
+        "https://github.com/microsoft/PowerToys/blob/357f0042c41b5452469a71866afd7482bad008dd/src/modules/MouseUtils/MouseHighlighter/MouseHighlighter.cpp#L193-L223",
+        "https://github.com/microsoft/PowerToys/blob/357f0042c41b5452469a71866afd7482bad008dd/src/modules/MouseUtils/MouseHighlighter/MouseHighlighter.cpp#L1114-L1153",
+        "https://github.com/microsoft/PowerToys/issues/42918#issuecomment-7789095037",
+        "https://github.com/microsoft/PowerToys/issues/42918#issuecomment-7840089879"
+      ],
+      "needed": null
+    },
+    "completeness": {
+      "score": 4,
+      "rationale": "The core replacement is implemented and integrated: queue creation, HWND target/root attachment, mask/color/opacity/radius animations, cursor movement and runtime settings all use the system composition objects. Existing module enable/disable and settings integration remain present; the full PR diff contains this implementation plus removal of obsolete spelling entries, not scaffold or removal of essential discovered regression coverage. The description reports a swapped-DLL test, but this assessment independently establishes source integration only. Missing automated tests and unverified mixed-DPI, display-change and rapid-disable runtime behavior remain bounded validation gaps, not evidence that the core foundations are missing.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/pull/52951",
+        "https://github.com/microsoft/PowerToys/pull/52951/files",
+        "https://github.com/microsoft/PowerToys/blob/357f0042c41b5452469a71866afd7482bad008dd/src/modules/MouseUtils/FindMyMouse/FindMyMouse.cpp#L641-L978",
+        "https://github.com/microsoft/PowerToys/blob/357f0042c41b5452469a71866afd7482bad008dd/src/modules/MouseUtils/FindMyMouse/dllmain.cpp#L135-L175",
+        "https://github.com/microsoft/PowerToys/blob/357f0042c41b5452469a71866afd7482bad008dd/src/modules/MouseUtils/FindMyMouse/FindMyMouse.vcxproj"
+      ],
+      "needed": null
+    },
+    "volume": {
+      "score": null,
+      "rationale": "Pending the actual completed matching-head review proposal bundle and its adjudication. The current saved item is review_in_progress with an empty neutral proposal envelope, not a completed zero-finding review. Complete live upstream discussion currently contains no review threads, inline comments or submitted reviews; the Azure Pipelines notice and CLA response are not independent findings. That inventory cannot establish final new-proposal volume or a final proposal digest.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/pull/52951"
+      ],
+      "needed": null
+    }
+  },
+  "agreements": [
+    {
+      "maintainer": "vanzue",
+      "url": "https://github.com/microsoft/PowerToys/issues/42918#issuecomment-7840089879",
+      "scope": [
+        "behavior"
+      ],
+      "evidence": "After the author described the observed lag, proposed a system-compositor spotlight modeled on Mouse Highlighter and linked the implementation branch, vanzue replied \"Yes, Please! Thank you!\" to raising the PR. This supports the smooth-following fix direction and invitation to submit it, not full architectural or merge approval."
+    }
+  ],
+  "volume": null,
+  "number": 52951,
+  "kind": "pr_assessment"
+}
