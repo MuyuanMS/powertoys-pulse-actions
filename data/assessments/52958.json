@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "policy": "pr-readiness-v3",
+  "phase": "preflight",
+  "head_sha": "f37c4019c2996d5375c0214dfd3c064bc2c94065",
+  "assessed_at": "2026-12-20T14:26:07.9380585Z",
+  "source_updated_at": "2026-12-18T16:45:28Z",
+  "decision": "awaiting_review",
+  "maintainer_summary": null,
+  "dimensions": {
+    "feature_behavior": {
+      "score": 4,
+      "rationale": "Keeps the established Quick Accent character-set editing, selection persistence, readiness and re-entrancy behavior. The change moves dismissal from Page.Unloaded to non-cancelled navigation to avoid teardown-time Hide while retaining dismissal before page replacement. Baseline source and merged predecessor #52818 establish this existing workflow; no new product policy or removed supported user path is identified. Native close ordering remains a bounded review/validation question, not a demand for fresh direction approval.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/blob/f37c4019c2996d5375c0214dfd3c064bc2c94065/src/settings-ui/Settings.UI/SettingsXAML/Views/PowerAccentPage.xaml.cs#L41-L86",
+        "https://github.com/microsoft/PowerToys/blob/f37c4019c2996d5375c0214dfd3c064bc2c94065/src/settings-ui/Settings.UI/SettingsXAML/Views/PowerAccentPage.xaml.cs#L189-L192",
+        "https://github.com/microsoft/PowerToys/blob/f37c4019c2996d5375c0214dfd3c064bc2c94065/src/settings-ui/Settings.UI/SettingsXAML/Views/PowerAccentPage.xaml.cs#L207-L244",
+        "https://github.com/microsoft/PowerToys/pull/52818"
+      ],
+      "needed": null
+    },
+    "architecture": {
+      "score": 4,
+      "rationale": "Preserves the existing page-owned CharacterSetsDialogController and inline ContentDialog. NavigablePage inherits Page, normal Settings navigation uses Frame.Navigate, and window close has its separate Window_Closed path. OnNavigatingFrom plus an attached-root guard is a local lifecycle choice inside these existing boundaries; there is no dependency replacement, shared-host redesign or unresolved ownership decision. Exact native callback safety is not certified by these direction scores.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/blob/f37c4019c2996d5375c0214dfd3c064bc2c94065/src/settings-ui/Settings.UI/SettingsXAML/Views/PowerAccentPage.xaml.cs#L19-L30",
+        "https://github.com/microsoft/PowerToys/blob/f37c4019c2996d5375c0214dfd3c064bc2c94065/src/settings-ui/Settings.UI/SettingsXAML/Views/PowerAccentPage.xaml.cs#L41-L57",
+        "https://github.com/microsoft/PowerToys/blob/f37c4019c2996d5375c0214dfd3c064bc2c94065/src/settings-ui/Settings.UI/SettingsXAML/Views/PowerAccentPage.xaml.cs#L207-L267",
+        "https://github.com/microsoft/PowerToys/blob/f37c4019c2996d5375c0214dfd3c064bc2c94065/src/settings-ui/Settings.UI/Helpers/NavigablePage.cs#L17-L39",
+        "https://github.com/microsoft/PowerToys/blob/f37c4019c2996d5375c0214dfd3c064bc2c94065/src/settings-ui/Settings.UI/Services/NavigationService.cs#L56-L81",
+        "https://github.com/microsoft/PowerToys/blob/f37c4019c2996d5375c0214dfd3c064bc2c94065/src/settings-ui/Settings.UI/SettingsXAML/MainWindow.xaml.cs#L160-L186"
+      ],
+      "needed": null
+    },
+    "completeness": {
+      "score": 4,
+      "rationale": "Core implementation and integration are present: unload subscription is removed, navigation calls the guarded hide path, the only production caller uses the updated signature, and controller tests cover closed/open dismissal, detached roots, exceptions, null callbacks and retained open/re-entry behavior. Tests simulate controller callbacks rather than native Window/Page teardown; author-reported builds and runtime cycles were not independently rerun. That verification gap is local and does not establish missing foundations or a material incomplete-core decision.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/blob/f37c4019c2996d5375c0214dfd3c064bc2c94065/src/settings-ui/Settings.UI/SettingsXAML/Views/PowerAccentPage.xaml.cs#L25-L30",
+        "https://github.com/microsoft/PowerToys/blob/f37c4019c2996d5375c0214dfd3c064bc2c94065/src/settings-ui/Settings.UI/SettingsXAML/Views/PowerAccentPage.xaml.cs#L41-L66",
+        "https://github.com/microsoft/PowerToys/blob/f37c4019c2996d5375c0214dfd3c064bc2c94065/src/settings-ui/Settings.UI/SettingsXAML/Views/PowerAccentPage.xaml.cs#L246-L267",
+        "https://github.com/microsoft/PowerToys/blob/f37c4019c2996d5375c0214dfd3c064bc2c94065/src/settings-ui/Settings.UI.UnitTests/PowerAccentCharacterSetsDialogTests.cs#L287-L457",
+        "https://github.com/microsoft/PowerToys/pull/52958"
+      ],
+      "needed": null
+    },
+    "volume": {
+      "score": null,
+      "rationale": "Pending the actual completed matching-head review proposal bundle. The current saved item is review_in_progress and its worker is cloud_pending; its empty neutral proposed_comments array is not a final zero-finding review. Fully paginated live upstream inventory contains zero review threads, submitted reviews and inline comments, and one automated intake notice which is not a correctness finding. Final distinct-new and combined volume therefore remain null.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/pull/52958",
+        "https://github.com/microsoft/PowerToys/pull/52958#issuecomment-7847033389"
+      ],
+      "needed": null
+    }
+  },
+  "agreements": [],
+  "volume": null,
+  "number": 52958,
+  "kind": "pr_assessment"
+}
