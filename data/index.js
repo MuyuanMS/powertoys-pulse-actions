@@ -88,7 +88,7 @@ window.BOARD_INDEX = {
     "open_prs": 266,
     "open_issues": 11218,
     "community": 10347,
-    "artifacts": 2283,
+    "artifacts": 2284,
     "assessments": 141
   },
   "impact": {
@@ -2381,7 +2381,8 @@ window.BOARD_INDEX = {
     52951,
     52956,
     52958,
-    52959
+    52959,
+    52949
   ],
   "items": [
     {
@@ -390281,34 +390282,34 @@ window.BOARD_INDEX = {
       "kind": "pr",
       "number": 52949,
       "url": "https://github.com/microsoft/PowerToys/pull/52949",
-      "title": "DSC v3: Upgrade NJsonSchema from 11.4.0 to 11.6.2",
       "author": "crutkas",
       "state": "open",
-      "is_draft": false,
       "is_community": false,
       "mine": false,
       "is_cmdpal": false,
-      "track": null,
-      "stage": null,
-      "owes": "us",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": false,
-      "agent_status": "none",
       "issue_type": null,
-      "proposed_open": 0,
-      "primary_action": null,
-      "labels": [
-        "Ready for review"
-      ],
       "assignees": [],
       "created_at": "2026-12-18T15:53:32Z",
-      "updated_at": "2026-12-18T15:53:59Z",
       "comments": 1,
       "priority": null,
       "review_decision": null,
       "ci_state": null,
       "merge_state": null,
+      "track": "review",
+      "stage": "completed_no_action",
+      "owes": "none",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": true,
+      "agent_status": "review",
+      "title": "DSC v3: Upgrade NJsonSchema from 11.4.0 to 11.6.2",
+      "updated_at": "2026-12-18T15:53:59Z",
+      "is_draft": false,
+      "labels": [
+        "Ready for review"
+      ],
+      "proposed_open": 0,
+      "primary_action": null,
       "assessment": {
         "policy": "pr-readiness-v3",
         "phase": "preflight",
@@ -390323,7 +390324,8 @@ window.BOARD_INDEX = {
           "volume": null
         },
         "eligibility_scope": "standard"
-      }
+      },
+      "needs_revalidation": false
     },
     {
       "id": "pr-52948",
