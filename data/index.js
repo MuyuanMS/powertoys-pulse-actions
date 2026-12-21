@@ -85,11 +85,11 @@ window.BOARD_INDEX = {
     ]
   },
   "counts": {
-    "open_prs": 280,
+    "open_prs": 279,
     "open_issues": 11322,
     "community": 10460,
-    "artifacts": 498,
-    "assessments": 142
+    "artifacts": 497,
+    "assessments": 141
   },
   "impact": {
     "as_of": "2026-12-21T12:31:50.9820146+08:00",
@@ -100,7 +100,6 @@ window.BOARD_INDEX = {
   },
   "artifact_numbers": [
     53009,
-    53003,
     52980,
     52979,
     52977,
@@ -698,55 +697,6 @@ window.BOARD_INDEX = {
       }
     },
     {
-      "track": "review",
-      "stage": "completed_no_action",
-      "owes": "maintainer",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": true,
-      "agent_status": "review",
-      "issue_type": null,
-      "proposed_open": 0,
-      "primary_action": null,
-      "priority": null,
-      "review_decision": "REVIEW_REQUIRED",
-      "ci_state": null,
-      "merge_state": "BLOCKED",
-      "id": "pr-53003",
-      "kind": "pr",
-      "number": 53003,
-      "url": "https://github.com/microsoft/PowerToys/pull/53003",
-      "title": "[CI] Handle two-part MSVC toolset directory versions",
-      "author": "crutkas",
-      "state": "open",
-      "is_draft": false,
-      "is_community": false,
-      "mine": false,
-      "is_cmdpal": false,
-      "labels": [
-        "Ready for review"
-      ],
-      "assignees": [],
-      "created_at": "2026-12-20T16:53:31Z",
-      "updated_at": "2026-12-21T01:45:16Z",
-      "comments": 4,
-      "assessment": {
-        "policy": "pr-readiness-v3",
-        "phase": "post_review",
-        "decision": "nothing_to_post",
-        "head_sha": "cf53f3f31e22e47c8e3bfd0817dabd3f6b7543ac",
-        "assessed_at": "2026-12-21T02:18:17.8044358+00:00",
-        "source_updated_at": "2026-12-21T01:45:16Z",
-        "scores": {
-          "feature_behavior": 4,
-          "architecture": 4,
-          "completeness": 4,
-          "volume": 5
-        },
-        "eligibility_scope": "standard"
-      }
-    },
-    {
       "track": null,
       "stage": null,
       "owes": "us",
@@ -768,18 +718,19 @@ window.BOARD_INDEX = {
       "title": "Fix/52782 dsc get additional settings",
       "author": "cioccasimone97",
       "state": "open",
-      "is_draft": true,
+      "is_draft": false,
       "is_community": true,
       "mine": false,
       "is_cmdpal": false,
       "labels": [
         "Product-Settings",
-        "P.O.L.S."
+        "P.O.L.S.",
+        "Ready for review"
       ],
       "assignees": [],
       "created_at": "2026-12-20T16:35:58Z",
-      "updated_at": "2026-12-20T16:59:57Z",
-      "comments": 2
+      "updated_at": "2026-12-21T09:12:16Z",
+      "comments": 3
     },
     {
       "track": null,
@@ -803,18 +754,19 @@ window.BOARD_INDEX = {
       "title": "Mouse Jump: respect a cleared shortcut instead of registering Win+Shi…",
       "author": "cioccasimone97",
       "state": "open",
-      "is_draft": true,
+      "is_draft": false,
       "is_community": true,
       "mine": false,
       "is_cmdpal": false,
       "labels": [
         "Product-Mouse Jump",
-        "P.O.L.S."
+        "P.O.L.S.",
+        "Ready for review"
       ],
       "assignees": [],
       "created_at": "2026-12-20T16:35:40Z",
-      "updated_at": "2026-12-20T23:43:35Z",
-      "comments": 5
+      "updated_at": "2026-12-21T09:11:37Z",
+      "comments": 6
     },
     {
       "track": null,
@@ -2070,18 +2022,6 @@ window.BOARD_INDEX = {
       "review_decision": "REVIEW_REQUIRED",
       "ci_state": null,
       "merge_state": "BLOCKED",
-      "id": "pr-52915",
-      "kind": "pr",
-      "number": 52915,
-      "url": "https://github.com/microsoft/PowerToys/pull/52915",
-      "author": "LegendaryBlair",
-      "state": "open",
-      "is_community": false,
-      "mine": false,
-      "is_cmdpal": false,
-      "assignees": [],
-      "created_at": "2026-12-17T06:24:07Z",
-      "comments": 1,
       "track": "review",
       "stage": "review_in_progress",
       "owes": "none",
@@ -2089,32 +2029,33 @@ window.BOARD_INDEX = {
       "waiting_since": null,
       "has_artifact": true,
       "agent_status": "review",
-      "title": "docs(skills): update powertoys-verification skill across 22 modules",
-      "updated_at": "2026-12-21T09:07:52Z",
-      "is_draft": false,
-      "labels": [
-        "Ready for review"
-      ],
       "proposed_open": 1,
       "primary_action": {
         "type": "post_review",
         "label": "Post source-grounded cleanup recipe review"
       },
       "needs_revalidation": false,
+      "id": "pr-52915",
+      "kind": "pr",
+      "number": 52915,
+      "url": "https://github.com/microsoft/PowerToys/pull/52915",
+      "title": "docs(skills): update powertoys-verification skill across 22 modules",
+      "author": "LegendaryBlair",
+      "state": "open",
+      "is_draft": false,
+      "is_community": false,
+      "mine": false,
+      "is_cmdpal": false,
+      "labels": [
+        "Ready for review"
+      ],
+      "assignees": [],
+      "created_at": "2026-12-17T06:24:07Z",
+      "updated_at": "2026-12-21T09:26:55Z",
+      "comments": 1,
       "assessment": {
-        "policy": "pr-readiness-v3",
-        "phase": "post_review",
-        "decision": "eligible",
-        "head_sha": "75d03ef3f1683db3972f7a79421b7dc3e54949dc",
-        "assessed_at": "2026-12-21T09:21:08.5374130+00:00",
-        "source_updated_at": "2026-12-21T09:07:52Z",
-        "scores": {
-          "feature_behavior": 4,
-          "architecture": 4,
-          "completeness": 4,
-          "volume": 5
-        },
-        "eligibility_scope": "standard"
+        "policy": "pr-readiness-v1",
+        "decision": "needs_revalidation"
       }
     },
     {
@@ -2306,22 +2247,11 @@ window.BOARD_INDEX = {
       ],
       "assignees": [],
       "created_at": "2026-12-16T06:25:17Z",
-      "updated_at": "2026-12-21T00:46:51Z",
+      "updated_at": "2026-12-21T09:21:36Z",
       "comments": 1,
       "assessment": {
-        "policy": "pr-readiness-v3",
-        "phase": "post_review",
-        "decision": "hold",
-        "head_sha": "21651e38f2be45b9191e1c61bff6bbe7b27db2e4",
-        "assessed_at": "2026-12-21T02:02:39.8449212+00:00",
-        "source_updated_at": "2026-12-21T00:46:51Z",
-        "scores": {
-          "feature_behavior": 5,
-          "architecture": 4,
-          "completeness": 2,
-          "volume": 3
-        },
-        "eligibility_scope": "standard"
+        "policy": "pr-readiness-v1",
+        "decision": "needs_revalidation"
       }
     },
     {
@@ -386912,19 +386842,7 @@ window.BOARD_INDEX = {
       "comments": 0
     },
     {
-      "id": "pr-53021",
-      "kind": "pr",
-      "number": 53021,
-      "url": "https://github.com/microsoft/PowerToys/pull/53021",
-      "author": "Robotcell",
-      "state": "open",
-      "is_community": true,
-      "mine": false,
-      "is_cmdpal": false,
       "issue_type": null,
-      "assignees": [],
-      "created_at": "2026-12-21T08:34:21Z",
-      "comments": 2,
       "priority": null,
       "review_decision": null,
       "ci_state": null,
@@ -386936,18 +386854,31 @@ window.BOARD_INDEX = {
       "waiting_since": null,
       "has_artifact": true,
       "agent_status": "review",
-      "title": "docs: use HTTPS for MSDN link in InputHook.cs",
-      "updated_at": "2026-12-21T08:34:46Z",
-      "is_draft": false,
-      "labels": [
-        "Product-Mouse Without Borders",
-        "Ready for review"
-      ],
       "proposed_open": 0,
       "primary_action": {
         "type": "approve",
         "label": "Approve"
       },
+      "needs_revalidation": false,
+      "id": "pr-53021",
+      "kind": "pr",
+      "number": 53021,
+      "url": "https://github.com/microsoft/PowerToys/pull/53021",
+      "title": "docs: use HTTPS for MSDN link in InputHook.cs",
+      "author": "Robotcell",
+      "state": "open",
+      "is_draft": false,
+      "is_community": true,
+      "mine": false,
+      "is_cmdpal": false,
+      "labels": [
+        "Product-Mouse Without Borders",
+        "Ready for review"
+      ],
+      "assignees": [],
+      "created_at": "2026-12-21T08:34:21Z",
+      "updated_at": "2026-12-21T08:34:46Z",
+      "comments": 2,
       "assessment": {
         "policy": "pr-readiness-v3",
         "phase": "preflight",
@@ -386962,23 +386893,10 @@ window.BOARD_INDEX = {
           "volume": null
         },
         "eligibility_scope": "standard"
-      },
-      "needs_revalidation": false
+      }
     },
     {
-      "id": "pr-53020",
-      "kind": "pr",
-      "number": 53020,
-      "url": "https://github.com/microsoft/PowerToys/pull/53020",
-      "author": "Robotcell",
-      "state": "open",
-      "is_community": true,
-      "mine": false,
-      "is_cmdpal": false,
       "issue_type": null,
-      "assignees": [],
-      "created_at": "2026-12-21T08:32:56Z",
-      "comments": 2,
       "priority": null,
       "review_decision": null,
       "ci_state": null,
@@ -386990,15 +386908,27 @@ window.BOARD_INDEX = {
       "waiting_since": null,
       "has_artifact": true,
       "agent_status": "review",
+      "proposed_open": 0,
+      "primary_action": null,
+      "id": "pr-53020",
+      "kind": "pr",
+      "number": 53020,
+      "url": "https://github.com/microsoft/PowerToys/pull/53020",
       "title": "docs: use HTTPS for StackOverflow link in UWPApplication.cs",
-      "updated_at": "2026-12-21T08:33:20Z",
+      "author": "Robotcell",
+      "state": "open",
       "is_draft": false,
+      "is_community": true,
+      "mine": false,
+      "is_cmdpal": false,
       "labels": [
         "Product-PowerToys Run",
         "Ready for review"
       ],
-      "proposed_open": 0,
-      "primary_action": null,
+      "assignees": [],
+      "created_at": "2026-12-21T08:32:56Z",
+      "updated_at": "2026-12-21T08:33:20Z",
+      "comments": 2,
       "assessment": {
         "policy": "pr-readiness-v3",
         "phase": "post_review",
@@ -387016,11 +386946,9 @@ window.BOARD_INDEX = {
       }
     }
   ],
-  "pr_inventory_updated_at": "2026-12-21T09:04:40.2374662+00:00",
   "assessment_numbers": [
     53009,
     53008,
-    53003,
     52980,
     52979,
     52977,
@@ -387158,7 +387086,8 @@ window.BOARD_INDEX = {
     47871,
     46056,
     45972,
-    53020,
-    53021
-  ]
+    53021,
+    53020
+  ],
+  "pr_inventory_updated_at": "2026-12-21T09:38:08.7793213+00:00"
 };
