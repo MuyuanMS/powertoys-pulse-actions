@@ -2098,11 +2098,22 @@ window.BOARD_INDEX = {
         "type": "post_review",
         "label": "Post source-grounded cleanup recipe review"
       },
+      "needs_revalidation": false,
       "assessment": {
-        "policy": "pr-readiness-v1",
-        "decision": "needs_revalidation"
-      },
-      "needs_revalidation": false
+        "policy": "pr-readiness-v3",
+        "phase": "post_review",
+        "decision": "eligible",
+        "head_sha": "1a2fa7138a8a149a0aa446c2205b0f1bb2ef78f8",
+        "assessed_at": "2026-12-21T08:28:48.5075297+00:00",
+        "source_updated_at": "2026-12-21T08:15:28Z",
+        "scores": {
+          "feature_behavior": 4,
+          "architecture": 4,
+          "completeness": 4,
+          "volume": 5
+        },
+        "eligibility_scope": "standard"
+      }
     },
     {
       "track": "review",
