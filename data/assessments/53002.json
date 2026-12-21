@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "policy": "pr-readiness-v3",
+  "phase": "preflight",
+  "head_sha": "282b0b2d741602e8444b3c1c6b0f9018e4032f42",
+  "assessed_at": "2026-12-21T09:41:34.2170023+00:00",
+  "source_updated_at": "2026-12-21T09:12:16Z",
+  "decision": "awaiting_review",
+  "maintainer_summary": null,
+  "dimensions": {
+    "feature_behavior": {
+      "score": 5,
+      "rationale": "Restores an already-supported DSC Get contract rather than adding a feature: the generator already declares and requests PowerLauncher.Plugins and ImageResizer.ImageresizerSizes. The CLI now reads those actual collections, and the resource receives its existing Hashtable[] shape. The original issue explicitly expects those values; source confirms that intent independently of automated triage. No material new behavior choice is unresolved.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/issues/52782",
+        "https://github.com/microsoft/PowerToys/blob/282b0b2d741602e8444b3c1c6b0f9018e4032f42/src/dsc/PowerToys.Settings.DSC.Schema.Generator/DSCGeneration.cs#L19-L25",
+        "https://github.com/microsoft/PowerToys/blob/282b0b2d741602e8444b3c1c6b0f9018e4032f42/src/settings-ui/Settings.UI.Library/Utilities/GetSettingCommandLineCommand.cs#L79-L102",
+        "https://github.com/microsoft/PowerToys/blob/282b0b2d741602e8444b3c1c6b0f9018e4032f42/src/dsc/PowerToys.Settings.DSC.Schema.Generator/DSCGeneration.cs#L359-L383"
+      ],
+      "needed": null
+    },
+    "architecture": {
+      "score": 5,
+      "rationale": "Uses the established Settings get/JSON/generated-resource pipeline and the same two additional-property cases already mapped by the generator and setAdditional handler. The existing Plugins root property and Properties.ImageresizerSizes.Value path remain owned by their settings types; scalar properties retain their former reflection/command representation. The row conversion conforms to the existing Hashtable[] declaration. No new dependency, ownership boundary or material redesign is introduced, and no new architectural approval is inferred.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/blob/282b0b2d741602e8444b3c1c6b0f9018e4032f42/src/dsc/PowerToys.Settings.DSC.Schema.Generator/DSCGeneration.cs#L19-L25",
+        "https://github.com/microsoft/PowerToys/blob/282b0b2d741602e8444b3c1c6b0f9018e4032f42/src/settings-ui/Settings.UI.Library/Utilities/SetAdditionalSettingsCommandLineCommand.cs#L31-L41",
+        "https://github.com/microsoft/PowerToys/blob/282b0b2d741602e8444b3c1c6b0f9018e4032f42/src/settings-ui/Settings.UI.Library/Utilities/CommandLineUtils.cs#L47-L80",
+        "https://github.com/microsoft/PowerToys/blob/282b0b2d741602e8444b3c1c6b0f9018e4032f42/src/settings-ui/Settings.UI.Library/PowerLauncherSettings.cs#L25-L29",
+        "https://github.com/microsoft/PowerToys/blob/282b0b2d741602e8444b3c1c6b0f9018e4032f42/src/settings-ui/Settings.UI.Library/ImageResizerProperties.cs#L75-L77"
+      ],
+      "needed": null
+    },
+    "completeness": {
+      "score": 4,
+      "rationale": "Both ends of the core outcome are implemented for both existing additional arrays: the CLI serializes the underlying collections with empty fallbacks, and generated DSC Get converts JSON object rows into the declared Hashtable[] properties while preserving the scalar path. The full two-file diff contains no focused regression tests, so empty/single/multiple-row, scalar coexistence and actual generated-resource/Settings round trips still need independent validation. Those are bounded review/test gaps within a present integrated implementation, not missing substantial foundations or a new direction decision.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/pull/53002/files",
+        "https://github.com/microsoft/PowerToys/blob/282b0b2d741602e8444b3c1c6b0f9018e4032f42/src/settings-ui/Settings.UI.Library/Utilities/GetSettingCommandLineCommand.cs#L79-L104",
+        "https://github.com/microsoft/PowerToys/blob/282b0b2d741602e8444b3c1c6b0f9018e4032f42/src/dsc/PowerToys.Settings.DSC.Schema.Generator/DSCGeneration.cs#L315-L389"
+      ],
+      "needed": null
+    },
+    "volume": {
+      "score": null,
+      "rationale": "Pending the actual finished current-head and current-context review proposal bundle. Complete live pagination currently establishes zero review threads, zero submitted reviews, zero inline comments and no substantive automatic finding among three issue comments. That does not establish zero future proposals: final distinct-new count, combined volume and proposal digest remain null until the real finished bundle is adjudicated.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/pull/53002"
+      ],
+      "needed": null
+    }
+  },
+  "agreements": [],
+  "volume": null,
+  "number": 53002,
+  "kind": "pr_assessment"
+}
