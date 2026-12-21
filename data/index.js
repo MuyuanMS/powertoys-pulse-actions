@@ -1285,7 +1285,7 @@ window.BOARD_INDEX = {
       "has_artifact": true,
       "agent_status": "review",
       "title": "[Light Switch] Avoid hiding LocationDialog during Page.Unloaded window teardown",
-      "updated_at": "2026-12-21T01:49:09Z",
+      "updated_at": "2026-12-21T02:41:46Z",
       "is_draft": false,
       "labels": [
         "Product-LightSwitch",
@@ -1294,22 +1294,11 @@ window.BOARD_INDEX = {
       ],
       "proposed_open": 0,
       "primary_action": null,
-      "needs_revalidation": false,
       "assessment": {
-        "policy": "pr-readiness-v3",
-        "phase": "preflight",
-        "decision": "awaiting_review",
-        "head_sha": "482b4b67e221484b54eacd2232565d63851ae80d",
-        "assessed_at": "2026-12-21T02:34:55.7459396Z",
-        "source_updated_at": "2026-12-21T01:49:09Z",
-        "scores": {
-          "feature_behavior": 4,
-          "architecture": 4,
-          "completeness": 4,
-          "volume": null
-        },
-        "eligibility_scope": "standard"
-      }
+        "policy": "pr-readiness-v1",
+        "decision": "needs_revalidation"
+      },
+      "needs_revalidation": false
     },
     {
       "id": "pr-52956",
