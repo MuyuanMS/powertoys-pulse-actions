@@ -89,7 +89,7 @@ window.BOARD_INDEX = {
     "open_issues": 11218,
     "community": 10355,
     "artifacts": 2287,
-    "assessments": 141
+    "assessments": 142
   },
   "impact": {
     "as_of": "2026-11-21T15:52:25.2381377+08:00",
@@ -388970,22 +388970,22 @@ window.BOARD_INDEX = {
         "type": "post_review",
         "label": "Review fixture locale contract"
       },
+      "needs_revalidation": false,
       "assessment": {
         "policy": "pr-readiness-v3",
-        "phase": "preflight",
+        "phase": "post_review",
         "decision": "hold",
         "head_sha": "21651e38f2be45b9191e1c61bff6bbe7b27db2e4",
-        "assessed_at": "2026-12-21T01:49:09.7919709+00:00",
+        "assessed_at": "2026-12-21T02:02:39.8449212+00:00",
         "source_updated_at": "2026-12-21T00:46:51Z",
         "scores": {
           "feature_behavior": 5,
           "architecture": 4,
           "completeness": 2,
-          "volume": null
+          "volume": 3
         },
         "eligibility_scope": "standard"
-      },
-      "needs_revalidation": false
+      }
     },
     {
       "issue_type": null,
@@ -390804,7 +390804,22 @@ window.BOARD_INDEX = {
       "assignees": [],
       "created_at": "2026-12-20T16:53:31Z",
       "updated_at": "2026-12-21T01:45:16Z",
-      "comments": 4
+      "comments": 4,
+      "assessment": {
+        "policy": "pr-readiness-v3",
+        "phase": "preflight",
+        "decision": "awaiting_review",
+        "head_sha": "cf53f3f31e22e47c8e3bfd0817dabd3f6b7543ac",
+        "assessed_at": "2026-12-21T01:58:42.4084293+00:00",
+        "source_updated_at": "2026-12-21T01:45:16Z",
+        "scores": {
+          "feature_behavior": 4,
+          "architecture": 4,
+          "completeness": 4,
+          "volume": null
+        },
+        "eligibility_scope": "standard"
+      }
     }
   ],
   "pr_inventory_updated_at": "2026-12-21T01:47:24.6206221+00:00",
@@ -390949,6 +390964,7 @@ window.BOARD_INDEX = {
     52951,
     52950,
     52949,
-    52948
+    52948,
+    53003
   ]
 };

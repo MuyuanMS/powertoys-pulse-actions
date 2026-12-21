@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "policy": "pr-readiness-v3",
+  "phase": "preflight",
+  "head_sha": "cf53f3f31e22e47c8e3bfd0817dabd3f6b7543ac",
+  "assessed_at": "2026-12-21T01:58:42.4084293+00:00",
+  "source_updated_at": "2026-12-21T01:45:16Z",
+  "decision": "awaiting_review",
+  "maintainer_summary": null,
+  "dimensions": {
+    "feature_behavior": {
+      "score": 4,
+      "rationale": "The existing CI helper selects the installed VC toolset and already delegates VS2026/MSVC 14.50+ selection to MSBuild. This change retains exact-package selection and that established delegation, supports two-part directory versions, and bounds fallback selection to the package major/minor rather than an unrelated preview. DHowett identifies the folder-format change and requests the Terminal precedent; current source implements that bounded selection pattern. The no-match warning/return is a local fallback detail inside the same CI contract, not an unsettled product direction or a new supported user path. This is provisional source assessment, not runtime certification or approval of every edge case. Fresh complete discussion includes DHowett acknowledging the Terminal ToString(3) issue and saying he will fix it. This supports the bounded two-part-formatting context; it is not a promise to change PowerToys, a new requirement, or final approval.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/blob/956d363754a5f3b2fb8bc5a2fdcc3c41fe4c0707/.pipelines/verifyAndSetLatestVCToolsVersion.ps1#L10-L42",
+        "https://github.com/microsoft/PowerToys/blob/cf53f3f31e22e47c8e3bfd0817dabd3f6b7543ac/.pipelines/verifyAndSetLatestVCToolsVersion.ps1#L16-L45",
+        "https://github.com/microsoft/PowerToys/pull/53003#issuecomment-7897281056",
+        "https://github.com/microsoft/PowerToys/pull/53003#pullrequestreview-6432013405",
+        "https://github.com/microsoft/PowerToys/pull/53003#issuecomment-7898916360"
+      ],
+      "needed": null
+    },
+    "architecture": {
+      "score": 4,
+      "rationale": "The implementation stays within the existing PowerShell/vswhere helper and the existing build-job invocation and preview-version environment plumbing. Directory filtering, version formatting and no-match handling introduce no component, dependency, process ownership or cross-module boundary. The public request to use Terminal provides scoped guidance for this local pattern, not blanket design approval; no material architectural decision remains unresolved on the current diff.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/blob/cf53f3f31e22e47c8e3bfd0817dabd3f6b7543ac/.pipelines/verifyAndSetLatestVCToolsVersion.ps1#L1-L45",
+        "https://github.com/microsoft/PowerToys/blob/cf53f3f31e22e47c8e3bfd0817dabd3f6b7543ac/.pipelines/v2/templates/job-build-project.yml#L307-L312",
+        "https://github.com/microsoft/PowerToys/pull/53003#pullrequestreview-6432013405",
+        "https://github.com/microsoft/PowerToys/pull/53003#discussion_r4995340482"
+      ],
+      "needed": null
+    },
+    "completeness": {
+      "score": 4,
+      "rationale": "The single-file current diff implements the actual fallback outcome: enumerate installed directories, compare major/minor, select the highest matching version, handle no match, format the discovered version without requiring a third component, and preserve the downstream MSBuild override/delegation path. The helper remains wired into the build job. Removed test scaffolding and its pipeline entry are explicitly discussed in the resolved thread; that removal alone does not demonstrate a missing integrated replacement or foundational gap for this existing helper. The author reports eight isolated layouts and local execution, which are not independently reproduced here. Such validation and bounded edge cases remain separate review work, not evidence that the core is absent.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/blob/cf53f3f31e22e47c8e3bfd0817dabd3f6b7543ac/.pipelines/verifyAndSetLatestVCToolsVersion.ps1#L19-L45",
+        "https://github.com/microsoft/PowerToys/blob/cf53f3f31e22e47c8e3bfd0817dabd3f6b7543ac/.pipelines/v2/templates/job-build-project.yml#L307-L312",
+        "https://github.com/microsoft/PowerToys/pull/53003#discussion_r4994586328",
+        "https://github.com/microsoft/PowerToys/pull/53003#discussion_r4995340482",
+        "https://github.com/microsoft/PowerToys/pull/53003"
+      ],
+      "needed": null
+    },
+    "volume": {
+      "score": null,
+      "rationale": "No completed matching-head actual proposal payload is available: the canonical item is absent and the retained review worker is cloud_pending with no candidate. The fresh complete upstream discussion is context, not a completed review. Final proposal digest, deduplication and volume remain null/pending; this assessment does not stop the independent review lane.",
+      "evidence": [],
+      "needed": null
+    }
+  },
+  "agreements": [
+    {
+      "maintainer": "DHowett",
+      "url": "https://github.com/microsoft/PowerToys/pull/53003#pullrequestreview-6432013405",
+      "scope": [
+        "behavior",
+        "architecture"
+      ],
+      "evidence": "Public MEMBER review requests bringing in the latest Terminal script changes. This is limited implementation guidance for the same-version compiler fallback, not final approval; the review was submitted on the earlier head and is now dismissed. Current head adopts the major/minor filter, while retaining an explicitly explained two-part-safe ToString()."
+    }
+  ],
+  "volume": null,
+  "number": 53003,
+  "kind": "pr_assessment"
+}
