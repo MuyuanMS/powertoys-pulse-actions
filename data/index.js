@@ -85,11 +85,11 @@ window.BOARD_INDEX = {
     ]
   },
   "counts": {
-    "open_prs": 281,
+    "open_prs": 279,
     "open_issues": 11322,
-    "community": 10459,
-    "artifacts": 498,
-    "assessments": 142
+    "community": 10458,
+    "artifacts": 497,
+    "assessments": 141
   },
   "impact": {
     "as_of": "2026-12-21T12:31:50.9820146+08:00",
@@ -103,7 +103,6 @@ window.BOARD_INDEX = {
     53003,
     52980,
     52979,
-    52978,
     52977,
     52971,
     52960,
@@ -1232,56 +1231,6 @@ window.BOARD_INDEX = {
     },
     {
       "track": "review",
-      "stage": "completed_no_action",
-      "owes": "none",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": true,
-      "agent_status": "review",
-      "issue_type": null,
-      "proposed_open": 0,
-      "primary_action": null,
-      "priority": null,
-      "review_decision": "REVIEW_REQUIRED",
-      "ci_state": null,
-      "merge_state": "BLOCKED",
-      "id": "pr-52978",
-      "kind": "pr",
-      "number": 52978,
-      "url": "https://github.com/microsoft/PowerToys/pull/52978",
-      "title": "Improve message grammar",
-      "author": "JadenV15",
-      "state": "open",
-      "is_draft": false,
-      "is_community": true,
-      "mine": false,
-      "is_cmdpal": false,
-      "labels": [
-        "Product-Hosts File Editor",
-        "Ready for review"
-      ],
-      "assignees": [],
-      "created_at": "2026-12-20T01:14:57Z",
-      "updated_at": "2026-12-20T01:15:19Z",
-      "comments": 2,
-      "assessment": {
-        "policy": "pr-readiness-v3",
-        "phase": "post_review",
-        "decision": "nothing_to_post",
-        "head_sha": "4dcf17a685c1b909d43592f6ca87da5b79df3232",
-        "assessed_at": "2026-12-20T15:12:22.8231422+00:00",
-        "source_updated_at": "2026-12-20T01:15:19Z",
-        "scores": {
-          "feature_behavior": 5,
-          "architecture": 5,
-          "completeness": 5,
-          "volume": 5
-        },
-        "eligibility_scope": "standard"
-      }
-    },
-    {
-      "track": "review",
       "stage": "review_in_progress",
       "owes": "none",
       "pending_author": false,
@@ -2163,42 +2112,6 @@ window.BOARD_INDEX = {
       }
     },
     {
-      "track": null,
-      "stage": null,
-      "owes": "us",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": false,
-      "agent_status": "none",
-      "issue_type": null,
-      "proposed_open": 0,
-      "primary_action": null,
-      "priority": null,
-      "review_decision": "APPROVED",
-      "ci_state": "passed",
-      "merge_state": "CLEAN",
-      "id": "pr-52927",
-      "kind": "pr",
-      "number": 52927,
-      "url": "https://github.com/microsoft/PowerToys/pull/52927",
-      "title": "CmdPal: restrict local Markdown image loading to local drive and app URIs",
-      "author": "yeelam-gordon",
-      "state": "open",
-      "is_draft": false,
-      "is_community": false,
-      "mine": false,
-      "is_cmdpal": true,
-      "labels": [
-        "Product-Command Palette",
-        "Ready for review",
-        "0.103"
-      ],
-      "assignees": [],
-      "created_at": "2026-12-17T12:50:22Z",
-      "updated_at": "2026-12-18T12:19:43Z",
-      "comments": 2
-    },
-    {
       "track": "review",
       "stage": "review_in_progress",
       "owes": "none",
@@ -2565,18 +2478,6 @@ window.BOARD_INDEX = {
       "review_decision": "APPROVED",
       "ci_state": "passed",
       "merge_state": "BLOCKED",
-      "id": "pr-52869",
-      "kind": "pr",
-      "number": 52869,
-      "url": "https://github.com/microsoft/PowerToys/pull/52869",
-      "author": "Raiken",
-      "state": "open",
-      "is_community": true,
-      "mine": false,
-      "is_cmdpal": false,
-      "assignees": [],
-      "created_at": "2026-12-15T23:32:57Z",
-      "comments": 5,
       "track": "review",
       "stage": "review_proposed",
       "owes": "us",
@@ -2584,19 +2485,31 @@ window.BOARD_INDEX = {
       "waiting_since": null,
       "has_artifact": true,
       "agent_status": "review",
-      "title": "[Peek] Follow along in File Explorer and keep the window in place",
-      "updated_at": "2026-12-21T05:28:25Z",
-      "is_draft": false,
-      "labels": [
-        "Product-Peek",
-        "Ready for review"
-      ],
       "proposed_open": 1,
       "primary_action": {
         "type": "post_review",
         "label": "Post pending-deletion row-target review"
       },
       "needs_revalidation": false,
+      "id": "pr-52869",
+      "kind": "pr",
+      "number": 52869,
+      "url": "https://github.com/microsoft/PowerToys/pull/52869",
+      "title": "[Peek] Follow along in File Explorer and keep the window in place",
+      "author": "Raiken",
+      "state": "open",
+      "is_draft": false,
+      "is_community": true,
+      "mine": false,
+      "is_cmdpal": false,
+      "labels": [
+        "Product-Peek",
+        "Ready for review"
+      ],
+      "assignees": [],
+      "created_at": "2026-12-15T23:32:57Z",
+      "updated_at": "2026-12-21T05:28:25Z",
+      "comments": 5,
       "assessment": {
         "policy": "pr-readiness-v3",
         "phase": "post_review",
@@ -386836,6 +386749,20 @@ window.BOARD_INDEX = {
       "comments": 0
     },
     {
+      "track": null,
+      "stage": null,
+      "owes": "us",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": false,
+      "agent_status": "none",
+      "issue_type": null,
+      "proposed_open": 0,
+      "primary_action": null,
+      "priority": null,
+      "review_decision": null,
+      "ci_state": null,
+      "merge_state": null,
       "id": "pr-53017",
       "kind": "pr",
       "number": 53017,
@@ -386847,6 +386774,15 @@ window.BOARD_INDEX = {
       "is_community": false,
       "mine": false,
       "is_cmdpal": false,
+      "labels": [
+        "Product-Image Resizer"
+      ],
+      "assignees": [],
+      "created_at": "2026-12-21T06:30:34Z",
+      "updated_at": "2026-12-21T06:30:35Z",
+      "comments": 0
+    },
+    {
       "track": null,
       "stage": null,
       "owes": "us",
@@ -386857,19 +386793,10 @@ window.BOARD_INDEX = {
       "issue_type": null,
       "proposed_open": 0,
       "primary_action": null,
-      "labels": [
-        "Product-Image Resizer"
-      ],
-      "assignees": [],
-      "created_at": "2026-12-21T06:30:34Z",
-      "updated_at": "2026-12-21T06:30:35Z",
-      "comments": 0,
       "priority": null,
       "review_decision": null,
       "ci_state": null,
-      "merge_state": null
-    },
-    {
+      "merge_state": null,
       "id": "pr-53016",
       "kind": "pr",
       "number": 53016,
@@ -386881,6 +386808,15 @@ window.BOARD_INDEX = {
       "is_community": false,
       "mine": false,
       "is_cmdpal": false,
+      "labels": [
+        "Product-PowerDisplay"
+      ],
+      "assignees": [],
+      "created_at": "2026-12-21T06:30:26Z",
+      "updated_at": "2026-12-21T06:30:28Z",
+      "comments": 0
+    },
+    {
       "track": null,
       "stage": null,
       "owes": "us",
@@ -386891,19 +386827,10 @@ window.BOARD_INDEX = {
       "issue_type": null,
       "proposed_open": 0,
       "primary_action": null,
-      "labels": [
-        "Product-PowerDisplay"
-      ],
-      "assignees": [],
-      "created_at": "2026-12-21T06:30:26Z",
-      "updated_at": "2026-12-21T06:30:28Z",
-      "comments": 0,
       "priority": null,
       "review_decision": null,
       "ci_state": null,
-      "merge_state": null
-    },
-    {
+      "merge_state": null,
       "id": "pr-53015",
       "kind": "pr",
       "number": 53015,
@@ -386915,6 +386842,15 @@ window.BOARD_INDEX = {
       "is_community": false,
       "mine": false,
       "is_cmdpal": false,
+      "labels": [
+        "Product-PowerRename"
+      ],
+      "assignees": [],
+      "created_at": "2026-12-21T06:30:18Z",
+      "updated_at": "2026-12-21T06:30:19Z",
+      "comments": 0
+    },
+    {
       "track": null,
       "stage": null,
       "owes": "us",
@@ -386925,19 +386861,10 @@ window.BOARD_INDEX = {
       "issue_type": null,
       "proposed_open": 0,
       "primary_action": null,
-      "labels": [
-        "Product-PowerRename"
-      ],
-      "assignees": [],
-      "created_at": "2026-12-21T06:30:18Z",
-      "updated_at": "2026-12-21T06:30:19Z",
-      "comments": 0,
       "priority": null,
       "review_decision": null,
       "ci_state": null,
-      "merge_state": null
-    },
-    {
+      "merge_state": null,
       "id": "pr-53014",
       "kind": "pr",
       "number": 53014,
@@ -386949,6 +386876,15 @@ window.BOARD_INDEX = {
       "is_community": false,
       "mine": false,
       "is_cmdpal": false,
+      "labels": [
+        "Product-Keyboard Manager"
+      ],
+      "assignees": [],
+      "created_at": "2026-12-21T06:30:10Z",
+      "updated_at": "2026-12-21T06:30:12Z",
+      "comments": 0
+    },
+    {
       "track": null,
       "stage": null,
       "owes": "us",
@@ -386959,19 +386895,10 @@ window.BOARD_INDEX = {
       "issue_type": null,
       "proposed_open": 0,
       "primary_action": null,
-      "labels": [
-        "Product-Keyboard Manager"
-      ],
-      "assignees": [],
-      "created_at": "2026-12-21T06:30:10Z",
-      "updated_at": "2026-12-21T06:30:12Z",
-      "comments": 0,
       "priority": null,
       "review_decision": null,
       "ci_state": null,
-      "merge_state": null
-    },
-    {
+      "merge_state": null,
       "id": "pr-53013",
       "kind": "pr",
       "number": 53013,
@@ -386983,6 +386910,15 @@ window.BOARD_INDEX = {
       "is_community": false,
       "mine": false,
       "is_cmdpal": false,
+      "labels": [
+        "Product-LightSwitch"
+      ],
+      "assignees": [],
+      "created_at": "2026-12-21T06:30:02Z",
+      "updated_at": "2026-12-21T06:30:03Z",
+      "comments": 0
+    },
+    {
       "track": null,
       "stage": null,
       "owes": "us",
@@ -386993,19 +386929,10 @@ window.BOARD_INDEX = {
       "issue_type": null,
       "proposed_open": 0,
       "primary_action": null,
-      "labels": [
-        "Product-LightSwitch"
-      ],
-      "assignees": [],
-      "created_at": "2026-12-21T06:30:02Z",
-      "updated_at": "2026-12-21T06:30:03Z",
-      "comments": 0,
       "priority": null,
       "review_decision": null,
       "ci_state": null,
-      "merge_state": null
-    },
-    {
+      "merge_state": null,
       "id": "pr-53012",
       "kind": "pr",
       "number": 53012,
@@ -387017,37 +386944,21 @@ window.BOARD_INDEX = {
       "is_community": false,
       "mine": false,
       "is_cmdpal": false,
-      "track": null,
-      "stage": null,
-      "owes": "us",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": false,
-      "agent_status": "none",
-      "issue_type": null,
-      "proposed_open": 0,
-      "primary_action": null,
       "labels": [
         "Product-Screen Ruler"
       ],
       "assignees": [],
       "created_at": "2026-12-21T06:29:55Z",
       "updated_at": "2026-12-21T06:29:56Z",
-      "comments": 0,
-      "priority": null,
-      "review_decision": null,
-      "ci_state": null,
-      "merge_state": null
+      "comments": 0
     }
   ],
-  "pr_inventory_updated_at": "2026-12-21T06:37:52.9490698+00:00",
   "assessment_numbers": [
     53009,
     53008,
     53003,
     52980,
     52979,
-    52978,
     52977,
     52971,
     52960,
@@ -387184,5 +387095,6 @@ window.BOARD_INDEX = {
     47871,
     46056,
     45972
-  ]
+  ],
+  "pr_inventory_updated_at": "2026-12-21T06:51:26.9795714+00:00"
 };
