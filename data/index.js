@@ -85,11 +85,11 @@ window.BOARD_INDEX = {
     ]
   },
   "counts": {
-    "open_prs": 279,
+    "open_prs": 278,
     "open_issues": 11322,
     "community": 10458,
-    "artifacts": 497,
-    "assessments": 141
+    "artifacts": 496,
+    "assessments": 140
   },
   "impact": {
     "as_of": "2026-12-21T12:31:50.9820146+08:00",
@@ -115,7 +115,6 @@ window.BOARD_INDEX = {
     52948,
     52943,
     52935,
-    52930,
     52929,
     52928,
     52915,
@@ -1318,18 +1317,6 @@ window.BOARD_INDEX = {
       "review_decision": "REVIEW_REQUIRED",
       "ci_state": null,
       "merge_state": "BLOCKED",
-      "id": "pr-52971",
-      "kind": "pr",
-      "number": 52971,
-      "url": "https://github.com/microsoft/PowerToys/pull/52971",
-      "author": "JadenV15",
-      "state": "open",
-      "is_community": true,
-      "mine": false,
-      "is_cmdpal": false,
-      "assignees": [],
-      "created_at": "2026-12-19T15:47:05Z",
-      "comments": 2,
       "track": "review",
       "stage": "waiting_on_author",
       "owes": "author",
@@ -1337,21 +1324,35 @@ window.BOARD_INDEX = {
       "waiting_since": "2026-12-21T06:52:01Z",
       "has_artifact": true,
       "agent_status": "review",
+      "proposed_open": 0,
+      "primary_action": null,
+      "needs_revalidation": false,
+      "id": "pr-52971",
+      "kind": "pr",
+      "number": 52971,
+      "url": "https://github.com/microsoft/PowerToys/pull/52971",
       "title": "Improve message punctuation",
-      "updated_at": "2026-12-21T06:52:16Z",
+      "author": "JadenV15",
+      "state": "open",
       "is_draft": false,
+      "is_community": true,
+      "mine": false,
+      "is_cmdpal": false,
       "labels": [
         "Product-Hosts File Editor",
         "Product-General",
         "Ready for review"
       ],
-      "proposed_open": 0,
-      "primary_action": null,
+      "assignees": [
+        "MuyuanMS"
+      ],
+      "created_at": "2026-12-19T15:47:05Z",
+      "updated_at": "2026-12-21T06:52:16Z",
+      "comments": 3,
       "assessment": {
         "policy": "pr-readiness-v1",
         "decision": "needs_revalidation"
-      },
-      "needs_revalidation": false
+      }
     },
     {
       "track": "review",
@@ -1949,57 +1950,6 @@ window.BOARD_INDEX = {
       "created_at": "2026-12-17T19:55:16Z",
       "updated_at": "2026-12-18T15:27:57Z",
       "comments": 1
-    },
-    {
-      "track": "review",
-      "stage": "completed_no_action",
-      "owes": "none",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": true,
-      "agent_status": "review",
-      "issue_type": null,
-      "proposed_open": 0,
-      "primary_action": null,
-      "priority": null,
-      "review_decision": "REVIEW_REQUIRED",
-      "ci_state": null,
-      "merge_state": "BLOCKED",
-      "id": "pr-52930",
-      "kind": "pr",
-      "number": 52930,
-      "url": "https://github.com/microsoft/PowerToys/pull/52930",
-      "title": "[Run] Fix OneNote plugin mutating cached results",
-      "author": "daverayment",
-      "state": "open",
-      "is_draft": false,
-      "is_community": false,
-      "mine": false,
-      "is_cmdpal": false,
-      "labels": [
-        "Product-PowerToys Run",
-        "Run-Plugin",
-        "Ready for review"
-      ],
-      "assignees": [],
-      "created_at": "2026-12-17T15:53:19Z",
-      "updated_at": "2026-12-17T15:55:54Z",
-      "comments": 0,
-      "assessment": {
-        "policy": "pr-readiness-v3",
-        "phase": "post_review",
-        "decision": "nothing_to_post",
-        "head_sha": "7ff22d2acfd745099c0b4476159af0476250746b",
-        "assessed_at": "2026-12-18T04:31:34.0360601+00:00",
-        "source_updated_at": "2026-12-17T15:55:54Z",
-        "scores": {
-          "feature_behavior": 5,
-          "architecture": 5,
-          "completeness": 5,
-          "volume": 5
-        },
-        "eligibility_scope": "standard"
-      }
     },
     {
       "track": "review",
@@ -3700,24 +3650,15 @@ window.BOARD_INDEX = {
         "Needs-Triage",
         "Product-Peek"
       ],
-      "assignees": [],
+      "assignees": [
+        "MuyuanMS"
+      ],
       "created_at": "2026-12-12T10:38:02Z",
-      "updated_at": "2026-12-19T20:09:23Z",
+      "updated_at": "2026-12-21T06:54:53Z",
       "comments": 6,
       "assessment": {
-        "policy": "pr-readiness-v3",
-        "phase": "post_review",
-        "decision": "nothing_to_post",
-        "head_sha": "b316b2f85e9d0c72cbddae8183b437274c41a089",
-        "assessed_at": "2026-12-20T15:40:26.3392156+00:00",
-        "source_updated_at": "2026-12-19T20:09:23Z",
-        "scores": {
-          "feature_behavior": 5,
-          "architecture": 5,
-          "completeness": 5,
-          "volume": 5
-        },
-        "eligibility_scope": "standard"
+        "policy": "pr-readiness-v1",
+        "decision": "needs_revalidation"
       }
     },
     {
@@ -4121,24 +4062,15 @@ window.BOARD_INDEX = {
         "Product-PowerToys Run",
         "Ready for review"
       ],
-      "assignees": [],
+      "assignees": [
+        "MuyuanMS"
+      ],
       "created_at": "2026-12-11T08:18:46Z",
-      "updated_at": "2026-12-11T08:19:05Z",
+      "updated_at": "2026-12-21T07:06:54Z",
       "comments": 1,
       "assessment": {
         "policy": "pr-readiness-v1",
-        "phase": "preflight",
-        "decision": "awaiting_review",
-        "head_sha": "be525d1d308a5bc9c8445554821aef80d7f03895",
-        "assessed_at": "2026-12-16T10:52:02.5545954+00:00",
-        "source_updated_at": "2026-12-11T08:19:05Z",
-        "scores": {
-          "feature_behavior": 5,
-          "architecture": 5,
-          "completeness": 5,
-          "volume": null
-        },
-        "eligibility_scope": "standard"
+        "decision": "needs_revalidation"
       }
     },
     {
@@ -386961,7 +386893,6 @@ window.BOARD_INDEX = {
     52948,
     52943,
     52935,
-    52930,
     52929,
     52928,
     52915,
@@ -387086,5 +387017,5 @@ window.BOARD_INDEX = {
     46056,
     45972
   ],
-  "pr_inventory_updated_at": "2026-12-21T06:51:26.9795714+00:00"
+  "pr_inventory_updated_at": "2026-12-21T07:25:19.1741581+00:00"
 };
