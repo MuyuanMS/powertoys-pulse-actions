@@ -88,7 +88,7 @@ window.BOARD_INDEX = {
     "open_prs": 280,
     "open_issues": 11322,
     "community": 10460,
-    "artifacts": 496,
+    "artifacts": 497,
     "assessments": 142
   },
   "impact": {
@@ -594,7 +594,8 @@ window.BOARD_INDEX = {
     71,
     17589,
     17543,
-    53008
+    53008,
+    53020
   ],
   "items": [
     {
@@ -386964,35 +386965,35 @@ window.BOARD_INDEX = {
       "kind": "pr",
       "number": 53020,
       "url": "https://github.com/microsoft/PowerToys/pull/53020",
-      "title": "docs: use HTTPS for StackOverflow link in UWPApplication.cs",
       "author": "Robotcell",
       "state": "open",
-      "is_draft": false,
       "is_community": true,
       "mine": false,
       "is_cmdpal": false,
-      "track": null,
-      "stage": null,
-      "owes": "us",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": false,
-      "agent_status": "none",
       "issue_type": null,
-      "proposed_open": 0,
-      "primary_action": null,
-      "labels": [
-        "Product-PowerToys Run",
-        "Ready for review"
-      ],
       "assignees": [],
       "created_at": "2026-12-21T08:32:56Z",
-      "updated_at": "2026-12-21T08:33:20Z",
       "comments": 2,
       "priority": null,
       "review_decision": null,
       "ci_state": null,
       "merge_state": null,
+      "track": "review",
+      "stage": "completed_no_action",
+      "owes": "none",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": true,
+      "agent_status": "review",
+      "title": "docs: use HTTPS for StackOverflow link in UWPApplication.cs",
+      "updated_at": "2026-12-21T08:33:20Z",
+      "is_draft": false,
+      "labels": [
+        "Product-PowerToys Run",
+        "Ready for review"
+      ],
+      "proposed_open": 0,
+      "primary_action": null,
       "assessment": {
         "policy": "pr-readiness-v3",
         "phase": "preflight",
