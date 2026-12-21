@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 5,
+  "number": 52994,
+  "kind": "issue",
+  "track": "fix",
+  "stage": "triage",
+  "owes": "maintainer",
+  "pending_author": false,
+  "generated_at": "2026-12-21T01:56:16.158838Z",
+  "evaluated_at": "2026-12-21T01:56:16.158838Z",
+  "source_updated_at": "2026-12-20T14:46:26Z",
+  "url": "https://github.com/microsoft/PowerToys/issues/52994",
+  "title": "[Mouse Without Borders] \"Control all computers\" mode gets stuck on secondary PC and persists after reboot",
+  "author": "filfo78-crypto",
+  "labels": [
+    "Issue-Bug",
+    "Needs-Triage"
+  ],
+  "summary": "Mouse Without Borders reports per-PC disagreement in all-computers mode after restart; deleting settings temporarily resets it.",
+  "next_action": "Reproduce with two physical PCs, compare each peer's mode before/after reconnect, and separate startup restoration from shortcut/modifier delivery.",
+  "judgment": {
+    "status": "reproducible",
+    "rationale": "The description supports a two-PC maintainer reproduction, but does not prove the persisted-state explanation. Current normal startup explicitly selects local mode, so any fix must identify the peer/context where divergence actually occurs.",
+    "evidence": [
+      "https://github.com/microsoft/PowerToys/issues/52994",
+      "src/modules/MouseWithoutBorders/App/Core/MachineStuff.cs:1030-1049 toggles ID.ALL versus local machine and calls ReleaseAllKeys.",
+      "Class/InputHook.cs:518-521 matches the configured hotkey and toggles relative to the local destination.",
+      "Class/SocketStuff.cs:245-274 defaults normal startup to single-machine mode; ALL restoration is guarded by RunOnLogonDesktop. Close:355-368 writes DesMachineID through Setting.",
+      "Class/Setting.cs:623-629 reads MachineID; its persistence role must be checked before asserting an independent saved all-PC boolean.",
+      "Read related issue https://github.com/microsoft/PowerToys/issues/49149: it concerns modifier releases when exiting ALL mode, not proven reboot-persistent mode. No covering fix was found.",
+      "No additional reporter logs are needed before exercising the supplied two-PC sequence and inspecting both peers."
+    ],
+    "recommended_action": "Reproduce with two physical PCs, compare each peer's mode before/after reconnect, and separate startup restoration from shortcut/modifier delivery.",
+    "evaluated_at": "2026-12-21T01:56:16.158838Z",
+    "source_updated_at": "2026-12-20T14:46:26Z"
+  },
+  "fix_assessment": {
+    "status": "proposed",
+    "rationale": "A peer/context reconciliation investigation is applicable, but no proven persistence defect or covering fix exists. The proposal remains conditional and accompanies a concrete two-PC reproduction.",
+    "existing_fix_urls": []
+  },
+  "proposed_fixes": [
+    {
+      "title": "Reconcile all-PC routing at the confirmed reconnect/startup boundary",
+      "root_cause": "Conditional hypothesis: local routing state becomes inconsistent across peers or desktop contexts, so a hotkey toggles a different local state than the apparent remote routing state.",
+      "plan": [
+        "Reproduce and identify the peer/context where destination becomes ID.ALL unexpectedly; separately check shortcut recognition and modifier release.",
+        "Trace SocketStuff startup/Close, Common.DesMachineID, Setting.MachineID and SwitchToMultipleMode; do not introduce an imagined persistent boolean.",
+        "If peer/context drift is confirmed, reset/reconcile only transient destination state at that boundary while preserving pairing and user shortcuts.",
+        "If the fault is key-release delivery instead, abandon the reset direction and investigate the issue-49149 input path.",
+        "Verify explicit all-PC activation, exit, logon reconnect and clean shutdown on both physical PCs."
+      ],
+      "verification": [
+        "Both peers enter and exit all-PC mode consistently, including after restart; pairing and configured shortcuts survive without deleting settings."
+      ],
+      "confidence": {
+        "score": 55,
+        "level": "yellow",
+        "rationale": "Source establishes local destination toggling and a special logon restoration path, but normal startup counterevidence and the unconfirmed shutdown trigger keep the mechanism uncertain."
+      }
+    }
+  ],
+  "issue_context": {
+    "summary": "Mouse Without Borders reports per-PC disagreement in all-computers mode after restart; deleting settings temporarily resets it.",
+    "known_information": [
+      "PowerToys 0.102.3101, Store, two Windows PCs, French AZERTY, Alt+² shortcut, non-elevated per-user installation.",
+      "Main PC toggles normally; secondary controls both and cannot exit with the configured shortcut or Ctrl+Alt+F2.",
+      "Restart/module toggles/key changes did not fix it; deleting local module settings and reconnecting did, but it returned.",
+      "Shutdown while mode is active is a suspected trigger, not a proven sequence; no diagnostic ZIP is attached."
+    ],
+    "inferences": [
+      "Peer-local runtime destination or startup restoration may diverge; the reporter's claim that an all-PC flag persists is not independently proven.",
+      "Shortcut translation or stuck modifiers remain alternatives to startup state restoration."
+    ],
+    "analysis": "The description supports a two-PC maintainer reproduction, but does not prove the persisted-state explanation. Current normal startup explicitly selects local mode, so any fix must identify the peer/context where divergence actually occurs.",
+    "initial_investigation": [
+      "src/modules/MouseWithoutBorders/App/Core/MachineStuff.cs:1030-1049 toggles ID.ALL versus local machine and calls ReleaseAllKeys.",
+      "Class/InputHook.cs:518-521 matches the configured hotkey and toggles relative to the local destination.",
+      "Class/SocketStuff.cs:245-274 defaults normal startup to single-machine mode; ALL restoration is guarded by RunOnLogonDesktop. Close:355-368 writes DesMachineID through Setting.",
+      "Class/Setting.cs:623-629 reads MachineID; its persistence role must be checked before asserting an independent saved all-PC boolean.",
+      "Read related issue https://github.com/microsoft/PowerToys/issues/49149: it concerns modifier releases when exiting ALL mode, not proven reboot-persistent mode. No covering fix was found.",
+      "No additional reporter logs are needed before exercising the supplied two-PC sequence and inspecting both peers."
+    ],
+    "information_gaps": [
+      {
+        "information": "Which peer/context restores ID.ALL, versus a failed hotkey or held modifier",
+        "why_needed": "Selects state reconciliation versus input-release/keyboard-layout remediation.",
+        "how_to_collect": "Maintainer observes both peers during toggle, shutdown, logon and reconnect; compare Alt+² with a simple non-layout-specific shortcut and inspect only sanitized mode fields.",
+        "evidence_type": "behavior_confirmation"
+      }
+    ]
+  },
+  "actions": [
+    {
+      "type": "reproduce",
+      "label": "Reproduce Mouse Without Borders behavior",
+      "note": "Maintainer-side comparison; no local reproduction is claimed.",
+      "reproduce": {
+        "title": "Verify Mouse Without Borders reported behavior",
+        "module": "Mouse Without Borders",
+        "version_requirement": "PowerToys 0.102.3101 on both Windows PCs; then compare current source.",
+        "prerequisites": [
+          "Two physical Windows PCs, not VMs",
+          "Paired MWB with French AZERTY available"
+        ],
+        "setup": [
+          "Back up module configuration privately on both PCs; do not expose security keys.",
+          "Configure Alt+² for control-all mode."
+        ],
+        "steps": [
+          "1. Toggle all-PC mode from each physical keyboard and verify both peers' behavior.",
+          "2. Leave all-PC mode active and shut down/restart both PCs.",
+          "3. Reconnect and test each peer's physical shortcut and Ctrl+Alt+F2.",
+          "4. Compare with a simple shortcut to isolate layout/modifier effects.",
+          "5. Repeat after leaving all-PC mode before shutdown; inspect runtime destination on both peers."
+        ],
+        "expected_result": "Both peers should agree on single versus all-PC routing, and a local exit must work after restart; no security-key publication or destructive reset is required."
+      }
+    },
+    {
+      "type": "approve_design",
+      "label": "Approve lightweight fix direction",
+      "note": "Conditional triage proposal only; not a completed or approved implementation design."
+    }
+  ]
+}

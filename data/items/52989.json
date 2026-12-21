@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 5,
+  "number": 52989,
+  "kind": "issue",
+  "track": "fix",
+  "stage": "triage",
+  "owes": "maintainer",
+  "pending_author": false,
+  "generated_at": "2026-12-21T01:56:16.158838Z",
+  "evaluated_at": "2026-12-21T01:56:16.158838Z",
+  "source_updated_at": "2026-12-20T17:00:15Z",
+  "url": "https://github.com/microsoft/PowerToys/issues/52989",
+  "title": "Command Palette - Adding space after search prompt removes most relevant result.",
+  "author": "JTraceur",
+  "labels": [
+    "Issue-Bug",
+    "Needs-Triage",
+    "Product-Command Palette",
+    "CmdPal - Search"
+  ],
+  "summary": "Command Palette loses the Sleep command when the query ends in a space; pinning is a separate reported symptom.",
+  "next_action": "Reproduce 'sleep' versus 'sleep ' and multiple trailing whitespace variants; inspect pin persistence separately.",
+  "judgment": {
+    "status": "reproducible",
+    "rationale": "An inconsistent normalization boundary is supported by source and the precise search contrast. Keep any fix restricted to matching/ranking input so extension arguments and visible user input are not silently rewritten.",
+    "evidence": [
+      "https://github.com/microsoft/PowerToys/issues/52989",
+      "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/Commands/MainListPage.cs:716 passes newSearch to matcher.PrecomputeQuery without trimming.",
+      "src/modules/cmdpal/Microsoft.CmdPal.Common/Text/PrecomputedFuzzyMatcher.cs:142-183 folds the input and retains Original without trimming.",
+      "MainListPage.ScoreTopLevelItem:889-910 uses raw matcher signals and drops RankTier.None; Commands/MainListRanker.cs:137 trims only for lexical classification.",
+      "Focused search/history found no exact covering trailing-space fix; no linked or fork implementation covers this report.",
+      "Read live body, no comments, labels and timeline; issue-provided search steps are sufficient for maintainer reproduction."
+    ],
+    "recommended_action": "Reproduce 'sleep' versus 'sleep ' and multiple trailing whitespace variants; inspect pin persistence separately.",
+    "evaluated_at": "2026-12-21T01:56:16.158838Z",
+    "source_updated_at": "2026-12-20T17:00:15Z"
+  },
+  "fix_assessment": {
+    "status": "proposed",
+    "rationale": "A localized matching-input hypothesis is supported enough for a lightweight proposal plus reproduction. It is not a full design and does not claim to resolve the independent pin symptom.",
+    "existing_fix_urls": []
+  },
+  "proposed_fixes": [
+    {
+      "title": "Normalize the host's matching query without rewriting extension input",
+      "root_cause": "Hypothesis: raw trailing-space fuzzy matching disagrees with trimmed lexical classification, producing no lexical signal and RankTier.None for the Sleep command.",
+      "plan": [
+        "Add a regression for sleep versus sleep-plus-trailing-space against Put Computer to Sleep at the host scoring boundary.",
+        "Use a consistently normalized matching/ranking query at MainListPage's precomputation boundary while preserving the displayed input, command arguments and extension query contract.",
+        "Cover all-whitespace, multiple trailing spaces, aliases, fallback commands and multilingual matching.",
+        "Treat the pinning complaint as a separate Home/persistence reproduction rather than expanding this fix."
+      ],
+      "verification": [
+        "The same Sleep command remains visible for the whitespace variants; aliases, argument-bearing fallbacks and extension queries retain existing semantics."
+      ],
+      "confidence": {
+        "score": 76,
+        "level": "yellow",
+        "rationale": "Report provides a minimal contrast and source exposes inconsistent trimming. The exact shipped matcher options and pin behavior have not been reproduced locally."
+      }
+    }
+  ],
+  "issue_context": {
+    "summary": "Command Palette loses the Sleep command when the query ends in a space; pinning is a separate reported symptom.",
+    "known_information": [
+      "PowerToys 0.102.3290, GitHub installation, Windows 11.",
+      "Query 'sleep' returns Put Computer to Sleep, while 'sleep ' removes it.",
+      "Reporter uses keyboard chording that appends a space; no ZIP is supplied, but this search comparison needs no logs.",
+      "The same body reports Pin failing to expose the command on Home, without a detailed pin sequence."
+    ],
+    "inferences": [
+      "The global search matcher may treat trailing whitespace literally while the lexical ranker trims it, dropping a command whose title ends in Sleep.",
+      "Pin persistence/home rendering may be independent and should not be assumed fixed by query normalization."
+    ],
+    "analysis": "An inconsistent normalization boundary is supported by source and the precise search contrast. Keep any fix restricted to matching/ranking input so extension arguments and visible user input are not silently rewritten.",
+    "initial_investigation": [
+      "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/Commands/MainListPage.cs:716 passes newSearch to matcher.PrecomputeQuery without trimming.",
+      "src/modules/cmdpal/Microsoft.CmdPal.Common/Text/PrecomputedFuzzyMatcher.cs:142-183 folds the input and retains Original without trimming.",
+      "MainListPage.ScoreTopLevelItem:889-910 uses raw matcher signals and drops RankTier.None; Commands/MainListRanker.cs:137 trims only for lexical classification.",
+      "Focused search/history found no exact covering trailing-space fix; no linked or fork implementation covers this report.",
+      "Read live body, no comments, labels and timeline; issue-provided search steps are sufficient for maintainer reproduction."
+    ],
+    "information_gaps": [
+      {
+        "information": "Whether trailing-whitespace normalization restores the same command identity without altering extension arguments",
+        "why_needed": "Confirms the proposed host-search boundary and prevents semantic regressions.",
+        "how_to_collect": "Maintainer runs search comparison and existing matcher/ranker regressions; repeat pinning independently and reopen Home.",
+        "evidence_type": "behavior_confirmation"
+      }
+    ]
+  },
+  "actions": [
+    {
+      "type": "reproduce",
+      "label": "Reproduce Command Palette behavior",
+      "note": "Maintainer-side comparison; no local reproduction is claimed.",
+      "reproduce": {
+        "title": "Verify Command Palette reported behavior",
+        "module": "Command Palette",
+        "version_requirement": "PowerToys 0.102.3290 on Windows 11, then compare current source.",
+        "prerequisites": [
+          "Command Palette enabled",
+          "Built-in Sleep command available"
+        ],
+        "setup": [],
+        "steps": [
+          "1. Open Command Palette and type sleep; record the Sleep command.",
+          "2. Append one Space, then test two spaces and a pasted tab.",
+          "3. Remove trailing whitespace and compare command identity/rank.",
+          "4. Separately pin the Sleep command, return Home, then reopen Command Palette."
+        ],
+        "expected_result": "Harmless trailing whitespace should not remove the Sleep command; pinning should be evaluated independently."
+      }
+    },
+    {
+      "type": "approve_design",
+      "label": "Approve lightweight fix direction",
+      "note": "Conditional triage proposal only; not a completed or approved implementation design."
+    }
+  ]
+}

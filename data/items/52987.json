@@ -1,0 +1,136 @@
+{
+  "schemaVersion": 5,
+  "number": 52987,
+  "kind": "issue",
+  "track": "fix",
+  "stage": "triage",
+  "title": "Colour of title bar buttons in Keyboard Manager editor still not quite right",
+  "url": "https://github.com/microsoft/PowerToys/issues/52987",
+  "author": "rixtech",
+  "labels": [
+    "Issue-Bug",
+    "Needs-Triage",
+    "Needs-Team-Response",
+    "Product-Keyboard Manager"
+  ],
+  "issue_type": "bug",
+  "pending_author": false,
+  "owes": "maintainer",
+  "generated_at": "2026-12-21T01:55:25.2394361Z",
+  "evaluated_at": "2026-12-21T01:55:25.2394361Z",
+  "source_updated_at": "2026-12-20T06:31:40Z",
+  "summary": "Keyboard Manager caption buttons remain low-contrast in forced Light theme; reproduce the Windows-app-mode mismatch before a fix.",
+  "next_action": "Reproduce forced Light with both Windows app-color modes, then evaluate an editor-local effective-theme override if the mismatch is confirmed.",
+  "judgment": {
+    "status": "reproducible",
+    "rationale": "The supplied version, Windows build, explicit Light-theme steps and public screenshot support maintainer reproduction without a diagnostic ZIP. The earlier 49786 fix sets UseDefaultAppMode; Keyboard Manager still uses that default even though the common helper now accepts an explicit theme. A Windows app-mode versus effective PowerToys-theme mismatch is a plausible remaining path, not yet a confirmed root cause.",
+    "evidence": [
+      "The reporter specifies Microsoft Store PowerToys v0.102.3290, Windows 11 Pro 26H2 build 26300.10253, and General -> Theme -> Light -> Keyboard Manager -> Open Editor.",
+      "The public screenshot shows white minimize/maximize/close glyphs on a very light editor title bar, while content text is dark.",
+      "The reporter links closed 41327; its covering PR https://github.com/microsoft/PowerToys/pull/49786 is merged.",
+      "The two live comments contain automated triage and an unrelated moderation acknowledgment; neither supplies a new reproduction result.",
+      "Read the previous PR body: 49786 intentionally set AppWindowTitleBar.PreferredTheme to UseDefaultAppMode.",
+      "At live main ac95e5483d034c66f365c8a09a9dec6b68c2ed3e, src/common/Common.UI.Controls/Window/TitleBarHelper.cs has an explicit TitleBarTheme overload, while KeyboardManagerEditorUI/KeyboardManagerEditorXAML/MainWindow.xaml.cs calls SetPreferredTheme(this) without an override.",
+      "Inspected the actual public screenshot and both local/live titlebar call sites; focused current-PR search did not identify a covering Keyboard Manager theme fix.",
+      "Common-helper history includes 51431, which added support for app-specific titlebar themes. This is useful precedent, not proof that it fixed Keyboard Manager.",
+      "No local UI reproduction, build, or confirmation that the Windows default app mode is dark has occurred."
+    ],
+    "recommended_action": "Reproduce forced Light with both Windows app-color modes, then evaluate an editor-local effective-theme override if the mismatch is confirmed.",
+    "evaluated_at": "2026-12-21T01:55:25.2394361Z",
+    "source_updated_at": "2026-12-20T06:31:40Z"
+  },
+  "fix_assessment": {
+    "status": "proposed",
+    "existing_fix_urls": [],
+    "rationale": "Focused source and discussion investigation supports the following bounded proposal; it is not an approved or implementation-grade design. No covering implementation was identified for this remaining issue."
+  },
+  "proposed_fixes": [
+    {
+      "verification": [
+        "Verify Light captions are dark and readable with Windows app mode Light and Dark, both active and inactive editor windows.",
+        "Check forced Dark, System, High Contrast and a theme change while the editor is open.",
+        "Compare the reported Store build with a current-main build before attributing the result to a new regression."
+      ],
+      "confidence": {
+        "rationale": "The exact call path and screenshot support a theme-source mismatch, but Windows app-color mode, live reproduction and the editor effective-theme mechanism remain unconfirmed.",
+        "score": 76,
+        "level": "yellow"
+      },
+      "root_cause": "Hypothesis: the default SetPreferredTheme(this) call follows Windows app mode rather than the theme actually applied to the editor, leaving white caption glyphs when the editor content is Light.",
+      "title": "Align Keyboard Manager caption theme with its effective editor theme",
+      "plan": [
+        "Reproduce on the reported build/channel with PowerToys forced Light and Windows apps set to Dark, then compare Windows apps set to Light.",
+        "If confirmed, resolve the editor's effective theme in KeyboardManagerEditorUI/KeyboardManagerEditorXAML/MainWindow.xaml.cs and pass the explicit theme to the existing TitleBarHelper overload.",
+        "Update caption styling when the effective editor theme changes; retain system behavior for System mode and preserve high-contrast behavior.",
+        "Keep the change at the Keyboard Manager consumer unless evidence establishes a shared defect; add focused forced-theme/system-theme regression coverage."
+      ]
+    }
+  ],
+  "issue_context": {
+    "analysis": "The supplied version, Windows build, explicit Light-theme steps and public screenshot support maintainer reproduction without a diagnostic ZIP. The earlier 49786 fix sets UseDefaultAppMode; Keyboard Manager still uses that default even though the common helper now accepts an explicit theme. A Windows app-mode versus effective PowerToys-theme mismatch is a plausible remaining path, not yet a confirmed root cause.",
+    "inferences": [
+      "The editor may inherit Windows default app mode for its system caption while rendering content in PowerToys' forced Light theme.",
+      "A Windows-version or inactive-window caption behavior remains an alternative until the theme matrix is reproduced."
+    ],
+    "initial_investigation": [
+      "Read the previous PR body: 49786 intentionally set AppWindowTitleBar.PreferredTheme to UseDefaultAppMode.",
+      "At live main ac95e5483d034c66f365c8a09a9dec6b68c2ed3e, src/common/Common.UI.Controls/Window/TitleBarHelper.cs has an explicit TitleBarTheme overload, while KeyboardManagerEditorUI/KeyboardManagerEditorXAML/MainWindow.xaml.cs calls SetPreferredTheme(this) without an override.",
+      "Inspected the actual public screenshot and both local/live titlebar call sites; focused current-PR search did not identify a covering Keyboard Manager theme fix.",
+      "Common-helper history includes 51431, which added support for app-specific titlebar themes. This is useful precedent, not proof that it fixed Keyboard Manager.",
+      "No local UI reproduction, build, or confirmation that the Windows default app mode is dark has occurred."
+    ],
+    "summary": "Keyboard Manager caption buttons remain low-contrast in forced Light theme; reproduce the Windows-app-mode mismatch before a fix.",
+    "known_information": [
+      "The reporter specifies Microsoft Store PowerToys v0.102.3290, Windows 11 Pro 26H2 build 26300.10253, and General -> Theme -> Light -> Keyboard Manager -> Open Editor.",
+      "The public screenshot shows white minimize/maximize/close glyphs on a very light editor title bar, while content text is dark.",
+      "The reporter links closed 41327; its covering PR https://github.com/microsoft/PowerToys/pull/49786 is merged.",
+      "The two live comments contain automated triage and an unrelated moderation acknowledgment; neither supplies a new reproduction result."
+    ],
+    "information_gaps": [
+      {
+        "how_to_collect": "Maintainer: execute the supplied Light/Dark app-mode and activation-state matrix on the reported version, then compare current main.",
+        "evidence_type": "behavior_confirmation",
+        "why_needed": "Discriminates an editor effective-theme mismatch from Windows caption rendering or a release-specific problem.",
+        "information": "Whether the mismatch depends on Windows default app-color mode, editor activation state, or theme switching."
+      }
+    ]
+  },
+  "actions": [
+    {
+      "type": "approve_design",
+      "label": "Approve investigation of editor caption-theme alignment"
+    },
+    {
+      "type": "reproduce",
+      "note": "The existing screenshot and reported build are sufficient to start maintainer verification; no generic log request is needed.",
+      "label": "Reproduce forced-Light caption contrast",
+      "reproduce": {
+        "expected_result": "Caption glyphs remain readable against the editor's actual titlebar background; forced Light should not inherit white glyphs from Windows Dark app mode.",
+        "title": "Compare Keyboard Manager captions against Windows app mode",
+        "version_requirement": "Microsoft Store PowerToys v0.102.3290; compare current main separately",
+        "setup": [
+          "Record the original Windows app-color mode and PowerToys theme so both can be restored.",
+          "Set Windows default app mode to Dark and PowerToys General -> Theme to Light."
+        ],
+        "module": "Keyboard Manager",
+        "prerequisites": [
+          "Windows 11; use the reported 26H2 build 26300.10253 when available.",
+          "Keyboard Manager enabled."
+        ],
+        "steps": [
+          "1. Open Keyboard Manager settings, then Open Editor; inspect all three caption glyphs on the Light background.",
+          "2. Activate and deactivate the editor and record caption contrast in both states.",
+          "3. Close the editor, set Windows default app mode to Light, reopen it with PowerToys still forced Light, and compare.",
+          "4. Repeat with PowerToys Dark/System and High Contrast, including a theme change while the editor remains open.",
+          "5. Restore the original theme settings."
+        ],
+        "attachments": [
+          {
+            "url": "https://github.com/user-attachments/assets/edce2d3b-5bb0-4510-bd79-f038bf3e2e0b",
+            "label": "Reporter caption-contrast screenshot"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 5,
+  "number": 53007,
+  "kind": "issue",
+  "track": "fix",
+  "stage": "triage",
+  "owes": "maintainer",
+  "pending_author": false,
+  "generated_at": "2026-12-21T01:56:16.158838Z",
+  "evaluated_at": "2026-12-21T01:56:16.158838Z",
+  "source_updated_at": "2026-12-21T00:59:13Z",
+  "url": "https://github.com/microsoft/PowerToys/issues/53007",
+  "title": "Mouse input gets locked during gameplay when PowerToys is running in the background",
+  "author": "kongniijiwa",
+  "labels": [
+    "Issue-Bug",
+    "Needs-Triage"
+  ],
+  "summary": "Repeated gameplay mouse blocking correlates with PowerToys, but the responsible enabled module and game remain unidentified.",
+  "next_action": "Request the game/build and a one-module-at-a-time isolation result, then investigate only the implicated hook or cursor operation.",
+  "judgment": {
+    "status": "needs_information",
+    "rationale": "The A/B evidence is useful, but a generic claim that every global hook steals input contradicts forwarding code. The next discriminating observation is which enabled module changes the symptom in the actual game.",
+    "evidence": [
+      "https://github.com/microsoft/PowerToys/issues/53007",
+      "src/modules/MouseUtils/AutoHideCursor/AutoHideCursorWorker.cpp:285-313 queues mouse actions and calls CallNextHookEx; it does not directly swallow all mouse movement.",
+      "src/modules/fancyzones/FancyZonesLib/MouseButtonsHook.cpp:44-57 reacts to secondary/middle clicks and forwards the hook.",
+      "The FindMyMouse source and other MouseUtils hook paths were inspected; enabled modules alone do not prove a blocking path.",
+      "Focused duplicate search found no exact covering input-freeze issue; the report explicitly distinguishes PowerToys Run COMException crashes.",
+      "Read live body, all comments (none), labels, timeline and fork inventory."
+    ],
+    "recommended_action": "Request the game/build and a one-module-at-a-time isolation result, then investigate only the implicated hook or cursor operation.",
+    "evaluated_at": "2026-12-21T01:56:16.158838Z",
+    "source_updated_at": "2026-12-21T00:59:13Z"
+  },
+  "fix_assessment": {
+    "status": "not_applicable",
+    "rationale": "A blanket hook-suppression repair does not apply to the inspected candidate callbacks: AutoHideCursor and FancyZones forward events with CallNextHookEx. Disabling mouse utilities in every game would be an ungrounded behavior change. Keep the concrete module-isolation investigation active rather than invent a repair; reassess fix applicability when a specific module operation is implicated.",
+    "existing_fix_urls": []
+  },
+  "proposed_fixes": [],
+  "issue_context": {
+    "summary": "Repeated gameplay mouse blocking correlates with PowerToys, but the responsible enabled module and game remain unidentified.",
+    "known_information": [
+      "Reporter repeated exit/restart A/B tests with PowerToys 0.102.3290; exiting immediately resolves the symptom.",
+      "Mouse Without Borders, MouseButtonLock, CursorWrap and GrabAndMove are reported disabled.",
+      "The report names FindMyMouse, AutoHideCursor and FancyZones among enabled modules; the game name/version is still a placeholder.",
+      "The body says a bug-report ZIP can be provided, but contains no downloadable ZIP attachment."
+    ],
+    "inferences": [
+      "A global input hook, cursor visibility operation or game-specific interaction may explain the correlation; no module is yet proven responsible."
+    ],
+    "analysis": "The A/B evidence is useful, but a generic claim that every global hook steals input contradicts forwarding code. The next discriminating observation is which enabled module changes the symptom in the actual game.",
+    "initial_investigation": [
+      "src/modules/MouseUtils/AutoHideCursor/AutoHideCursorWorker.cpp:285-313 queues mouse actions and calls CallNextHookEx; it does not directly swallow all mouse movement.",
+      "src/modules/fancyzones/FancyZonesLib/MouseButtonsHook.cpp:44-57 reacts to secondary/middle clicks and forwards the hook.",
+      "The FindMyMouse source and other MouseUtils hook paths were inspected; enabled modules alone do not prove a blocking path.",
+      "Focused duplicate search found no exact covering input-freeze issue; the report explicitly distinguishes PowerToys Run COMException crashes.",
+      "Read live body, all comments (none), labels, timeline and fork inventory."
+    ],
+    "information_gaps": [
+      {
+        "information": "Actual game name/build and fullscreen versus borderless mode",
+        "why_needed": "A maintainer needs the real workload rather than the placeholder game name.",
+        "how_to_collect": "Report the game title/version and the display mode where blocking occurs.",
+        "evidence_type": "other_software"
+      },
+      {
+        "information": "Outcome when disabling FindMyMouse, AutoHideCursor and FancyZones individually",
+        "why_needed": "Separates the candidate input paths before designing a fix.",
+        "how_to_collect": "Keep other settings unchanged; disable one candidate module, repeat the same game session, restore it, and record each result.",
+        "evidence_type": "behavior_confirmation"
+      }
+    ]
+  },
+  "actions": [
+    {
+      "type": "request_info",
+      "label": "Request game and module-isolation results",
+      "comment": {
+        "body": "Thanks for repeating the PowerToys exit/restart comparison and listing the disabled modules. That establishes a PowerToys correlation, but not which enabled module blocks input. Please share:\n- The actual game name/build and fullscreen or borderless mode.\n- The outcome with FindMyMouse, AutoHideCursor and FancyZones disabled one at a time. Keep other settings unchanged, repeat the same game session and restore each module before the next test.\nThese two observations select the input path to investigate; they do not require another settings reset."
+      }
+    }
+  ]
+}

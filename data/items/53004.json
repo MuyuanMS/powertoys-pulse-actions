@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 5,
+  "number": 53004,
+  "kind": "issue",
+  "track": "fix",
+  "stage": "triage",
+  "owes": "maintainer",
+  "pending_author": false,
+  "generated_at": "2026-12-21T01:56:16.158838Z",
+  "evaluated_at": "2026-12-21T01:56:16.158838Z",
+  "source_updated_at": "2026-12-20T18:24:49Z",
+  "url": "https://github.com/microsoft/PowerToys/issues/53004",
+  "title": "Light Switch causes existing File Explorer windows to display mixed light/dark themes",
+  "author": "junyi96",
+  "labels": [
+    "Issue-Bug",
+    "Needs-Triage"
+  ],
+  "summary": "Scheduled Light Switch leaves existing Explorer content white while other chrome becomes dark; manual Settings changes work.",
+  "next_action": "Reproduce scheduled and manual changes with the same pre-opened Explorer windows; compare the app/system registry state and notifications before accepting a theme-update fix.",
+  "judgment": {
+    "status": "reproducible",
+    "rationale": "The report is sufficiently specific for a maintainer comparison. A missing-broadcast assertion would be false; notification ordering, intermediate state and Explorer's Insider behavior require measurement.",
+    "evidence": [
+      "https://github.com/microsoft/PowerToys/issues/53004",
+      "Inspected screenshot privately and supplied ZIP configuration: fixed hours and both theme switches match the report.",
+      "Supplied Light Switch trace records a dark transition at the reported scheduled time; it does not prove which Explorer notification was processed.",
+      "src/modules/LightSwitch/LightSwitchLib/ThemeHelper.cpp:27-68 writes app/system theme values separately and already broadcasts WM_SETTINGCHANGE/ImmersiveColorSet and WM_THEMECHANGED.",
+      "Focused source history and duplicate search found related taskbar/task-manager theme issues, not an exact covering Explorer-content fix.",
+      "No new reporter log request is justified before comparing the explicit manual/scheduled reproduction on the reported OS build."
+    ],
+    "recommended_action": "Reproduce scheduled and manual changes with the same pre-opened Explorer windows; compare the app/system registry state and notifications before accepting a theme-update fix.",
+    "evaluated_at": "2026-12-21T01:56:16.158838Z",
+    "source_updated_at": "2026-12-20T18:24:49Z"
+  },
+  "fix_assessment": {
+    "status": "proposed",
+    "rationale": "The manual-versus-scheduled contrast supports investigating the PowerToys transition path. Retain a conditional low-confidence ordering proposal, not an implementation-ready design or an unsupported missing-notification fix.",
+    "existing_fix_urls": []
+  },
+  "proposed_fixes": [
+    {
+      "title": "Make the combined app/system theme transition coherent if ordering is confirmed",
+      "root_cause": "Conditional hypothesis: independent registry writes and per-setting broadcasts expose an intermediate state to Explorer; existing broadcasts rule out simply adding a missing theme notification.",
+      "plan": [
+        "Compare the actual scheduled caller and Windows Settings notification/state order on the reported Insider build.",
+        "If intermediate state causes the mismatch, coordinate both requested theme writes before a consistent final broadcast in ThemeHelper and its state-manager caller.",
+        "Preserve app-only and system-only settings and bounded notification delivery; do not restart Explorer as a fix.",
+        "Add coverage for combined versus independent transitions and verify stable Windows as well as the reported Insider build."
+      ],
+      "verification": [
+        "Existing Explorer content must match chrome after scheduled light/dark changes; verify new windows and app-only/system-only configurations."
+      ],
+      "confidence": {
+        "score": 40,
+        "level": "red",
+        "rationale": "The separate writes/broadcasts are visible in source and fit the symptom, but no local reproduction or observed notification ordering proves that mechanism."
+      }
+    }
+  ],
+  "issue_context": {
+    "summary": "Scheduled Light Switch leaves existing Explorer content white while other chrome becomes dark; manual Settings changes work.",
+    "known_information": [
+      "PowerToys 0.102.3290 on Windows 11 Insider build 26320.10270; both system/app themes and fixed hours are enabled.",
+      "Existing Explorer windows show mixed colors; new windows are dark, F5 does not fix it, reopening or manual Windows Settings does.",
+      "Reporter supplied a screenshot and diagnostic ZIP; neither needs to be requested again."
+    ],
+    "inferences": [
+      "Explorer may observe intermediate theme state or process notifications differently from Windows Settings; an Insider-specific Explorer behavior remains possible."
+    ],
+    "analysis": "The report is sufficiently specific for a maintainer comparison. A missing-broadcast assertion would be false; notification ordering, intermediate state and Explorer's Insider behavior require measurement.",
+    "initial_investigation": [
+      "Inspected screenshot privately and supplied ZIP configuration: fixed hours and both theme switches match the report.",
+      "Supplied Light Switch trace records a dark transition at the reported scheduled time; it does not prove which Explorer notification was processed.",
+      "src/modules/LightSwitch/LightSwitchLib/ThemeHelper.cpp:27-68 writes app/system theme values separately and already broadcasts WM_SETTINGCHANGE/ImmersiveColorSet and WM_THEMECHANGED.",
+      "Focused source history and duplicate search found related taskbar/task-manager theme issues, not an exact covering Explorer-content fix.",
+      "No new reporter log request is justified before comparing the explicit manual/scheduled reproduction on the reported OS build."
+    ],
+    "information_gaps": [
+      {
+        "information": "Whether Explorer observes intermediate app/system state or a different notification sequence",
+        "why_needed": "Distinguishes a Light Switch update-order defect from Explorer's response on the Insider build.",
+        "how_to_collect": "Maintainer compares scheduled and Windows Settings transitions with pre-opened windows and captures notification/registry ordering.",
+        "evidence_type": "module_trace"
+      }
+    ]
+  },
+  "actions": [
+    {
+      "type": "reproduce",
+      "label": "Reproduce Light Switch behavior",
+      "note": "Maintainer-side comparison; no local reproduction is claimed.",
+      "reproduce": {
+        "title": "Verify Light Switch reported behavior",
+        "module": "Light Switch",
+        "version_requirement": "0.102.3290; prioritize Windows 11 Insider 26320.10270 and compare a supported stable Windows build.",
+        "prerequisites": [
+          "Windows 11 with File Explorer",
+          "Both app and system theme switching enabled"
+        ],
+        "setup": [
+          "Set light theme and fixed hours with dark transition a few minutes ahead.",
+          "Open two Explorer windows before the transition."
+        ],
+        "steps": [
+          "1. Wait for the dark transition without closing Explorer.",
+          "2. Compare chrome and content; press F5 and open a new Explorer window.",
+          "3. Return to light, reopen the same comparison windows, and switch to dark using Windows Settings.",
+          "4. Compare stable Windows behavior separately."
+        ],
+        "expected_result": "Existing and new Explorer windows should fully follow dark mode; manual and scheduled transitions should not diverge."
+      }
+    },
+    {
+      "type": "approve_design",
+      "label": "Approve lightweight fix direction",
+      "note": "Conditional triage proposal only; not a completed or approved implementation design."
+    }
+  ]
+}
