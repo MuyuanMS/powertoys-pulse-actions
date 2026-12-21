@@ -785,22 +785,22 @@ window.BOARD_INDEX = {
       ],
       "proposed_open": 0,
       "primary_action": null,
+      "needs_revalidation": false,
       "assessment": {
         "policy": "pr-readiness-v3",
-        "phase": "preflight",
-        "decision": "awaiting_review",
+        "phase": "post_review",
+        "decision": "nothing_to_post",
         "head_sha": "0b6082f62d40d576d09e02b45c611b94c69ac7b8",
-        "assessed_at": "2026-12-21T09:46:58.4897473+00:00",
+        "assessed_at": "2026-12-21T10:08:46.1984235+00:00",
         "source_updated_at": "2026-12-21T09:11:37Z",
         "scores": {
           "feature_behavior": 5,
           "architecture": 5,
           "completeness": 4,
-          "volume": null
+          "volume": 5
         },
         "eligibility_scope": "standard"
-      },
-      "needs_revalidation": false
+      }
     },
     {
       "track": null,
