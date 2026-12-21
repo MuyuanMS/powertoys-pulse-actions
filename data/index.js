@@ -2022,6 +2022,18 @@ window.BOARD_INDEX = {
       "review_decision": "REVIEW_REQUIRED",
       "ci_state": null,
       "merge_state": "BLOCKED",
+      "id": "pr-52915",
+      "kind": "pr",
+      "number": 52915,
+      "url": "https://github.com/microsoft/PowerToys/pull/52915",
+      "author": "LegendaryBlair",
+      "state": "open",
+      "is_community": false,
+      "mine": false,
+      "is_cmdpal": false,
+      "assignees": [],
+      "created_at": "2026-12-17T06:24:07Z",
+      "comments": 1,
       "track": "review",
       "stage": "review_in_progress",
       "owes": "none",
@@ -2029,34 +2041,22 @@ window.BOARD_INDEX = {
       "waiting_since": null,
       "has_artifact": true,
       "agent_status": "review",
+      "title": "docs(skills): update powertoys-verification skill across 22 modules",
+      "updated_at": "2026-12-21T09:26:55Z",
+      "is_draft": false,
+      "labels": [
+        "Ready for review"
+      ],
       "proposed_open": 1,
       "primary_action": {
         "type": "post_review",
         "label": "Post source-grounded cleanup recipe review"
       },
-      "needs_revalidation": false,
-      "id": "pr-52915",
-      "kind": "pr",
-      "number": 52915,
-      "url": "https://github.com/microsoft/PowerToys/pull/52915",
-      "title": "docs(skills): update powertoys-verification skill across 22 modules",
-      "author": "LegendaryBlair",
-      "state": "open",
-      "is_draft": false,
-      "is_community": false,
-      "mine": false,
-      "is_cmdpal": false,
-      "labels": [
-        "Ready for review"
-      ],
-      "assignees": [],
-      "created_at": "2026-12-17T06:24:07Z",
-      "updated_at": "2026-12-21T09:26:55Z",
-      "comments": 1,
       "assessment": {
         "policy": "pr-readiness-v1",
         "decision": "needs_revalidation"
-      }
+      },
+      "needs_revalidation": false
     },
     {
       "track": "review",
@@ -2213,19 +2213,7 @@ window.BOARD_INDEX = {
       }
     },
     {
-      "track": "review",
-      "stage": "review_with_findings",
-      "owes": "us",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": true,
-      "agent_status": "review",
       "issue_type": null,
-      "proposed_open": 1,
-      "primary_action": {
-        "type": "post_review",
-        "label": "Review fixture locale contract"
-      },
       "priority": null,
       "review_decision": "REVIEW_REQUIRED",
       "ci_state": null,
@@ -2234,25 +2222,38 @@ window.BOARD_INDEX = {
       "kind": "pr",
       "number": 52885,
       "url": "https://github.com/microsoft/PowerToys/pull/52885",
-      "title": "PowerRename: Make engine and selection tests deterministic",
       "author": "yeelam-gordon",
       "state": "open",
-      "is_draft": false,
       "is_community": false,
       "mine": false,
       "is_cmdpal": false,
+      "assignees": [],
+      "created_at": "2026-12-16T06:25:17Z",
+      "comments": 1,
+      "track": "review",
+      "stage": "review_with_findings",
+      "owes": "us",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": true,
+      "agent_status": "review",
+      "title": "PowerRename: Make engine and selection tests deterministic",
+      "updated_at": "2026-12-21T09:21:36Z",
+      "is_draft": false,
       "labels": [
         "Needs-Author-Feedback",
         "Product-PowerRename"
       ],
-      "assignees": [],
-      "created_at": "2026-12-16T06:25:17Z",
-      "updated_at": "2026-12-21T09:21:36Z",
-      "comments": 1,
+      "proposed_open": 1,
+      "primary_action": {
+        "type": "post_review",
+        "label": "Review fixture locale contract"
+      },
       "assessment": {
         "policy": "pr-readiness-v1",
         "decision": "needs_revalidation"
-      }
+      },
+      "needs_revalidation": false
     },
     {
       "track": null,
