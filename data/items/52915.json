@@ -9,25 +9,25 @@
   "stage": "review_in_progress",
   "owes": "none",
   "pending_author": false,
-  "generated_at": "2026-12-20T14:07:38.1228034+00:00",
-  "evaluated_at": "2026-12-20T14:07:38.1228034+00:00",
-  "source_updated_at": "2026-12-19T07:26:29Z",
-  "head_sha": "43536ecd01638909043af4dcabc6d3c76ceae0ac",
+  "generated_at": "2026-12-21T08:22:07.8659916+00:00",
+  "evaluated_at": "2026-12-21T08:22:07.8659916+00:00",
+  "source_updated_at": "2026-12-21T08:15:28Z",
+  "head_sha": "1a2fa7138a8a149a0aa446c2205b0f1bb2ef78f8",
   "needs_revalidation": false,
   "proposed_comments": [
     {
       "id": "52915-owned-tsf-cleanup-contract",
       "kind": "inline",
-      "title": "Retain the owned TSF post-state in both cleanup recipes",
+      "title": "Retain the owned TSF post-state in the shared fixture cleanup recipe",
       "severity": "medium",
       "path": ".github/skills/powertoys-verification/references/owned-fixtures.md",
       "line": 168,
       "side": "RIGHT",
       "in_diff": true,
-      "body": "### Retain the owned TSF post-state in the cleanup recipes\r\n\r\n**Severity:** `medium`\r\n\r\n**Affected code:** This restoration call and the equivalent recipe in `references/power-display-fixtures.md`.\r\n\r\n**Problem:** Both recipes pass only `-ExpectedLayout`, but `Restore-PtKeyboardLayoutSnapshot` now also requires a matching `-ExpectedTsfProfile` whenever the active TSF profile differs from the original. In the shared-input-method case described immediately above, restoration therefore throws a TSF conflict even when the current HKL is the declared test-owned layout.\r\n\r\n**Why it matters:** Following the shipped cleanup instructions can leave the test-selected input profile active after the fixture exits.\r\n\r\n**Suggested change:** Extend both recipes to capture and retain the full, attributable TSF post-state when the owned layout selection occurs, then pass that recorded profile alongside the expected HKL during cleanup. Keep the new foreign-profile conflict guard; do not infer ownership from HKL alone or capture an arbitrary profile only at cleanup.\r\n\r\n**Verification:** Cover restoration from an original IME through an owned Latin selection with shared input-method selection enabled. The recorded owned profile should restore successfully; a foreign TSF profile using the same HKL must still be refused.",
+      "body": "### Retain the owned TSF post-state in fixture cleanup\r\n\r\n**Severity:** `medium`\r\n\r\n**Affected code:** The `Restore-PtKeyboardLayoutSnapshot` call in the shared keyboard-input fixture cleanup recipe.\r\n\r\n**Problem:** The recipe passes only `-ExpectedLayout`, but the helper also requires a matching `-ExpectedTsfProfile` whenever the active TSF profile differs from the original. In the shared-input-method case described immediately above, this call therefore throws a TSF conflict even when the HKL is the declared test-owned layout.\r\n\r\n**Why it matters:** Following the cleanup instructions can leave the test-selected input profile active after the fixture exits.\r\n\r\n**Suggested change:** Capture and retain the full, attributable TSF post-state when the owned layout selection occurs, then pass that recorded profile alongside the expected HKL during cleanup. Keep the foreign-profile conflict guard; do not infer ownership from HKL alone or capture an arbitrary profile only at cleanup.\r\n\r\n**Verification:** Cover restoration from an original IME through an owned Latin selection with shared input-method selection enabled. The recorded owned profile should allow restoration; a foreign TSF profile using the same HKL must still be refused.",
       "confidence": {
         "score": 97,
-        "rationale": "Both actual current recipes omit the new argument; the extracted exact guard rejects that call shape on a changed TSF state and accepts the matching recorded profile. No actual desktop failure is claimed."
+        "rationale": "The surviving documented call omits the required profile; the exact extracted guard rejects that call shape on changed TSF state. An unchanged profile remains a no-op. No observed native desktop failure is claimed."
       }
     }
   ],
