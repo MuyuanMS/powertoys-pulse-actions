@@ -4,11 +4,11 @@
   "kind": "issue",
   "track": "fix",
   "stage": "triage",
-  "owes": "maintainer",
-  "pending_author": false,
-  "generated_at": "2026-12-21T01:56:16.158838Z",
-  "evaluated_at": "2026-12-21T01:56:16.158838Z",
-  "source_updated_at": "2026-12-21T00:59:13Z",
+  "owes": "author",
+  "pending_author": true,
+  "generated_at": "2026-12-21T03:59:25.6942746Z",
+  "evaluated_at": "2026-12-21T03:59:25.6942746Z",
+  "source_updated_at": "2026-12-21T02:46:12Z",
   "url": "https://github.com/microsoft/PowerToys/issues/53007",
   "title": "Mouse input gets locked during gameplay when PowerToys is running in the background",
   "author": "kongniijiwa",
@@ -17,21 +17,24 @@
     "Needs-Triage"
   ],
   "summary": "Repeated gameplay mouse blocking correlates with PowerToys, but the responsible enabled module and game remain unidentified.",
-  "next_action": "Request the game/build and a one-module-at-a-time isolation result, then investigate only the implicated hook or cursor operation.",
+  "next_action": "Await the reporter's answer to the existing maintainer request for a bug report, example games and module-isolation results; do not duplicate that request.",
   "judgment": {
-    "status": "needs_information",
-    "rationale": "The A/B evidence is useful, but a generic claim that every global hook steals input contradicts forwarding code. The next discriminating observation is which enabled module changes the symptom in the actual game.",
+    "status": "waiting_on_author",
+    "rationale": "A maintainer has now requested the missing bug report, reproducible example games and module isolation. The complete discussion contains no reporter answer. Preserve the earlier source investigation, await the discriminating evidence and avoid posting a redundant information request.",
     "evidence": [
       "https://github.com/microsoft/PowerToys/issues/53007",
       "src/modules/MouseUtils/AutoHideCursor/AutoHideCursorWorker.cpp:285-313 queues mouse actions and calls CallNextHookEx; it does not directly swallow all mouse movement.",
       "src/modules/fancyzones/FancyZonesLib/MouseButtonsHook.cpp:44-57 reacts to secondary/middle clicks and forwards the hook.",
       "The FindMyMouse source and other MouseUtils hook paths were inspected; enabled modules alone do not prove a blocking path.",
       "Focused duplicate search found no exact covering input-freeze issue; the report explicitly distinguishes PowerToys Run COMException crashes.",
-      "Read live body, all comments (none), labels, timeline and fork inventory."
+      "https://github.com/microsoft/PowerToys/issues/53007#issuecomment-7899908258",
+      "Re-read the unchanged body and complete discussion: the new maintainer request is unanswered."
     ],
-    "recommended_action": "Request the game/build and a one-module-at-a-time isolation result, then investigate only the implicated hook or cursor operation.",
-    "evaluated_at": "2026-12-21T01:56:16.158838Z",
-    "source_updated_at": "2026-12-21T00:59:13Z"
+    "recommended_action": "Await the reporter's answer to the existing request; do not post another request.",
+    "evaluated_at": "2026-12-21T03:59:25.6942746Z",
+    "source_updated_at": "2026-12-21T02:46:12Z",
+    "waiting_since": "2026-12-21T02:46:12Z",
+    "requested_evidence": "Bug-report ZIP, one or two example games and whether all full-screen games are affected, and results with only one or two candidate modules enabled."
   },
   "fix_assessment": {
     "status": "not_applicable",
@@ -45,41 +48,42 @@
       "Reporter repeated exit/restart A/B tests with PowerToys 0.102.3290; exiting immediately resolves the symptom.",
       "Mouse Without Borders, MouseButtonLock, CursorWrap and GrabAndMove are reported disabled.",
       "The report names FindMyMouse, AutoHideCursor and FancyZones among enabled modules; the game name/version is still a placeholder.",
-      "The body says a bug-report ZIP can be provided, but contains no downloadable ZIP attachment."
+      "The body says a bug-report ZIP can be provided, but contains no downloadable ZIP attachment.",
+      "A maintainer requested the ZIP, one or two example games and module-isolation results at 2026-12-21T02:46:12Z; no reporter response follows."
     ],
     "inferences": [
       "A global input hook, cursor visibility operation or game-specific interaction may explain the correlation; no module is yet proven responsible."
     ],
-    "analysis": "The A/B evidence is useful, but a generic claim that every global hook steals input contradicts forwarding code. The next discriminating observation is which enabled module changes the symptom in the actual game.",
+    "analysis": "The A/B evidence remains useful but does not identify a blocking callback. The maintainer's existing request covers the missing workload and module isolation; await that answer rather than duplicate the request or invent a fix.",
     "initial_investigation": [
       "src/modules/MouseUtils/AutoHideCursor/AutoHideCursorWorker.cpp:285-313 queues mouse actions and calls CallNextHookEx; it does not directly swallow all mouse movement.",
       "src/modules/fancyzones/FancyZonesLib/MouseButtonsHook.cpp:44-57 reacts to secondary/middle clicks and forwards the hook.",
       "The FindMyMouse source and other MouseUtils hook paths were inspected; enabled modules alone do not prove a blocking path.",
       "Focused duplicate search found no exact covering input-freeze issue; the report explicitly distinguishes PowerToys Run COMException crashes.",
-      "Read live body, all comments (none), labels, timeline and fork inventory."
+      "Original body, labels, timeline and fork inventory were investigated; the refreshed complete discussion adds one unanswered maintainer request.",
+      "https://github.com/microsoft/PowerToys/issues/53007#issuecomment-7899908258"
     ],
     "information_gaps": [
       {
         "information": "Actual game name/build and fullscreen versus borderless mode",
         "why_needed": "A maintainer needs the real workload rather than the placeholder game name.",
-        "how_to_collect": "Report the game title/version and the display mode where blocking occurs.",
+        "how_to_collect": "Answer the existing maintainer request with one or two example games, their versions and display mode.",
         "evidence_type": "other_software"
       },
       {
         "information": "Outcome when disabling FindMyMouse, AutoHideCursor and FancyZones individually",
         "why_needed": "Separates the candidate input paths before designing a fix.",
-        "how_to_collect": "Keep other settings unchanged; disable one candidate module, repeat the same game session, restore it, and record each result.",
+        "how_to_collect": "Answer the existing maintainer request by enabling only one or two candidate modules and repeating the same game workload; record each configuration and result.",
         "evidence_type": "behavior_confirmation"
+      },
+      {
+        "information": "The bug-report ZIP already requested by the maintainer",
+        "why_needed": "Confirms the actual enabled modules and configuration for the reproducible workload.",
+        "how_to_collect": "Attach the ZIP in reply to the existing maintainer request. If a fresh capture is needed, comment /bugreport and capture immediately after reproduction.",
+        "evidence_type": "bugreport_zip"
       }
     ]
   },
-  "actions": [
-    {
-      "type": "request_info",
-      "label": "Request game and module-isolation results",
-      "comment": {
-        "body": "Thanks for repeating the PowerToys exit/restart comparison and listing the disabled modules. That establishes a PowerToys correlation, but not which enabled module blocks input. Please share:\n- The actual game name/build and fullscreen or borderless mode.\n- The outcome with FindMyMouse, AutoHideCursor and FancyZones disabled one at a time. Keep other settings unchanged, repeat the same game session and restore each module before the next test.\nThese two observations select the input path to investigate; they do not require another settings reset."
-      }
-    }
-  ]
+  "actions": [],
+  "waiting_since": "2026-12-21T02:46:12Z"
 }
