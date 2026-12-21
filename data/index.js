@@ -388939,6 +388939,18 @@ window.BOARD_INDEX = {
       "review_decision": null,
       "ci_state": null,
       "merge_state": null,
+      "id": "pr-52885",
+      "kind": "pr",
+      "number": 52885,
+      "url": "https://github.com/microsoft/PowerToys/pull/52885",
+      "author": "yeelam-gordon",
+      "state": "open",
+      "is_community": false,
+      "mine": false,
+      "is_cmdpal": false,
+      "assignees": [],
+      "created_at": "2026-12-16T06:25:17Z",
+      "comments": 1,
       "track": "review",
       "stage": "review_with_findings",
       "owes": "us",
@@ -388946,31 +388958,18 @@ window.BOARD_INDEX = {
       "waiting_since": null,
       "has_artifact": true,
       "agent_status": "review",
+      "title": "PowerRename: Make engine and selection tests deterministic",
+      "updated_at": "2026-12-21T00:46:51Z",
+      "is_draft": false,
+      "labels": [
+        "Needs-Author-Feedback",
+        "Product-PowerRename"
+      ],
       "proposed_open": 1,
       "primary_action": {
         "type": "post_review",
         "label": "Review fixture locale contract"
       },
-      "needs_revalidation": false,
-      "id": "pr-52885",
-      "kind": "pr",
-      "number": 52885,
-      "url": "https://github.com/microsoft/PowerToys/pull/52885",
-      "title": "PowerRename: Make engine and selection tests deterministic",
-      "author": "yeelam-gordon",
-      "state": "open",
-      "is_draft": false,
-      "is_community": false,
-      "mine": false,
-      "is_cmdpal": false,
-      "labels": [
-        "Needs-Author-Feedback",
-        "Product-PowerRename"
-      ],
-      "assignees": [],
-      "created_at": "2026-12-16T06:25:17Z",
-      "updated_at": "2026-12-21T00:46:51Z",
-      "comments": 1,
       "assessment": {
         "policy": "pr-readiness-v3",
         "phase": "preflight",
@@ -388985,7 +388984,8 @@ window.BOARD_INDEX = {
           "volume": null
         },
         "eligibility_scope": "standard"
-      }
+      },
+      "needs_revalidation": false
     },
     {
       "issue_type": null,
