@@ -407,6 +407,16 @@ try {
     Update-PrAssessmentIndex -Index $fullIndex -DataPath (Join-Path $dashboard 'data')
     Assert ($fullIndex.items[0].assessment.decision -eq 'needs_revalidation' -and
         $fullIndex.items[1].assessment.decision -eq 'needs_context' -and $fullIndex.counts.assessments -eq 51) 'normal full-index projection prefers independent records and validates final payload'
+    $typedIndex = $changedReviewIndex | ConvertTo-Json -Depth 60 | ConvertFrom-Json
+    Assert ($typedIndex.items[1].updated_at -is [datetime]) 'full generator input decodes ISO timestamps as DateTime'
+    Update-PrAssessmentIndex -Index $typedIndex -DataPath (Join-Path $dashboard 'data')
+    Assert ($typedIndex.items[1].assessment.decision -eq 'needs_context' -and
+        $typedIndex.items[0].assessment.decision -eq 'needs_revalidation') 'typed timestamps preserve valid scores without reviving changed proposals'
+    $currentAssessment = Get-Content (Join-Path $dashboard 'data\assessments\1001.json') -Raw | ConvertFrom-Json -DateKind String
+    $offsetContext = ([datetimeoffset]$currentAssessment.source_updated_at).ToOffset([timespan]::FromHours(8))
+    Assert ((Get-PrAssessmentSummary $currentAssessment -CurrentSourceUpdatedAt $offsetContext).decision -eq 'needs_context') 'equivalent offset timestamps represent the same assessed context'
+    Assert ((Get-PrAssessmentSummary $currentAssessment -CurrentSourceUpdatedAt $offsetContext.AddSeconds(1)).decision -eq 'needs_revalidation') 'genuinely newer typed timestamps remain stale'
+    Assert ((Get-PrAssessmentSummary $currentAssessment -CurrentSourceUpdatedAt 'invalid').decision -eq 'needs_revalidation') 'malformed current context fails closed'
     $declaredPath = Join-Path $dashboard 'data\assessments\1001.json'
     $declared = Get-Content $declaredPath -Raw | ConvertFrom-Json -DateKind String
     $legacyFallbackPath = Join-Path $dashboard 'data\items\1001.json'

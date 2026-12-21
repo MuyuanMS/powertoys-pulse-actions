@@ -77,10 +77,16 @@ function Get-PrAssessmentErrors {
 }
 
 function Get-PrAssessmentSummary {
-    param([Parameter(Mandatory)]$Assessment, $ReviewArtifact, [string]$CurrentHeadSha, [string]$CurrentSourceUpdatedAt)
+    param([Parameter(Mandatory)]$Assessment, $ReviewArtifact, [string]$CurrentHeadSha, $CurrentSourceUpdatedAt)
+    $contextChanged = $false
+    if ($CurrentSourceUpdatedAt) {
+        try {
+            $contextChanged = [datetimeoffset]$Assessment.source_updated_at -ne [datetimeoffset]$CurrentSourceUpdatedAt
+        } catch { $contextChanged = $true }
+    }
     if (@(Get-PrAssessmentErrors $Assessment -ReviewArtifact $ReviewArtifact).Count -or
         ($CurrentHeadSha -and $Assessment.head_sha -cne $CurrentHeadSha) -or
-        ($CurrentSourceUpdatedAt -and $Assessment.source_updated_at -cne $CurrentSourceUpdatedAt)) {
+        $contextChanged) {
         return [pscustomobject]@{ policy = 'pr-readiness-v1'; decision = 'needs_revalidation' }
     }
     $context = [pscustomobject]@{
