@@ -85,9 +85,9 @@ window.BOARD_INDEX = {
     ]
   },
   "counts": {
-    "open_prs": 278,
+    "open_prs": 280,
     "open_issues": 11322,
-    "community": 10458,
+    "community": 10460,
     "artifacts": 496,
     "assessments": 140
   },
@@ -2068,18 +2068,6 @@ window.BOARD_INDEX = {
       "review_decision": "REVIEW_REQUIRED",
       "ci_state": null,
       "merge_state": "BLOCKED",
-      "id": "pr-52915",
-      "kind": "pr",
-      "number": 52915,
-      "url": "https://github.com/microsoft/PowerToys/pull/52915",
-      "author": "LegendaryBlair",
-      "state": "open",
-      "is_community": false,
-      "mine": false,
-      "is_cmdpal": false,
-      "assignees": [],
-      "created_at": "2026-12-17T06:24:07Z",
-      "comments": 1,
       "track": "review",
       "stage": "review_in_progress",
       "owes": "none",
@@ -2087,32 +2075,33 @@ window.BOARD_INDEX = {
       "waiting_since": null,
       "has_artifact": true,
       "agent_status": "review",
-      "title": "docs(skills): update powertoys-verification skill across 22 modules",
-      "updated_at": "2026-12-21T08:15:28Z",
-      "is_draft": false,
-      "labels": [
-        "Ready for review"
-      ],
       "proposed_open": 1,
       "primary_action": {
         "type": "post_review",
         "label": "Post source-grounded cleanup recipe review"
       },
       "needs_revalidation": false,
+      "id": "pr-52915",
+      "kind": "pr",
+      "number": 52915,
+      "url": "https://github.com/microsoft/PowerToys/pull/52915",
+      "title": "docs(skills): update powertoys-verification skill across 22 modules",
+      "author": "LegendaryBlair",
+      "state": "open",
+      "is_draft": false,
+      "is_community": false,
+      "mine": false,
+      "is_cmdpal": false,
+      "labels": [
+        "Ready for review"
+      ],
+      "assignees": [],
+      "created_at": "2026-12-17T06:24:07Z",
+      "updated_at": "2026-12-21T08:41:29Z",
+      "comments": 1,
       "assessment": {
-        "policy": "pr-readiness-v3",
-        "phase": "post_review",
-        "decision": "eligible",
-        "head_sha": "1a2fa7138a8a149a0aa446c2205b0f1bb2ef78f8",
-        "assessed_at": "2026-12-21T08:28:48.5075297+00:00",
-        "source_updated_at": "2026-12-21T08:15:28Z",
-        "scores": {
-          "feature_behavior": 4,
-          "architecture": 4,
-          "completeness": 4,
-          "volume": 5
-        },
-        "eligibility_scope": "standard"
+        "policy": "pr-readiness-v1",
+        "decision": "needs_revalidation"
       }
     },
     {
@@ -3635,20 +3624,6 @@ window.BOARD_INDEX = {
       "review_decision": "REVIEW_REQUIRED",
       "ci_state": null,
       "merge_state": "BLOCKED",
-      "id": "pr-52753",
-      "kind": "pr",
-      "number": 52753,
-      "url": "https://github.com/microsoft/PowerToys/pull/52753",
-      "author": "niels9001",
-      "state": "open",
-      "is_community": false,
-      "mine": false,
-      "is_cmdpal": false,
-      "assignees": [
-        "MuyuanMS"
-      ],
-      "created_at": "2026-12-12T10:38:02Z",
-      "comments": 6,
       "track": "review",
       "stage": "review_ready",
       "owes": "maintainer",
@@ -3656,19 +3631,33 @@ window.BOARD_INDEX = {
       "waiting_since": null,
       "has_artifact": true,
       "agent_status": "review",
-      "title": "Peek: replace {Binding} with x:Bind in Archive and SQLite previewers",
-      "updated_at": "2026-12-21T06:54:53Z",
-      "is_draft": false,
-      "labels": [
-        "Needs-Triage",
-        "Product-Peek"
-      ],
       "proposed_open": 0,
       "primary_action": {
         "type": "approve",
         "label": "Approve"
       },
       "needs_revalidation": false,
+      "id": "pr-52753",
+      "kind": "pr",
+      "number": 52753,
+      "url": "https://github.com/microsoft/PowerToys/pull/52753",
+      "title": "Peek: replace {Binding} with x:Bind in Archive and SQLite previewers",
+      "author": "niels9001",
+      "state": "open",
+      "is_draft": false,
+      "is_community": false,
+      "mine": false,
+      "is_cmdpal": false,
+      "labels": [
+        "Needs-Triage",
+        "Product-Peek"
+      ],
+      "assignees": [
+        "MuyuanMS"
+      ],
+      "created_at": "2026-12-12T10:38:02Z",
+      "updated_at": "2026-12-21T06:54:53Z",
+      "comments": 6,
       "assessment": {
         "policy": "pr-readiness-v3",
         "phase": "post_review",
@@ -4062,20 +4051,6 @@ window.BOARD_INDEX = {
       "review_decision": "REVIEW_REQUIRED",
       "ci_state": null,
       "merge_state": "BLOCKED",
-      "id": "pr-52718",
-      "kind": "pr",
-      "number": 52718,
-      "url": "https://github.com/microsoft/PowerToys/pull/52718",
-      "author": "RealThanhNguyxn",
-      "state": "open",
-      "is_community": true,
-      "mine": false,
-      "is_cmdpal": false,
-      "assignees": [
-        "MuyuanMS"
-      ],
-      "created_at": "2026-12-11T08:18:46Z",
-      "comments": 1,
       "track": "review",
       "stage": "completed_no_action",
       "owes": "none",
@@ -4083,15 +4058,29 @@ window.BOARD_INDEX = {
       "waiting_since": null,
       "has_artifact": true,
       "agent_status": "review",
+      "proposed_open": 0,
+      "primary_action": null,
+      "id": "pr-52718",
+      "kind": "pr",
+      "number": 52718,
+      "url": "https://github.com/microsoft/PowerToys/pull/52718",
       "title": "Fix duplicate Unit Converter copy on Enter",
-      "updated_at": "2026-12-21T07:59:50Z",
+      "author": "RealThanhNguyxn",
+      "state": "open",
       "is_draft": false,
+      "is_community": true,
+      "mine": false,
+      "is_cmdpal": false,
       "labels": [
         "Product-PowerToys Run",
         "Ready for review"
       ],
-      "proposed_open": 0,
-      "primary_action": null,
+      "assignees": [
+        "MuyuanMS"
+      ],
+      "created_at": "2026-12-11T08:18:46Z",
+      "updated_at": "2026-12-21T07:59:50Z",
+      "comments": 4,
       "assessment": {
         "policy": "pr-readiness-v3",
         "phase": "post_review",
@@ -386908,9 +386897,78 @@ window.BOARD_INDEX = {
       "created_at": "2026-12-21T06:29:55Z",
       "updated_at": "2026-12-21T06:29:56Z",
       "comments": 0
+    },
+    {
+      "id": "pr-53021",
+      "kind": "pr",
+      "number": 53021,
+      "url": "https://github.com/microsoft/PowerToys/pull/53021",
+      "title": "docs: use HTTPS for MSDN link in InputHook.cs",
+      "author": "Robotcell",
+      "state": "open",
+      "is_draft": false,
+      "is_community": true,
+      "mine": false,
+      "is_cmdpal": false,
+      "track": null,
+      "stage": null,
+      "owes": "us",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": false,
+      "agent_status": "none",
+      "issue_type": null,
+      "proposed_open": 0,
+      "primary_action": null,
+      "labels": [
+        "Product-Mouse Without Borders",
+        "Ready for review"
+      ],
+      "assignees": [],
+      "created_at": "2026-12-21T08:34:21Z",
+      "updated_at": "2026-12-21T08:34:46Z",
+      "comments": 2,
+      "priority": null,
+      "review_decision": null,
+      "ci_state": null,
+      "merge_state": null
+    },
+    {
+      "id": "pr-53020",
+      "kind": "pr",
+      "number": 53020,
+      "url": "https://github.com/microsoft/PowerToys/pull/53020",
+      "title": "docs: use HTTPS for StackOverflow link in UWPApplication.cs",
+      "author": "Robotcell",
+      "state": "open",
+      "is_draft": false,
+      "is_community": true,
+      "mine": false,
+      "is_cmdpal": false,
+      "track": null,
+      "stage": null,
+      "owes": "us",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": false,
+      "agent_status": "none",
+      "issue_type": null,
+      "proposed_open": 0,
+      "primary_action": null,
+      "labels": [
+        "Product-PowerToys Run",
+        "Ready for review"
+      ],
+      "assignees": [],
+      "created_at": "2026-12-21T08:32:56Z",
+      "updated_at": "2026-12-21T08:33:20Z",
+      "comments": 2,
+      "priority": null,
+      "review_decision": null,
+      "ci_state": null,
+      "merge_state": null
     }
   ],
-  "pr_inventory_updated_at": "2026-12-21T07:25:19.1741581+00:00",
   "assessment_numbers": [
     53009,
     53008,
@@ -387052,5 +387110,6 @@ window.BOARD_INDEX = {
     47871,
     46056,
     45972
-  ]
+  ],
+  "pr_inventory_updated_at": "2026-12-21T09:04:40.2374662+00:00"
 };
