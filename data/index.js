@@ -89,7 +89,7 @@ window.BOARD_INDEX = {
     "open_issues": 11322,
     "community": 10460,
     "artifacts": 496,
-    "assessments": 141
+    "assessments": 142
   },
   "impact": {
     "as_of": "2026-12-21T12:31:50.9820146+08:00",
@@ -386931,7 +386931,22 @@ window.BOARD_INDEX = {
       "priority": null,
       "review_decision": null,
       "ci_state": null,
-      "merge_state": null
+      "merge_state": null,
+      "assessment": {
+        "policy": "pr-readiness-v3",
+        "phase": "preflight",
+        "decision": "awaiting_review",
+        "head_sha": "5e49de04cf5aca82b5814ca05fd56dc1544d764e",
+        "assessed_at": "2026-12-21T09:09:17.7250265+00:00",
+        "source_updated_at": "2026-12-21T08:34:46Z",
+        "scores": {
+          "feature_behavior": 5,
+          "architecture": 5,
+          "completeness": 5,
+          "volume": null
+        },
+        "eligibility_scope": "standard"
+      }
     },
     {
       "id": "pr-53020",
@@ -387126,6 +387141,7 @@ window.BOARD_INDEX = {
     47871,
     46056,
     45972,
-    53020
+    53020,
+    53021
   ]
 };
