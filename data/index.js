@@ -4083,7 +4083,7 @@ window.BOARD_INDEX = {
       "has_artifact": true,
       "agent_status": "review",
       "title": "Fix duplicate Unit Converter copy on Enter",
-      "updated_at": "2026-12-21T07:06:54Z",
+      "updated_at": "2026-12-21T07:59:50Z",
       "is_draft": false,
       "labels": [
         "Product-PowerToys Run",
@@ -4092,19 +4092,8 @@ window.BOARD_INDEX = {
       "proposed_open": 0,
       "primary_action": null,
       "assessment": {
-        "policy": "pr-readiness-v3",
-        "phase": "post_review",
-        "decision": "nothing_to_post",
-        "head_sha": "be525d1d308a5bc9c8445554821aef80d7f03895",
-        "assessed_at": "2026-12-21T07:29:47.746102+00:00",
-        "source_updated_at": "2026-12-21T07:06:54Z",
-        "scores": {
-          "feature_behavior": 5,
-          "architecture": 5,
-          "completeness": 5,
-          "volume": 5
-        },
-        "eligibility_scope": "standard"
+        "policy": "pr-readiness-v1",
+        "decision": "needs_revalidation"
       }
     },
     {
