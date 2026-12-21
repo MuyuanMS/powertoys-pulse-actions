@@ -4092,11 +4092,22 @@ window.BOARD_INDEX = {
       ],
       "proposed_open": 0,
       "primary_action": null,
+      "needs_revalidation": true,
       "assessment": {
-        "policy": "pr-readiness-v1",
-        "decision": "needs_revalidation"
-      },
-      "needs_revalidation": true
+        "policy": "pr-readiness-v3",
+        "phase": "preflight",
+        "decision": "hold",
+        "head_sha": "d71f2a5dda05003c82d8d103a4682732855b0bbe",
+        "assessed_at": "2026-12-21T02:37:02.2433300+00:00",
+        "source_updated_at": "2026-12-21T02:30:43Z",
+        "scores": {
+          "feature_behavior": 2,
+          "architecture": 2,
+          "completeness": 4,
+          "volume": null
+        },
+        "eligibility_scope": "standard"
+      }
     },
     {
       "id": "pr-52539",
