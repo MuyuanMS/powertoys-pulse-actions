@@ -11184,7 +11184,7 @@ window.BOARD_INDEX = {
       "has_artifact": true,
       "agent_status": "review",
       "title": "[Peek] Enable reusable previewers for Peek to fix flicker",
-      "updated_at": "2026-12-22T03:51:52Z",
+      "updated_at": "2026-12-22T04:06:56Z",
       "is_draft": false,
       "labels": [
         "Area-User Interface",
