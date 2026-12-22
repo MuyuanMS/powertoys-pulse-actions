@@ -89,8 +89,8 @@ window.BOARD_INDEX = {
     "open_issues": 11322,
     "community": 10451,
     "artifacts": 491,
-    "assessments": 135,
-    "investigations": 4
+    "investigations": 4,
+    "assessments": 135
   },
   "impact": {
     "as_of": "2026-12-21T12:31:50.9820146+08:00",
@@ -1114,11 +1114,22 @@ window.BOARD_INDEX = {
       ],
       "proposed_open": 0,
       "primary_action": null,
+      "needs_revalidation": false,
       "assessment": {
-        "policy": "pr-readiness-v1",
-        "decision": "needs_revalidation"
-      },
-      "needs_revalidation": false
+        "policy": "pr-readiness-v3",
+        "phase": "post_review",
+        "decision": "nothing_to_post",
+        "head_sha": "ea6765dc1183a4049c6c8e871af4a236bbce47f4",
+        "assessed_at": "2026-12-22T03:25:46.9325357+00:00",
+        "source_updated_at": "2026-12-21T14:43:59Z",
+        "scores": {
+          "feature_behavior": 4,
+          "architecture": 4,
+          "completeness": 4,
+          "volume": 5
+        },
+        "eligibility_scope": "standard"
+      }
     },
     {
       "track": null,
@@ -1508,11 +1519,22 @@ window.BOARD_INDEX = {
         "type": "post_review",
         "label": "Post source-grounded cleanup recipe review"
       },
+      "needs_revalidation": false,
       "assessment": {
-        "policy": "pr-readiness-v1",
-        "decision": "needs_revalidation"
-      },
-      "needs_revalidation": false
+        "policy": "pr-readiness-v3",
+        "phase": "post_review",
+        "decision": "eligible",
+        "head_sha": "ef9fb2906a790e7a898c94ba899781d9cc7220a5",
+        "assessed_at": "2026-12-22T03:26:44.4924018+00:00",
+        "source_updated_at": "2026-12-21T16:08:22Z",
+        "scores": {
+          "feature_behavior": 4,
+          "architecture": 4,
+          "completeness": 4,
+          "volume": 5
+        },
+        "eligibility_scope": "standard"
+      }
     },
     {
       "track": "review",
@@ -386302,6 +386324,12 @@ window.BOARD_INDEX = {
     }
   ],
   "pr_inventory_updated_at": "2026-12-22T02:43:35.4765707+00:00",
+  "investigation_numbers": [
+    52886,
+    52976,
+    53004,
+    53007
+  ],
   "assessment_numbers": [
     53009,
     53008,
@@ -386438,11 +386466,5 @@ window.BOARD_INDEX = {
     53021,
     53020,
     53024
-  ],
-  "investigation_numbers": [
-    52886,
-    52976,
-    53004,
-    53007
   ]
 };
