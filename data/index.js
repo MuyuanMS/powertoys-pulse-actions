@@ -89,7 +89,8 @@ window.BOARD_INDEX = {
     "open_issues": 11322,
     "community": 10451,
     "artifacts": 490,
-    "assessments": 135
+    "assessments": 135,
+    "investigations": 4
   },
   "impact": {
     "as_of": "2026-12-21T12:31:50.9820146+08:00",
@@ -374412,7 +374413,9 @@ window.BOARD_INDEX = {
       "created_at": "2026-12-21T00:59:13Z",
       "updated_at": "2026-12-21T02:46:12Z",
       "comments": 1,
-      "priority": null
+      "priority": null,
+      "investigation_revision": 1,
+      "investigation_action_count": 0
     },
     {
       "id": "issue-53006",
@@ -374509,7 +374512,9 @@ window.BOARD_INDEX = {
       "created_at": "2026-12-20T18:24:49Z",
       "updated_at": "2026-12-20T18:24:49Z",
       "comments": 0,
-      "priority": null
+      "priority": null,
+      "investigation_revision": 1,
+      "investigation_action_count": 5
     },
     {
       "id": "issue-50744",
@@ -375111,7 +375116,9 @@ window.BOARD_INDEX = {
       "created_at": "2026-12-20T00:50:41Z",
       "updated_at": "2026-12-20T00:55:15Z",
       "comments": 1,
-      "priority": null
+      "priority": null,
+      "investigation_revision": 1,
+      "investigation_action_count": 3
     },
     {
       "id": "issue-35456",
@@ -377404,7 +377411,9 @@ window.BOARD_INDEX = {
       "created_at": "2026-12-16T07:17:00Z",
       "updated_at": "2026-12-21T01:53:35Z",
       "comments": 2,
-      "priority": null
+      "priority": null,
+      "investigation_revision": 1,
+      "investigation_action_count": 2
     },
     {
       "id": "issue-52883",
@@ -386428,5 +386437,11 @@ window.BOARD_INDEX = {
     53021,
     53020,
     53024
+  ],
+  "investigation_numbers": [
+    52886,
+    52976,
+    53004,
+    53007
   ]
 };
