@@ -1458,7 +1458,7 @@ window.BOARD_INDEX = {
       "has_artifact": true,
       "agent_status": "review",
       "title": "docs(skills): update powertoys-verification skill across 22 modules",
-      "updated_at": "2026-12-22T05:09:02Z",
+      "updated_at": "2026-12-22T06:00:09Z",
       "is_draft": false,
       "labels": [
         "Ready for review"
@@ -1466,24 +1466,13 @@ window.BOARD_INDEX = {
       "proposed_open": 1,
       "primary_action": {
         "type": "post_review",
-        "label": "Post source-grounded cleanup recipe review"
+        "label": "Post general build-guide link note"
       },
-      "needs_revalidation": false,
       "assessment": {
-        "policy": "pr-readiness-v3",
-        "phase": "preflight",
-        "decision": "awaiting_review",
-        "head_sha": "47032a618615939fa3fad56717b78e7e6005dd6b",
-        "assessed_at": "2026-12-22T05:46:16.3355344+00:00",
-        "source_updated_at": "2026-12-22T05:35:15Z",
-        "scores": {
-          "feature_behavior": 4,
-          "architecture": 4,
-          "completeness": 4,
-          "volume": null
-        },
-        "eligibility_scope": "standard"
-      }
+        "policy": "pr-readiness-v1",
+        "decision": "needs_revalidation"
+      },
+      "needs_revalidation": false
     },
     {
       "track": "review",

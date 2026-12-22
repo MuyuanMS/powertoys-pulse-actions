@@ -9,25 +9,22 @@
   "stage": "review_in_progress",
   "owes": "none",
   "pending_author": false,
-  "generated_at": "2026-12-22T05:11:52.0847236+00:00",
-  "evaluated_at": "2026-12-22T05:11:52.0847236+00:00",
-  "source_updated_at": "2026-12-22T05:09:02Z",
-  "head_sha": "5e3da5a4f9bd76709bc4f8d01d24db29714a1f29",
+  "generated_at": "2026-12-22T06:06:03.9975989+00:00",
+  "evaluated_at": "2026-12-22T06:06:03.9975989+00:00",
+  "source_updated_at": "2026-12-22T06:00:09Z",
+  "head_sha": "f2b20234391d3552661a118900a3298e43d44926",
   "needs_revalidation": false,
   "proposed_comments": [
     {
-      "id": "52915-owned-tsf-cleanup-contract",
-      "kind": "inline",
-      "title": "Retain the owned TSF post-state in the shared fixture cleanup recipe",
-      "severity": "medium",
-      "path": ".github/skills/powertoys-verification/references/owned-fixtures.md",
-      "line": 168,
-      "side": "RIGHT",
-      "in_diff": true,
-      "body": "### Retain the owned TSF post-state in fixture cleanup\r\n\r\n**Severity:** `medium`\r\n\r\n**Affected code:** The `Restore-PtKeyboardLayoutSnapshot` call in the shared keyboard-input fixture cleanup recipe.\r\n\r\n**Problem:** The recipe passes only `-ExpectedLayout`, but the helper also requires a matching `-ExpectedTsfProfile` whenever the active TSF profile differs from the original. In the shared-input-method case described immediately above, this call therefore throws a TSF conflict even when the HKL is the declared test-owned layout.\r\n\r\n**Why it matters:** Following the cleanup instructions can leave the test-selected input profile active after the fixture exits.\r\n\r\n**Suggested change:** Capture and retain the full, attributable TSF post-state when the owned layout selection occurs, then pass that recorded profile alongside the expected HKL during cleanup. Keep the foreign-profile conflict guard; do not infer ownership from HKL alone or capture an arbitrary profile only at cleanup.\r\n\r\n**Verification:** Cover restoration from an original IME through an owned Latin selection with shared input-method selection enabled. The recorded owned profile should allow restoration; a foreign TSF profile using the same HKL must still be refused.",
+      "id": "52915-build-guidelines-root",
+      "kind": "companion",
+      "title": "Fix the three repository build-guide links",
+      "severity": "low",
+      "out_of_diff_reason": "The current GitHub changed-file response lists this file without a patch, so no current inline anchor can be verified. The exact pinned source still establishes the three broken links.",
+      "body": "### Point the replacement build-guide links to the repository root\r\n\r\n**Severity:** `low`\r\n\r\n**Affected code:** `.github/skills/powertoys-verification/references/scenarios/pr-validation.md`, the `Build Guidelines` links in the default local route, batch preparation, and build-and-sideload instructions.\r\n\r\n**Problem:** From `references/scenarios/pr-validation.md`, the four-parent target `../../../../tools/build/BUILD-GUIDELINES.md` resolves to `.github/tools/build/BUILD-GUIDELINES.md`, which does not exist.\r\n\r\n**Why it matters:** The replacement preparation instructions still send readers to a missing build guide. The explicit preparation commands remain useful; this is a navigation defect, not a product build failure.\r\n\r\n**Suggested change:**\r\n1. Replace the four-parent target at lines 34, 121 and 258 with `../../../../../tools/build/BUILD-GUIDELINES.md`.\r\n2. Keep the existing link labels and preparation instructions; only the relative destination needs to change.\r\n\r\n**Verification:** Resolve each relative target from the Markdown file's directory and confirm it reaches `tools/build/BUILD-GUIDELINES.md` at the repository root.",
       "confidence": {
-        "score": 97,
-        "rationale": "The surviving documented call omits the required profile; the exact extracted guard rejects that call shape on changed TSF state. An unchanged profile remains a no-op. No observed native desktop failure is claimed."
+        "score": 99,
+        "rationale": "Exact-current relative-path resolution reaches a missing .github/tools path; the one-directory-longer target exists in the same pinned tree. This is a documentation navigation defect, not a build failure."
       }
     }
   ],
@@ -35,7 +32,7 @@
     {
       "id": "post-source-review",
       "type": "post_review",
-      "label": "Post source-grounded cleanup recipe review",
+      "label": "Post general build-guide link note",
       "review": {
         "event": "COMMENT"
       }
