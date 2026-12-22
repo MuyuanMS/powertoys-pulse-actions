@@ -1438,6 +1438,18 @@ window.BOARD_INDEX = {
       "review_decision": "REVIEW_REQUIRED",
       "ci_state": null,
       "merge_state": "BLOCKED",
+      "id": "pr-52915",
+      "kind": "pr",
+      "number": 52915,
+      "url": "https://github.com/microsoft/PowerToys/pull/52915",
+      "author": "LegendaryBlair",
+      "state": "open",
+      "is_community": false,
+      "mine": false,
+      "is_cmdpal": false,
+      "assignees": [],
+      "created_at": "2026-12-17T06:24:07Z",
+      "comments": 1,
       "track": "review",
       "stage": "review_in_progress",
       "owes": "none",
@@ -1445,30 +1457,17 @@ window.BOARD_INDEX = {
       "waiting_since": null,
       "has_artifact": true,
       "agent_status": "review",
+      "title": "docs(skills): update powertoys-verification skill across 22 modules",
+      "updated_at": "2026-12-22T05:09:02Z",
+      "is_draft": false,
+      "labels": [
+        "Ready for review"
+      ],
       "proposed_open": 1,
       "primary_action": {
         "type": "post_review",
         "label": "Post source-grounded cleanup recipe review"
       },
-      "needs_revalidation": false,
-      "id": "pr-52915",
-      "kind": "pr",
-      "number": 52915,
-      "url": "https://github.com/microsoft/PowerToys/pull/52915",
-      "title": "docs(skills): update powertoys-verification skill across 22 modules",
-      "author": "LegendaryBlair",
-      "state": "open",
-      "is_draft": false,
-      "is_community": false,
-      "mine": false,
-      "is_cmdpal": false,
-      "labels": [
-        "Ready for review"
-      ],
-      "assignees": [],
-      "created_at": "2026-12-17T06:24:07Z",
-      "updated_at": "2026-12-21T16:08:22Z",
-      "comments": 1,
       "assessment": {
         "policy": "pr-readiness-v3",
         "phase": "preflight",
@@ -1483,7 +1482,8 @@ window.BOARD_INDEX = {
           "volume": null
         },
         "eligibility_scope": "standard"
-      }
+      },
+      "needs_revalidation": false
     },
     {
       "track": "review",
