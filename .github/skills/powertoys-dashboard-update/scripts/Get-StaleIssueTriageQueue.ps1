@@ -45,6 +45,32 @@ foreach ($row in @($index.items | Where-Object {
   (@($_.labels) -contains 'Issue-Bug' -or [string]$_.issue_type -eq 'bug')
 })) {
   $reasons = [System.Collections.Generic.List[string]]::new()
+  $manifestDeclared = $null -ne $index.PSObject.Properties['investigation_numbers']
+  $manifest = @($index.investigation_numbers | Where-Object { $null -ne $_ })
+  $manifestInvalid = $manifestDeclared -and (
+    @($manifest | Where-Object { $_ -isnot [long] -and $_ -isnot [int] -or $_ -le 0 }).Count -gt 0 -or
+    @($manifest | Sort-Object -Unique).Count -ne $manifest.Count -or
+    $index.counts.investigations -ne $manifest.Count)
+  if ($manifestInvalid -or $row.number -in $manifest) {
+    try {
+      if ($manifestInvalid) { throw 'invalid investigation manifest' }
+      $investigationPath = Join-Path $Dashboard "data\issue-investigations\$($row.number).json"
+      $validator = Join-Path $PSScriptRoot '..\..\powertoys-bug-investigation\scripts\Test-IssueInvestigation.ps1'
+      & $validator -Path $investigationPath | Out-Null
+      $investigation = Get-Content -LiteralPath $investigationPath -Raw | ConvertFrom-Json
+      if ($investigation.number -ne $row.number) { throw 'investigation number mismatch' }
+      if (($null -ne $row.comments -and $investigation.coverage.comment_count -ne $row.comments) -or
+          [datetime]$row.updated_at -gt [datetime]$investigation.issue.source_updated_at) {
+        & node (Join-Path $PSScriptRoot '..\..\powertoys-bug-investigation\scripts\Validate-Investigation.mjs') --live $investigationPath 2>$null | Out-Null
+        if ($LASTEXITCODE) { throw 'upstream activity requires semantic evidence refresh' }
+      }
+    } catch { $reasons.Add($_.Exception.Message) }
+    if ($reasons.Count) {
+      $queue.Add([pscustomobject]@{ number = [int]$row.number; title = [string]$row.title
+        updated_at = $row.updated_at; reasons = $reasons.ToArray() })
+    }
+    continue
+  }
   $path = Join-Path $itemsPath "$($row.number).json"
   $artifact = $null
   if (-not (Test-Path $path)) {

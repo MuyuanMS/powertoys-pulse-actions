@@ -4,7 +4,7 @@ param(
   [switch]$Update,
   [switch]$VerifyOnly,
   [string]$BackupDirectory,
-  [ValidateSet('powertoys-dashboard-update', 'powertoys-pr-review', 'powertoys-issue-to-design', 'powertoys-design-to-pr', 'powertoys-pr-auto-post')]
+  [ValidateSet('powertoys-dashboard-update', 'powertoys-pr-review', 'powertoys-issue-to-design', 'powertoys-design-to-pr', 'powertoys-pr-auto-post', 'powertoys-bug-investigation')]
   [string[]]$SkillNames
 )
 
@@ -29,6 +29,7 @@ $skills = @(
   'powertoys-issue-to-design',
   'powertoys-design-to-pr'
   'powertoys-pr-auto-post'
+  'powertoys-bug-investigation'
 )
 if ($SkillNames) { $skills = @($SkillNames | Select-Object -Unique) }
 

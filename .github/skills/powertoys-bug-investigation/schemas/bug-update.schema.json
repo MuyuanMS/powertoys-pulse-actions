@@ -1,0 +1,182 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "UNPUBLISHED PowerToys capability-driven bug update",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "prototype", "issue", "coverage", "evidence", "investigation", "plan", "actions"],
+  "properties": {
+    "schema": { "const": "powertoys-bug-actions/v0.1" },
+    "prototype": { "const": true },
+    "issue": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["repository", "number", "url", "title", "state", "classification", "labels", "source_updated_at"],
+      "properties": {
+        "repository": { "const": "microsoft/PowerToys" },
+        "number": { "type": "integer", "minimum": 1 },
+        "url": { "$ref": "#/definitions/url" },
+        "title": { "$ref": "#/definitions/text" },
+        "state": { "enum": ["open", "closed"] },
+        "classification": { "const": "bug" },
+        "labels": { "$ref": "#/definitions/strings" },
+        "source_updated_at": { "type": "string", "format": "date-time" }
+      }
+    },
+    "coverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["comments_complete", "timeline_complete", "comment_pages", "timeline_pages", "comment_count", "checked_at", "snapshot_sha256"],
+      "properties": {
+        "comments_complete": { "type": "boolean" },
+        "timeline_complete": { "type": "boolean" },
+        "comment_pages": { "type": "integer", "minimum": 1 },
+        "timeline_pages": { "type": "integer", "minimum": 1 },
+        "comment_count": { "type": "integer", "minimum": 0 },
+        "checked_at": { "type": "string", "format": "date-time" },
+        "snapshot_sha256": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["issue", "comments", "timeline"],
+          "properties": {
+            "issue": { "$ref": "#/definitions/hash" },
+            "comments": { "$ref": "#/definitions/hash" },
+            "timeline": { "$ref": "#/definitions/hash" }
+          }
+        }
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "url", "summary"],
+        "properties": {
+          "id": { "$ref": "#/definitions/text" },
+          "url": { "$ref": "#/definitions/url" },
+          "summary": { "$ref": "#/definitions/text" }
+        }
+      }
+    },
+    "investigation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["summary", "findings", "gaps", "duplicates", "attachments"],
+      "properties": {
+        "summary": { "$ref": "#/definitions/text" },
+        "findings": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "kind", "text", "new_to_reporter", "evidence_ids"],
+            "properties": {
+              "id": { "$ref": "#/definitions/text" },
+              "kind": { "enum": ["observation", "code_fact", "hypothesis", "related_issue", "attachment", "limitation"] },
+              "text": { "$ref": "#/definitions/text" },
+              "public_text": { "$ref": "#/definitions/text" },
+              "new_to_reporter": { "type": "boolean" },
+              "evidence_ids": { "$ref": "#/definitions/nonemptyStrings" }
+            }
+          }
+        },
+        "gaps": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "question", "why_needed", "collection", "already_requested", "evidence_ids"],
+            "properties": {
+              "id": { "$ref": "#/definitions/text" },
+              "question": { "$ref": "#/definitions/text" },
+              "why_needed": { "$ref": "#/definitions/text" },
+              "collection": { "$ref": "#/definitions/text" },
+              "already_requested": { "type": "boolean" },
+              "evidence_ids": { "$ref": "#/definitions/nonemptyStrings" }
+            }
+          }
+        },
+        "duplicates": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["url", "relation", "rationale", "evidence_ids"],
+            "properties": {
+              "url": { "$ref": "#/definitions/url" },
+              "relation": { "enum": ["related", "possible", "confirmed", "rejected"] },
+              "rationale": { "$ref": "#/definitions/text" },
+              "evidence_ids": { "$ref": "#/definitions/nonemptyStrings" }
+            }
+          }
+        },
+        "attachments": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["url", "status", "scope", "limitations"],
+            "properties": {
+              "url": { "$ref": "#/definitions/url" },
+              "status": { "enum": ["inspected", "not_inspected", "unavailable"] },
+              "scope": { "$ref": "#/definitions/text" },
+              "limitations": { "$ref": "#/definitions/text" }
+            }
+          }
+        }
+      }
+    },
+    "plan": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["rationale", "waiting_on"],
+      "properties": {
+        "rationale": { "$ref": "#/definitions/text" },
+        "waiting_on": { "type": ["string", "null"] }
+      }
+    },
+    "actions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "type", "label", "rationale", "recommended", "evidence_ids", "requires", "conflicts", "atomic_group", "payload"],
+        "properties": {
+          "id": { "$ref": "#/definitions/text" },
+          "type": { "enum": ["share_findings", "request_info", "rename_issue", "add_labels", "remove_labels", "close_duplicate", "reproduce", "fix_handoff", "announce_fix"] },
+          "label": { "$ref": "#/definitions/text" },
+          "rationale": { "$ref": "#/definitions/text" },
+          "recommended": { "type": "boolean" },
+          "evidence_ids": { "$ref": "#/definitions/nonemptyStrings" },
+          "requires": { "$ref": "#/definitions/strings" },
+          "conflicts": { "$ref": "#/definitions/strings" },
+          "atomic_group": { "type": ["string", "null"], "minLength": 1 },
+          "payload": { "type": "object" }
+        },
+        "allOf": [
+          { "if": { "properties": { "type": { "const": "share_findings" } } }, "then": { "properties": { "payload": { "$ref": "#/definitions/findingsPayload" } } } },
+          { "if": { "properties": { "type": { "const": "request_info" } } }, "then": { "properties": { "payload": { "$ref": "#/definitions/gapsPayload" } } } },
+          { "if": { "properties": { "type": { "const": "rename_issue" } } }, "then": { "properties": { "payload": { "$ref": "#/definitions/titlePayload" } } } },
+          { "if": { "properties": { "type": { "enum": ["add_labels", "remove_labels"] } } }, "then": { "properties": { "payload": { "$ref": "#/definitions/labelsPayload" } } } },
+          { "if": { "properties": { "type": { "enum": ["fix_handoff", "reproduce"] } } }, "then": { "properties": { "payload": { "$ref": "#/definitions/promptPayload" } } } },
+          { "if": { "properties": { "type": { "const": "close_duplicate" } } }, "then": { "properties": { "payload": { "$ref": "#/definitions/duplicatePayload" } } } },
+          { "if": { "properties": { "type": { "const": "announce_fix" } } }, "then": { "properties": { "payload": { "type": "object", "additionalProperties": false, "maxProperties": 0 } } } }
+        ]
+      }
+    }
+  },
+  "definitions": {
+    "text": { "type": "string", "minLength": 1 },
+    "url": { "type": "string", "pattern": "^https://" },
+    "hash": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "strings": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/definitions/text" } },
+    "nonemptyStrings": { "allOf": [{ "$ref": "#/definitions/strings" }], "minItems": 1 },
+    "findingsPayload": { "type": "object", "additionalProperties": false, "required": ["finding_ids"], "properties": { "finding_ids": { "$ref": "#/definitions/nonemptyStrings" } } },
+    "gapsPayload": { "type": "object", "additionalProperties": false, "required": ["gap_ids"], "properties": { "gap_ids": { "$ref": "#/definitions/nonemptyStrings" } } },
+    "titlePayload": { "type": "object", "additionalProperties": false, "required": ["before", "after"], "properties": { "before": { "$ref": "#/definitions/text" }, "after": { "$ref": "#/definitions/text" } } },
+    "labelsPayload": { "type": "object", "additionalProperties": false, "required": ["labels", "verified_existing"], "properties": { "labels": { "$ref": "#/definitions/nonemptyStrings" }, "verified_existing": { "const": true } } },
+    "promptPayload": { "type": "object", "additionalProperties": false, "required": ["prompt"], "properties": { "prompt": { "$ref": "#/definitions/text" } } },
+    "duplicatePayload": { "type": "object", "additionalProperties": false, "required": ["target_url"], "properties": { "target_url": { "$ref": "#/definitions/url" } } }
+  }
+}

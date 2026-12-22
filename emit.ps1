@@ -1120,6 +1120,26 @@ if ($src.PSObject.Properties['assessment_numbers']) { $index['assessment_numbers
 $index = [pscustomobject]$index
 $index.counts = [pscustomobject]$index.counts
 Update-PrAssessmentIndex -Index $index -DataPath $outDir
+if (Test-Path -LiteralPath $currentIndex) {
+  $priorIndex = Get-Content -LiteralPath $currentIndex -Raw | ConvertFrom-Json
+  if ($priorIndex.PSObject.Properties['investigation_numbers']) {
+    $investigationNumbers = @($priorIndex.investigation_numbers | Where-Object {
+      $number = $_
+      @($index.items | Where-Object { $_.number -eq $number -and $_.kind -eq 'issue' -and $_.issue_type -eq 'bug' }).Count -eq 1
+    })
+    foreach ($number in $investigationNumbers) {
+      $path = Join-Path $outDir "issue-investigations\$number.json"
+      & (Join-Path $here '.github\skills\powertoys-bug-investigation\scripts\Test-IssueInvestigation.ps1') -Path $path | Out-Null
+      $investigation = Get-Content -LiteralPath $path -Raw | ConvertFrom-Json
+      $index.items | Where-Object number -EQ $number | ForEach-Object {
+        $_ | Add-Member -NotePropertyName investigation_revision -NotePropertyValue $investigation.revision -Force
+        $_ | Add-Member -NotePropertyName investigation_action_count -NotePropertyValue @($investigation.actions).Count -Force
+      }
+    }
+    $index | Add-Member -NotePropertyName investigation_numbers -NotePropertyValue $investigationNumbers -Force
+    $index.counts | Add-Member -NotePropertyName investigations -NotePropertyValue $investigationNumbers.Count -Force
+  }
+}
 $indexFiles = ConvertTo-BoardIndexFiles $index
 [System.IO.File]::WriteAllText((Join-Path $outDir 'index.json'), $indexFiles.json, $enc)
 [System.IO.File]::WriteAllText((Join-Path $outDir 'index.js'), $indexFiles.javascript, $enc)

@@ -1,0 +1,171 @@
+{
+  "schema": "powertoys-bug-actions/v0.1",
+  "prototype": true,
+  "issue": {
+    "repository": "microsoft/PowerToys",
+    "number": 52976,
+    "url": "https://github.com/microsoft/PowerToys/issues/52976",
+    "title": "将快捷键映射为运行程序时容易失效",
+    "state": "open",
+    "classification": "bug",
+    "labels": [
+      "Issue-Bug",
+      "Needs-Author-Feedback",
+      "Needs-Triage",
+      "Product-Keyboard Manager"
+    ],
+    "source_updated_at": "2026-12-20T00:55:15Z"
+  },
+  "coverage": {
+    "comments_complete": true,
+    "timeline_complete": true,
+    "comment_pages": 1,
+    "timeline_pages": 1,
+    "comment_count": 1,
+    "checked_at": "2026-12-21T07:36:27.051Z",
+    "snapshot_sha256": {
+      "issue": "1cd9cbfb6848b03f8255af7b95ff9035122b0fe29bb8c14aa1084d197ca72e5e",
+      "comments": "8e6b70ca6ad259313339939375d2e58ad47d418d7da8a2bec3f1153c833cdc87",
+      "timeline": "53aaa5192a95597eebc5567e95363c58c937b82c5ec2a6ef137d0f7863733187"
+    }
+  },
+  "evidence": [
+    {
+      "id": "report",
+      "url": "https://github.com/microsoft/PowerToys/issues/52976",
+      "summary": "Live issue body, labels and ownership inspected."
+    },
+    {
+      "id": "prior-request",
+      "url": "https://github.com/microsoft/PowerToys/issues/52976#issuecomment-7877832165",
+      "summary": "Existing bot comment requested English translation; it did not ask the diagnostic questions proposed here."
+    },
+    {
+      "id": "related-report",
+      "url": "https://github.com/microsoft/PowerToys/issues/46442",
+      "summary": "Read complete related report about Run program targets, including PowerShell, failing to launch."
+    },
+    {
+      "id": "related-distinction",
+      "url": "https://github.com/microsoft/PowerToys/issues/46442#issuecomment-4569478449",
+      "summary": "A related reporter distinguishes bringing an existing app forward from launching a closed app; this is not yet established for 52976."
+    }
+  ],
+  "investigation": {
+    "summary": "Translate and clarify the title ourselves, and ask for the mapping and launch-versus-activation distinction rather than making English translation a blocker.",
+    "findings": [
+      {
+        "id": "launch-vs-activation",
+        "kind": "related_issue",
+        "text": "Related issue 46442 contains a concrete distinction between activating an existing application and starting a closed one. The new report's lock/unlock recovery does not yet establish the same cause.",
+        "new_to_reporter": true,
+        "evidence_ids": [
+          "report",
+          "related-report",
+          "related-distinction"
+        ],
+        "public_text": "I found a related Keyboard Manager report (https://github.com/microsoft/PowerToys/issues/46442) where bringing an already-open application forward works but launching a closed one fails. Your lock/unlock recovery does not yet establish that this is the same defect, but that distinction gives us a focused next check. You do not need to translate the report before we investigate it."
+      }
+    ],
+    "gaps": [
+      {
+        "id": "mapping",
+        "question": "What exact shortcut, Run program target and arguments are configured?",
+        "why_needed": "identify the configured launch path without guessing at your command.",
+        "collection": "Copy the relevant mapping fields from Keyboard Manager; redact private paths, tokens and command arguments.",
+        "evidence_ids": [
+          "report",
+          "prior-request"
+        ],
+        "already_requested": false
+      },
+      {
+        "id": "launch-mode",
+        "question": "When it stops working, does the shortcut still bring an already-open PowerShell window forward, or does it fail both when PowerShell is open and when it is closed?",
+        "why_needed": "distinguish a launch-only problem from a broader shortcut-handling failure.",
+        "collection": "Check those two states during the same failure before locking/unlocking, and reply with the result.",
+        "evidence_ids": [
+          "report",
+          "related-distinction"
+        ],
+        "already_requested": false
+      }
+    ],
+    "duplicates": [
+      {
+        "url": "https://github.com/microsoft/PowerToys/issues/46442",
+        "relation": "possible",
+        "rationale": "Same target family, but the new report is intermittent and recovers after lock/unlock; launch-versus-activation behavior and mapping are missing.",
+        "evidence_ids": [
+          "report",
+          "related-report",
+          "related-distinction"
+        ]
+      }
+    ],
+    "attachments": []
+  },
+  "plan": {
+    "rationale": "Recommend a meaningful English title and two discriminating questions. Preserve the Chinese body, keep Needs-Author-Feedback, and do not close as a duplicate or claim an established root cause.",
+    "waiting_on": null
+  },
+  "actions": [
+    {
+      "id": "share-findings",
+      "type": "share_findings",
+      "label": "Share related launch/activation distinction",
+      "rationale": "Makes a related report useful without pretending it establishes a duplicate.",
+      "evidence_ids": [
+        "related-report",
+        "related-distinction"
+      ],
+      "payload": {
+        "finding_ids": [
+          "launch-vs-activation"
+        ]
+      },
+      "recommended": true,
+      "requires": [],
+      "conflicts": [],
+      "atomic_group": null
+    },
+    {
+      "id": "ask-mapping",
+      "type": "request_info",
+      "label": "Ask mapping and launch-versus-activation behavior",
+      "rationale": "These questions were not asked by the existing translation-only bot comment.",
+      "evidence_ids": [
+        "report",
+        "prior-request",
+        "related-distinction"
+      ],
+      "payload": {
+        "gap_ids": [
+          "mapping",
+          "launch-mode"
+        ]
+      },
+      "recommended": true,
+      "requires": [],
+      "conflicts": [],
+      "atomic_group": null
+    },
+    {
+      "id": "rename-title",
+      "type": "rename_issue",
+      "label": "Clarify and translate title",
+      "rationale": "Preserves the original report; improves discovery and names the observed recovery without asserting a cause.",
+      "evidence_ids": [
+        "report"
+      ],
+      "payload": {
+        "before": "将快捷键映射为运行程序时容易失效",
+        "after": "Keyboard Manager: shortcut mapped to PowerShell intermittently stops working; lock/unlock restores it"
+      },
+      "recommended": true,
+      "requires": [],
+      "conflicts": [],
+      "atomic_group": null
+    }
+  ]
+}

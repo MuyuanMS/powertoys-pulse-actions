@@ -96,7 +96,9 @@ Stop starting requests/builds ten minutes before the normal deadline; persist
 unfinished work and publish completed results. A cloud wait releases capacity
 to other selected PRs; do not select unlimited additional PRs.
 
-For issues, follow `issue-triage.md`. Run the selected lightweight judgment pass
+For issues, follow `issue-triage.md` and the `powertoys-bug-investigation` skill
+for new capability-driven sidecars. Keep legacy artifacts as the fallback; do not
+force redundant designs or log requests. Run the selected lightweight judgment pass
 separately from the bounded full-design batch. Prioritize recent actionable
 work but preserve the oldest stale-issue reserve. Full design requires the
 execution skill; an approved design implementation is a separate workflow.

@@ -4,6 +4,26 @@ Use for selected issues in a normal update, targeted issue work, or an
 explicit all-work drain. A PR-only drain does not load or execute this path.
 Keep existing judgments/current fork work; do not start a competing fix.
 
+## Capability-driven bug investigation (preferred)
+
+For newly assessed bugs, load `powertoys-bug-investigation` and its
+`references/production-workflow.md`. Capture complete discussion snapshots,
+reuse supported evidence, inspect diagnostic attachments safely, and persist
+`powertoys-issue-investigation-v1` sidecars. Do not force every bug into a
+root-cause/design or request-information workflow. Findings and selectable next
+actions are separate; waiting without a new post is valid.
+
+`Get-StaleIssueTriageQueue.ps1` recognizes declared investigation sidecars before
+legacy artifacts. Publish only selected sidecars and matching manifest updates
+with `Publish-ScopedIssueInvestigationData.ps1 -Dashboard <canonical-main>`.
+Do not replace an old item merely to add an investigation. Pulse uses the new
+view when the manifest declares one and otherwise keeps its old issue view.
+Invalid declared sidecars fail closed, not back to stale legacy write actions.
+
+The remaining schema-v5 contract is **legacy compatibility**, not a requirement
+to generate redundant old artifacts for new investigations. Existing approved
+design workflows remain separate and explicit.
+
 ## Discover and read
 
 `Get-StaleIssueTriageQueue.ps1 -Dashboard <canonical-main> -AsJson` enumerates

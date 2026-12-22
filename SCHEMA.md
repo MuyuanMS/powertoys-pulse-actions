@@ -8,6 +8,25 @@ actions (post a PR review, open an upstream PR, comment, approve a design)
 job that regenerates the data below; the page itself has no backend and holds
 no shared secret.
 
+## Capability-driven bug investigation sidecars
+
+New bug investigations use `data/issue-investigations/<number>.json`,
+`schema: powertoys-issue-investigation-v1`, `schema_version: 1`,
+`kind: issue_investigation`. The authoritative strict schema and workflow are
+[here](./.github/skills/powertoys-bug-investigation/schemas/issue-investigation.schema.json)
+and [here](./.github/skills/powertoys-bug-investigation/references/production-workflow.md).
+Records contain revision lineage, complete semantic discussion coverage,
+exact public-safe evidence locators, bounded findings, question status and
+selectable actions with dependencies/conflicts/atomic groups.
+
+`index.investigation_numbers` and `counts.investigations` declare this family;
+matching bug rows expose `investigation_revision`. New records take precedence
+in Pulse without replacing `items/<number>.json`. Bugs without a declared sidecar
+retain their legacy UI. Declared invalid/unavailable records fail closed rather
+than exposing old write actions. Feature requests and PR behavior are unchanged.
+Use `Publish-ScopedIssueInvestigationData.ps1` for the scoped data join; it
+preserves other artifacts and both matching index representations.
+
 ## Two data sources
 
 Newly evaluated or rewritten PR findings must pass the private
