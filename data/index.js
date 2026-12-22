@@ -1468,11 +1468,22 @@ window.BOARD_INDEX = {
         "type": "post_review",
         "label": "Post general build-guide link note"
       },
+      "needs_revalidation": false,
       "assessment": {
-        "policy": "pr-readiness-v1",
-        "decision": "needs_revalidation"
-      },
-      "needs_revalidation": false
+        "policy": "pr-readiness-v3",
+        "phase": "post_review",
+        "decision": "eligible",
+        "head_sha": "f2b20234391d3552661a118900a3298e43d44926",
+        "assessed_at": "2026-12-22T06:10:55.3398082+00:00",
+        "source_updated_at": "2026-12-22T06:00:09Z",
+        "scores": {
+          "feature_behavior": 4,
+          "architecture": 4,
+          "completeness": 4,
+          "volume": 5
+        },
+        "eligibility_scope": "standard"
+      }
     },
     {
       "track": "review",
