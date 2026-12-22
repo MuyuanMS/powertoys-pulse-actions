@@ -1,79 +1,58 @@
 {
   "schema_version": 1,
   "policy": "pr-readiness-v3",
-  "phase": "post_review",
-  "head_sha": "165b1ff7309172626ed963b7d6597b8871603959",
-  "assessed_at": "2026-12-17T11:13:31.0297559+00:00",
-  "source_updated_at": "2026-12-14T11:41:10Z",
-  "decision": "eligible",
-  "proposal_digest": "752d7b78d33410766ef70aef759f8938cf2b32917defa2ab06c6b19ef1e39013",
+  "phase": "preflight",
+  "head_sha": "1ac94440c82653dae352c4e4c76a7112114f6443",
+  "assessed_at": "2026-12-22T03:47:19.7045786+00:00",
+  "source_updated_at": "2026-12-22T03:09:51Z",
+  "decision": "awaiting_review",
   "maintainer_summary": null,
   "dimensions": {
     "feature_behavior": {
-      "score": 4,
-      "rationale": "The change transfers four already documented Keyboard Manager editor events to the default WinUI 3 editor rather than introducing a new product feature or collecting mapping contents. Legacy trace.cpp independently establishes the event names, fields and key-total exclusion of text mappings; the new helper preserves that schema and the existing diagnostics opt-in gate. Committed changes are coalesced by category until deactivation, reload or disposal, with fixed method/reason strings and exception type names instead of exception messages. This is within established telemetry intent, with bounded emission-timing and owner-process review remaining. The telemetry checklist bot is not approval; neither the author's scope issue nor the generated summary establishes explicit maintainer agreement.",
+      "score": 5,
+      "rationale": "Restores the four already documented legacy editor ETW events in the WinUI editor, preserving the existing event names and remap-count partition rather than introducing a new user-facing behavior. The baseline trace and privacy inventory establish this parity scope; author checkboxes and the historical approval are not treated as fresh agreement.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/issues/52735",
-        "https://github.com/microsoft/PowerToys/blob/165b1ff7309172626ed963b7d6597b8871603959/src/modules/keyboardmanager/KeyboardManagerEditorLibrary/trace.cpp#L13-L64",
-        "https://github.com/microsoft/PowerToys/blob/165b1ff7309172626ed963b7d6597b8871603959/DATA_AND_PRIVACY.md#L288-L313",
-        "https://github.com/microsoft/PowerToys/blob/165b1ff7309172626ed963b7d6597b8871603959/src/modules/keyboardmanager/KeyboardManagerEditorUI/Telemetry/KeyboardManagerTelemetryHelper.cs#L43-L194",
-        "https://github.com/microsoft/PowerToys/pull/52716#issuecomment-7697565650"
+        "https://github.com/microsoft/PowerToys/blob/1ac94440c82653dae352c4e4c76a7112114f6443/src/modules/keyboardmanager/KeyboardManagerEditorLibrary/trace.cpp#L13-L64",
+        "https://github.com/microsoft/PowerToys/blob/1ac94440c82653dae352c4e4c76a7112114f6443/DATA_AND_PRIVACY.md#L289-L314",
+        "https://github.com/microsoft/PowerToys/issues/52735"
       ],
       "needed": null
     },
     "architecture": {
-      "score": 5,
-      "rationale": "Uses the repository's existing ManagedTelemetry project, PowerToysTelemetry measure provider, EventBase/IEvent pattern and ETWTrace rather than a new telemetry pipeline. Program owns a process-local, single-instance-gated session with atomic idempotent disposal; App and MainWindow supply lifecycle hooks. Count generation stays in a focused helper over captured metadata and uses existing clone-and-replace settings commits, profile filtering and transaction boundaries. No settings schema, service ownership redesign, engine protocol or new package dependency is introduced. Parent legacy-editor removal is separate scope and is not treated as approval for a redesign.",
+      "score": 4,
+      "rationale": "Uses the existing ManagedTelemetry project and EventBase/IEvent pattern within the current editor process, with session ownership after single-instance acquisition and telemetry hooks in established transaction/window lifecycles. Profile capture and error-path details are bounded implementation choices; no unresolved material process, dependency-replacement or settings-ownership decision was found.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/blob/165b1ff7309172626ed963b7d6597b8871603959/src/common/ManagedTelemetry/Telemetry/PowerToysTelemetry.cs",
-        "https://github.com/microsoft/PowerToys/blob/165b1ff7309172626ed963b7d6597b8871603959/src/common/ManagedTelemetry/Telemetry/EtwTrace.cs",
-        "https://github.com/microsoft/PowerToys/blob/165b1ff7309172626ed963b7d6597b8871603959/src/modules/keyboardmanager/KeyboardManagerEditorUI/Program.cs#L18-L86",
-        "https://github.com/microsoft/PowerToys/blob/165b1ff7309172626ed963b7d6597b8871603959/src/modules/keyboardmanager/KeyboardManagerEditorUI/Settings/SettingsManager.cs#L418-L645",
-        "https://github.com/microsoft/PowerToys/issues/52698"
+        "https://github.com/microsoft/PowerToys/blob/1ac94440c82653dae352c4e4c76a7112114f6443/src/modules/keyboardmanager/KeyboardManagerEditorUI/KeyboardManagerEditorUI.csproj#L69-L78",
+        "https://github.com/microsoft/PowerToys/blob/1ac94440c82653dae352c4e4c76a7112114f6443/src/modules/keyboardmanager/KeyboardManagerEditorUI/Program.cs#L17-L88",
+        "https://github.com/microsoft/PowerToys/blob/1ac94440c82653dae352c4e4c76a7112114f6443/src/modules/keyboardmanager/KeyboardManagerEditorUI/Telemetry/KeyboardManagerTelemetryHelper.cs#L159-L207"
       ],
       "needed": null
     },
     "completeness": {
       "score": 4,
-      "rationale": "The complete 13-file change contains the four event classes, project integration, opt-in and exception-isolated emission, local-session startup/teardown, successful commit/delete/toggle dirty tracking, both old and new categories for edited mappings, flushes before reload/on deactivation/on disposal, and error instrumentation for startup, hooks, persistence and transactions. All 523 added test lines were read: they cover classification, invalid inputs, active/profile filtering, non-PII payloads and replacement-stable captured settings. Core implementation is present rather than scaffold. Lifecycle, actual ETW recording, transaction failure and emission-timing coverage remain localized review/validation considerations; no independent execution or confirmation of the author's reported 61 passing tests was performed. Existing privacy documentation already lists the four events; the automated telemetry-process reminder remains visible and is not treated as a missing foundation.",
+      "rationale": "Core event producers, active/profile filtering, dirty snapshot capture, successful commit/delete/toggle instrumentation, deactivation/reload/dispose flushes, error telemetry and focused tests are present in the complete current diff. Profile consistency after reload remains a localized reviewable correction, not absent core integration or a direction hold. This source assessment does not claim fresh build or runtime verification.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/pull/52716/files",
-        "https://github.com/microsoft/PowerToys/blob/165b1ff7309172626ed963b7d6597b8871603959/src/modules/keyboardmanager/KeyboardManagerEditorUI/Pages/MainPage.xaml.cs#L288-L318",
-        "https://github.com/microsoft/PowerToys/blob/165b1ff7309172626ed963b7d6597b8871603959/src/modules/keyboardmanager/KeyboardManagerEditorUI/Pages/MainPage.xaml.cs#L638-L740",
-        "https://github.com/microsoft/PowerToys/blob/165b1ff7309172626ed963b7d6597b8871603959/src/modules/keyboardmanager/KeyboardManagerEditorUI/KeyboardManagerEditorXAML/MainWindow.xaml.cs#L126-L168",
-        "https://github.com/microsoft/PowerToys/blob/165b1ff7309172626ed963b7d6597b8871603959/src/modules/keyboardmanager/KeyboardManagerEditorUI.UnitTests/KeyboardManagerTelemetryTests.cs",
-        "https://github.com/microsoft/PowerToys/pull/52716"
+        "https://github.com/microsoft/PowerToys/blob/1ac94440c82653dae352c4e4c76a7112114f6443/src/modules/keyboardmanager/KeyboardManagerEditorUI/Pages/MainPage.xaml.cs#L316-L348",
+        "https://github.com/microsoft/PowerToys/blob/1ac94440c82653dae352c4e4c76a7112114f6443/src/modules/keyboardmanager/KeyboardManagerEditorUI/Pages/MainPage.xaml.cs#L1127-L1339",
+        "https://github.com/microsoft/PowerToys/blob/1ac94440c82653dae352c4e4c76a7112114f6443/src/modules/keyboardmanager/KeyboardManagerEditorUI/Settings/SettingsManager.cs#L619-L620",
+        "https://github.com/microsoft/PowerToys/blob/1ac94440c82653dae352c4e4c76a7112114f6443/src/modules/keyboardmanager/KeyboardManagerEditorUI.UnitTests/KeyboardManagerTelemetryTests.cs#L20-L523"
       ],
       "needed": null
     },
     "volume": {
-      "score": 5,
-      "rationale": "The actual matching-head final review contains one active standalone general finding, telemetry-profile-after-reload, no inline comments, no literal suggestions and no atomic groups. Its transaction metadata and deferred capture corrections address one coherent stale-profile telemetry issue, not separate proposals. Fresh completely paginated upstream review threads, submitted reviews and inline review comments are empty; the sole issue comment is a GitHub Actions telemetry-process checklist, not an independent code finding. No duplicate or unresolved automatic finding root is present. One distinct new proposal plus zero existing unresolved automatic roots gives combined volume one. This assessment binds the exact saved final proposal bundle and does not certify individual comment quality or authorize posting.",
+      "score": null,
+      "rationale": "The complete paginated discussion contains no inline review roots or substantive top-level finding, but a finalized exact-current proposal bundle is not yet available. Existing feedback therefore does not establish the number of new proposals; final deduplication, atomic-group audit and combined volume remain pending.",
       "evidence": [
         "https://github.com/microsoft/PowerToys/pull/52716",
+        "https://github.com/microsoft/PowerToys/pull/52716#pullrequestreview-6452378103",
         "https://github.com/microsoft/PowerToys/pull/52716#issuecomment-7697565650",
-        "https://github.com/microsoft/PowerToys/blob/165b1ff7309172626ed963b7d6597b8871603959/src/modules/keyboardmanager/KeyboardManagerEditorUI/Settings/SettingsManager.cs#L619-L640",
-        "https://github.com/microsoft/PowerToys/blob/165b1ff7309172626ed963b7d6597b8871603959/src/modules/keyboardmanager/KeyboardManagerEditorUI/Pages/MainPage.xaml.cs#L1217-L1252"
+        "https://github.com/microsoft/PowerToys/pull/52716#issuecomment-7935325157"
       ],
       "needed": null
     }
   },
   "agreements": [],
-  "volume": {
-    "raw_proposed": 1,
-    "distinct_new": 1,
-    "existing_unresolved_automatic": 0,
-    "combined": 1,
-    "proposals": [
-      {
-        "id": "telemetry-profile-after-reload",
-        "decision": "new",
-        "reason": "One source-grounded conditional telemetry undercount after configuration A-to-B reload, requiring coherent transaction-profile propagation. No equivalent upstream finding exists in the complete fresh discussion. The telemetry-process checklist concerns contributor procedure and does not duplicate this code defect.",
-        "duplicate_of": null
-      }
-    ],
-    "existing_comments": []
-  },
+  "volume": null,
   "number": 52716,
   "kind": "pr_assessment"
 }
