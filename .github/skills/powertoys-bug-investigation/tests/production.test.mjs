@@ -69,6 +69,33 @@ test("production identity, lifecycle, evidence locators and full coverage fail c
   }
 });
 
+test("readable findings keep the technical explanation before the plain-English takeaway", () => {
+  const bundle = fixture(), finding = bundle.investigation.findings[0];
+  const oldText = finding.public_text;
+  assert.equal(completedComment(bundle, ["share-findings"]), oldText);
+  bundle.investigation.plain_language_summary = "An app that is already open may behave differently from a closed app.";
+  finding.title = "Check whether the app is already open";
+  finding.plain_language = "This is a useful comparison, not proof that the two reports have the same cause.";
+  assert.equal(validInvestigation(bundle, bundle.number), true);
+  assert.equal(completedComment(bundle, ["share-findings"]),
+    `**${finding.title}**\n\n${oldText}\n\n**In plain language:** ${finding.plain_language}`);
+  assert.equal(completedComment(bundle, []), null);
+});
+
+test("optional readable fields reject malformed text without invalidating older artifacts", () => {
+  assert.equal(validInvestigation(fixture(), 52976), true);
+  for (const [field, values] of [
+    ["title", [" ", 4, "x".repeat(121), "first\nsecond"]],
+    ["plain_language", [" ", {}, "x".repeat(701)]],
+    ["plain_language_summary", [" ", false, "x".repeat(601)]],
+  ]) for (const value of values) {
+    const bundle = fixture();
+    const target = field === "plain_language_summary" ? bundle.investigation : bundle.investigation.findings[0];
+    target[field] = value;
+    assert.equal(validInvestigation(bundle, 52976), false, field);
+  }
+});
+
 test("semantic delta detects edits, deletes and new comments but ignores reactions", () => {
   const issue = { number: 5, title: "x", body: "a", state: "open", labels: [], assignees: [] };
   const comment = { id: 1, body: "old", updated_at: "2026-12-01", user: { login: "a" } };

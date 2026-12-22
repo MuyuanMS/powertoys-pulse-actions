@@ -42,6 +42,13 @@ fixtures. They are not publishable production records.
    Prefer "In <archive entry/key/line/time>, we found <observation>. This directly
    supports <bounded claim>; it does not establish <limit>. Next useful check:
    <action>." Explain jargon. Do not present a speculative root cause as fact.
+   Follow [the writing guide](writing.md): give each finding a short `title`,
+   concise technical `text`/`public_text`, then a `plain_language` takeaway.
+   Supply `investigation.plain_language_summary` for the dashboard overview.
+   Keep detailed paths and logs in evidence, not in the summary. The composed
+   message adds the plain-language section after the technical explanation;
+   preserve the same uncertainty in both. These optional v1 fields preserve
+   older artifacts, but new or revised content must supply them.
 6. Assess novelty against the entire discussion, including posts carrying
    `pulse-issue-investigation` markers. An actual outstanding maintainer request
    means wait, not repeat it. Confirmed Pulse metadata/comment effects become

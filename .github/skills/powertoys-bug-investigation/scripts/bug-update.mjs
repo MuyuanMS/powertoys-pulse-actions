@@ -38,6 +38,9 @@ export function validateBundle(bundle) {
     "Invalid investigation identity/revision");
     requireCondition(/^[a-f0-9]{64}$/.test(bundle.coverage?.fingerprint ?? "") &&
       bundle.changes?.summary?.trim(), "Missing investigation coverage/change summary");
+    const summary = bundle.investigation?.plain_language_summary;
+    requireCondition(summary === undefined || (typeof summary === "string" && summary.trim() && summary.length <= 600),
+      "Invalid plain-language investigation summary");
   }
   requireCondition(bundle.issue?.repository === "microsoft/PowerToys" &&
     bundle.issue.classification === "bug", "Bugs only; features are excluded");
@@ -53,6 +56,13 @@ export function validateBundle(bundle) {
       typeof item.summary === "string" && item.summary.trim(), `Invalid evidence ${item.id}`);
   }
   const findings = indexed(bundle.investigation.findings, "findings");
+  if (production) for (const finding of findings.values()) {
+    for (const [field, limit] of [["title", 120], ["plain_language", 700]]) {
+      const value = finding[field];
+      requireCondition(value === undefined || (typeof value === "string" && value.trim() && value.length <= limit &&
+        (field !== "title" || !/[\r\n]/.test(value))), `${finding.id}: invalid ${field}`);
+    }
+  }
   const gaps = indexed(bundle.investigation.gaps, "gaps");
   const actions = indexed(bundle.actions, "actions");
   requireCondition(actions.size <= 64, "Too many actions");
@@ -212,7 +222,14 @@ function message(model, completedOutcomes = null) {
     if (action.type === "share_findings") action.payload.finding_ids.forEach(id => findings.add(id));
     if (action.type === "request_info") action.payload.gap_ids.forEach(id => gaps.add(id));
   }
-  for (const id of findings) paragraphs.push(model.findings.get(id).public_text);
+  for (const id of findings) {
+    const finding = model.findings.get(id);
+    paragraphs.push([
+      finding.title ? `**${finding.title}**` : null,
+      finding.public_text,
+      finding.plain_language ? `**In plain language:** ${finding.plain_language}` : null,
+    ].filter(Boolean).join("\n\n"));
+  }
   if (gaps.size) {
     paragraphs.push("**Next information that would help**\n\n" + [...gaps].map((id, index) => {
       const gap = model.gaps.get(id);

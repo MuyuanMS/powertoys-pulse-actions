@@ -15,6 +15,66 @@ const details = {
   "already-asked": ["The maintainer has already requested the decisive next evidence.", "The author has not replied in the captured complete discussion; avoid a repeated request or a fabricated diagnosis."],
   "no-zip": ["No diagnostic ZIP link is present in the report or complete captured comments.", "The reporter's module-state claims are not independently verified. An attachment outside these sources is not ruled out."],
 };
+const summaries = {
+  52886: "Using dates and counters together may put a number in the wrong part of a filename. The code gives us a specific interaction to test, but the cause is not confirmed. A contributor has already offered to investigate.",
+  53004: "The schedule ran, but the report does not show why Explorer kept part of the old theme. The next step is to check how Windows and Explorer handled the change, rather than assume the timer failed.",
+  52976: "The shortcut may fail differently depending on whether the target app is already open. We need the exact shortcut setup and that comparison before deciding whether this matches the related report. The author does not need to translate the report first.",
+  53007: "We do not yet have enough evidence to explain the mouse problem. A maintainer has already asked for a bug report and details about the affected games, so the useful next step is to wait for that reply rather than ask again.",
+};
+const actionLabels = {
+  52886: { "share-findings": "Share the date-and-counter finding", "local-repro": "Copy steps to test dates and counters" },
+  53004: { "share-findings": "Share what the bug report shows", "tag-light-switch": "Add the Light Switch label",
+    "local-repro": "Copy steps to reproduce the theme problem", "local-fix": "Copy a prompt to investigate a fix" },
+  52976: { "share-findings": "Share the investigation findings", "ask-mapping": "Ask for the shortcut setup and app state",
+    "rename-title": "Clarify and translate the title" },
+};
+const wording = {
+  "counter-offsets": {
+    title: "Dates and counters are handled in separate steps",
+    technical: "In both the reported release's code and the newer version we inspected, PowerRename saves where each counter should go before expanding dates into text. It inserts the counters afterward. That ordering gives us a specific interaction to test; it does not by itself reproduce the failure.",
+    plain_language: "Adding the date can change the filename before the number is inserted. We need to check whether the number still goes in the right place.",
+  },
+  "offset-hypothesis": {
+    title: "Adding the date may shift where the counter is inserted",
+    technical: "If expanding a date changes the filename length, the counter's saved insertion position might no longer point to the intended location. Comparing date-only, counter-only and combined renames can test this explanation. It remains a hypothesis, not a confirmed root cause.",
+    plain_language: "Combining a date and a number may put the number in the wrong place. This is a lead to test, not a confirmed cause.",
+  },
+  "existing-volunteer": {
+    title: "A contributor has already offered to investigate",
+    technical: "The discussion contains an offer to investigate this report. It does not show that the issue was assigned or that a fix was completed.",
+    plain_language: "Someone has offered to help. Check with them before starting overlapping work; an offer is not a completed fix.",
+  },
+  "archive-correlation": {
+    title: "The schedule ran, but Explorer's theme is still unexplained",
+    technical: "The attached settings.json enables both theme options. The service log records a theme-change signal at 01:47:09, close to the configured time of 01:47. This shows the scheduled task reached that step, but not that Windows applied the theme or Explorer updated its window.",
+    plain_language: "The timer does not appear to be the missing step. We still need to find out why Explorer kept showing part of the old theme.",
+  },
+  "notifications-exist": {
+    title: "The inspected code already sends theme-change messages",
+    technical: "The theme helper in the code version we inspected already sends both Windows theme-change messages. Reading that code does not show whether this version ran on the reporter's computer, whether Explorer received either message or whether it updated the window.",
+    plain_language: "It is too early to say the code forgot to tell Windows about the change. We need to check what actually happened on the affected computer.",
+  },
+  "not-proven-duplicate": {
+    title: "The similar Task Manager report is not a confirmed match",
+    technical: "I checked the related Task Manager report (https://github.com/microsoft/PowerToys/issues/42463). Its later discussion does not establish that Explorer's white file pane has the same cause. Similar appearance alone is not enough to close this report as a duplicate.",
+    plain_language: "Two windows can look wrong for different reasons. Keep this report open unless further evidence shows that the other issue really covers it.",
+  },
+  "launch-vs-activation": {
+    title: "Check whether the shortcut's target app is already open",
+    technical: "A related Keyboard Manager report (https://github.com/microsoft/PowerToys/issues/46442) distinguishes opening a closed app from bringing an already-open app to the front. That is a useful comparison here, but recovery after locking and unlocking Windows does not prove that the two reports have the same cause.",
+    plain_language: "The shortcut may work differently when the app is already running. The exact shortcut setup and that comparison will help narrow this down; no translation-only reply is needed.",
+  },
+  "already-asked": {
+    title: "A maintainer has already asked for the missing details",
+    technical: "The complete discussion already contains a request for a bug report, affected game names and a check of the relevant mouse utilities. There is no later author reply in the captured discussion.",
+    plain_language: "The next useful information has already been requested. Wait for the author rather than send the same questions again.",
+  },
+  "no-zip": {
+    title: "There is no bug report attachment to inspect yet",
+    technical: "The issue body and complete captured comments contain no diagnostic ZIP link. The report's description of which utilities are enabled has not been independently checked.",
+    plain_language: "We cannot check the computer's logs yet. The missing attachment is a limit on the investigation, not evidence that a particular utility caused the problem.",
+  },
+};
 mkdirSync(join(outputRoot, "issue-investigations"), { recursive: true });
 for (const number of [52886, 53004, 52976, 53007]) {
   const originalIssue = parse(join(evidenceRoot, `${number}-issue.json`))[0];
@@ -25,6 +85,7 @@ for (const number of [52886, 53004, 52976, 53007]) {
     throw new Error(`${number} changed since the curated investigation; reassess it instead of retimestamping`);
   }
   const bundle = parse(new URL(`../examples/${number}.json`, import.meta.url));
+  bundle.investigation.plain_language_summary = summaries[number];
   delete bundle.prototype;
   Object.assign(bundle, { schema: "powertoys-issue-investigation-v1", schema_version: 1, kind: "issue_investigation",
     number, revision: 1, previous_revision: null, generated_at: new Date().toISOString(),
@@ -56,11 +117,13 @@ for (const number of [52886, 53004, 52976, 53007]) {
     finding.text = finding.text.replace(/Current main/g, "The inspected pinned source");
     if (finding.public_text) finding.public_text = finding.public_text.replace(/current main/g, "the inspected pinned source");
   }
-  if (number === 53004) {
-    bundle.investigation.findings.find(f => f.id === "archive-correlation").public_text =
-      "In your bug report, LightSwitch/settings.json has both theme options enabled and darkTime=107 (01:47). In LightSwitch/Service/Logs/v0.102.3290/log_2026-12-21.log, lines 1-2 record a dark-theme notification to PowerDisplay at 01:47:09. This directly supports that the notification path ran near the configured time; it does not prove that Windows applied the theme or that Explorer received/repainted it. Combined with your screenshot's dark window chrome and white file pane, the useful next step is to isolate Explorer repaint/notification behavior rather than assume the schedule never fired.";
-  }
   for (const gap of bundle.investigation.gaps) gap.status = "unanswered";
+  for (const action of bundle.actions) action.label = actionLabels[number]?.[action.id] ?? action.label;
+  for (const finding of bundle.investigation.findings) {
+    const copy = wording[finding.id];
+    Object.assign(finding, { title: copy.title, text: copy.technical, plain_language: copy.plain_language });
+    if (finding.public_text) finding.public_text = copy.technical;
+  }
   if (!validInvestigation(bundle, number)) throw new Error(`Generated investigation ${number} is invalid`);
   writeFileSync(join(outputRoot, "issue-investigations", `${number}.json`), JSON.stringify(bundle, null, 2) + "\n");
   console.log(`Generated current, public-safe investigation ${number}`);

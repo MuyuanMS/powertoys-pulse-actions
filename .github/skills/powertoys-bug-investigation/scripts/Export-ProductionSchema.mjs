@@ -27,8 +27,13 @@ evidence.properties.locator = {
     timestamp: { $ref: "#/definitions/text" }, sha256: { $ref: "#/definitions/hash" } },
 };
 const finding = schema.properties.investigation.properties.findings.items;
+schema.properties.investigation.properties.plain_language_summary = {
+  type: "string", minLength: 1, maxLength: 600, pattern: "\\S",
+};
 finding.required.push("status", "supports", "limitations");
 Object.assign(finding.properties, {
+  title: { type: "string", minLength: 1, maxLength: 120, pattern: "^[^\\r\\n]+$" },
+  plain_language: { type: "string", minLength: 1, maxLength: 700, pattern: "\\S" },
   status: { enum: ["supported", "qualified", "withdrawn", "superseded"] },
   supports: { $ref: "#/definitions/text" }, limitations: { $ref: "#/definitions/text" },
 });

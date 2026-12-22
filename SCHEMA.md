@@ -19,6 +19,15 @@ Records contain revision lineage, complete semantic discussion coverage,
 exact public-safe evidence locators, bounded findings, question status and
 selectable actions with dependencies/conflicts/atomic groups.
 
+For readable investigations, producers supply `investigation.plain_language_summary`
+and each finding's short `title` and `plain_language` takeaway. These v1 additions
+are optional for older records; newly authored/revised findings follow
+[the writing guide](./.github/skills/powertoys-bug-investigation/references/writing.md).
+The composed public message places the concise technical `public_text` before
+an explicit **In plain language:** section. Exact locators remain in evidence.
+Pulse shows a compact summary first, with findings collapsed and actions/history
+in separate views; old-format sidecars still render without synthesized wording.
+
 `index.investigation_numbers` and `counts.investigations` declare this family;
 matching bug rows expose `investigation_revision`. New records take precedence
 in Pulse without replacing `items/<number>.json`. Bugs without a declared sidecar
