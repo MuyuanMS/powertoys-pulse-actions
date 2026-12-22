@@ -3425,19 +3425,7 @@ window.BOARD_INDEX = {
       }
     },
     {
-      "track": "review",
-      "stage": "awaiting_review_approval",
-      "owes": "maintainer",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": true,
-      "agent_status": "review",
       "issue_type": null,
-      "proposed_open": 1,
-      "primary_action": {
-        "type": "post_review",
-        "label": "Post one general telemetry-profile finding"
-      },
       "priority": null,
       "review_decision": "REVIEW_REQUIRED",
       "ci_state": null,
@@ -3446,21 +3434,33 @@ window.BOARD_INDEX = {
       "kind": "pr",
       "number": 52716,
       "url": "https://github.com/microsoft/PowerToys/pull/52716",
-      "title": "[Keyboard Manager] Add ETW telemetry parity to WinUI 3 editor",
       "author": "moooyo",
       "state": "open",
-      "is_draft": false,
       "is_community": false,
       "mine": false,
       "is_cmdpal": false,
+      "assignees": [],
+      "created_at": "2026-12-11T07:09:13Z",
+      "comments": 1,
+      "track": "review",
+      "stage": "awaiting_review_approval",
+      "owes": "maintainer",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": true,
+      "agent_status": "review",
+      "title": "[Keyboard Manager] Add ETW telemetry parity to WinUI 3 editor",
+      "updated_at": "2026-12-22T03:09:51Z",
+      "is_draft": false,
       "labels": [
         "Product-Keyboard Manager",
         "Ready for review"
       ],
-      "assignees": [],
-      "created_at": "2026-12-11T07:09:13Z",
-      "updated_at": "2026-12-14T11:41:10Z",
-      "comments": 1,
+      "proposed_open": 1,
+      "primary_action": {
+        "type": "post_review",
+        "label": "Post telemetry profile finding"
+      },
       "assessment": {
         "policy": "pr-readiness-v3",
         "phase": "preflight",
@@ -3475,7 +3475,8 @@ window.BOARD_INDEX = {
           "volume": null
         },
         "eligibility_scope": "standard"
-      }
+      },
+      "needs_revalidation": false
     },
     {
       "track": null,

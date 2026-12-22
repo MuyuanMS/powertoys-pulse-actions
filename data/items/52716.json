@@ -9,25 +9,25 @@
   "stage": "awaiting_review_approval",
   "owes": "maintainer",
   "pending_author": false,
-  "generated_at": "2026-12-17T10:20:05.9769031+00:00",
-  "evaluated_at": "2026-12-17T10:20:05.9769031+00:00",
-  "source_updated_at": "2026-12-14T11:41:10Z",
-  "head_sha": "165b1ff7309172626ed963b7d6597b8871603959",
+  "generated_at": "2026-12-22T03:49:25.9834210+00:00",
+  "evaluated_at": "2026-12-22T03:49:25.9834210+00:00",
+  "source_updated_at": "2026-12-22T03:09:51Z",
+  "head_sha": "1ac94440c82653dae352c4e4c76a7112114f6443",
   "confidence": "high",
   "needs_revalidation": false,
   "proposed_comments": [
     {
       "id": "telemetry-profile-after-reload",
       "kind": "companion",
-      "title": "Keep telemetry profiles aligned after a disk reload",
+      "title": "Use the reloaded profile for subsequent remap telemetry",
       "severity": "medium",
       "in_diff": false,
-      "out_of_diff_reason": "The coherent correction spans transaction metadata helpers and deferred snapshot capture; a one-line change at the changed snapshot expression does not fix both profile membership and filtering.",
-      "body": "### Keep telemetry profiles aligned after a disk reload\r\n\r\n**Severity:** `medium`\r\n\r\n**Affected code:** `SettingsManager.CaptureTelemetrySnapshot`, `TryCommitShortcutKeyMapping`, and `MainPage.ReloadIfChangedOnDisk`.\r\n\r\n**Problem:** If an external restore switches the active configuration from A to B while the editor stays open, reload replaces the page service and reconciles metadata using B, but `SettingsManager` retains its readonly startup service for A. A subsequent successful add uses A for both metadata membership and the telemetry snapshot. `GetActiveProfileMappings` prefers that explicit profile over the metadata fallback, so existing B-only remaps are excluded from the new count events.\r\n\r\n**Why it matters:** The new telemetry can undercount active remaps after a disk reload. Flushing the pre-reload snapshot preserves the old counts but does not correct subsequent captures.\r\n\r\n**Suggested change:**\r\n1. Carry the committed transaction's configuration consistently through metadata add/edit/remove/toggle operations and the subsequent telemetry capture, while preserving old snapshots.\r\n2. Do not change only the snapshot fallback: the metadata commit also uses the startup service and can reset `ActiveProfile` and tag the new entry with A.\r\n\r\n**Verification:** Add a focused A-to-B reload regression with two existing B-only remaps followed by a third addition; verify membership and telemetry include all three in B. Cover edit/remove/toggle and confirm later settings replacement does not alter an already captured snapshot.",
+      "out_of_diff_reason": "A coherent correction spans unchanged metadata mutation helpers and the new snapshot consumer; replacing only the snapshot expression leaves stale profile membership.",
+      "body": "### Use the reloaded profile for subsequent remap telemetry\r\n\r\n**Severity:** `medium`\r\n\r\n**Affected code:** `SettingsManager.CaptureTelemetrySnapshot`, `TryCommitShortcutKeyMapping`, and `MainPage.ReloadIfChangedOnDisk`.\r\n\r\n**Problem:** When an external settings restore changes the configuration from A to B while the editor remains open, reload reconciles metadata with a fresh B service and replaces the page's service. However, `SettingsManager` keeps its readonly startup service for A. The next successful addition still passes A into the metadata commit, tags the new entry with A, and captures A for telemetry. `GetActiveProfileMappings` prefers that explicit profile over the snapshot's fallback, excluding existing B-only remaps from the new count events.\r\n\r\n**Why it matters:** The added count telemetry can underreport the active configuration after this reload. Flushing the pending pre-reload snapshot preserves old counts, but does not refresh the configuration used by later commits and captures.\r\n\r\n**Suggested change:**\r\n1. Propagate the committed transaction's configuration consistently through metadata mutations and the subsequent telemetry capture, while preserving already captured snapshots.\r\n2. Update the metadata path as well as snapshot capture: changing only the fallback cannot correct the stale membership and `ActiveProfile` written by the commit.\r\n\r\n**Verification:** Add an A-to-B restore regression with two existing B-only remaps, then add a third remap and verify all three belong to and are counted in B. Cover edit/remove/toggle operations and confirm replacing current settings does not change an earlier snapshot.",
       "disposition": "proposed",
       "confidence": {
-        "score": 94,
-        "rationale": "Pinned source shows the distinct readonly startup service, fresh transaction/reload services, explicit stale profile propagation and profile-membership filter. The finding is conditional on an in-process A-to-B configuration restore; no runtime reproduction or replacement validity is claimed."
+        "score": 93,
+        "rationale": "Exact-current source trace proves the conditional stale-profile data flow. No product execution, ETW observation or reviewer replacement is claimed."
       }
     }
   ],
@@ -35,12 +35,12 @@
     {
       "id": "post-review-52716",
       "type": "post_review",
-      "label": "Post one general telemetry-profile finding",
-      "note": "One separate general PR comment; no inline replacement.",
+      "label": "Post telemetry profile finding",
+      "note": "One general comment requesting consistent profile handling and a focused regression.",
       "primary": true,
       "review": {
         "event": "COMMENT",
-        "head_sha": "165b1ff7309172626ed963b7d6597b8871603959",
+        "head_sha": "1ac94440c82653dae352c4e4c76a7112114f6443",
         "repository": "microsoft/PowerToys",
         "pullRequest": 52716
       }
