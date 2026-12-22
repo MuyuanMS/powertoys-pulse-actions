@@ -796,16 +796,7 @@ window.BOARD_INDEX = {
       "comments": 2
     },
     {
-      "track": "review",
-      "stage": "completed_no_action",
-      "owes": "none",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": true,
-      "agent_status": "review",
       "issue_type": null,
-      "proposed_open": 0,
-      "primary_action": null,
       "priority": null,
       "review_decision": "REVIEW_REQUIRED",
       "ci_state": null,
@@ -814,36 +805,37 @@ window.BOARD_INDEX = {
       "kind": "pr",
       "number": 52980,
       "url": "https://github.com/microsoft/PowerToys/pull/52980",
-      "title": "PowerDisplay: update WmiLight from 6.14.0 to 7.4.0",
       "author": "crutkas",
       "state": "open",
-      "is_draft": false,
       "is_community": false,
       "mine": false,
       "is_cmdpal": false,
-      "labels": [
-        "Ready for review"
-      ],
       "assignees": [],
       "created_at": "2026-12-20T01:18:40Z",
-      "updated_at": "2026-12-21T14:28:38Z",
       "comments": 1,
-      "assessment": {
-        "policy": "pr-readiness-v1",
-        "decision": "needs_revalidation"
-      }
-    },
-    {
       "track": "review",
-      "stage": "review_in_progress",
+      "stage": "completed_no_action",
       "owes": "none",
       "pending_author": false,
       "waiting_since": null,
       "has_artifact": true,
       "agent_status": "review",
-      "issue_type": null,
+      "title": "PowerDisplay: update WmiLight from 6.14.0 to 7.4.0",
+      "updated_at": "2026-12-21T14:28:38Z",
+      "is_draft": false,
+      "labels": [
+        "Ready for review"
+      ],
       "proposed_open": 0,
       "primary_action": null,
+      "assessment": {
+        "policy": "pr-readiness-v1",
+        "decision": "needs_revalidation"
+      },
+      "needs_revalidation": false
+    },
+    {
+      "issue_type": null,
       "priority": null,
       "review_decision": "REVIEW_REQUIRED",
       "ci_state": null,
@@ -852,24 +844,34 @@ window.BOARD_INDEX = {
       "kind": "pr",
       "number": 52979,
       "url": "https://github.com/microsoft/PowerToys/pull/52979",
-      "title": "Update Markdig.Signed from 0.34.0 to 1.6.0",
       "author": "crutkas",
       "state": "open",
-      "is_draft": false,
       "is_community": false,
       "mine": false,
       "is_cmdpal": false,
+      "assignees": [],
+      "created_at": "2026-12-20T01:15:25Z",
+      "comments": 1,
+      "track": "review",
+      "stage": "review_in_progress",
+      "owes": "none",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": true,
+      "agent_status": "review",
+      "title": "Update Markdig.Signed from 0.34.0 to 1.6.0",
+      "updated_at": "2026-12-21T14:29:11Z",
+      "is_draft": false,
       "labels": [
         "Ready for review"
       ],
-      "assignees": [],
-      "created_at": "2026-12-20T01:15:25Z",
-      "updated_at": "2026-12-21T14:29:11Z",
-      "comments": 1,
+      "proposed_open": 0,
+      "primary_action": null,
       "assessment": {
         "policy": "pr-readiness-v1",
         "decision": "needs_revalidation"
-      }
+      },
+      "needs_revalidation": false
     },
     {
       "issue_type": null,
@@ -386107,6 +386109,18 @@ window.BOARD_INDEX = {
       "review_decision": null,
       "ci_state": null,
       "merge_state": null,
+      "id": "pr-53021",
+      "kind": "pr",
+      "number": 53021,
+      "url": "https://github.com/microsoft/PowerToys/pull/53021",
+      "author": "Robotcell",
+      "state": "open",
+      "is_community": true,
+      "mine": false,
+      "is_cmdpal": false,
+      "assignees": [],
+      "created_at": "2026-12-21T08:34:21Z",
+      "comments": 2,
       "track": "review",
       "stage": "review_ready",
       "owes": "us",
@@ -386114,31 +386128,18 @@ window.BOARD_INDEX = {
       "waiting_since": null,
       "has_artifact": true,
       "agent_status": "review",
+      "title": "docs: use HTTPS for MSDN link in InputHook.cs",
+      "updated_at": "2026-12-21T14:24:50Z",
+      "is_draft": false,
+      "labels": [
+        "Product-Mouse Without Borders",
+        "Ready for review"
+      ],
       "proposed_open": 0,
       "primary_action": {
         "type": "approve",
         "label": "Approve"
       },
-      "needs_revalidation": false,
-      "id": "pr-53021",
-      "kind": "pr",
-      "number": 53021,
-      "url": "https://github.com/microsoft/PowerToys/pull/53021",
-      "title": "docs: use HTTPS for MSDN link in InputHook.cs",
-      "author": "Robotcell",
-      "state": "open",
-      "is_draft": false,
-      "is_community": true,
-      "mine": false,
-      "is_cmdpal": false,
-      "labels": [
-        "Product-Mouse Without Borders",
-        "Ready for review"
-      ],
-      "assignees": [],
-      "created_at": "2026-12-21T08:34:21Z",
-      "updated_at": "2026-12-21T14:24:50Z",
-      "comments": 2,
       "assessment": {
         "policy": "pr-readiness-v3",
         "phase": "preflight",
@@ -386153,7 +386154,8 @@ window.BOARD_INDEX = {
           "volume": null
         },
         "eligibility_scope": "standard"
-      }
+      },
+      "needs_revalidation": false
     },
     {
       "issue_type": null,
@@ -386161,6 +386163,18 @@ window.BOARD_INDEX = {
       "review_decision": null,
       "ci_state": null,
       "merge_state": null,
+      "id": "pr-53020",
+      "kind": "pr",
+      "number": 53020,
+      "url": "https://github.com/microsoft/PowerToys/pull/53020",
+      "author": "Robotcell",
+      "state": "open",
+      "is_community": true,
+      "mine": false,
+      "is_cmdpal": false,
+      "assignees": [],
+      "created_at": "2026-12-21T08:32:56Z",
+      "comments": 2,
       "track": "review",
       "stage": "completed_no_action",
       "owes": "none",
@@ -386168,27 +386182,15 @@ window.BOARD_INDEX = {
       "waiting_since": null,
       "has_artifact": true,
       "agent_status": "review",
-      "proposed_open": 0,
-      "primary_action": null,
-      "id": "pr-53020",
-      "kind": "pr",
-      "number": 53020,
-      "url": "https://github.com/microsoft/PowerToys/pull/53020",
       "title": "docs: use HTTPS for StackOverflow link in UWPApplication.cs",
-      "author": "Robotcell",
-      "state": "open",
+      "updated_at": "2026-12-21T14:25:23Z",
       "is_draft": false,
-      "is_community": true,
-      "mine": false,
-      "is_cmdpal": false,
       "labels": [
         "Product-PowerToys Run",
         "Ready for review"
       ],
-      "assignees": [],
-      "created_at": "2026-12-21T08:32:56Z",
-      "updated_at": "2026-12-21T14:25:23Z",
-      "comments": 2,
+      "proposed_open": 0,
+      "primary_action": null,
       "assessment": {
         "policy": "pr-readiness-v1",
         "decision": "needs_revalidation"
