@@ -19,7 +19,7 @@
     "comment_pages": 1,
     "timeline_pages": 1,
     "comment_count": 0,
-    "checked_at": "2026-12-22T02:53:12.462Z",
+    "checked_at": "2026-12-22T06:47:04.626Z",
     "fingerprint": "615d74d8623f1852c5ca4188de2810e220c8c38189eeffa4a59bcd7f310f4d7a"
   },
   "evidence": [
@@ -113,43 +113,49 @@
       {
         "id": "archive-correlation",
         "kind": "attachment",
-        "text": "Inspected settings: both themes enabled, FixedHours, darkTime=107 (01:47). Service logs record dark notification at 01:47:09 on December 21 and 01:47:08 on December 20.",
+        "text": "The attached settings.json enables both theme options. The service log records a theme-change signal at 01:47:09, close to the configured time of 01:47. This shows the scheduled task reached that step, but not that Windows applied the theme or Explorer updated its window.",
         "new_to_reporter": true,
         "evidence_ids": [
           "zip"
         ],
-        "public_text": "In your bug report, LightSwitch/settings.json has both theme options enabled and darkTime=107 (01:47). In LightSwitch/Service/Logs/v0.102.3290/log_2026-12-21.log, lines 1-2 record a dark-theme notification to PowerDisplay at 01:47:09. This directly supports that the notification path ran near the configured time; it does not prove that Windows applied the theme or that Explorer received/repainted it. Combined with your screenshot's dark window chrome and white file pane, the useful next step is to isolate Explorer repaint/notification behavior rather than assume the schedule never fired.",
+        "public_text": "The attached settings.json enables both theme options. The service log records a theme-change signal at 01:47:09, close to the configured time of 01:47. This shows the scheduled task reached that step, but not that Windows applied the theme or Explorer updated its window.",
         "supports": "The report corroborates configured timing and PowerDisplay notification-path execution.",
         "limitations": "A recorded PowerDisplay signal does not prove a successful Windows theme write, delivery to Explorer, or repaint.",
-        "status": "supported"
+        "status": "supported",
+        "title": "The schedule ran, but Explorer's theme is still unexplained",
+        "plain_language": "The timer does not appear to be the missing step. We still need to find out why Explorer kept showing part of the old theme."
       },
       {
         "id": "notifications-exist",
         "kind": "code_fact",
-        "text": "The inspected pinned source sends both theme-change broadcasts. A service log/SendMessage call does not establish delivery or repaint in Explorer, and current source is not proof of the reporter's runtime path.",
+        "text": "The theme helper in the code version we inspected already sends both Windows theme-change messages. Reading that code does not show whether this version ran on the reporter's computer, whether Explorer received either message or whether it updated the window.",
         "new_to_reporter": true,
         "evidence_ids": [
           "theme-code",
           "zip"
         ],
-        "public_text": "The current theme helper already sends the Windows theme-change notifications. That does not prove Explorer received or fully processed them, so a missing-notification diagnosis would be premature. A maintainer can compare the scheduled transition with the Windows Settings transition using the reproduction you supplied.",
+        "public_text": "The theme helper in the code version we inspected already sends both Windows theme-change messages. Reading that code does not show whether this version ran on the reporter's computer, whether Explorer received either message or whether it updated the window.",
         "supports": "Pinned source already contains both theme-change broadcasts.",
         "limitations": "This source snapshot is not the reporter's runtime trace and does not prove Explorer received either broadcast.",
-        "status": "supported"
+        "status": "supported",
+        "title": "The inspected code already sends theme-change messages",
+        "plain_language": "It is too early to say the code forgot to tell Windows about the change. We need to check what actually happened on the affected computer."
       },
       {
         "id": "not-proven-duplicate",
         "kind": "related_issue",
-        "text": "Task Manager report 42463 has related symptoms, but its detailed discussion explicitly does not confirm the same cause for Explorer. Keep these reports separate unless further evidence establishes coverage.",
+        "text": "I checked the related Task Manager report (https://github.com/microsoft/PowerToys/issues/42463). Its later discussion does not establish that Explorer's white file pane has the same cause. Similar appearance alone is not enough to close this report as a duplicate.",
         "new_to_reporter": true,
         "evidence_ids": [
           "related-report",
           "related-limit"
         ],
-        "public_text": "I also checked the related Task Manager report (https://github.com/microsoft/PowerToys/issues/42463) and earlier mixed-theme reports grouped under it. A later investigation there explicitly does not establish the same cause for Explorer. Your persistent white content pane therefore still needs comparison before treating this as a confirmed duplicate.",
+        "public_text": "I checked the related Task Manager report (https://github.com/microsoft/PowerToys/issues/42463). Its later discussion does not establish that Explorer's white file pane has the same cause. Similar appearance alone is not enough to close this report as a duplicate.",
         "supports": "The related discussion does not establish that this Explorer symptom is covered.",
         "limitations": "Historical grouping and visual similarity do not establish an identical cause. Do not close this report as a duplicate.",
-        "status": "qualified"
+        "status": "qualified",
+        "title": "The similar Task Manager report is not a confirmed match",
+        "plain_language": "Two windows can look wrong for different reasons. Keep this report open unless further evidence shows that the other issue really covers it."
       }
     ],
     "gaps": [],
@@ -180,7 +186,8 @@
         "scope": "Visual inspection of supplied Explorer screenshot.",
         "limitations": "A still image cannot identify notification delivery, timing, or root cause; private paths not copied."
       }
-    ]
+    ],
+    "plain_language_summary": "The schedule ran, but the report does not show why Explorer kept part of the old theme. The next step is to check how Windows and Explorer handled the change, rather than assume the timer failed."
   },
   "plan": {
     "rationale": "Recommend sharing new attachment/code findings, adding the verified product label, and preparing a local reproduction. A fix handoff is available but not automatically committed to.",
@@ -190,7 +197,7 @@
     {
       "id": "share-findings",
       "type": "share_findings",
-      "label": "Share attachment-backed investigation",
+      "label": "Share what the bug report shows",
       "rationale": "Adds inspected configuration/log correlation and avoids an unjustified duplicate closure.",
       "evidence_ids": [
         "zip",
@@ -212,7 +219,7 @@
     {
       "id": "tag-light-switch",
       "type": "add_labels",
-      "label": "Add Product-LightSwitch",
+      "label": "Add the Light Switch label",
       "rationale": "The report, inspected settings and logs identify the module; the repository label was verified.",
       "evidence_ids": [
         "report",
@@ -233,7 +240,7 @@
     {
       "id": "local-repro",
       "type": "reproduce",
-      "label": "Copy Explorer theme reproduction",
+      "label": "Copy steps to reproduce the theme problem",
       "rationale": "The reporter already provided detailed steps and a diagnostic ZIP; next work belongs with maintainers.",
       "evidence_ids": [
         "report",
@@ -250,7 +257,7 @@
     {
       "id": "local-fix",
       "type": "fix_handoff",
-      "label": "Copy local investigation/fix prompt",
+      "label": "Copy a prompt to investigate a fix",
       "rationale": "A hypothesis is not an approved design; begin by reproducing and checking counterevidence.",
       "evidence_ids": [
         "report",
@@ -286,10 +293,10 @@
   "schema_version": 1,
   "kind": "issue_investigation",
   "number": 53004,
-  "revision": 1,
-  "previous_revision": null,
-  "generated_at": "2026-12-22T02:53:12.462Z",
+  "revision": 2,
+  "previous_revision": 1,
+  "generated_at": "2026-12-22T06:47:04.626Z",
   "changes": {
-    "summary": "First capability-driven investigation. Complete live discussion rechecked; pinned source and bounded attachment evidence retained. Legacy artifact is preserved."
+    "summary": "Made the findings easier to read: short headings, concise technical explanations and plain-English takeaways. The complete live discussion is unchanged; evidence, qualifications and proposed actions are preserved."
   }
 }

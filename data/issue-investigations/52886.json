@@ -20,7 +20,7 @@
     "comment_pages": 1,
     "timeline_pages": 1,
     "comment_count": 2,
-    "checked_at": "2026-12-22T02:53:12.446Z",
+    "checked_at": "2026-12-22T06:47:04.618Z",
     "fingerprint": "78bd83722177900a9a2f34a13a1f598d12cbcfc47b06371ee90cdec91327027e"
   },
   "evidence": [
@@ -94,7 +94,7 @@
       {
         "id": "counter-offsets",
         "kind": "code_fact",
-        "text": "In the reported release and inspected main revision, counter placeholders are removed and their offsets cached before date expansion. Replace later inserts counters using those positions.",
+        "text": "In both the reported release's code and the newer version we inspected, PowerRename saves where each counter should go before expanding dates into text. It inserts the counters afterward. That ordering gives us a specific interaction to test; it does not by itself reproduce the failure.",
         "new_to_reporter": true,
         "evidence_ids": [
           "release-code",
@@ -102,29 +102,33 @@
           "current-code",
           "current-replace"
         ],
-        "public_text": "I checked the replacement pipeline in the reported release and current source: counter placeholders are removed and their insertion positions saved before date expansion, then the counters are inserted afterward. That gives the investigation a specific date/counter interaction to test, rather than requiring a generic diagnostic ZIP.",
+        "public_text": "In both the reported release's code and the newer version we inspected, PowerRename saves where each counter should go before expanding dates into text. It inserts the counters afterward. That ordering gives us a specific interaction to test; it does not by itself reproduce the failure.",
         "supports": "Pinned source stores counter positions before date expansion.",
         "limitations": "Source ordering is direct evidence; it does not reproduce or prove the reported symptom.",
-        "status": "supported"
+        "status": "supported",
+        "title": "Dates and counters are handled in separate steps",
+        "plain_language": "Adding the date can change the filename before the number is inserted. We need to check whether the number still goes in the right place."
       },
       {
         "id": "offset-hypothesis",
         "kind": "hypothesis",
-        "text": "Variable-length date expansion may invalidate stored counter insertion positions; this has not been reproduced and is not a confirmed explanation for the reported missing enumeration.",
+        "text": "If expanding a date changes the filename length, the counter's saved insertion position might no longer point to the intended location. Comparing date-only, counter-only and combined renames can test this explanation. It remains a hypothesis, not a confirmed root cause.",
         "new_to_reporter": true,
         "evidence_ids": [
           "release-code",
           "release-replace"
         ],
-        "public_text": "One possibility is that expanding date tokens changes the positions expected by the counter stage. This is a code-supported hypothesis, not a confirmed root cause. A small regression case combining dates and counters should distinguish it from a parsing problem.",
+        "public_text": "If expanding a date changes the filename length, the counter's saved insertion position might no longer point to the intended location. Comparing date-only, counter-only and combined renames can test this explanation. It remains a hypothesis, not a confirmed root cause.",
         "supports": "A position-shift hypothesis gives a focused reproduction matrix.",
         "limitations": "Unconfirmed hypothesis, not a diagnosed root cause. Date-only/counter-only controls are still required.",
-        "status": "qualified"
+        "status": "qualified",
+        "title": "Adding the date may shift where the counter is inserted",
+        "plain_language": "Combining a date and a number may put the number in the wrong place. This is a lead to test, not a confirmed cause."
       },
       {
         "id": "existing-volunteer",
         "kind": "observation",
-        "text": "An external contributor offered to work on the issue. No implementation or assignment is established by that offer.",
+        "text": "The discussion contains an offer to investigate this report. It does not show that the issue was assigned or that a fix was completed.",
         "new_to_reporter": false,
         "evidence_ids": [
           "volunteer",
@@ -132,12 +136,15 @@
         ],
         "supports": "A contributor has offered to investigate.",
         "limitations": "An offer is not an assignment, implementation, or confirmation that no other work exists.",
-        "status": "supported"
+        "status": "supported",
+        "title": "A contributor has already offered to investigate",
+        "plain_language": "Someone has offered to help. Check with them before starting overlapping work; an offer is not a completed fix."
       }
     ],
     "gaps": [],
     "duplicates": [],
-    "attachments": []
+    "attachments": [],
+    "plain_language_summary": "Using dates and counters together may put a number in the wrong part of a filename. The code gives us a specific interaction to test, but the cause is not confirmed. A contributor has already offered to investigate."
   },
   "plan": {
     "rationale": "Recommend sharing actionable code evidence for the volunteer. Do not assign, promise a fix, ask for already sufficient reproduction details, or infer ownership permission.",
@@ -147,7 +154,7 @@
     {
       "id": "share-findings",
       "type": "share_findings",
-      "label": "Share counter/date investigation lead",
+      "label": "Share the date-and-counter finding",
       "rationale": "Adds a specific code path and uncertainty, not another report paraphrase.",
       "evidence_ids": [
         "release-code",
@@ -168,7 +175,7 @@
     {
       "id": "local-repro",
       "type": "reproduce",
-      "label": "Copy focused counter/date reproduction",
+      "label": "Copy steps to test dates and counters",
       "rationale": "Optional maintainer/contributor aid; coordinates with the volunteer before competing work.",
       "evidence_ids": [
         "report",
@@ -187,10 +194,10 @@
   "schema_version": 1,
   "kind": "issue_investigation",
   "number": 52886,
-  "revision": 1,
-  "previous_revision": null,
-  "generated_at": "2026-12-22T02:53:12.446Z",
+  "revision": 2,
+  "previous_revision": 1,
+  "generated_at": "2026-12-22T06:47:04.618Z",
   "changes": {
-    "summary": "First capability-driven investigation. Complete live discussion rechecked; pinned source and bounded attachment evidence retained. Legacy artifact is preserved."
+    "summary": "Made the findings easier to read: short headings, concise technical explanations and plain-English takeaways. The complete live discussion is unchanged; evidence, qualifications and proposed actions are preserved."
   }
 }
