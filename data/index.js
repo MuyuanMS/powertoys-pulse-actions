@@ -86,7 +86,7 @@ window.BOARD_INDEX = {
   },
   "counts": {
     "investigations": 8,
-    "open_prs": 261,
+    "open_prs": 262,
     "open_issues": 11322,
     "community": 10452,
     "artifacts": 487,
@@ -3563,22 +3563,11 @@ window.BOARD_INDEX = {
       ],
       "assignees": [],
       "created_at": "2026-12-04T08:59:12Z",
-      "updated_at": "2026-12-23T03:20:38Z",
+      "updated_at": "2026-12-23T03:34:53Z",
       "comments": 5,
       "assessment": {
-        "policy": "pr-readiness-v3",
-        "phase": "post_review",
-        "decision": "hold",
-        "head_sha": "bb58566c015f7612050546721de72ffacf77691d",
-        "assessed_at": "2026-12-23T03:29:33.1487209+00:00",
-        "source_updated_at": "2026-12-23T03:20:38Z",
-        "scores": {
-          "feature_behavior": 4,
-          "architecture": 2,
-          "completeness": 4,
-          "volume": 5
-        },
-        "eligibility_scope": "standard"
+        "policy": "pr-readiness-v1",
+        "decision": "needs_revalidation"
       }
     },
     {
@@ -386154,11 +386143,45 @@ window.BOARD_INDEX = {
       "comments": 0
     },
     {
+      "track": null,
+      "stage": null,
+      "owes": "us",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": false,
+      "agent_status": "none",
+      "issue_type": null,
+      "proposed_open": 0,
+      "primary_action": null,
+      "priority": null,
+      "review_decision": null,
+      "ci_state": null,
+      "merge_state": null,
       "id": "pr-53053",
       "kind": "pr",
       "number": 53053,
       "url": "https://github.com/microsoft/PowerToys/pull/53053",
       "title": "[PowerDisplay] Match duplicated physical monitors by hardware identity",
+      "author": "moooyo",
+      "state": "open",
+      "is_draft": true,
+      "is_community": false,
+      "mine": false,
+      "is_cmdpal": false,
+      "labels": [
+        "Product-PowerDisplay"
+      ],
+      "assignees": [],
+      "created_at": "2026-12-23T03:24:14Z",
+      "updated_at": "2026-12-23T03:34:59Z",
+      "comments": 0
+    },
+    {
+      "id": "pr-53055",
+      "kind": "pr",
+      "number": 53055,
+      "url": "https://github.com/microsoft/PowerToys/pull/53055",
+      "title": "[PowerDisplay] Keep MonitorNumber in sync across topology changes and Identify",
       "author": "moooyo",
       "state": "open",
       "is_draft": true,
@@ -386179,8 +386202,8 @@ window.BOARD_INDEX = {
         "Product-PowerDisplay"
       ],
       "assignees": [],
-      "created_at": "2026-12-23T03:24:14Z",
-      "updated_at": "2026-12-23T03:24:36Z",
+      "created_at": "2026-12-23T03:35:10Z",
+      "updated_at": "2026-12-23T03:35:32Z",
       "comments": 0,
       "priority": null,
       "review_decision": null,
@@ -386198,7 +386221,6 @@ window.BOARD_INDEX = {
     53004,
     53007
   ],
-  "pr_inventory_updated_at": "2026-12-23T03:29:04.1817559+00:00",
   "assessment_numbers": [
     52980,
     52979,
@@ -386331,5 +386353,6 @@ window.BOARD_INDEX = {
     53046,
     53036,
     53034
-  ]
+  ],
+  "pr_inventory_updated_at": "2026-12-23T04:03:51.4480064+00:00"
 };
