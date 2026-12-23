@@ -3569,8 +3569,8 @@ window.BOARD_INDEX = {
         "phase": "preflight",
         "decision": "hold",
         "head_sha": "bb58566c015f7612050546721de72ffacf77691d",
-        "assessed_at": "2026-12-23T03:13:46.007210+00:00",
-        "source_updated_at": "2026-12-23T03:04:54Z",
+        "assessed_at": "2026-12-23T03:22:40.391540+00:00",
+        "source_updated_at": "2026-12-23T03:20:38Z",
         "scores": {
           "feature_behavior": 4,
           "architecture": 2,
