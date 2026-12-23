@@ -3564,22 +3564,22 @@ window.BOARD_INDEX = {
       ],
       "proposed_open": 0,
       "primary_action": null,
+      "needs_revalidation": true,
       "assessment": {
         "policy": "pr-readiness-v3",
-        "phase": "preflight",
+        "phase": "post_review",
         "decision": "hold",
         "head_sha": "bb58566c015f7612050546721de72ffacf77691d",
-        "assessed_at": "2026-12-23T04:06:13.059312+00:00",
+        "assessed_at": "2026-12-23T04:16:43.9202830+00:00",
         "source_updated_at": "2026-12-23T03:34:53Z",
         "scores": {
           "feature_behavior": 4,
           "architecture": 2,
           "completeness": 4,
-          "volume": null
+          "volume": 5
         },
         "eligibility_scope": "standard"
-      },
-      "needs_revalidation": true
+      }
     },
     {
       "track": null,
