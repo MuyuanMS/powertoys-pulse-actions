@@ -57,6 +57,11 @@ their due checks alongside selected work; they do not consume new-work slots.
 After either lane finishes or yields, publish its validated result and refill
 that lane immediately. Assessment work is not parked by review-lane exceptions.
 
+Repair a legacy neutral/no-action output when actual current-head cloud evidence
+already supports a proposed review or human approval. Keep valid optional
+comments operator-visible; reuse the saved review instead of requesting again.
+Do not park a completed cloud result merely for missing broad local validation.
+
 Changed heads and actual new discussion/author activity rank ahead of neutral
 `review_in_progress` cards. A public stage is not proof of privately resumable
 work. Discovery without a ledger remains supported, but is not reconciliation.

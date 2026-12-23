@@ -68,6 +68,9 @@ Assert-True ($dashboard -match 'no terminal neutral outcome' -and
 Assert-True ($build -match 'Do not require a broad local build/test/UI pass' -and
     $publication -match 'Missing/failed cloud\s+analysis' -and
     $worker -match 'never\s+invented approval') 'claim-scoped approval does not invent execution results or approve absent analysis'
+Assert-True ($drain -match 'never a new terminal neutral/no-action result' -and
+    $normal -match 'Repair a legacy neutral/no-action output' -and
+    $normal -match 'reuse the saved review instead of requesting again') 'both update paths repair legacy neutral cloud outcomes without new requests'
 Assert-True ($build -match 'literal|verbatim') 'literal suggestion validation remains required'
 Assert-True ($batch -match 'Validation after\s+cap/architecture exits is allowed') 'batch validation does not require impossible post-cap convergence'
 Assert-True ($batch -match 'Do not hold the\s+lock while waiting') 'cloud waits do not reserve compilation'

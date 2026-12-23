@@ -45,8 +45,15 @@ history must be reconciled, never initialized to zero. A live head mismatch
 requires the PR skill's upstream gate and repinning, not an old-state resume.
 Keep running workers outside the queue tracked until safely reconciled.
 
-After independently adjudicating a no-action outcome and verifying its neutral
-artifact delivery, record `phase: completed_no_action` and
+Completed current-head cloud results use the proposed-review or human-approval
+outcomes in the entry point, never a new terminal neutral/no-action result.
+Retain valid low-severity comments for the operator. When repairing a legacy
+no-action artifact, reuse its real cloud evidence and correct the output without
+another cloud request/build solely for classification.
+
+For retained historical source-only outcomes without a completed current-head
+cloud result, verify their neutral artifact delivery before recording
+`phase: completed_no_action` and
 `coordinator_no_action_disposition` with number, head, source activity,
 `assessment_complete: true`, `outcome: no_supported_author_change`,
 `clean_review: false`, `approval: false`, `assessment_evidence`, and
