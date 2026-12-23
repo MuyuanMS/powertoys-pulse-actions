@@ -3566,8 +3566,19 @@ window.BOARD_INDEX = {
       "updated_at": "2026-12-23T03:34:53Z",
       "comments": 5,
       "assessment": {
-        "policy": "pr-readiness-v1",
-        "decision": "needs_revalidation"
+        "policy": "pr-readiness-v3",
+        "phase": "preflight",
+        "decision": "hold",
+        "head_sha": "bb58566c015f7612050546721de72ffacf77691d",
+        "assessed_at": "2026-12-23T04:06:13.059312+00:00",
+        "source_updated_at": "2026-12-23T03:34:53Z",
+        "scores": {
+          "feature_behavior": 4,
+          "architecture": 2,
+          "completeness": 4,
+          "volume": null
+        },
+        "eligibility_scope": "standard"
       }
     },
     {
@@ -386221,6 +386232,7 @@ window.BOARD_INDEX = {
     53004,
     53007
   ],
+  "pr_inventory_updated_at": "2026-12-23T04:03:51.4480064+00:00",
   "assessment_numbers": [
     52980,
     52979,
@@ -386353,6 +386365,5 @@ window.BOARD_INDEX = {
     53046,
     53036,
     53034
-  ],
-  "pr_inventory_updated_at": "2026-12-23T04:03:51.4480064+00:00"
+  ]
 };
