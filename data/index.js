@@ -386106,8 +386106,19 @@ window.BOARD_INDEX = {
         "label": "Review optional test-name clarification"
       },
       "assessment": {
-        "policy": "pr-readiness-v1",
-        "decision": "needs_revalidation"
+        "policy": "pr-readiness-v3",
+        "phase": "post_review",
+        "decision": "eligible",
+        "head_sha": "e1ca6f17d22f6dfd5567bdd7548ffd6b035e736e",
+        "assessed_at": "2026-12-23T07:55:30.0899223+00:00",
+        "source_updated_at": "2026-12-22T08:19:03Z",
+        "scores": {
+          "feature_behavior": 5,
+          "architecture": 5,
+          "completeness": 4,
+          "volume": 5
+        },
+        "eligibility_scope": "standard"
       }
     },
     {
