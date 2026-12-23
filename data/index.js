@@ -3530,16 +3530,7 @@ window.BOARD_INDEX = {
       "comments": 5
     },
     {
-      "track": "review",
-      "stage": "review_in_progress",
-      "owes": "us",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": true,
-      "agent_status": "review",
       "issue_type": null,
-      "proposed_open": 0,
-      "primary_action": null,
       "priority": null,
       "review_decision": "REVIEW_REQUIRED",
       "ci_state": null,
@@ -3548,22 +3539,31 @@ window.BOARD_INDEX = {
       "kind": "pr",
       "number": 52541,
       "url": "https://github.com/microsoft/PowerToys/pull/52541",
-      "title": "PowerScripts: Make Advanced Paste scriptable with a reusable host (Part 1)",
       "author": "MuyuanMS",
       "state": "open",
-      "is_draft": false,
       "is_community": false,
       "mine": true,
       "is_cmdpal": false,
+      "assignees": [],
+      "created_at": "2026-12-04T08:59:12Z",
+      "comments": 4,
+      "track": "review",
+      "stage": "review_in_progress",
+      "owes": "us",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": true,
+      "agent_status": "review",
+      "title": "PowerScripts: Make Advanced Paste scriptable with a reusable host (Part 1)",
+      "updated_at": "2026-12-23T03:20:38Z",
+      "is_draft": false,
       "labels": [
         "Product-Advanced Paste",
         "Product-Mouse Without Borders",
         "Ready for review"
       ],
-      "assignees": [],
-      "created_at": "2026-12-04T08:59:12Z",
-      "updated_at": "2026-12-23T02:14:26Z",
-      "comments": 4,
+      "proposed_open": 0,
+      "primary_action": null,
       "assessment": {
         "policy": "pr-readiness-v3",
         "phase": "preflight",
@@ -3578,7 +3578,8 @@ window.BOARD_INDEX = {
           "volume": null
         },
         "eligibility_scope": "standard"
-      }
+      },
+      "needs_revalidation": true
     },
     {
       "track": null,
