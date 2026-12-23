@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "policy": "pr-readiness-v3",
+  "phase": "preflight",
+  "head_sha": "877520ba90dc4d8db76e5293d258e9886d3f620c",
+  "assessed_at": "2026-12-23T01:37:28.0093105+00:00",
+  "source_updated_at": "2026-12-23T01:25:34Z",
+  "decision": "awaiting_review",
+  "maintainer_summary": null,
+  "dimensions": {
+    "feature_behavior": {
+      "score": 4,
+      "rationale": "The established hook forwards Windows mouse messages and SendMouse converts them into injection flags. Receiver-side normalization addresses the reported primary-button mismatch within the existing remote-input contract, not a new product feature. The linked contributor raises a possible compatibility option but explicitly identifies himself as outside the PowerToys team; another reporter disputes a breaking change. This counterevidence is not a maintainer decision requiring a new configuration contract. Mixed primary-button configurations and existing click helpers remain bounded correctness checks, not a demonstrated material direction decision.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/blob/877520ba90dc4d8db76e5293d258e9886d3f620c/src/modules/MouseWithoutBorders/App/Class/InputHook.cs#L205-L255",
+        "https://github.com/microsoft/PowerToys/blob/877520ba90dc4d8db76e5293d258e9886d3f620c/src/modules/MouseWithoutBorders/App/Class/InputSimulation.cs#L51-L146",
+        "https://github.com/microsoft/PowerToys/issues/30714",
+        "https://github.com/microsoft/PowerToys/issues/30714#issuecomment-3656467598",
+        "https://github.com/microsoft/PowerToys/issues/30714#issuecomment-3657181761"
+      ],
+      "needed": null
+    },
+    "architecture": {
+      "score": 4,
+      "rationale": "The change remains inside the existing InputSimulation boundary: a small flag mapper and user32 metric query precede the established 32/64-bit SendInput or InputInjector dispatch. It changes neither wire messages nor process ownership, privileges, dependencies, or injection-backend selection. Normalization scope for individual backends and helpers is a bounded implementation question, not a material redesign or missing architectural ownership decision.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/blob/877520ba90dc4d8db76e5293d258e9886d3f620c/src/modules/MouseWithoutBorders/App/Class/InputSimulation.cs#L51-L146",
+        "https://github.com/microsoft/PowerToys/blob/877520ba90dc4d8db76e5293d258e9886d3f620c/src/modules/MouseWithoutBorders/App/Class/NativeMethods.cs#L638-L646",
+        "https://github.com/microsoft/PowerToys/blob/877520ba90dc4d8db76e5293d258e9886d3f620c/src/modules/MouseWithoutBorders/App/Class/InputSimulation.cs#L205-L395"
+      ],
+      "needed": null
+    },
+    "completeness": {
+      "score": 4,
+      "rationale": "The core mapper, receiver call site, native metric declaration, and focused regression tests are present. Tests exercise swapped and unchanged button flags, preservation of other flags, and conversion to InjectedInputMouseInfo. The existing SDK-style unit-test project references the app, which exposes internals to that assembly. The author reports two-PC reproduction and retesting. This establishes reviewable integration, not independent runtime certification. Backend combinations, helper behavior, and test execution remain localized validation work, not missing substantial foundations.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/blob/877520ba90dc4d8db76e5293d258e9886d3f620c/src/modules/MouseWithoutBorders/App/Class/InputSimulation.cs#L51-L146",
+        "https://github.com/microsoft/PowerToys/blob/877520ba90dc4d8db76e5293d258e9886d3f620c/src/modules/MouseWithoutBorders/MouseWithoutBorders.UnitTests/InputSimulationTests.cs#L11-L73",
+        "https://github.com/microsoft/PowerToys/blob/877520ba90dc4d8db76e5293d258e9886d3f620c/src/modules/MouseWithoutBorders/MouseWithoutBorders.UnitTests/MouseWithoutBorders.UnitTests.csproj",
+        "https://github.com/microsoft/PowerToys/blob/877520ba90dc4d8db76e5293d258e9886d3f620c/src/modules/MouseWithoutBorders/App/Properties/AssemblyInfo.cs",
+        "https://github.com/microsoft/PowerToys/pull/53046"
+      ],
+      "needed": null
+    },
+    "volume": {
+      "score": null,
+      "rationale": "All live PR issue comments, submitted reviews, inline comments and review-thread pages were collected. No submitted reviews or inline roots exist. No actual current-head/current-context proposal artifact is available, so distinct proposed findings, deduplication and atomic-group scope cannot be established. Final volume remains null rather than assuming zero proposals or final eligibility.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/pull/53046"
+      ],
+      "needed": null
+    }
+  },
+  "agreements": [],
+  "volume": null,
+  "number": 53046,
+  "kind": "pr_assessment"
+}
