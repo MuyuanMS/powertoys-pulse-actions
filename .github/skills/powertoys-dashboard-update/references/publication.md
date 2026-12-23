@@ -92,6 +92,13 @@ as the next action, not an automatic upstream approval, and retain actual cloud
 comment counts/dispositions privately. Missing validation or unresolved defects
 still require neutral pending metadata. Findings use a pinned
 `post_review`/deliberate `request_changes` and a draft approval stage.
+Retain valid optional/low-severity cloud feedback in that proposed review, with
+honest nonblocking wording; the operator decides whether to post or approve.
+A completed current-head cloud result must not end as neutral/no-action solely
+because broad local builds, tests or UI checks were not run. With no remaining
+valid comments, publish human `approve` under the actual claim-scoped checks,
+without claiming unperformed product/runtime validation. Missing/failed cloud
+analysis or actual failed required checks is not an empty successful review.
 `post_review` is event `COMMENT`; inline-only output has no overall review
 body. Allow PR controls only from the existing schema:
 `approve`, `post_review`, `request_changes`, `trigger_ci`, `merge_pr`.

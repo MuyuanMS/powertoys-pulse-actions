@@ -31,6 +31,10 @@ Quality guidelines:
 - Complete [final quality adjudication](./review-quality.md), including exact
   literal command receipts. Revalidate edits to final prose or context before
   publication; a dashboard edit cannot inherit the original wording's proof.
+- Retain valid optional/low-severity cloud comments in the proposed review.
+  Label them nonblocking and request a concrete improvement without inventing
+  product harm or repeating unsupported mandatory wording. The operator decides
+  whether to post the draft or approve the PR; do not suppress it as neutral.
 
 ### Format for each suggestion comment
 

@@ -19,6 +19,7 @@ $publication = Read-Contract 'powertoys-dashboard-update\references\publication.
 $loop = Read-Contract 'powertoys-pr-review\references\copilot-review-loop.md'
 $batch = Read-Contract 'powertoys-pr-review\references\batch-parallel.md'
 $build = Read-Contract 'powertoys-pr-review\references\build-and-test.md'
+$drafting = Read-Contract 'powertoys-pr-review\references\drafting-and-posting.md'
 $migration = Read-Contract 'powertoys-pr-review\references\migration-and-resume.md'
 $readiness = Read-Contract 'powertoys-dashboard-update\references\readiness-workflow.md'
 $scores = Read-Contract 'powertoys-pr-review\references\review-readiness.md'
@@ -58,6 +59,15 @@ Assert-True ($loop -match 'passing exact-upstream validation' -and
     $loop -match 'never relabel a nonzero review as cloud-clean') 'adjudicated approval preserves validation and truthful cloud evidence'
 Assert-True ($publication -match 'a zero-comment rerun is not required' -and
     $publication -match 'not an automatic upstream approval') 'publication carries the human approval recommendation without posting it'
+Assert-True ($worker -match 'Retain valid cloud comments' -and
+    $drafting -match 'Retain valid optional/low-severity cloud comments' -and
+    $loop -match 'low severity is not a reason to remove them') 'valid optional cloud comments remain operator-visible drafts'
+Assert-True ($dashboard -match 'no terminal neutral outcome' -and
+    $loop -match 'otherwise human `approve`' -and
+    $publication -match 'actual claim-scoped checks') 'completed cloud results choose a proposed review or human approval instead of neutral'
+Assert-True ($build -match 'Do not require a broad local build/test/UI pass' -and
+    $publication -match 'Missing/failed cloud\s+analysis' -and
+    $worker -match 'never\s+invented approval') 'claim-scoped approval does not invent execution results or approve absent analysis'
 Assert-True ($build -match 'literal|verbatim') 'literal suggestion validation remains required'
 Assert-True ($batch -match 'Validation after\s+cap/architecture exits is allowed') 'batch validation does not require impossible post-cap convergence'
 Assert-True ($batch -match 'Do not hold the\s+lock while waiting') 'cloud waits do not reserve compilation'

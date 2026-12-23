@@ -131,10 +131,14 @@ The fork build and this gate prove different things:
 - this gate proves what the upstream author actually has or will get by
   clicking the proposed suggestions.
 
-For an approval-ready zero-supported-finding review, create a clean detached worktree at the exact
-upstream `headSha` and run the smallest applicable checks there (an affected-project
-build for executable-code changes, parser/content checks for data-only changes). For a
-review with apply-ready suggestions, create a second clean worktree at that
+For an approval-ready zero-supported-finding cloud review, verify the exact
+upstream `headSha` and run the smallest checks needed for the recommendation's
+actual claims. Do not require a broad local build/test/UI pass solely to replace
+a completed zero-comment cloud outcome with human `approve`. Keep unperformed
+checks explicit in private evidence; approval is a recommendation, not product
+or runtime certification. Known failed checks, unreviewed changes and actual
+required validation still prevent approval. For a review with apply-ready
+suggestions, create a second clean worktree at that
 same head, apply every suggestion block verbatim using its exact line range,
 and build the affected project. When suggestions may be accepted separately,
 also apply/build each structurally risky suggestion independently.

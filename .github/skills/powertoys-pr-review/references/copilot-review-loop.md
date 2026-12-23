@@ -144,6 +144,7 @@ They do not count as published comments or independently force another round.
 | Condition after assessment | Next state |
 | --- | --- |
 | Grounded architectural flaw | Validate the supported concern, then draft; no more cloud requests for this head. |
+| Valid cloud feedback remains, including optional low-severity feedback | Retain it in the proposed review, marked with its actual severity/optionality; `post_review` awaits operator approval. Do not hide it as no-action metadata. |
 | Fresh substantive zero published inline comments, zero unresolved threads, no later unreviewed fixes | `building`, then final drafting. |
 | Every published concern conclusively disposed with counterevidence, zero unresolved threads, no supported upstream defect or later unreviewed required code change | `building`, then human approval recommendation if exact-upstream validation and context pass. Do not request another round solely to obtain a zero-comment response. |
 | Fewer than three requests used, no clean result and localized iteration remains appropriate | Push fixes, recheck upstream, request the next round. |
@@ -167,11 +168,16 @@ An approval recommendation requires a substantive matching-head cloud review,
 all review bodies/comments assessed, zero unresolved threads, no supported
 author correction, context completion and passing exact-upstream validation.
 It may follow either a fresh zero-comment result or conclusive per-finding
-adjudication: false positives, already-addressed concerns and explicitly
-nonblocking optional suggestions must have specific source/test counterevidence.
+adjudication: false positives and already-addressed concerns must have specific
+source/test counterevidence. Valid optional suggestions remain visible as
+proposed comments for the operator; low severity is not a reason to remove them.
 The absence of a zero-comment rerun alone is not missing approval evidence.
 Record the actual review IDs, original comment counts, dispositions and
 validation receipts privately; never relabel a nonzero review as cloud-clean.
+For a completed current-head cloud result, choose a proposed review awaiting
+operator approval when valid comments remain, otherwise human `approve`.
+Do not use a terminal neutral/no-action status merely because broad local
+builds, tests or UI checks were not run; do not claim those checks passed.
 
 A divergent fixed fork is not an approval-ready original PR. Required fixes
 that exist only in the fork remain author findings. New unreviewed code changes,
@@ -193,8 +199,10 @@ For architectural prose, prove the concern; do not build an invented redesign.
 Return the worker outcome and private receipts; the coordinator publishes.
 Complete [review-quality.md](./review-quality.md) after final wording/ranges are
 frozen. Missing required proof is an explicit validation hold, not "cloud stale".
-If no author change survives, return the grounded no-action disposition once;
-the coordinator records `completed_no_action`, never an invented review comment.
+If no author change survives a substantive current-head cloud review, return
+the grounded human approval recommendation, never an invented review comment
+or terminal `completed_no_action`. Missing/failed cloud analysis is still
+pending, not a zero-comment result; actual required validation holds remain.
 Return the literal final review payload and proposal digest, not a score-bearing
 copy of an earlier dashboard item. The coordinator uses the existing grounded
 review publisher for `data/items/` and the separate assessment publisher for
