@@ -1318,16 +1318,16 @@ window.BOARD_INDEX = {
       "needs_revalidation": false,
       "assessment": {
         "policy": "pr-readiness-v3",
-        "phase": "preflight",
-        "decision": "awaiting_review",
+        "phase": "post_review",
+        "decision": "nothing_to_post",
         "head_sha": "6308642a3ffedd236e5d497cda691e653df6ff20",
-        "assessed_at": "2026-12-23T03:08:43.4661621+00:00",
+        "assessed_at": "2026-12-23T03:16:26.4885314+00:00",
         "source_updated_at": "2026-12-23T02:58:14Z",
         "scores": {
           "feature_behavior": 5,
           "architecture": 5,
           "completeness": 5,
-          "volume": null
+          "volume": 5
         },
         "eligibility_scope": "standard"
       }
@@ -3568,9 +3568,9 @@ window.BOARD_INDEX = {
         "policy": "pr-readiness-v3",
         "phase": "preflight",
         "decision": "hold",
-        "head_sha": "e42c6c6dd08f33554ca61c41b32d3138d80f873b",
-        "assessed_at": "2026-12-23T03:00:11.824358+00:00",
-        "source_updated_at": "2026-12-23T02:14:26Z",
+        "head_sha": "bb58566c015f7612050546721de72ffacf77691d",
+        "assessed_at": "2026-12-23T03:13:46.007210+00:00",
+        "source_updated_at": "2026-12-23T03:04:54Z",
         "scores": {
           "feature_behavior": 4,
           "architecture": 2,
