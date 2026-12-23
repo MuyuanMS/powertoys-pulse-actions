@@ -86,11 +86,11 @@ window.BOARD_INDEX = {
   },
   "counts": {
     "investigations": 8,
-    "open_prs": 261,
+    "open_prs": 260,
     "open_issues": 11322,
-    "community": 10453,
-    "artifacts": 487,
-    "assessments": 132
+    "community": 10452,
+    "artifacts": 486,
+    "assessments": 131
   },
   "impact": {
     "as_of": "2026-12-21T12:31:50.9820146+08:00",
@@ -585,8 +585,7 @@ window.BOARD_INDEX = {
     53021,
     53024,
     53036,
-    53034,
-    53042
+    53034
   ],
   "items": [
     {
@@ -3353,18 +3352,6 @@ window.BOARD_INDEX = {
       "review_decision": "APPROVED",
       "ci_state": "failed",
       "merge_state": "UNSTABLE",
-      "id": "pr-52599",
-      "kind": "pr",
-      "number": 52599,
-      "url": "https://github.com/microsoft/PowerToys/pull/52599",
-      "author": "seifheakal",
-      "state": "open",
-      "is_community": true,
-      "mine": false,
-      "is_cmdpal": false,
-      "assignees": [],
-      "created_at": "2026-12-07T12:38:33Z",
-      "comments": 14,
       "track": "review",
       "stage": "review_posted",
       "owes": "maintainer",
@@ -3372,15 +3359,28 @@ window.BOARD_INDEX = {
       "waiting_since": null,
       "has_artifact": true,
       "agent_status": "review",
+      "proposed_open": 0,
+      "primary_action": null,
+      "needs_revalidation": false,
+      "id": "pr-52599",
+      "kind": "pr",
+      "number": 52599,
+      "url": "https://github.com/microsoft/PowerToys/pull/52599",
       "title": "[Advanced Paste] Keep dots in transcoded file names",
-      "updated_at": "2026-12-23T01:53:53Z",
+      "author": "seifheakal",
+      "state": "open",
       "is_draft": false,
+      "is_community": true,
+      "mine": false,
+      "is_cmdpal": false,
       "labels": [
         "Product-Advanced Paste",
         "Ready for review"
       ],
-      "proposed_open": 0,
-      "primary_action": null,
+      "assignees": [],
+      "created_at": "2026-12-07T12:38:33Z",
+      "updated_at": "2026-12-23T01:53:53Z",
+      "comments": 17,
       "assessment": {
         "policy": "pr-readiness-v3",
         "phase": "preflight",
@@ -3395,8 +3395,7 @@ window.BOARD_INDEX = {
           "volume": null
         },
         "eligibility_scope": "standard"
-      },
-      "needs_revalidation": false
+      }
     },
     {
       "track": "review",
@@ -3562,22 +3561,11 @@ window.BOARD_INDEX = {
       ],
       "assignees": [],
       "created_at": "2026-12-04T08:59:12Z",
-      "updated_at": "2026-12-21T03:11:31Z",
+      "updated_at": "2026-12-23T02:14:26Z",
       "comments": 4,
       "assessment": {
-        "policy": "pr-readiness-v3",
-        "phase": "post_review",
-        "decision": "hold",
-        "head_sha": "6a7f834ad9e046a8ae118372b97d0a36c722338e",
-        "assessed_at": "2026-12-21T03:49:22.4201623+00:00",
-        "source_updated_at": "2026-12-21T03:11:31Z",
-        "scores": {
-          "feature_behavior": 4,
-          "architecture": 2,
-          "completeness": 4,
-          "volume": 5
-        },
-        "eligibility_scope": "standard"
+        "policy": "pr-readiness-v1",
+        "decision": "needs_revalidation"
       }
     },
     {
@@ -386022,60 +386010,6 @@ window.BOARD_INDEX = {
       "review_decision": null,
       "ci_state": null,
       "merge_state": null,
-      "id": "pr-53042",
-      "kind": "pr",
-      "number": 53042,
-      "url": "https://github.com/microsoft/PowerToys/pull/53042",
-      "author": "a-prudhviraj",
-      "state": "open",
-      "is_community": true,
-      "mine": false,
-      "is_cmdpal": false,
-      "assignees": [],
-      "created_at": "2026-12-22T13:28:07Z",
-      "comments": 4,
-      "track": "review",
-      "stage": "review_ready",
-      "owes": "maintainer",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": true,
-      "agent_status": "review",
-      "title": "Fix broken Find My Mouse attribution link",
-      "updated_at": "2026-12-23T01:39:43Z",
-      "is_draft": false,
-      "labels": [
-        "Product-Settings",
-        "P.O.L.S.",
-        "Ready for review"
-      ],
-      "proposed_open": 0,
-      "primary_action": {
-        "type": "approve",
-        "label": "Approve"
-      },
-      "assessment": {
-        "policy": "pr-readiness-v3",
-        "phase": "preflight",
-        "decision": "awaiting_review",
-        "head_sha": "d22d5d3a687ed5a6fedccf021862443bea5f1b52",
-        "assessed_at": "2026-12-23T01:53:23.0644948+00:00",
-        "source_updated_at": "2026-12-23T01:39:43Z",
-        "scores": {
-          "feature_behavior": 5,
-          "architecture": 5,
-          "completeness": 5,
-          "volume": null
-        },
-        "eligibility_scope": "standard"
-      }
-    },
-    {
-      "issue_type": null,
-      "priority": null,
-      "review_decision": null,
-      "ci_state": null,
-      "merge_state": null,
       "track": "review",
       "stage": "review_completed_no_action",
       "owes": "none",
@@ -386126,18 +386060,6 @@ window.BOARD_INDEX = {
       "review_decision": null,
       "ci_state": null,
       "merge_state": null,
-      "id": "pr-53034",
-      "kind": "pr",
-      "number": 53034,
-      "url": "https://github.com/microsoft/PowerToys/pull/53034",
-      "author": "seifheakal",
-      "state": "open",
-      "is_community": true,
-      "mine": false,
-      "is_cmdpal": false,
-      "assignees": [],
-      "created_at": "2026-12-22T08:18:38Z",
-      "comments": 1,
       "track": "review",
       "stage": "review_in_progress",
       "owes": "us",
@@ -386145,15 +386067,27 @@ window.BOARD_INDEX = {
       "waiting_since": null,
       "has_artifact": true,
       "agent_status": "review",
+      "proposed_open": 0,
+      "primary_action": null,
+      "id": "pr-53034",
+      "kind": "pr",
+      "number": 53034,
+      "url": "https://github.com/microsoft/PowerToys/pull/53034",
       "title": "[Workspaces] Let \"Launch as administrator\" be cleared for elevated apps",
-      "updated_at": "2026-12-22T08:19:03Z",
+      "author": "seifheakal",
+      "state": "open",
       "is_draft": false,
+      "is_community": true,
+      "mine": false,
+      "is_cmdpal": false,
       "labels": [
         "Product-Workspaces",
         "Ready for review"
       ],
-      "proposed_open": 0,
-      "primary_action": null,
+      "assignees": [],
+      "created_at": "2026-12-22T08:18:38Z",
+      "updated_at": "2026-12-22T08:19:03Z",
+      "comments": 1,
       "assessment": {
         "policy": "pr-readiness-v3",
         "phase": "preflight",
@@ -386216,7 +386150,6 @@ window.BOARD_INDEX = {
     53004,
     53007
   ],
-  "pr_inventory_updated_at": "2026-12-23T01:49:47.6743656+00:00",
   "assessment_numbers": [
     52980,
     52979,
@@ -386348,7 +386281,7 @@ window.BOARD_INDEX = {
     53024,
     53046,
     53036,
-    53042,
     53034
-  ]
+  ],
+  "pr_inventory_updated_at": "2026-12-23T02:36:14.5039239+00:00"
 };
