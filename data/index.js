@@ -3384,16 +3384,16 @@ window.BOARD_INDEX = {
       "comments": 17,
       "assessment": {
         "policy": "pr-readiness-v3",
-        "phase": "preflight",
-        "decision": "awaiting_review",
+        "phase": "post_review",
+        "decision": "nothing_to_post",
         "head_sha": "d5dd8088ba4b9fe075e863015832f1eacaa139c1",
-        "assessed_at": "2026-12-23T02:07:31.8514866+00:00",
+        "assessed_at": "2026-12-23T02:50:54.9499727+00:00",
         "source_updated_at": "2026-12-23T01:53:53Z",
         "scores": {
           "feature_behavior": 5,
           "architecture": 5,
           "completeness": 5,
-          "volume": null
+          "volume": 5
         },
         "eligibility_scope": "standard"
       }
