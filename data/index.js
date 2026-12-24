@@ -386224,7 +386224,7 @@ window.BOARD_INDEX = {
       "has_artifact": true,
       "agent_status": "review",
       "title": "[ImageResizer] Add .tga image format support",
-      "updated_at": "2026-12-24T03:17:34Z",
+      "updated_at": "2026-12-24T05:14:04Z",
       "is_draft": false,
       "labels": [
         "Product-Image Resizer",
@@ -386232,7 +386232,6 @@ window.BOARD_INDEX = {
       ],
       "proposed_open": 0,
       "primary_action": null,
-      "needs_revalidation": false,
       "assessment": {
         "policy": "pr-readiness-v3",
         "phase": "preflight",
@@ -386247,7 +386246,8 @@ window.BOARD_INDEX = {
           "volume": null
         },
         "eligibility_scope": "standard"
-      }
+      },
+      "needs_revalidation": false
     },
     {
       "issue_type": null,
