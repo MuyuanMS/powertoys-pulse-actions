@@ -1,65 +1,56 @@
 {
   "schema_version": 1,
   "policy": "pr-readiness-v3",
-  "phase": "post_review",
-  "head_sha": "d1a2a6091107e1f680661d405fc7d993a61a4bc2",
-  "assessed_at": "2026-12-18T04:36:09.2897820+00:00",
-  "source_updated_at": "2026-12-17T15:35:03Z",
-  "decision": "nothing_to_post",
-  "proposal_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+  "phase": "preflight",
+  "head_sha": "f03cb61c24a4399345f3c24707fb6862b0d22d3f",
+  "assessed_at": "2026-12-24T02:08:22.1543850+00:00",
+  "source_updated_at": "2026-12-23T10:05:08Z",
+  "decision": "awaiting_review",
   "maintainer_summary": null,
   "dimensions": {
     "feature_behavior": {
       "score": 5,
-      "rationale": "Restores the existing best-effort history behavior: entries with no plugin ID are already skipped, and entries with no reconstructable result are omitted. Skipping a missing plugin before BuildResult prevents QueryForPlugin(null) from replacing the whole list with an error, while retaining existing ordering, filtering and valid-plugin behavior. Issue 51841 describes this exact outcome; its sole comment requests permission, not maintainer approval.",
+      "rationale": "Restores the existing best-effort History behavior: entries without plugin IDs and results that cannot be reconstructed are already skipped. The new guard skips an absent plugin before QueryForPlugin rejects a null pair, preserving valid entries, ordering and filtering instead of replacing the entire list with an error. This matches issue 51841; the contribution request is not treated as maintainer agreement.",
       "evidence": [
         "https://github.com/microsoft/PowerToys/issues/51841",
-        "https://github.com/microsoft/PowerToys/blob/d1a2a6091107e1f680661d405fc7d993a61a4bc2/src/modules/launcher/Plugins/Microsoft.PowerToys.Run.Plugin.History/Main.cs#L30-L94",
-        "https://github.com/microsoft/PowerToys/blob/d1a2a6091107e1f680661d405fc7d993a61a4bc2/src/modules/launcher/PowerLauncher/Plugin/PluginManager.cs#L195-L207"
+        "https://github.com/microsoft/PowerToys/blob/f03cb61c24a4399345f3c24707fb6862b0d22d3f/src/modules/launcher/Plugins/Microsoft.PowerToys.Run.Plugin.History/Main.cs#L30-L94",
+        "https://github.com/microsoft/PowerToys/blob/f03cb61c24a4399345f3c24707fb6862b0d22d3f/src/modules/launcher/PowerLauncher/Plugin/PluginManager.cs#L195-L207"
       ],
       "needed": null
     },
     "architecture": {
       "score": 5,
-      "rationale": "Adds only a local guard in the existing History query loop. Plugin discovery, result reconstruction, shared QueryForPlugin contract, history persistence and plugin interfaces are unchanged. The new test uses the existing SetAllPlugins test seam rather than introducing a new runtime dependency or redesign.",
+      "rationale": "Uses the established History query loop and its existing skip pattern; plugin discovery, reconstruction, persistence, interfaces and QueryForPlugin ownership are unchanged. The regression test uses the existing SetAllPlugins test seam. The test-project reference adjustment is localized integration work, not a new architectural boundary or redesign requiring a direction decision.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/blob/d1a2a6091107e1f680661d405fc7d993a61a4bc2/src/modules/launcher/Plugins/Microsoft.PowerToys.Run.Plugin.History/Main.cs#L40-L65",
-        "https://github.com/microsoft/PowerToys/blob/d1a2a6091107e1f680661d405fc7d993a61a4bc2/src/modules/launcher/Plugins/Microsoft.PowerToys.Run.Plugin.History/Main.cs#L115-L162",
-        "https://github.com/microsoft/PowerToys/blob/d1a2a6091107e1f680661d405fc7d993a61a4bc2/src/modules/launcher/PowerLauncher/Plugin/PluginManager.cs#L39-L45",
-        "https://github.com/microsoft/PowerToys/blob/d1a2a6091107e1f680661d405fc7d993a61a4bc2/src/modules/launcher/Wox.Test/HistoryPluginTest.cs#L20-L38"
+        "https://github.com/microsoft/PowerToys/blob/f03cb61c24a4399345f3c24707fb6862b0d22d3f/src/modules/launcher/Plugins/Microsoft.PowerToys.Run.Plugin.History/Main.cs#L40-L65",
+        "https://github.com/microsoft/PowerToys/blob/f03cb61c24a4399345f3c24707fb6862b0d22d3f/src/modules/launcher/Plugins/Microsoft.PowerToys.Run.Plugin.History/Main.cs#L115-L162",
+        "https://github.com/microsoft/PowerToys/blob/f03cb61c24a4399345f3c24707fb6862b0d22d3f/src/modules/launcher/PowerLauncher/Plugin/PluginManager.cs#L39-L45",
+        "https://github.com/microsoft/PowerToys/blob/f03cb61c24a4399345f3c24707fb6862b0d22d3f/src/modules/launcher/Wox.Test/HistoryPluginTest.cs#L20-L38"
       ],
       "needed": null
     },
     "completeness": {
-      "score": 5,
-      "rationale": "The focused outcome is implemented before the failing reconstruction path, accompanied by a regression test that places an orphaned entry before a valid entry and asserts the valid result survives, plus the required History project reference in Wox.Test. No new UI, settings, strings or persistence migration are introduced. This is source-level completeness, not independent confirmation of the author-reported tests or manual validation.",
+      "score": 4,
+      "rationale": "The core guard, an orphan-before-valid regression test and the History project reference are present. Against the current merged base, the project edit replaces the OneNote reference even though OneNotePluginTest still imports and constructs that plugin. Preserving that existing dependency is bounded test integration within the accepted contract, not missing substantial foundations or an unresolved direction decision. Compilation and transitive-reference impact remain unverified; neither the author-reported tests nor this source assessment certify a passing build.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/blob/d1a2a6091107e1f680661d405fc7d993a61a4bc2/src/modules/launcher/Plugins/Microsoft.PowerToys.Run.Plugin.History/Main.cs#L47-L59",
-        "https://github.com/microsoft/PowerToys/blob/d1a2a6091107e1f680661d405fc7d993a61a4bc2/src/modules/launcher/Wox.Test/HistoryPluginTest.cs#L19-L67",
-        "https://github.com/microsoft/PowerToys/blob/d1a2a6091107e1f680661d405fc7d993a61a4bc2/src/modules/launcher/Wox.Test/Wox.Test.csproj#L24-L34",
-        "https://github.com/microsoft/PowerToys/pull/52929"
+        "https://github.com/microsoft/PowerToys/blob/f03cb61c24a4399345f3c24707fb6862b0d22d3f/src/modules/launcher/Plugins/Microsoft.PowerToys.Run.Plugin.History/Main.cs#L47-L59",
+        "https://github.com/microsoft/PowerToys/blob/f03cb61c24a4399345f3c24707fb6862b0d22d3f/src/modules/launcher/Wox.Test/HistoryPluginTest.cs#L19-L67",
+        "https://github.com/microsoft/PowerToys/blob/f03cb61c24a4399345f3c24707fb6862b0d22d3f/src/modules/launcher/Wox.Test/Wox.Test.csproj#L24-L34",
+        "https://github.com/microsoft/PowerToys/blob/f03cb61c24a4399345f3c24707fb6862b0d22d3f/src/modules/launcher/Wox.Test/Plugins/OneNotePluginTest.cs#L8-L56"
       ],
       "needed": null
     },
     "volume": {
-      "score": 5,
-      "rationale": "The actual matching-head neutral review payload contains zero proposed comments, including no standalone general proposals. Complete live pagination finds zero review threads, zero submitted reviews and zero inline comments; the sole PR issue comment is an Azure Pipelines authorization notice, not a finding. Therefore there are zero distinct new proposals and zero existing unresolved automatic finding roots. This assesses this payload only; it is not review completion, clean convergence or approval.",
+      "score": null,
+      "rationale": "Pending the actual finalized current-head/current-context proposal bundle and digest. The current review artifact is explicitly in progress and its saved native request is pending; its empty provisional proposal list and the empty live root inventory are not a completed zero-volume review. Historical final-volume assessments are not reused.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/pull/52929",
-        "https://github.com/microsoft/PowerToys/pull/52929#issuecomment-7811159485"
+        "https://github.com/microsoft/PowerToys/pull/52929"
       ],
       "needed": null
     }
   },
   "agreements": [],
-  "volume": {
-    "raw_proposed": 0,
-    "distinct_new": 0,
-    "existing_unresolved_automatic": 0,
-    "combined": 0,
-    "proposals": [],
-    "existing_comments": []
-  },
+  "volume": null,
   "number": 52929,
   "kind": "pr_assessment"
 }
