@@ -5275,11 +5275,22 @@ window.BOARD_INDEX = {
       ],
       "proposed_open": 0,
       "primary_action": null,
+      "needs_revalidation": false,
       "assessment": {
-        "policy": "pr-readiness-v1",
-        "decision": "needs_revalidation"
-      },
-      "needs_revalidation": false
+        "policy": "pr-readiness-v3",
+        "phase": "post_review",
+        "decision": "needs_context",
+        "head_sha": "4497c8f32df9b21c8f658040d709d97a7883dbad",
+        "assessed_at": "2026-12-24T05:07:22.8731403+00:00",
+        "source_updated_at": "2026-12-24T03:27:05Z",
+        "scores": {
+          "feature_behavior": 5,
+          "architecture": 3,
+          "completeness": 4,
+          "volume": 5
+        },
+        "eligibility_scope": "standard"
+      }
     },
     {
       "track": "review",

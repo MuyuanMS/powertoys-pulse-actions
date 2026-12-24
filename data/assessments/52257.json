@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "policy": "pr-readiness-v1",
+  "policy": "pr-readiness-v3",
   "phase": "post_review",
   "head_sha": "4497c8f32df9b21c8f658040d709d97a7883dbad",
-  "assessed_at": "2026-12-14T03:48:54.4334798Z",
-  "source_updated_at": "2026-11-21T15:43:45Z",
+  "assessed_at": "2026-12-24T05:07:22.8731403+00:00",
+  "source_updated_at": "2026-12-24T03:27:05Z",
   "decision": "needs_context",
-  "proposal_digest": "68d33326121e27c8348430bbf1ad93049ed8da6b1bcec3a5fe1f366063993c86",
-  "maintainer_summary": null,
+  "proposal_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+  "maintainer_summary": "Architecture remains a material open decision: establish the module ABI and callback/state/teardown ownership contracts for asynchronous hotkey dispatch. Two corresponding automatic findings are already posted and await the author; there is no duplicate feedback to post and no clean-review approval recommendation.",
   "dimensions": {
     "feature_behavior": {
       "score": 5,
@@ -20,12 +20,13 @@
     },
     "architecture": {
       "score": 3,
-      "rationale": "New module-interface virtual methods and deferred action/lifetime ownership explicitly require ABI sign-off, which is not established by author tests.",
+      "rationale": "The asynchronous hook-to-runner boundary changes the module interface and cross-thread ownership contract, not merely a bounded local API choice. The PR explicitly requests ABI sign-off for two new virtual methods; the new eligibility callback and deferred action also need a defined lifetime/teardown contract. The claim that all modules are built in-process does not establish those guarantees. Current discussion adds only the two posted findings and no scoped architectural decision.",
       "evidence": [
         "https://github.com/microsoft/PowerToys/pull/52257",
-        "https://github.com/microsoft/PowerToys/pull/52257/files"
+        "https://github.com/microsoft/PowerToys/pull/52257#discussion_r5041539409",
+        "https://github.com/microsoft/PowerToys/pull/52257#discussion_r5041539413"
       ],
-      "needed": "Confirm module ABI compatibility and callback/module lifetime, cancellation and ordering contracts before accepting the asynchronous dispatch boundary."
+      "needed": "Establish the compatibility contract for the appended module-interface virtual methods and define which thread owns eligibility state and how callback completion precedes module destruction; the answer can change the shared module ABI and asynchronous shutdown boundary."
     },
     "completeness": {
       "score": 4,
@@ -38,34 +39,33 @@
     },
     "volume": {
       "score": 5,
-      "rationale": "The hook-readable shared-state contract and hook/module shutdown lifetime are two distinct new overall proposals. Complete upstream discussion contains no review threads or submitted reviews; no existing automatic finding duplicates either request.",
+      "rationale": "The actual current-context proposal bundle has zero active proposals. Both retained findings are already posted verbatim and remain unresolved automatic roots, counted separately once each. Complete paginated discussion contains one empty submitted review and one automated intake comment, with no replies or additional independent findings: combined volume is two, not zero.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/pull/52257"
+        "https://github.com/microsoft/PowerToys/pull/52257#discussion_r5041539409",
+        "https://github.com/microsoft/PowerToys/pull/52257#discussion_r5041539413"
       ],
       "needed": null
     }
   },
   "agreements": [],
   "volume": {
-    "raw_proposed": 2,
-    "distinct_new": 2,
-    "existing_unresolved_automatic": 0,
+    "raw_proposed": 0,
+    "distinct_new": 0,
+    "existing_unresolved_automatic": 2,
     "combined": 2,
-    "proposals": [
+    "proposals": [],
+    "existing_comments": [
       {
-        "id": "pr52257-hook-shared-state",
-        "decision": "new",
-        "reason": "Distinct new change request, not duplicated by another active proposal or existing automatic feedback.",
-        "duplicate_of": null
+        "url": "https://github.com/microsoft/PowerToys/pull/52257#discussion_r5041539409",
+        "is_resolved": false,
+        "automation_evidence": "The root carries the exact powertoys-pulse PR/head/finding marker and matches the corresponding retained posted finding body; account identity alone is not used as provenance."
       },
       {
-        "id": "pr52257-hook-lifetime",
-        "decision": "new",
-        "reason": "Distinct new change request, not duplicated by another active proposal or existing automatic feedback.",
-        "duplicate_of": null
+        "url": "https://github.com/microsoft/PowerToys/pull/52257#discussion_r5041539413",
+        "is_resolved": false,
+        "automation_evidence": "The root carries the exact powertoys-pulse PR/head/finding marker and matches the corresponding retained posted finding body; account identity alone is not used as provenance."
       }
-    ],
-    "existing_comments": []
+    ]
   },
   "number": 52257,
   "kind": "pr_assessment"
