@@ -1,57 +1,74 @@
 {
   "schema_version": 1,
-  "policy": "pr-readiness-v1",
+  "policy": "pr-readiness-v3",
   "phase": "post_review",
-  "head_sha": "98fdd1397764ef7a50a9084162697bafb64bbbce",
-  "assessed_at": "2026-12-15T03:28:34.2897262Z",
-  "source_updated_at": "2026-11-27T12:58:47Z",
-  "decision": "nothing_to_post",
-  "proposal_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-  "maintainer_summary": "No additional author changes are proposed. This does not constitute merge approval or product certification.",
+  "head_sha": "fde68bae7997f520df5cc9a4030309bed7c86bae",
+  "assessed_at": "2026-12-24T02:03:46.6598317+00:00",
+  "source_updated_at": "2026-12-23T10:21:14Z",
+  "decision": "eligible",
+  "proposal_digest": "4232cc4bdc5e4d2b9bf6632b2c02848fd21923d9cfa6a0699614b3e981df0994",
+  "maintainer_summary": null,
   "dimensions": {
     "feature_behavior": {
       "score": 4,
-      "rationale": "Retrying configured disconnected peers fits established MWB reconnection intent while suppressing invalid-key and in-progress attempts.",
+      "rationale": "Retrying disconnected configured machines is within the existing reconnection purpose and the reported timed-refresh need. The implementation uses the existing minute housekeeping, leaves connected peers and active outgoing attempts alone, and retains known-key-mismatch and closed-socket guards. Repeated attempts for offline peers are an explicit bounded policy detail, not a new UI/protocol or unsupported user-path removal. No fresh maintainer agreement is inferred from the unchecked checklist or silence.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/pull/52165",
-        "https://github.com/microsoft/PowerToys/pull/52165/files"
+        "https://github.com/microsoft/PowerToys/issues/38132",
+        "https://github.com/microsoft/PowerToys/blob/fde68bae7997f520df5cc9a4030309bed7c86bae/src/modules/MouseWithoutBorders/App/Class/SocketStuff.cs#L841-L950",
+        "https://github.com/microsoft/PowerToys/blob/fde68bae7997f520df5cc9a4030309bed7c86bae/src/modules/MouseWithoutBorders/App/Form/frmScreen.cs#L564-L581",
+        "https://github.com/microsoft/PowerToys/pull/52165"
       ],
       "needed": null
     },
     "architecture": {
       "score": 5,
-      "rationale": "Reuses the existing housekeeping timer, socket snapshot lock and connection starter.",
+      "rationale": "The change follows the established FrmScreen housekeeping and SocketStuff ownership: snapshot existing socket state under TcpSocketsLock, select peers in a pure helper, then reuse StartNewTcpClient outside that lock. Existing connection creation, desktop/process ownership, protocol and shutdown machinery are not replaced. This is the established architecture, not a materially unagreed redesign; no architectural approval is invented.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/pull/52165",
-        "https://github.com/microsoft/PowerToys/pull/52165/files"
+        "https://github.com/microsoft/PowerToys/blob/fde68bae7997f520df5cc9a4030309bed7c86bae/src/modules/MouseWithoutBorders/App/Form/frmScreen.cs#L564-L581",
+        "https://github.com/microsoft/PowerToys/blob/fde68bae7997f520df5cc9a4030309bed7c86bae/src/modules/MouseWithoutBorders/App/Class/SocketStuff.cs#L885-L950",
+        "https://github.com/microsoft/PowerToys/blob/fde68bae7997f520df5cc9a4030309bed7c86bae/src/modules/MouseWithoutBorders/App/Class/SocketStuff.cs#L997-L1054",
+        "https://github.com/microsoft/PowerToys/blob/fde68bae7997f520df5cc9a4030309bed7c86bae/src/modules/MouseWithoutBorders/App/Class/SocketStuff.cs#L378-L420"
       ],
       "needed": null
     },
     "completeness": {
       "score": 4,
-      "rationale": "Selection helper, runtime timer integration and focused regression test source are present.",
+      "rationale": "The core selector, once-per-minute integration, state snapshot and existing dial path are present. Added cases cover connected peers in either direction, retired/ended attempts, active outgoing attempts, key mismatch, normalization, duplicate/layout order and separate peer decisions. The two wiring checks are explicitly source-reading and brittle, a localized reviewable testing gap, not missing core integration. Author-reported unit results and absent physical-peer validation are not independently certified here; those validation limits and optional HashSet cleanup do not establish a foundational omission.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/pull/52165",
-        "https://github.com/microsoft/PowerToys/pull/52165/files"
+        "https://github.com/microsoft/PowerToys/blob/fde68bae7997f520df5cc9a4030309bed7c86bae/src/modules/MouseWithoutBorders/App/Class/SocketStuff.cs#L885-L950",
+        "https://github.com/microsoft/PowerToys/blob/fde68bae7997f520df5cc9a4030309bed7c86bae/src/modules/MouseWithoutBorders/App/Form/frmScreen.cs#L564-L581",
+        "https://github.com/microsoft/PowerToys/blob/fde68bae7997f520df5cc9a4030309bed7c86bae/src/modules/MouseWithoutBorders/MouseWithoutBorders.UnitTests/SocketRetryTests.cs#L24-L159",
+        "https://github.com/microsoft/PowerToys/blob/fde68bae7997f520df5cc9a4030309bed7c86bae/src/modules/MouseWithoutBorders/MouseWithoutBorders.UnitTests/SettingsKeyTests.cs#L63-L74",
+        "https://github.com/microsoft/PowerToys/pull/52165"
       ],
       "needed": null
     },
     "volume": {
       "score": 5,
-      "rationale": "The adjudicated current bundle proposes no additional author changes. Complete live discussion has no unresolved review threads or standalone review findings; CI/intake/CLA notices and the request to obtain a review are not findings. Combined feedback volume is zero. This is not merge approval or product certification.",
+      "rationale": "The actual current one-comment proposal bundle contains one distinct new optional inline finding and no hidden overall-body findings or atomic groups. Complete paginated upstream discussion has zero review threads, zero submitted reviews and zero inline comments; the two issue comments are a CI authorization notice and an author review ping, neither a finding. Combined new plus existing unresolved automatic roots is one. A separately retained private HashSet draft is not part of this proposal bundle and remains awaiting validation.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/pull/52165"
+        "https://github.com/microsoft/PowerToys/pull/52165",
+        "https://github.com/microsoft/PowerToys/pull/52165#issuecomment-6910720010",
+        "https://github.com/microsoft/PowerToys/pull/52165#issuecomment-7218909813",
+        "https://github.com/microsoft/PowerToys/blob/fde68bae7997f520df5cc9a4030309bed7c86bae/src/modules/MouseWithoutBorders/MouseWithoutBorders.UnitTests/SocketRetryTests.cs#L134-L158"
       ],
       "needed": null
     }
   },
   "agreements": [],
   "volume": {
-    "raw_proposed": 0,
-    "distinct_new": 0,
+    "raw_proposed": 1,
+    "distinct_new": 1,
     "existing_unresolved_automatic": 0,
-    "combined": 0,
-    "proposals": [],
+    "combined": 1,
+    "proposals": [
+      {
+        "id": "mwb-retry-wiring-test-resilience",
+        "decision": "new",
+        "reason": "Optional test-seam maintainability feedback is absent from both existing upstream issue comments; no review or inline roots exist and no other proposal overlaps it.",
+        "duplicate_of": null
+      }
+    ],
     "existing_comments": []
   },
   "number": 52165,
