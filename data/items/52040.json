@@ -9,10 +9,11 @@
   "stage": "waiting_on_author",
   "owes": "author",
   "pending_author": true,
+  "waiting_since": "2026-12-15T06:46:50Z",
   "generated_at": "2026-11-27T02:44:56.6323076Z",
-  "evaluated_at": "2026-11-27T02:44:56.6358321Z",
-  "source_updated_at": "2026-12-22T16:37:58Z",
-  "head_sha": "c992f669d2ad460aa6ca1e9265c260cf70ecfa8c",
+  "evaluated_at": "2026-12-24T03:47:56.2400499+00:00",
+  "source_updated_at": "2026-12-24T01:35:37Z",
+  "head_sha": "5bf529fcd05ea2bb295951050e5e323164b841b9",
   "needs_revalidation": false,
   "proposed_comments": [
     {
@@ -24,11 +25,70 @@
       "out_of_diff_reason": "The correction coordinates chord bookkeeping, repeats, and release/recovery paths; no independently validated literal patch is proposed.",
       "body": "**Affected code:** `src/modules/GrabAndMove/GrabAndMove/main.cpp`, in `ReplayModifierChord`, `HandleKeyboardEvent`, and `ReleaseModifierSession`.\r\n\r\n**Problem:** If `SendInput` inserts only the modifier-down and returns 1, `HandleKeyboardEvent` chains the physical chord key but leaves `absorbed` set and `replayedDown` false. The inserted modifier-down is therefore absent from the session's replay bookkeeping.\r\n\r\n**Why it matters:** Under that partial-insertion condition, a repeated chord can request another modifier-down, normal modifier release can replay another down instead of taking the balancing-up branch, and the lost-keyup balancing guard does not recognize the inserted down. This is a conditional state-accounting defect, not a claim that a real short insertion or stuck Alt has been reproduced.\r\n\r\n**Suggested change:**\r\n1. In `HandleKeyboardEvent`, retain the return count from `ReplayModifierChord` and track the modifier-down whenever at least that event was inserted, separately from complete chord success.\r\n2. Keep chaining the physical chord key for a partial insertion; swallow it only when both events were inserted. Make repeats consult the tracked modifier-down so they do not replay it again.\r\n3. Route normal release through the tracked balancing-up branch, still chaining the physical up if injection fails. Include the tracked down in lost-keyup recovery, retaining it when that balancing-up attempt fails so recovery can retry.\r\n\r\nThe existing mouse passthrough path already separates `inserted >= 1` bookkeeping from complete-insertion swallowing.\r\n\r\n**Verification:** Exercise insertion counts 0, 1, and 2 with recorded accepted input prefixes, then repeats, normal release, missed release, and failed balancing-up followed by retry. Check that partial insertion chains the physical key without requesting another modifier-down, and that balancing failures retain state for recovery.",
       "disposition": "posted",
+      "reason": "Historical posted review, not a new proposal. The new head addresses the partial-insertion bookkeeping in source; the existing request for insertion-count, repeat and release/recovery verification remains unanswered. The original review remains attached to its original commit.",
+      "url": "https://github.com/microsoft/PowerToys/pull/52040#pullrequestreview-6345929587",
       "confidence": {
         "score": 78,
         "rationale": "Exact current source has inconsistent partial-insertion bookkeeping; real partial insertion and target delivery remain unobserved."
       }
+    },
+    {
+      "id": "document-virtual-key-replay",
+      "kind": "inline",
+      "title": "Optional: document the virtual-key replay contract",
+      "severity": "low",
+      "path": "src/modules/GrabAndMove/GrabAndMove/main.cpp",
+      "line": 2311,
+      "side": "RIGHT",
+      "in_diff": true,
+      "body": "**Severity:** `low` (optional, nonblocking)\r\n\r\n`ReplayModifierChord` populates both `wVk` and `wScan`, while its flags select virtual-key injection, matching `ReplayCapturedModifier`. Could you document that intentional virtual-key contract beside `ReplayCapturedModifier`, including that modifier down and up should keep the same identity mode? This would make the captured scan fields less ambiguous for future changes. No switch to scan-code injection is requested, and this is not a claim of a reproduced keyboard-layout bug.",
+      "confidence": {
+        "score": 91,
+        "rationale": "Both exact-head helpers populate virtual-key and scan fields without selecting scan-code mode. The proposed documentation preserves established behavior rather than asserting a layout failure."
+      }
+    },
+    {
+      "id": "observe-fixture-form-closed",
+      "kind": "inline",
+      "title": "Optional: observe completed fixture closure directly",
+      "severity": "low",
+      "path": "src/modules/GrabAndMove/Tests/GrabAndMove.UITests/TestWindow.cs",
+      "line": 57,
+      "side": "RIGHT",
+      "in_diff": true,
+      "body": "**Severity:** `low` (optional, nonblocking)\r\n\r\n`IsClosed` currently combines a `FormClosing` count with degenerate window bounds. Could you record a thread-safe flag from `FormClosed` in `RunWindow` and have `IsClosed` read that flag instead? This would express the Alt+F4 test's completion condition directly rather than through window geometry. The existing `FormClosing` guard already excludes minimization alone, and no false result has been demonstrated here; this is a fixture-clarity improvement, not a reported flaky-test fix.",
+      "confidence": {
+        "score": 90,
+        "rationale": "Exact-head fixture observes FormClosing plus bounds, not FormClosed. A direct, cross-thread-safe completion signal is a clarity improvement; no current flake or false positive is alleged."
+      }
     }
   ],
-  "actions": []
+  "actions": [
+    {
+      "id": "review-optional-clarity",
+      "type": "post_review",
+      "label": "Review two optional clarity improvements",
+      "note": "Nonblocking suggestions only; do not repeat the existing partial-insertion verification request.",
+      "primary": false,
+      "review": {
+        "event": "COMMENT",
+        "head_sha": "5bf529fcd05ea2bb295951050e5e323164b841b9",
+        "repository": "microsoft/PowerToys",
+        "pr": 52040,
+        "comment_ids": [
+          "document-virtual-key-replay",
+          "observe-fixture-form-closed"
+        ]
+      }
+    }
+  ],
+  "author_wait_evidence": [
+    {
+      "kind": "review",
+      "created_at": "2026-12-15T06:46:50Z",
+      "url": "https://github.com/microsoft/PowerToys/pull/52040#pullrequestreview-6345929587",
+      "author_reply_found": false,
+      "resolved": false
+    }
+  ]
 }

@@ -2553,6 +2553,20 @@ window.BOARD_INDEX = {
       "review_decision": "REVIEW_REQUIRED",
       "ci_state": null,
       "merge_state": "BLOCKED",
+      "id": "pr-52753",
+      "kind": "pr",
+      "number": 52753,
+      "url": "https://github.com/microsoft/PowerToys/pull/52753",
+      "author": "niels9001",
+      "state": "open",
+      "is_community": false,
+      "mine": false,
+      "is_cmdpal": false,
+      "assignees": [
+        "MuyuanMS"
+      ],
+      "created_at": "2026-12-12T10:38:02Z",
+      "comments": 10,
       "track": "review",
       "stage": "review_ready",
       "owes": "maintainer",
@@ -2560,33 +2574,18 @@ window.BOARD_INDEX = {
       "waiting_since": null,
       "has_artifact": true,
       "agent_status": "review",
+      "title": "Peek: replace {Binding} with x:Bind in Archive and SQLite previewers",
+      "updated_at": "2026-12-24T02:16:37Z",
+      "is_draft": false,
+      "labels": [
+        "Needs-Triage",
+        "Product-Peek"
+      ],
       "proposed_open": 0,
       "primary_action": {
         "type": "approve",
         "label": "Approve"
       },
-      "needs_revalidation": false,
-      "id": "pr-52753",
-      "kind": "pr",
-      "number": 52753,
-      "url": "https://github.com/microsoft/PowerToys/pull/52753",
-      "title": "Peek: replace {Binding} with x:Bind in Archive and SQLite previewers",
-      "author": "niels9001",
-      "state": "open",
-      "is_draft": false,
-      "is_community": false,
-      "mine": false,
-      "is_cmdpal": false,
-      "labels": [
-        "Needs-Triage",
-        "Product-Peek"
-      ],
-      "assignees": [
-        "MuyuanMS"
-      ],
-      "created_at": "2026-12-12T10:38:02Z",
-      "updated_at": "2026-12-24T02:16:37Z",
-      "comments": 10,
       "assessment": {
         "policy": "pr-readiness-v3",
         "phase": "preflight",
@@ -2601,7 +2600,8 @@ window.BOARD_INDEX = {
           "volume": null
         },
         "eligibility_scope": "standard"
-      }
+      },
+      "needs_revalidation": false
     },
     {
       "track": "review",
@@ -5922,35 +5922,37 @@ window.BOARD_INDEX = {
       "review_decision": "REVIEW_REQUIRED",
       "ci_state": null,
       "merge_state": "DIRTY",
-      "track": "review",
-      "stage": "waiting_on_author",
-      "owes": "author",
-      "pending_author": true,
-      "waiting_since": null,
-      "has_artifact": true,
-      "agent_status": "review",
-      "proposed_open": 0,
-      "primary_action": null,
-      "needs_revalidation": false,
       "id": "pr-52040",
       "kind": "pr",
       "number": 52040,
       "url": "https://github.com/microsoft/PowerToys/pull/52040",
-      "title": "fix: deliver Grab And Move Alt chords without sticking Alt",
       "author": "mvanhorn",
       "state": "open",
-      "is_draft": false,
       "is_community": true,
       "mine": false,
       "is_cmdpal": false,
+      "assignees": [],
+      "created_at": "2026-11-10T08:12:42Z",
+      "comments": 5,
+      "track": "review",
+      "stage": "waiting_on_author",
+      "owes": "author",
+      "pending_author": true,
+      "waiting_since": "2026-12-15T06:46:50Z",
+      "has_artifact": true,
+      "agent_status": "review",
+      "title": "fix: deliver Grab And Move Alt chords without sticking Alt",
+      "updated_at": "2026-12-24T01:35:37Z",
+      "is_draft": false,
       "labels": [
         "Product-Grab And Move",
         "Ready for review"
       ],
-      "assignees": [],
-      "created_at": "2026-11-10T08:12:42Z",
-      "updated_at": "2026-12-24T01:35:37Z",
-      "comments": 5,
+      "proposed_open": 2,
+      "primary_action": {
+        "type": "post_review",
+        "label": "Review two optional clarity improvements"
+      },
       "assessment": {
         "policy": "pr-readiness-v3",
         "phase": "preflight",
@@ -5965,7 +5967,8 @@ window.BOARD_INDEX = {
           "volume": null
         },
         "eligibility_scope": "standard"
-      }
+      },
+      "needs_revalidation": false
     },
     {
       "track": null,
@@ -10840,6 +10843,18 @@ window.BOARD_INDEX = {
       "review_decision": "REVIEW_REQUIRED",
       "ci_state": null,
       "merge_state": "DIRTY",
+      "id": "pr-49647",
+      "kind": "pr",
+      "number": 49647,
+      "url": "https://github.com/microsoft/PowerToys/pull/49647",
+      "author": "massimomazzariol",
+      "state": "open",
+      "is_community": true,
+      "mine": false,
+      "is_cmdpal": false,
+      "assignees": [],
+      "created_at": "2026-08-03T22:37:46Z",
+      "comments": 22,
       "track": "review",
       "stage": "review_in_progress",
       "owes": "maintainer",
@@ -10847,33 +10862,21 @@ window.BOARD_INDEX = {
       "waiting_since": null,
       "has_artifact": true,
       "agent_status": "review",
-      "proposed_open": 0,
-      "primary_action": null,
-      "needs_revalidation": true,
-      "id": "pr-49647",
-      "kind": "pr",
-      "number": 49647,
-      "url": "https://github.com/microsoft/PowerToys/pull/49647",
       "title": "[Advanced Paste] Add single-line paste formatting",
-      "author": "massimomazzariol",
-      "state": "open",
+      "updated_at": "2026-12-24T02:36:59Z",
       "is_draft": false,
-      "is_community": true,
-      "mine": false,
-      "is_cmdpal": false,
       "labels": [
         "Product-Shortcut Guide",
         "Product-Advanced Paste",
         "Ready for review"
       ],
-      "assignees": [],
-      "created_at": "2026-08-03T22:37:46Z",
-      "updated_at": "2026-12-24T02:36:59Z",
-      "comments": 22,
+      "proposed_open": 0,
+      "primary_action": null,
       "assessment": {
         "policy": "pr-readiness-v1",
         "decision": "needs_revalidation"
-      }
+      },
+      "needs_revalidation": true
     },
     {
       "issue_type": null,
