@@ -3464,11 +3464,22 @@ window.BOARD_INDEX = {
         "type": "approve",
         "label": "Approve pull request"
       },
+      "needs_revalidation": false,
       "assessment": {
-        "policy": "pr-readiness-v1",
-        "decision": "needs_revalidation"
-      },
-      "needs_revalidation": false
+        "policy": "pr-readiness-v3",
+        "phase": "preflight",
+        "decision": "hold",
+        "head_sha": "d07223d5d0b4bc6a4bdab70ac5d68f71c2553a97",
+        "assessed_at": "2026-12-24T07:26:55.4774058+00:00",
+        "source_updated_at": "2026-12-24T07:16:46Z",
+        "scores": {
+          "feature_behavior": 4,
+          "architecture": 2,
+          "completeness": 4,
+          "volume": null
+        },
+        "eligibility_scope": "standard"
+      }
     },
     {
       "track": null,
