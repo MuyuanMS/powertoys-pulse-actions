@@ -386157,16 +386157,16 @@ window.BOARD_INDEX = {
       "needs_revalidation": false,
       "assessment": {
         "policy": "pr-readiness-v3",
-        "phase": "post_review",
-        "decision": "nothing_to_post",
-        "head_sha": "4082e06d4758bf966432fb2f8532889568c51b80",
-        "assessed_at": "2026-12-24T04:45:10.1437532+00:00",
-        "source_updated_at": "2026-12-24T03:09:12Z",
+        "phase": "preflight",
+        "decision": "awaiting_review",
+        "head_sha": "94aa24ba836c630edbd1964edecd4480e710ffdd",
+        "assessed_at": "2026-12-24T05:53:42.4626369+00:00",
+        "source_updated_at": "2026-12-24T05:42:56Z",
         "scores": {
           "feature_behavior": 5,
           "architecture": 5,
           "completeness": 5,
-          "volume": 5
+          "volume": null
         },
         "eligibility_scope": "standard"
       }

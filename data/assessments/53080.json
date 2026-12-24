@@ -1,73 +1,63 @@
 {
   "schema_version": 1,
   "policy": "pr-readiness-v3",
-  "phase": "post_review",
-  "head_sha": "4082e06d4758bf966432fb2f8532889568c51b80",
-  "assessed_at": "2026-12-24T04:45:10.1437532+00:00",
-  "source_updated_at": "2026-12-24T03:09:12Z",
-  "decision": "nothing_to_post",
-  "proposal_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+  "phase": "preflight",
+  "head_sha": "94aa24ba836c630edbd1964edecd4480e710ffdd",
+  "assessed_at": "2026-12-24T05:53:42.4626369+00:00",
+  "source_updated_at": "2026-12-24T05:42:56Z",
+  "decision": "awaiting_review",
   "maintainer_summary": null,
   "dimensions": {
     "feature_behavior": {
       "score": 5,
-      "rationale": "Restores fractional Gbps precision in the existing PowerToys Run System adapter-speed display. The pre-existing adapter and connection detail paths already call this formatter; the Gbps threshold, Mbps integer branch, resource strings and invariant formatting remain unchanged. One-decimal rounding is a bounded display detail, not a new supported behavior contract. The discussion contains CI authorization requests, not a contrary product decision.",
+      "rationale": "Reassessed the new head: the sole additional commit adds the requested 1.25-Gbps midpoint test; the production formatter and both established adapter/detail consumers are byte-identical to the previous head. The existing decimal-Gbps correction, threshold, integer-Mbps branch, invariant formatting and resource placeholders remain in scope. This documents the selected midpoint-to-even rounding rather than introducing a new behavior policy. Neither unchanged CI/intake discussion nor an unresolved optional test thread establishes a contrary product decision.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/blob/4082e06d4758bf966432fb2f8532889568c51b80/src/modules/launcher/Plugins/Microsoft.PowerToys.Run.Plugin.System/Components/NetworkConnectionProperties.cs#L161-L197",
-        "https://github.com/microsoft/PowerToys/blob/4082e06d4758bf966432fb2f8532889568c51b80/src/modules/launcher/Plugins/Microsoft.PowerToys.Run.Plugin.System/Components/NetworkConnectionProperties.cs#L286-L295",
+        "https://github.com/microsoft/PowerToys/blob/94aa24ba836c630edbd1964edecd4480e710ffdd/src/modules/launcher/Plugins/Microsoft.PowerToys.Run.Plugin.System/Components/NetworkConnectionProperties.cs#L161-L197",
+        "https://github.com/microsoft/PowerToys/blob/94aa24ba836c630edbd1964edecd4480e710ffdd/src/modules/launcher/Plugins/Microsoft.PowerToys.Run.Plugin.System/Components/NetworkConnectionProperties.cs#L286-L295",
+        "https://github.com/microsoft/PowerToys/blob/94aa24ba836c630edbd1964edecd4480e710ffdd/src/modules/launcher/Plugins/Microsoft.PowerToys.Run.Plugin.System.UnitTests/NetworkConnectionPropertiesTests.cs#L13-L22",
         "https://github.com/microsoft/PowerToys/pull/53080"
       ],
       "needed": null
     },
     "architecture": {
       "score": 5,
-      "rationale": "Uses the established plugin-local formatter, resource placeholders and existing test-project reference. Changing the helper to internal and adding friend access for that existing test assembly does not create a new public API, service, dependency or ownership boundary. Command Palette is explicitly outside this PR and no architectural consolidation is required for this localized correction.",
+      "rationale": "Verified current-head exact blobs and decoded bytes for the plugin formatter, its resources, friend-assembly declaration and existing MSTest project reference. The only new-head change is one DataRow in that existing test class. Plugin-local ownership and resource formatting are preserved; internal test access is not a new public API or ownership boundary. This bounded regression test needs no architectural redesign decision; no new maintainer agreement is inferred.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/blob/4082e06d4758bf966432fb2f8532889568c51b80/src/modules/launcher/Plugins/Microsoft.PowerToys.Run.Plugin.System/Components/NetworkConnectionProperties.cs#L119-L120",
-        "https://github.com/microsoft/PowerToys/blob/4082e06d4758bf966432fb2f8532889568c51b80/src/modules/launcher/Plugins/Microsoft.PowerToys.Run.Plugin.System/Components/NetworkConnectionProperties.cs#L286-L295",
-        "https://github.com/microsoft/PowerToys/blob/4082e06d4758bf966432fb2f8532889568c51b80/src/modules/launcher/Plugins/Microsoft.PowerToys.Run.Plugin.System/Microsoft.PowerToys.Run.Plugin.System.csproj#L19-L26",
-        "https://github.com/microsoft/PowerToys/blob/4082e06d4758bf966432fb2f8532889568c51b80/src/modules/launcher/Plugins/Microsoft.PowerToys.Run.Plugin.System.UnitTests/Microsoft.PowerToys.Run.Plugin.System.UnitTests.csproj#L11-L19"
+        "https://github.com/microsoft/PowerToys/blob/94aa24ba836c630edbd1964edecd4480e710ffdd/src/modules/launcher/Plugins/Microsoft.PowerToys.Run.Plugin.System/Components/NetworkConnectionProperties.cs#L119-L120",
+        "https://github.com/microsoft/PowerToys/blob/94aa24ba836c630edbd1964edecd4480e710ffdd/src/modules/launcher/Plugins/Microsoft.PowerToys.Run.Plugin.System/Components/NetworkConnectionProperties.cs#L286-L295",
+        "https://github.com/microsoft/PowerToys/blob/94aa24ba836c630edbd1964edecd4480e710ffdd/src/modules/launcher/Plugins/Microsoft.PowerToys.Run.Plugin.System/Microsoft.PowerToys.Run.Plugin.System.csproj#L19-L26",
+        "https://github.com/microsoft/PowerToys/blob/94aa24ba836c630edbd1964edecd4480e710ffdd/src/modules/launcher/Plugins/Microsoft.PowerToys.Run.Plugin.System.UnitTests/Microsoft.PowerToys.Run.Plugin.System.UnitTests.csproj#L11-L19",
+        "https://github.com/microsoft/PowerToys/blob/94aa24ba836c630edbd1964edecd4480e710ffdd/src/modules/launcher/Plugins/Microsoft.PowerToys.Run.Plugin.System.UnitTests/NetworkConnectionPropertiesTests.cs#L13-L22"
       ],
       "needed": null
     },
     "completeness": {
       "score": 5,
-      "rationale": "The production arithmetic correction is connected to both existing tooltip/detail consumers, and the same diff includes direct regression cases for fractional Gbps plus integer Gbps and Mbps cases, with friend-assembly access and an existing plugin project reference. Core implementation and test integration are present rather than scaffold. The author discloses stand-in-dependent testing; this source assessment does not independently certify compilation, test execution or runtime UI behavior.",
+      "rationale": "The established formatter correction still reaches both adapter/detail displays, with the existing friend-assembly and test-project integration intact. Inspected the new test bytes and old-to-new commit: exactly one added DataRow(1250000000L, \"1.2 Gbps\") now feeds the actual GetFormattedSpeedValue assertion alongside the five existing speed cases. This supplies the previously requested optional midpoint coverage in source without changing production arithmetic. Core implementation and integration are present, not scaffold. The description still lists five cases and author-reported stand-in testing; neither that report nor this source-only reassessment certifies compiler, test-run or UI success.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/blob/4082e06d4758bf966432fb2f8532889568c51b80/src/modules/launcher/Plugins/Microsoft.PowerToys.Run.Plugin.System/Components/NetworkConnectionProperties.cs#L161-L197",
-        "https://github.com/microsoft/PowerToys/blob/4082e06d4758bf966432fb2f8532889568c51b80/src/modules/launcher/Plugins/Microsoft.PowerToys.Run.Plugin.System/Components/NetworkConnectionProperties.cs#L286-L295",
-        "https://github.com/microsoft/PowerToys/blob/4082e06d4758bf966432fb2f8532889568c51b80/src/modules/launcher/Plugins/Microsoft.PowerToys.Run.Plugin.System.UnitTests/NetworkConnectionPropertiesTests.cs#L10-L22",
-        "https://github.com/microsoft/PowerToys/blob/4082e06d4758bf966432fb2f8532889568c51b80/src/modules/launcher/Plugins/Microsoft.PowerToys.Run.Plugin.System.UnitTests/Microsoft.PowerToys.Run.Plugin.System.UnitTests.csproj#L11-L19",
+        "https://github.com/microsoft/PowerToys/blob/94aa24ba836c630edbd1964edecd4480e710ffdd/src/modules/launcher/Plugins/Microsoft.PowerToys.Run.Plugin.System/Components/NetworkConnectionProperties.cs#L161-L197",
+        "https://github.com/microsoft/PowerToys/blob/94aa24ba836c630edbd1964edecd4480e710ffdd/src/modules/launcher/Plugins/Microsoft.PowerToys.Run.Plugin.System/Components/NetworkConnectionProperties.cs#L286-L295",
+        "https://github.com/microsoft/PowerToys/blob/94aa24ba836c630edbd1964edecd4480e710ffdd/src/modules/launcher/Plugins/Microsoft.PowerToys.Run.Plugin.System.UnitTests/NetworkConnectionPropertiesTests.cs#L13-L22",
+        "https://github.com/microsoft/PowerToys/blob/94aa24ba836c630edbd1964edecd4480e710ffdd/src/modules/launcher/Plugins/Microsoft.PowerToys.Run.Plugin.System.UnitTests/Microsoft.PowerToys.Run.Plugin.System.UnitTests.csproj#L11-L19",
+        "https://github.com/microsoft/PowerToys/pull/53080#discussion_r5041421388",
         "https://github.com/microsoft/PowerToys/pull/53080"
       ],
       "needed": null
     },
     "volume": {
-      "score": 5,
-      "rationale": "The actual current-head/current-context review has zero active new proposals: its optional midpoint-coverage comment is already posted. Complete paginated discussion contains one unresolved automatic-origin root with the explicit Pulse marker, no replies and no resolution or acceptance disposition. That posted root still counts once; posting alone does not resolve it. Seven issue comments are CI/intake/trigger discussion, and the sole submitted review has no standalone body finding. Zero distinct new proposals plus one existing unresolved automatic root gives a combined count of one. No atomic group is split; nothing remains to post.",
+      "score": null,
+      "rationale": "Pending the actual complete proposal bundle for head 94aa24ba836c630edbd1964edecd4480e710ffdd and context 2026-12-24T05:42:56Z. The available review/proposal artifact is pinned to old head 4082e06d4758bf966432fb2f8532889568c51b80 and cannot establish zero new proposals for this head. Full live pagination finds one existing automatic Pulse root: its requested midpoint row is present in current source, but GitHub still reports isResolved=false, with no reply or explicit acceptance. It continues to count as one existing unresolved automatic root; source satisfaction is not thread resolution. No hidden general review finding or additional root was found. New/combined counts and final volume score remain null until the real current-head bundle can be deduplicated and audited atomically.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/pull/53080",
         "https://github.com/microsoft/PowerToys/pull/53080#discussion_r5041421388",
-        "https://github.com/microsoft/PowerToys/pull/53080#pullrequestreview-6490256475"
+        "https://github.com/microsoft/PowerToys/blob/94aa24ba836c630edbd1964edecd4480e710ffdd/src/modules/launcher/Plugins/Microsoft.PowerToys.Run.Plugin.System.UnitTests/NetworkConnectionPropertiesTests.cs#L13-L22",
+        "https://github.com/microsoft/PowerToys/pull/53080#pullrequestreview-6490256475",
+        "https://github.com/microsoft/PowerToys/pull/53080"
       ],
       "needed": null
     }
   },
   "agreements": [],
-  "volume": {
-    "raw_proposed": 0,
-    "distinct_new": 0,
-    "existing_unresolved_automatic": 1,
-    "combined": 1,
-    "proposals": [],
-    "existing_comments": [
-      {
-        "url": "https://github.com/microsoft/PowerToys/pull/53080#discussion_r5041421388",
-        "is_resolved": false,
-        "automation_evidence": "The root contains the explicit powertoys-pulse:pr:53080:4082e06d4758bf966432fb2f8532889568c51b80:midpoint-rounding-test marker and exactly reproduces the saved optional proposal. The submitted review and live root identify the same current-head posting. Counted as automatic-origin Pulse feedback under a User account, not inferred from the username."
-      }
-    ]
-  },
+  "volume": null,
   "number": 53080,
   "kind": "pr_assessment"
 }
