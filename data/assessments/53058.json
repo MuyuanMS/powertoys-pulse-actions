@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "policy": "pr-readiness-v3",
+  "phase": "post_review",
+  "head_sha": "fa0f469a25247642281bf0f825b5c3d64c3a9822",
+  "assessed_at": "2026-12-24T04:54:40.0917897+00:00",
+  "source_updated_at": "2026-12-24T03:48:09Z",
+  "decision": "nothing_to_post",
+  "proposal_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+  "maintainer_summary": null,
+  "dimensions": {
+    "feature_behavior": {
+      "score": 5,
+      "rationale": "Restores the established UI-thread notification contract rather than introducing a new user policy. Issue #53048 identifies the pre-registration watcher race; immutable dispatcher binding before watcher activation prevents that fallback choice in UI hosts. Settings refresh, shared settings identity and non-UI GetInstance remain supported. The issue suggests handler marshalling but does not require that particular implementation.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/issues/53048",
+        "https://github.com/microsoft/PowerToys/blob/fa0f469a25247642281bf0f825b5c3d64c3a9822/src/settings-ui/Settings.UI.Library/SettingsRepository%601.cs#L38-L130",
+        "https://github.com/microsoft/PowerToys/blob/fa0f469a25247642281bf0f825b5c3d64c3a9822/src/settings-ui/Settings.UI.UnitTests/ModelsTests/SettingsRepositoryTest.cs#L96-L242"
+      ],
+      "needed": null
+    },
+    "architecture": {
+      "score": 4,
+      "rationale": "Keeps the existing per-settings-type singleton, watcher and dispatcher ownership. The new first-access initializer, explicit rejection of late binding and deferred theme-service creation are bounded lifecycle/API choices inside that architecture, not a new process or threading boundary. Settings App creates the dispatcher-bound repository before ThemeService/MainWindow; Quick Access binds before dependent view models. No material unresolved ownership decision was found; the empty member approval is not treated as explicit architectural agreement.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/blob/fa0f469a25247642281bf0f825b5c3d64c3a9822/src/settings-ui/Settings.UI.Library/SettingsRepository%601.cs#L38-L130",
+        "https://github.com/microsoft/PowerToys/blob/fa0f469a25247642281bf0f825b5c3d64c3a9822/src/settings-ui/Settings.UI/SettingsXAML/App.xaml.cs#L347-L365",
+        "https://github.com/microsoft/PowerToys/blob/fa0f469a25247642281bf0f825b5c3d64c3a9822/src/settings-ui/QuickAccess.UI/Services/QuickAccessFlyoutHost.cs#L37-L54"
+      ],
+      "needed": null
+    },
+    "completeness": {
+      "score": 5,
+      "rationale": "The core initialization fix and both UI host integrations are present across all six changed files. Normal, hidden/OOBE, debug and reopened Settings windows use the factory; ShellPage no longer binds late, and the theme setter safely tolerates pre-service initialization. Focused regression source covers a watcher event before subscription, read/notification dispatch, retry behavior, shared-state preservation and late-binding rejection. Existing exact-head CI and x64/arm64 builds passed. This is source/integration completeness, not a claim of new local compiler or runtime verification.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/blob/fa0f469a25247642281bf0f825b5c3d64c3a9822/src/settings-ui/Settings.UI/SettingsXAML/App.xaml.cs#L347-L365",
+        "https://github.com/microsoft/PowerToys/blob/fa0f469a25247642281bf0f825b5c3d64c3a9822/src/settings-ui/Settings.UI.UnitTests/ModelsTests/SettingsRepositoryTest.cs#L96-L242",
+        "https://github.com/microsoft/PowerToys/blob/fa0f469a25247642281bf0f825b5c3d64c3a9822/src/settings-ui/Settings.UI/SettingsXAML/Views/ShellPage.xaml.cs#L113-L123",
+        "https://github.com/microsoft/PowerToys/blob/fa0f469a25247642281bf0f825b5c3d64c3a9822/src/settings-ui/Settings.UI/ViewModels/GeneralViewModel.cs#L769-L794",
+        "https://github.com/microsoft/PowerToys/pull/53058/checks"
+      ],
+      "needed": null
+    },
+    "volume": {
+      "score": 5,
+      "rationale": "The current-head/current-context final review proposes zero comments and only a human approval action with an empty body. Complete paginated PR review, issue-comment, inline-comment and resolved-thread inventories show one empty approval, no comment roots, no standalone findings and no unresolved automatic roots. There are no proposal duplicates or atomic groups; the combined actual volume is zero.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/pull/53058",
+        "https://github.com/microsoft/PowerToys/pull/53058#pullrequestreview-6490559873"
+      ],
+      "needed": null
+    }
+  },
+  "agreements": [],
+  "volume": {
+    "raw_proposed": 0,
+    "distinct_new": 0,
+    "existing_unresolved_automatic": 0,
+    "combined": 0,
+    "proposals": [],
+    "existing_comments": []
+  },
+  "number": 53058,
+  "kind": "pr_assessment"
+}
