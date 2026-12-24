@@ -90,7 +90,7 @@ window.BOARD_INDEX = {
     "open_issues": 11322,
     "community": 10452,
     "artifacts": 485,
-    "assessments": 131
+    "assessments": 132
   },
   "impact": {
     "as_of": "2026-12-21T12:31:50.9820146+08:00",
@@ -3448,8 +3448,19 @@ window.BOARD_INDEX = {
       "updated_at": "2026-12-24T01:31:59Z",
       "comments": 5,
       "assessment": {
-        "policy": "pr-readiness-v1",
-        "decision": "needs_revalidation"
+        "policy": "pr-readiness-v3",
+        "phase": "preflight",
+        "decision": "hold",
+        "head_sha": "6c409260707a01301e0e680315b9ef470178d67d",
+        "assessed_at": "2026-12-24T01:55:47.7210115+00:00",
+        "source_updated_at": "2026-12-24T01:45:09Z",
+        "scores": {
+          "feature_behavior": 4,
+          "architecture": 2,
+          "completeness": 4,
+          "volume": null
+        },
+        "eligibility_scope": "standard"
       }
     },
     {
@@ -386146,7 +386157,22 @@ window.BOARD_INDEX = {
       "priority": null,
       "review_decision": null,
       "ci_state": null,
-      "merge_state": null
+      "merge_state": null,
+      "assessment": {
+        "policy": "pr-readiness-v3",
+        "phase": "preflight",
+        "decision": "awaiting_review",
+        "head_sha": "23db6e0f8683a6ece609c34cd667d3bf39bf32d7",
+        "assessed_at": "2026-12-24T01:54:16.8755765+00:00",
+        "source_updated_at": "2026-12-23T07:24:19Z",
+        "scores": {
+          "feature_behavior": 4,
+          "architecture": 4,
+          "completeness": 4,
+          "volume": null
+        },
+        "eligibility_scope": "standard"
+      }
     },
     {
       "id": "pr-53058",
@@ -386325,6 +386351,7 @@ window.BOARD_INDEX = {
     53036,
     53034,
     53060,
-    53080
+    53080,
+    53059
   ]
 };
