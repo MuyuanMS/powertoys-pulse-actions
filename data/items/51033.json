@@ -6,14 +6,14 @@
   "title": "[FancyZones] Fix Hyper-V VM guest resolution not following the zone when snapping VMConnect",
   "url": "https://github.com/microsoft/PowerToys/pull/51033",
   "track": "review",
-  "stage": "review_in_progress",
-  "owes": "reviewer",
+  "stage": "review_drafted",
+  "owes": "operator",
   "pending_author": false,
   "generated_at": "2026-11-06T06:55:29Z",
-  "evaluated_at": "2026-12-24T03:13:38.2554549+00:00",
+  "evaluated_at": "2026-12-24T03:35:09.1934189+00:00",
   "source_updated_at": "2026-12-17T22:01:21Z",
   "head_sha": "8476819f208f86917754c8c6ef7fc550b9b765bb",
-  "needs_revalidation": true,
+  "needs_revalidation": false,
   "proposed_comments": [
     {
       "id": "demo-fixed-vmconnect-behavior",
@@ -29,9 +29,40 @@
         "score": 98,
         "rationale": "The current full PR body, both comments and linked issue were checked; manual validation is documented, but no post-fix clip is attached."
       }
+    },
+    {
+      "id": "qualify-conditional-drag-end-wait",
+      "kind": "companion",
+      "title": "Qualify the existing-wait comparison in the PR description",
+      "severity": "low",
+      "in_diff": false,
+      "out_of_diff_reason": "The requested edit is to the PR description, specifically its \"Limiting the wait\" explanation, which has no source-diff RIGHT-side anchor. The source references establish the documentation correction; no in-repository implementation or comment change is requested.",
+      "body": "### Qualify the existing-wait comparison in the PR description (optional)\r\n\r\n**Severity:** `low`\r\n\r\n**Affected code:** `WindowMouseSnap::MoveSizeEnd` and `ResetWindowTransparency` in `src/modules/fancyzones/FancyZonesLib/WindowMouseSnap.cpp`, plus `FancyZonesWindowUtils::SizeWindowToRect` in `WindowUtils.cpp`.\r\n\r\n**Problem:** The \"Limiting the wait\" explanation compares the synchronous placement with an existing drag-end `SetWindowLong` wait. That style-restoration call is conditional on both `makeDraggedWindowTransparent` and `transparencySet`, while `MoveSizeEnd` passes `afterDrag=true` independently of those guards. The existing-wait comparison therefore does not cover dragging with transparency disabled.\r\n\r\n**Why it matters:** The resize-before-exit ordering rationale is clear, but the comparison reads more broadly than the conditional cleanup actually is. This is an optional clarification of the documented tradeoff, not a reported hang or a request to make placement asynchronous.\r\n\r\n**Suggested change:**\r\n1. Qualify that sentence in the PR description: the existing style-restoration wait applies when transparency is enabled and was successfully applied.\r\n2. Explicitly distinguish the 100 ms entry-message timeout from the following synchronous placement; it is not an end-to-end timeout for the drag-end operation.\r\n\r\n**Verification:** Compare the revised explanation with the guards in `ResetWindowTransparency` and the `afterDrag` forwarding in `MoveSizeEnd` and `WorkArea::Snap`. No implementation change or additional VMConnect recording is requested.",
+      "confidence": {
+        "score": 92,
+        "rationale": "Exact-head caller and cleanup guards establish the configuration distinction; the request is explicitly optional documentation and makes no reproduced-runtime claim."
+      }
     }
   ],
-  "actions": [],
+  "actions": [
+    {
+      "id": "review-optional-conditional-wait-note",
+      "type": "post_review",
+      "label": "Review optional general note",
+      "note": "Optional PR-description clarification; no code change or new demonstration requested.",
+      "primary": true,
+      "review": {
+        "event": "COMMENT",
+        "head_sha": "8476819f208f86917754c8c6ef7fc550b9b765bb",
+        "repository": "microsoft/PowerToys",
+        "pr": 51033,
+        "comment_ids": [
+          "qualify-conditional-drag-end-wait"
+        ],
+        "body_prefix": ""
+      }
+    }
+  ],
   "author_wait_evidence": [
     {
       "kind": "posted_review",

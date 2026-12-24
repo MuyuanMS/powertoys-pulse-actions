@@ -7,26 +7,11 @@
   "stage": "review_in_progress",
   "owes": "us",
   "pending_author": false,
-  "generated_at": "2026-12-24T02:21:19.086009+00:00",
-  "evaluated_at": "2026-12-24T02:21:19.086009+00:00",
-  "source_updated_at": "2026-12-11T06:51:35Z",
+  "generated_at": "2026-12-24T03:36:31.4764604+00:00",
+  "evaluated_at": "2026-12-24T03:36:31.4764604+00:00",
+  "source_updated_at": "2026-12-24T03:19:31Z",
   "head_sha": "a3d8a6b5c7fe26b4157de3ee08dda195778932ce",
   "proposed_comments": [
-    {
-      "id": "composition-frame-query-recovery",
-      "kind": "inline",
-      "title": "Restore border visibility after a failed frame query",
-      "severity": "medium",
-      "path": "src/modules/alwaysontop/AlwaysOnTop/WindowBorder.cpp",
-      "line": 221,
-      "side": "RIGHT",
-      "in_diff": true,
-      "body": "### Restore border visibility after a failed frame query\n\n`UpdateCompositionBorder` hides the existing border when `DwmGetWindowAttribute` fails, but a later successful refresh calls only `CompositionBorder::Update`. That method updates geometry without showing the HWND or resetting the hidden state. If the query fails once while the same border host is retained, successful timer ticks therefore do not make that border visible again.\n\nPlease make recovery explicit: either preserve visibility when skipping a failed query, or restore it after the next successful refresh without undoing intentional lifecycle hiding/removal. Add a focused regression covering an initially visible border, a failed frame query, and subsequent successful refreshes on the same host. This is a source-level control-flow finding, not a claim that the transient failure has been reproduced.",
-      "confidence": {
-        "score": 94,
-        "rationale": "Medium, conditional correctness failure for a retained visible host after a bounds-query failure; no reproduced frequency, high-severity outage, or runtime certification claimed."
-      }
-    },
     {
       "id": "composition-registration-diagnostics",
       "kind": "inline",
@@ -77,7 +62,7 @@
     {
       "id": "review-composition-border",
       "type": "post_review",
-      "label": "Review border recovery and optional diagnostics",
+      "label": "Review three optional border improvements",
       "note": "Draft comments for selection and approval.",
       "primary": true,
       "review": {
@@ -86,7 +71,6 @@
         "repository": "microsoft/PowerToys",
         "pr": 51995,
         "comment_ids": [
-          "composition-frame-query-recovery",
           "composition-registration-diagnostics",
           "composition-border-only-ordering",
           "composition-apartment-startup-diagnostics"
@@ -95,6 +79,6 @@
     }
   ],
   "freshness": {
-    "checkpoint_at": "2026-12-24T02:21:19.086009+00:00"
+    "checkpoint_at": "2026-12-24T03:36:31.4764604+00:00"
   }
 }
