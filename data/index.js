@@ -7930,8 +7930,19 @@ window.BOARD_INDEX = {
         "label": "Post optional general fixture note"
       },
       "assessment": {
-        "policy": "pr-readiness-v1",
-        "decision": "needs_revalidation"
+        "policy": "pr-readiness-v3",
+        "phase": "preflight",
+        "decision": "awaiting_review",
+        "head_sha": "be61aa72af209e46adda56632259490bb2e46dda",
+        "assessed_at": "2026-12-24T09:57:10.374401+00:00",
+        "source_updated_at": "2026-12-24T09:54:34Z",
+        "scores": {
+          "feature_behavior": 5,
+          "architecture": 4,
+          "completeness": 4,
+          "volume": null
+        },
+        "eligibility_scope": "standard"
       }
     },
     {
@@ -386200,6 +386211,7 @@ window.BOARD_INDEX = {
     53004,
     53007
   ],
+  "pr_inventory_updated_at": "2026-12-24T09:48:48.1185502+00:00",
   "assessment_numbers": [
     52980,
     52979,
@@ -386330,6 +386342,5 @@ window.BOARD_INDEX = {
     53060,
     53098,
     53097
-  ],
-  "pr_inventory_updated_at": "2026-12-24T09:48:48.1185502+00:00"
+  ]
 };
