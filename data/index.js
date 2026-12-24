@@ -86,11 +86,11 @@ window.BOARD_INDEX = {
   },
   "counts": {
     "investigations": 8,
-    "open_prs": 262,
+    "open_prs": 264,
     "open_issues": 11322,
     "community": 10452,
-    "artifacts": 487,
-    "assessments": 131
+    "artifacts": 485,
+    "assessments": 129
   },
   "impact": {
     "as_of": "2026-12-21T12:31:50.9820146+08:00",
@@ -109,7 +109,6 @@ window.BOARD_INDEX = {
     52951,
     52935,
     52929,
-    52928,
     52914,
     52905,
     52902,
@@ -582,7 +581,6 @@ window.BOARD_INDEX = {
     17589,
     17543,
     53020,
-    53021,
     53024,
     53036,
     53034,
@@ -1115,38 +1113,6 @@ window.BOARD_INDEX = {
       }
     },
     {
-      "track": null,
-      "stage": null,
-      "owes": "us",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": false,
-      "agent_status": "none",
-      "issue_type": null,
-      "proposed_open": 0,
-      "primary_action": null,
-      "priority": null,
-      "review_decision": "REVIEW_REQUIRED",
-      "ci_state": null,
-      "merge_state": "BLOCKED",
-      "id": "pr-52942",
-      "kind": "pr",
-      "number": 52942,
-      "url": "https://github.com/microsoft/PowerToys/pull/52942",
-      "title": "[CI] Phase 1 pipeline caching, slim PR artifacts, and nightly/installer cleanup",
-      "author": "moooyo",
-      "state": "open",
-      "is_draft": true,
-      "is_community": false,
-      "mine": false,
-      "is_cmdpal": false,
-      "labels": [],
-      "assignees": [],
-      "created_at": "2026-12-18T05:13:54Z",
-      "updated_at": "2026-12-18T05:13:54Z",
-      "comments": 0
-    },
-    {
       "track": "review",
       "stage": "completed_no_action",
       "owes": "none",
@@ -1263,73 +1229,11 @@ window.BOARD_INDEX = {
       ],
       "assignees": [],
       "created_at": "2026-12-17T15:34:41Z",
-      "updated_at": "2026-12-17T15:35:03Z",
-      "comments": 1,
+      "updated_at": "2026-12-23T10:05:08Z",
+      "comments": 4,
       "assessment": {
-        "policy": "pr-readiness-v3",
-        "phase": "post_review",
-        "decision": "nothing_to_post",
-        "head_sha": "d1a2a6091107e1f680661d405fc7d993a61a4bc2",
-        "assessed_at": "2026-12-18T04:36:09.2897820+00:00",
-        "source_updated_at": "2026-12-17T15:35:03Z",
-        "scores": {
-          "feature_behavior": 5,
-          "architecture": 5,
-          "completeness": 5,
-          "volume": 5
-        },
-        "eligibility_scope": "standard"
-      }
-    },
-    {
-      "issue_type": null,
-      "priority": null,
-      "review_decision": "REVIEW_REQUIRED",
-      "ci_state": null,
-      "merge_state": "BLOCKED",
-      "track": "review",
-      "stage": "completed_no_action",
-      "owes": "none",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": true,
-      "agent_status": "review",
-      "proposed_open": 0,
-      "primary_action": null,
-      "needs_revalidation": false,
-      "id": "pr-52928",
-      "kind": "pr",
-      "number": 52928,
-      "url": "https://github.com/microsoft/PowerToys/pull/52928",
-      "title": "[PT Run][TimeDate] Show the RFC1123 result in UTC",
-      "author": "rahulhansraj-repo",
-      "state": "open",
-      "is_draft": false,
-      "is_community": true,
-      "mine": false,
-      "is_cmdpal": false,
-      "labels": [
-        "Product-PowerToys Run",
-        "Ready for review"
-      ],
-      "assignees": [],
-      "created_at": "2026-12-17T15:26:48Z",
-      "updated_at": "2026-12-23T02:58:14Z",
-      "comments": 7,
-      "assessment": {
-        "policy": "pr-readiness-v3",
-        "phase": "post_review",
-        "decision": "nothing_to_post",
-        "head_sha": "6308642a3ffedd236e5d497cda691e653df6ff20",
-        "assessed_at": "2026-12-23T03:16:26.4885314+00:00",
-        "source_updated_at": "2026-12-23T02:58:14Z",
-        "scores": {
-          "feature_behavior": 5,
-          "architecture": 5,
-          "completeness": 5,
-          "volume": 5
-        },
-        "eligibility_scope": "standard"
+        "policy": "pr-readiness-v1",
+        "decision": "needs_revalidation"
       }
     },
     {
@@ -1714,7 +1618,7 @@ window.BOARD_INDEX = {
       "kind": "pr",
       "number": 52839,
       "url": "https://github.com/microsoft/PowerToys/pull/52839",
-      "title": "Update DesktopFlyouts to v4.1",
+      "title": "Update DesktopFlyouts to v4.2",
       "author": "0x5bfa",
       "state": "open",
       "is_draft": true,
@@ -1726,7 +1630,7 @@ window.BOARD_INDEX = {
       ],
       "assignees": [],
       "created_at": "2026-12-15T06:42:26Z",
-      "updated_at": "2026-12-15T07:33:24Z",
+      "updated_at": "2026-12-24T00:31:44Z",
       "comments": 2
     },
     {
@@ -2133,8 +2037,8 @@ window.BOARD_INDEX = {
       ],
       "assignees": [],
       "created_at": "2026-12-12T22:33:32Z",
-      "updated_at": "2026-12-18T12:00:08Z",
-      "comments": 6
+      "updated_at": "2026-12-23T23:45:40Z",
+      "comments": 7
     },
     {
       "track": null,
@@ -2671,22 +2575,11 @@ window.BOARD_INDEX = {
         "MuyuanMS"
       ],
       "created_at": "2026-12-12T10:38:02Z",
-      "updated_at": "2026-12-21T06:54:53Z",
-      "comments": 6,
+      "updated_at": "2026-12-23T06:06:29Z",
+      "comments": 8,
       "assessment": {
-        "policy": "pr-readiness-v3",
-        "phase": "post_review",
-        "decision": "nothing_to_post",
-        "head_sha": "b316b2f85e9d0c72cbddae8183b437274c41a089",
-        "assessed_at": "2026-12-21T07:30:50.5058340+00:00",
-        "source_updated_at": "2026-12-21T06:54:53Z",
-        "scores": {
-          "feature_behavior": 5,
-          "architecture": 5,
-          "completeness": 5,
-          "volume": 5
-        },
-        "eligibility_scope": "standard"
+        "policy": "pr-readiness-v1",
+        "decision": "needs_revalidation"
       }
     },
     {
@@ -3094,22 +2987,11 @@ window.BOARD_INDEX = {
         "MuyuanMS"
       ],
       "created_at": "2026-12-11T08:18:46Z",
-      "updated_at": "2026-12-21T07:59:50Z",
-      "comments": 4,
+      "updated_at": "2026-12-23T06:05:59Z",
+      "comments": 6,
       "assessment": {
-        "policy": "pr-readiness-v3",
-        "phase": "post_review",
-        "decision": "nothing_to_post",
-        "head_sha": "be525d1d308a5bc9c8445554821aef80d7f03895",
-        "assessed_at": "2026-12-21T08:09:13.929475+00:00",
-        "source_updated_at": "2026-12-21T07:59:50Z",
-        "scores": {
-          "feature_behavior": 5,
-          "architecture": 5,
-          "completeness": 5,
-          "volume": 5
-        },
-        "eligibility_scope": "standard"
+        "policy": "pr-readiness-v1",
+        "decision": "needs_revalidation"
       }
     },
     {
@@ -3535,18 +3417,6 @@ window.BOARD_INDEX = {
       "review_decision": "REVIEW_REQUIRED",
       "ci_state": null,
       "merge_state": "BLOCKED",
-      "id": "pr-52541",
-      "kind": "pr",
-      "number": 52541,
-      "url": "https://github.com/microsoft/PowerToys/pull/52541",
-      "author": "MuyuanMS",
-      "state": "open",
-      "is_community": false,
-      "mine": true,
-      "is_cmdpal": false,
-      "assignees": [],
-      "created_at": "2026-12-04T08:59:12Z",
-      "comments": 5,
       "track": "review",
       "stage": "awaiting_author",
       "owes": "author",
@@ -3554,31 +3424,32 @@ window.BOARD_INDEX = {
       "waiting_since": "2026-12-23T03:34:52Z",
       "has_artifact": true,
       "agent_status": "review",
+      "proposed_open": 0,
+      "primary_action": null,
+      "needs_revalidation": true,
+      "id": "pr-52541",
+      "kind": "pr",
+      "number": 52541,
+      "url": "https://github.com/microsoft/PowerToys/pull/52541",
       "title": "PowerScripts: Make Advanced Paste scriptable with a reusable host (Part 1)",
-      "updated_at": "2026-12-23T03:34:53Z",
+      "author": "MuyuanMS",
+      "state": "open",
       "is_draft": false,
+      "is_community": false,
+      "mine": true,
+      "is_cmdpal": false,
       "labels": [
         "Product-Advanced Paste",
         "Product-Mouse Without Borders",
         "Ready for review"
       ],
-      "proposed_open": 0,
-      "primary_action": null,
-      "needs_revalidation": true,
+      "assignees": [],
+      "created_at": "2026-12-04T08:59:12Z",
+      "updated_at": "2026-12-24T01:31:59Z",
+      "comments": 5,
       "assessment": {
-        "policy": "pr-readiness-v3",
-        "phase": "post_review",
-        "decision": "hold",
-        "head_sha": "bb58566c015f7612050546721de72ffacf77691d",
-        "assessed_at": "2026-12-23T04:16:43.9202830+00:00",
-        "source_updated_at": "2026-12-23T03:34:53Z",
-        "scores": {
-          "feature_behavior": 4,
-          "architecture": 2,
-          "completeness": 4,
-          "volume": 5
-        },
-        "eligibility_scope": "standard"
+        "policy": "pr-readiness-v1",
+        "decision": "needs_revalidation"
       }
     },
     {
@@ -4041,22 +3912,11 @@ window.BOARD_INDEX = {
       ],
       "assignees": [],
       "created_at": "2026-12-01T18:33:39Z",
-      "updated_at": "2026-12-22T10:38:22Z",
-      "comments": 4,
+      "updated_at": "2026-12-23T06:13:44Z",
+      "comments": 6,
       "assessment": {
-        "policy": "pr-readiness-v3",
-        "phase": "preflight",
-        "decision": "awaiting_review",
-        "head_sha": "c6214336f40d9f906e27b279dc543ab8cffa9a4e",
-        "assessed_at": "2026-12-23T02:08:18.4711065+00:00",
-        "source_updated_at": "2026-12-22T10:38:22Z",
-        "scores": {
-          "feature_behavior": 4,
-          "architecture": 4,
-          "completeness": 4,
-          "volume": null
-        },
-        "eligibility_scope": "standard"
+        "policy": "pr-readiness-v1",
+        "decision": "needs_revalidation"
       }
     },
     {
@@ -5486,22 +5346,11 @@ window.BOARD_INDEX = {
       ],
       "assignees": [],
       "created_at": "2026-11-16T07:57:02Z",
-      "updated_at": "2026-11-27T12:58:47Z",
+      "updated_at": "2026-12-23T10:21:14Z",
       "comments": 2,
       "assessment": {
         "policy": "pr-readiness-v1",
-        "phase": "post_review",
-        "decision": "nothing_to_post",
-        "head_sha": "98fdd1397764ef7a50a9084162697bafb64bbbce",
-        "assessed_at": "2026-12-15T03:28:34.2897262Z",
-        "source_updated_at": "2026-11-27T12:58:47Z",
-        "scores": {
-          "feature_behavior": 4,
-          "architecture": 5,
-          "completeness": 4,
-          "volume": 5
-        },
-        "eligibility_scope": "standard"
+        "decision": "needs_revalidation"
       }
     },
     {
@@ -6108,22 +5957,11 @@ window.BOARD_INDEX = {
       ],
       "assignees": [],
       "created_at": "2026-11-10T08:12:42Z",
-      "updated_at": "2026-12-22T16:37:58Z",
+      "updated_at": "2026-12-24T01:32:05Z",
       "comments": 4,
       "assessment": {
-        "policy": "pr-readiness-v3",
-        "phase": "post_review",
-        "decision": "nothing_to_post",
-        "head_sha": "c992f669d2ad460aa6ca1e9265c260cf70ecfa8c",
-        "assessed_at": "2026-12-23T02:15:51.0300199+00:00",
-        "source_updated_at": "2026-12-22T16:37:58Z",
-        "scores": {
-          "feature_behavior": 5,
-          "architecture": 5,
-          "completeness": 4,
-          "volume": 5
-        },
-        "eligibility_scope": "standard"
+        "policy": "pr-readiness-v1",
+        "decision": "needs_revalidation"
       }
     },
     {
@@ -6523,22 +6361,11 @@ window.BOARD_INDEX = {
       ],
       "assignees": [],
       "created_at": "2026-11-05T08:48:51Z",
-      "updated_at": "2026-11-05T08:49:14Z",
+      "updated_at": "2026-12-23T07:48:06Z",
       "comments": 2,
       "assessment": {
         "policy": "pr-readiness-v1",
-        "phase": "post_review",
-        "decision": "needs_context",
-        "head_sha": "466dfe760a15e5b64dbab04a89f6cf301d8c667a",
-        "assessed_at": "2026-12-14T03:48:53.8937479Z",
-        "source_updated_at": "2026-11-05T08:49:14Z",
-        "scores": {
-          "feature_behavior": 3,
-          "architecture": 5,
-          "completeness": 4,
-          "volume": 5
-        },
-        "eligibility_scope": "standard"
+        "decision": "needs_revalidation"
       }
     },
     {
@@ -8106,8 +7933,8 @@ window.BOARD_INDEX = {
       ],
       "assignees": [],
       "created_at": "2026-10-24T01:38:48Z",
-      "updated_at": "2026-12-22T23:08:01Z",
-      "comments": 2
+      "updated_at": "2026-12-24T00:47:47Z",
+      "comments": 4
     },
     {
       "track": null,
@@ -10795,22 +10622,11 @@ window.BOARD_INDEX = {
         "moooyo"
       ],
       "created_at": "2026-08-17T02:07:28Z",
-      "updated_at": "2026-12-22T04:06:56Z",
-      "comments": 21,
+      "updated_at": "2026-12-23T08:17:26Z",
+      "comments": 22,
       "assessment": {
-        "policy": "pr-readiness-v3",
-        "phase": "preflight",
-        "decision": "awaiting_review",
-        "head_sha": "16afe5a0241e09f7da5734040e54ab8cbcf06e32",
-        "assessed_at": "2026-12-22T04:14:04.158146+00:00",
-        "source_updated_at": "2026-12-22T04:06:56Z",
-        "scores": {
-          "feature_behavior": 4,
-          "architecture": 4,
-          "completeness": 4,
-          "volume": null
-        },
-        "eligibility_scope": "standard"
+        "policy": "pr-readiness-v1",
+        "decision": "needs_revalidation"
       }
     },
     {
@@ -11104,22 +10920,11 @@ window.BOARD_INDEX = {
       ],
       "assignees": [],
       "created_at": "2026-07-11T21:23:17Z",
-      "updated_at": "2026-12-19T01:50:38Z",
-      "comments": 60,
+      "updated_at": "2026-12-23T05:42:27Z",
+      "comments": 61,
       "assessment": {
-        "policy": "pr-readiness-v3",
-        "phase": "preflight",
-        "decision": "awaiting_review",
-        "head_sha": "51873d2aeaebf4b69268acaa2d0eb2eb97b830cf",
-        "assessed_at": "2026-12-20T14:47:44.9055610+00:00",
-        "source_updated_at": "2026-12-19T01:50:38Z",
-        "scores": {
-          "feature_behavior": 5,
-          "architecture": 4,
-          "completeness": 4,
-          "volume": null
-        },
-        "eligibility_scope": "standard"
+        "policy": "pr-readiness-v1",
+        "decision": "needs_revalidation"
       }
     },
     {
@@ -385821,60 +385626,6 @@ window.BOARD_INDEX = {
       "ci_state": null,
       "merge_state": null,
       "track": "review",
-      "stage": "review_ready",
-      "owes": "us",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": true,
-      "agent_status": "review",
-      "proposed_open": 0,
-      "primary_action": {
-        "type": "approve",
-        "label": "Approve"
-      },
-      "needs_revalidation": false,
-      "id": "pr-53021",
-      "kind": "pr",
-      "number": 53021,
-      "url": "https://github.com/microsoft/PowerToys/pull/53021",
-      "title": "docs: use HTTPS for MSDN link in InputHook.cs",
-      "author": "Robotcell",
-      "state": "open",
-      "is_draft": false,
-      "is_community": true,
-      "mine": false,
-      "is_cmdpal": false,
-      "labels": [
-        "Product-Mouse Without Borders",
-        "Ready for review"
-      ],
-      "assignees": [],
-      "created_at": "2026-12-21T08:34:21Z",
-      "updated_at": "2026-12-22T05:09:49Z",
-      "comments": 4,
-      "assessment": {
-        "policy": "pr-readiness-v3",
-        "phase": "post_review",
-        "decision": "nothing_to_post",
-        "head_sha": "5e49de04cf5aca82b5814ca05fd56dc1544d764e",
-        "assessed_at": "2026-12-22T05:46:07.7895436+00:00",
-        "source_updated_at": "2026-12-22T05:09:49Z",
-        "scores": {
-          "feature_behavior": 5,
-          "architecture": 5,
-          "completeness": 5,
-          "volume": 5
-        },
-        "eligibility_scope": "standard"
-      }
-    },
-    {
-      "issue_type": null,
-      "priority": null,
-      "review_decision": null,
-      "ci_state": null,
-      "merge_state": null,
-      "track": "review",
       "stage": "completed_no_action",
       "owes": "none",
       "pending_author": false,
@@ -386074,18 +385825,6 @@ window.BOARD_INDEX = {
       "review_decision": null,
       "ci_state": null,
       "merge_state": null,
-      "id": "pr-53034",
-      "kind": "pr",
-      "number": 53034,
-      "url": "https://github.com/microsoft/PowerToys/pull/53034",
-      "author": "seifheakal",
-      "state": "open",
-      "is_community": true,
-      "mine": false,
-      "is_cmdpal": false,
-      "assignees": [],
-      "created_at": "2026-12-22T08:18:38Z",
-      "comments": 1,
       "track": "review",
       "stage": "awaiting_review_approval",
       "owes": "us",
@@ -386093,18 +385832,30 @@ window.BOARD_INDEX = {
       "waiting_since": null,
       "has_artifact": true,
       "agent_status": "review",
-      "title": "[Workspaces] Let \"Launch as administrator\" be cleared for elevated apps",
-      "updated_at": "2026-12-22T08:19:03Z",
-      "is_draft": false,
-      "labels": [
-        "Product-Workspaces",
-        "Ready for review"
-      ],
       "proposed_open": 1,
       "primary_action": {
         "type": "post_review",
         "label": "Review optional test-name clarification"
       },
+      "id": "pr-53034",
+      "kind": "pr",
+      "number": 53034,
+      "url": "https://github.com/microsoft/PowerToys/pull/53034",
+      "title": "[Workspaces] Let \"Launch as administrator\" be cleared for elevated apps",
+      "author": "seifheakal",
+      "state": "open",
+      "is_draft": false,
+      "is_community": true,
+      "mine": false,
+      "is_cmdpal": false,
+      "labels": [
+        "Product-Workspaces",
+        "Ready for review"
+      ],
+      "assignees": [],
+      "created_at": "2026-12-22T08:18:38Z",
+      "updated_at": "2026-12-22T08:19:03Z",
+      "comments": 1,
       "assessment": {
         "policy": "pr-readiness-v3",
         "phase": "post_review",
@@ -386191,11 +385942,183 @@ window.BOARD_INDEX = {
       "comments": 0
     },
     {
+      "track": null,
+      "stage": null,
+      "owes": "us",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": false,
+      "agent_status": "none",
+      "issue_type": null,
+      "proposed_open": 0,
+      "primary_action": null,
+      "priority": null,
+      "review_decision": null,
+      "ci_state": null,
+      "merge_state": null,
       "id": "pr-53055",
       "kind": "pr",
       "number": 53055,
       "url": "https://github.com/microsoft/PowerToys/pull/53055",
       "title": "[PowerDisplay] Keep MonitorNumber in sync across topology changes and Identify",
+      "author": "moooyo",
+      "state": "open",
+      "is_draft": true,
+      "is_community": false,
+      "mine": false,
+      "is_cmdpal": false,
+      "labels": [
+        "Product-PowerDisplay"
+      ],
+      "assignees": [],
+      "created_at": "2026-12-23T03:35:10Z",
+      "updated_at": "2026-12-23T03:35:32Z",
+      "comments": 0
+    },
+    {
+      "id": "pr-53080",
+      "kind": "pr",
+      "number": 53080,
+      "url": "https://github.com/microsoft/PowerToys/pull/53080",
+      "title": "[PT Run][System] Show the decimals of Gbps adapter speeds",
+      "author": "rahulhansraj-repo",
+      "state": "open",
+      "is_draft": false,
+      "is_community": true,
+      "mine": false,
+      "is_cmdpal": false,
+      "track": null,
+      "stage": null,
+      "owes": "us",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": false,
+      "agent_status": "none",
+      "issue_type": null,
+      "proposed_open": 0,
+      "primary_action": null,
+      "labels": [
+        "Product-PowerToys Run",
+        "Ready for review"
+      ],
+      "assignees": [],
+      "created_at": "2026-12-23T17:21:34Z",
+      "updated_at": "2026-12-23T17:34:04Z",
+      "comments": 5,
+      "priority": null,
+      "review_decision": null,
+      "ci_state": null,
+      "merge_state": null
+    },
+    {
+      "id": "pr-53061",
+      "kind": "pr",
+      "number": 53061,
+      "url": "https://github.com/microsoft/PowerToys/pull/53061",
+      "title": "[Runner] Check for and install updates from the tray menu",
+      "author": "niels9001",
+      "state": "open",
+      "is_draft": true,
+      "is_community": false,
+      "mine": false,
+      "is_cmdpal": false,
+      "track": null,
+      "stage": null,
+      "owes": "us",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": false,
+      "agent_status": "none",
+      "issue_type": null,
+      "proposed_open": 0,
+      "primary_action": null,
+      "labels": [
+        "Product-General"
+      ],
+      "assignees": [],
+      "created_at": "2026-12-23T06:22:30Z",
+      "updated_at": "2026-12-23T06:22:53Z",
+      "comments": 0,
+      "priority": null,
+      "review_decision": null,
+      "ci_state": null,
+      "merge_state": null
+    },
+    {
+      "id": "pr-53060",
+      "kind": "pr",
+      "number": 53060,
+      "url": "https://github.com/microsoft/PowerToys/pull/53060",
+      "title": "[ImageResizer] Add .tga image format support",
+      "author": "ychph",
+      "state": "open",
+      "is_draft": false,
+      "is_community": true,
+      "mine": false,
+      "is_cmdpal": false,
+      "track": null,
+      "stage": null,
+      "owes": "us",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": false,
+      "agent_status": "none",
+      "issue_type": null,
+      "proposed_open": 0,
+      "primary_action": null,
+      "labels": [
+        "Product-Image Resizer",
+        "Ready for review"
+      ],
+      "assignees": [],
+      "created_at": "2026-12-23T05:59:18Z",
+      "updated_at": "2026-12-23T06:14:51Z",
+      "comments": 2,
+      "priority": null,
+      "review_decision": null,
+      "ci_state": null,
+      "merge_state": null
+    },
+    {
+      "id": "pr-53059",
+      "kind": "pr",
+      "number": 53059,
+      "url": "https://github.com/microsoft/PowerToys/pull/53059",
+      "title": "docs(skills): add Screen Ruler verification profile, checklist, and fixture",
+      "author": "LegendaryBlair",
+      "state": "open",
+      "is_draft": false,
+      "is_community": false,
+      "mine": false,
+      "is_cmdpal": false,
+      "track": null,
+      "stage": null,
+      "owes": "us",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": false,
+      "agent_status": "none",
+      "issue_type": null,
+      "proposed_open": 0,
+      "primary_action": null,
+      "labels": [
+        "Ready for review"
+      ],
+      "assignees": [],
+      "created_at": "2026-12-23T05:17:58Z",
+      "updated_at": "2026-12-23T07:24:19Z",
+      "comments": 1,
+      "priority": null,
+      "review_decision": null,
+      "ci_state": null,
+      "merge_state": null
+    },
+    {
+      "id": "pr-53058",
+      "kind": "pr",
+      "number": 53058,
+      "url": "https://github.com/microsoft/PowerToys/pull/53058",
+      "title": "[Settings] Bind the reload dispatcher before starting the watcher",
       "author": "moooyo",
       "state": "open",
       "is_draft": true,
@@ -386213,11 +386136,11 @@ window.BOARD_INDEX = {
       "proposed_open": 0,
       "primary_action": null,
       "labels": [
-        "Product-PowerDisplay"
+        "Product-Settings"
       ],
       "assignees": [],
-      "created_at": "2026-12-23T03:35:10Z",
-      "updated_at": "2026-12-23T03:35:32Z",
+      "created_at": "2026-12-23T05:12:27Z",
+      "updated_at": "2026-12-23T09:28:41Z",
       "comments": 0,
       "priority": null,
       "review_decision": null,
@@ -386235,7 +386158,6 @@ window.BOARD_INDEX = {
     53004,
     53007
   ],
-  "pr_inventory_updated_at": "2026-12-23T04:03:51.4480064+00:00",
   "assessment_numbers": [
     52980,
     52979,
@@ -386246,7 +386168,6 @@ window.BOARD_INDEX = {
     52951,
     52935,
     52929,
-    52928,
     52914,
     52905,
     52902,
@@ -386362,11 +386283,11 @@ window.BOARD_INDEX = {
     47871,
     46056,
     45972,
-    53021,
     53020,
     53024,
     53046,
     53036,
     53034
-  ]
+  ],
+  "pr_inventory_updated_at": "2026-12-24T01:32:18.2993686+00:00"
 };
