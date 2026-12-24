@@ -7,13 +7,94 @@
   "stage": "review_in_progress",
   "owes": "us",
   "pending_author": false,
-  "generated_at": "2026-12-17T10:24:24.5208020+00:00",
-  "evaluated_at": "2026-12-17T10:24:24.5208020+00:00",
+  "generated_at": "2026-12-24T02:21:19.086009+00:00",
+  "evaluated_at": "2026-12-24T02:21:19.086009+00:00",
   "source_updated_at": "2026-12-11T06:51:35Z",
   "head_sha": "a3d8a6b5c7fe26b4157de3ee08dda195778932ce",
-  "proposed_comments": [],
-  "actions": [],
+  "proposed_comments": [
+    {
+      "id": "composition-frame-query-recovery",
+      "kind": "inline",
+      "title": "Restore border visibility after a failed frame query",
+      "severity": "medium",
+      "path": "src/modules/alwaysontop/AlwaysOnTop/WindowBorder.cpp",
+      "line": 221,
+      "side": "RIGHT",
+      "in_diff": true,
+      "body": "### Restore border visibility after a failed frame query\n\n`UpdateCompositionBorder` hides the existing border when `DwmGetWindowAttribute` fails, but a later successful refresh calls only `CompositionBorder::Update`. That method updates geometry without showing the HWND or resetting the hidden state. If the query fails once while the same border host is retained, successful timer ticks therefore do not make that border visible again.\n\nPlease make recovery explicit: either preserve visibility when skipping a failed query, or restore it after the next successful refresh without undoing intentional lifecycle hiding/removal. Add a focused regression covering an initially visible border, a failed frame query, and subsequent successful refreshes on the same host. This is a source-level control-flow finding, not a claim that the transient failure has been reproduced.",
+      "confidence": {
+        "score": 94,
+        "rationale": "Medium, conditional correctness failure for a retained visible host after a bounds-query failure; no reproduced frequency, high-severity outage, or runtime certification claimed."
+      }
+    },
+    {
+      "id": "composition-registration-diagnostics",
+      "kind": "inline",
+      "title": "Optional: distinguish window-class registration failures",
+      "severity": "low",
+      "path": "src/common/WindowBorder/CompositionBorder.cpp",
+      "line": 264,
+      "side": "RIGHT",
+      "in_diff": true,
+      "body": "### Optional: distinguish window-class registration failures\n\n`CompositionBorder::Create` ignores the result of `RegisterClassExW`. The subsequent `CreateWindowExW` failure is already handled, so this is not a missing-fallback defect; the optional improvement is to distinguish class-registration errors from later creation failures.\n\nCould you capture the registration result and its error immediately, tolerate `ERROR_CLASS_ALREADY_EXISTS`, and report other registration failures through an appropriate diagnostic path before returning `nullptr`? Preserve the existing cleanup and legacy-renderer fallback. Check both repeated registration and a forced registration error other than `ERROR_CLASS_ALREADY_EXISTS`; accepting an existing class is not a class-definition compatibility check.",
+      "confidence": {
+        "score": 93,
+        "rationale": "Low and nonblocking observability improvement; no crash, new fallback bug, or class collision claimed."
+      }
+    },
+    {
+      "id": "composition-border-only-ordering",
+      "kind": "inline",
+      "title": "Optional: keep border initialization from repositioning the tracked window",
+      "severity": "low",
+      "path": "src/modules/alwaysontop/AlwaysOnTop/WindowBorder.cpp",
+      "line": 124,
+      "side": "RIGHT",
+      "in_diff": true,
+      "body": "### Optional: keep border initialization from repositioning the tracked window\n\nThe Composition initialization branch repositions `m_trackingWindow`, then immediately calls `UpdateCompositionBorder(true)`, which positions the border relative to the tracked window. The final border ordering is therefore not the persistent border-above-app problem suggested by looking at the first call alone.\n\nAs a nonblocking cleanup, please consider limiting this initialization to border-HWND positioning rather than repositioning the tracked application as well. If the initial tracked-window operation is intentionally needed, document that invariant instead. The legacy branch uses the same pattern, so this is not a claimed new regression. Before changing it, compare pinned windows' relative order and foreground when re-enabling borders and restoring an existing pin.",
+      "confidence": {
+        "score": 88,
+        "rationale": "Low and nonblocking clarity/ownership improvement; inherited behavior and correct final adjacency prevent promotion to a new persistent ordering defect."
+      }
+    },
+    {
+      "id": "composition-apartment-startup-diagnostics",
+      "kind": "inline",
+      "title": "Optional: log the WinRT initialization failure before falling back",
+      "severity": "low",
+      "path": "src/modules/GrabAndMove/GrabAndMove/main.cpp",
+      "line": 3511,
+      "side": "RIGHT",
+      "in_diff": true,
+      "body": "### Optional: log the WinRT initialization failure before falling back\n\nThe `winrt::init_apartment` failure path has an empty `catch (...)`. Keeping Composition optional and preserving the GDI+/region renderer is appropriate; the missing information is why apartment initialization failed.\n\nCould you add an HRESULT-bearing diagnostic for `winrt::hresult_error` at this startup boundary, while retaining a final catch-all and the existing fallback behavior? Keep this out of paint/refresh loops. A focused failure-path check should confirm that initialization still continues safely and that the diagnostic contains the failing HRESULT. This is a nonblocking observability request, not a claim that the current fallback crashes.",
+      "confidence": {
+        "score": 95,
+        "rationale": "Low, nonblocking field-diagnostics improvement; intentional graceful degradation is acknowledged."
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "review-composition-border",
+      "type": "post_review",
+      "label": "Review border recovery and optional diagnostics",
+      "note": "Draft comments for selection and approval.",
+      "primary": true,
+      "review": {
+        "event": "COMMENT",
+        "head_sha": "a3d8a6b5c7fe26b4157de3ee08dda195778932ce",
+        "repository": "microsoft/PowerToys",
+        "pr": 51995,
+        "comment_ids": [
+          "composition-frame-query-recovery",
+          "composition-registration-diagnostics",
+          "composition-border-only-ordering",
+          "composition-apartment-startup-diagnostics"
+        ]
+      }
+    }
+  ],
   "freshness": {
-    "checkpoint_at": "2026-12-17T10:24:24.5208020+00:00"
+    "checkpoint_at": "2026-12-24T02:21:19.086009+00:00"
   }
 }

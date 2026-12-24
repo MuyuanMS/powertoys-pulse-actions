@@ -89,7 +89,7 @@ window.BOARD_INDEX = {
     "open_prs": 264,
     "open_issues": 11322,
     "community": 10452,
-    "artifacts": 486,
+    "artifacts": 487,
     "assessments": 132
   },
   "impact": {
@@ -585,7 +585,8 @@ window.BOARD_INDEX = {
     53036,
     53034,
     53046,
-    53059
+    53059,
+    53080
   ],
   "items": [
     {
@@ -6155,16 +6156,7 @@ window.BOARD_INDEX = {
       "comments": 1
     },
     {
-      "track": "review",
-      "stage": "review_in_progress",
-      "owes": "us",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": true,
-      "agent_status": "review",
       "issue_type": null,
-      "proposed_open": 0,
-      "primary_action": null,
       "priority": null,
       "review_decision": "REVIEW_REQUIRED",
       "ci_state": null,
@@ -6173,22 +6165,34 @@ window.BOARD_INDEX = {
       "kind": "pr",
       "number": 51995,
       "url": "https://github.com/microsoft/PowerToys/pull/51995",
-      "title": "AlwaysOnTop, Grab and Move: shared Composition window border",
       "author": "crutkas",
       "state": "open",
-      "is_draft": false,
       "is_community": false,
       "mine": false,
       "is_cmdpal": false,
+      "assignees": [],
+      "created_at": "2026-11-07T21:33:38Z",
+      "comments": 1,
+      "track": "review",
+      "stage": "review_in_progress",
+      "owes": "us",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": true,
+      "agent_status": "review",
+      "title": "AlwaysOnTop, Grab and Move: shared Composition window border",
+      "updated_at": "2026-12-11T06:51:35Z",
+      "is_draft": false,
       "labels": [
         "Product-Always On Top",
         "Product-Grab And Move",
         "Ready for review"
       ],
-      "assignees": [],
-      "created_at": "2026-11-07T21:33:38Z",
-      "updated_at": "2026-12-11T06:51:35Z",
-      "comments": 1,
+      "proposed_open": 4,
+      "primary_action": {
+        "type": "post_review",
+        "label": "Review border recovery and optional diagnostics"
+      },
       "assessment": {
         "policy": "pr-readiness-v1",
         "phase": "preflight",
@@ -8356,16 +8360,7 @@ window.BOARD_INDEX = {
       "comments": 6
     },
     {
-      "track": "review",
-      "stage": "completed_no_action",
-      "owes": "us",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": true,
-      "agent_status": "review",
       "issue_type": null,
-      "proposed_open": 0,
-      "primary_action": null,
       "priority": null,
       "review_decision": "REVIEW_REQUIRED",
       "ci_state": null,
@@ -8374,38 +8369,40 @@ window.BOARD_INDEX = {
       "kind": "pr",
       "number": 51392,
       "url": "https://github.com/microsoft/PowerToys/pull/51392",
-      "title": "[MouseWithoutBorders] Fix InputInjector startup probe and fall back to SendInput on COMException",
       "author": "wandugu",
       "state": "open",
-      "is_draft": false,
       "is_community": true,
       "mine": false,
       "is_cmdpal": false,
-      "labels": [
-        "Product-Mouse Without Borders",
-        "Ready for review"
-      ],
       "assignees": [
         "LegendaryBlair"
       ],
       "created_at": "2026-10-18T17:29:28Z",
-      "updated_at": "2026-11-10T07:29:04Z",
       "comments": 6,
+      "track": "review",
+      "stage": "awaiting_approval",
+      "owes": "us",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": true,
+      "agent_status": "review",
+      "title": "[MouseWithoutBorders] Fix InputInjector startup probe and fall back to SendInput on COMException",
+      "updated_at": "2026-11-10T07:29:04Z",
+      "is_draft": false,
+      "labels": [
+        "Product-Mouse Without Borders",
+        "Ready for review"
+      ],
+      "proposed_open": 4,
+      "primary_action": {
+        "type": "post_review",
+        "label": "Review optional, nonblocking improvements"
+      },
       "assessment": {
         "policy": "pr-readiness-v1",
-        "phase": "post_review",
-        "decision": "nothing_to_post",
-        "head_sha": "8e544067a68aefbcecb87e117a2f5bb0dcf2818d",
-        "assessed_at": "2026-12-16T06:23:17.6467382+00:00",
-        "source_updated_at": "2026-11-10T07:29:04Z",
-        "scores": {
-          "feature_behavior": 5,
-          "architecture": 5,
-          "completeness": 4,
-          "volume": 5
-        },
-        "eligibility_scope": "standard"
-      }
+        "decision": "needs_revalidation"
+      },
+      "needs_revalidation": false
     },
     {
       "track": "review",
@@ -386043,35 +386040,38 @@ window.BOARD_INDEX = {
       "kind": "pr",
       "number": 53080,
       "url": "https://github.com/microsoft/PowerToys/pull/53080",
-      "title": "[PT Run][System] Show the decimals of Gbps adapter speeds",
       "author": "rahulhansraj-repo",
       "state": "open",
-      "is_draft": false,
       "is_community": true,
       "mine": false,
       "is_cmdpal": false,
-      "track": null,
-      "stage": null,
-      "owes": "us",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": false,
-      "agent_status": "none",
       "issue_type": null,
-      "proposed_open": 0,
-      "primary_action": null,
-      "labels": [
-        "Product-PowerToys Run",
-        "Ready for review"
-      ],
       "assignees": [],
       "created_at": "2026-12-23T17:21:34Z",
-      "updated_at": "2026-12-23T17:34:04Z",
       "comments": 5,
       "priority": null,
       "review_decision": null,
       "ci_state": null,
       "merge_state": null,
+      "track": "review",
+      "stage": "awaiting_review_approval",
+      "owes": "us",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": true,
+      "agent_status": "review",
+      "title": "[PT Run][System] Show the decimals of Gbps adapter speeds",
+      "updated_at": "2026-12-23T17:34:04Z",
+      "is_draft": false,
+      "labels": [
+        "Product-PowerToys Run",
+        "Ready for review"
+      ],
+      "proposed_open": 1,
+      "primary_action": {
+        "type": "post_review",
+        "label": "Post optional midpoint-coverage comment"
+      },
       "assessment": {
         "policy": "pr-readiness-v3",
         "phase": "preflight",
@@ -386086,7 +386086,8 @@ window.BOARD_INDEX = {
           "volume": null
         },
         "eligibility_scope": "standard"
-      }
+      },
+      "needs_revalidation": false
     },
     {
       "id": "pr-53061",

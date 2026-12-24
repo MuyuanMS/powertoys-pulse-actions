@@ -4,13 +4,91 @@
   "title": "[MouseWithoutBorders] Fix InputInjector startup probe and fall back to SendInput on COMException",
   "url": "https://github.com/microsoft/PowerToys/pull/51392",
   "track": "review",
-  "stage": "completed_no_action",
+  "stage": "awaiting_approval",
   "pending_author": false,
-  "generated_at": "2026-12-16T09:37:20.1880151+00:00",
-  "evaluated_at": "2026-12-16T09:37:20.1880151+00:00",
+  "generated_at": "2026-12-24T02:21:59.3230885+00:00",
+  "evaluated_at": "2026-12-24T02:21:59.3230885+00:00",
   "source_updated_at": "2026-11-10T07:29:04Z",
   "head_sha": "8e544067a68aefbcecb87e117a2f5bb0dcf2818d",
   "needs_revalidation": false,
-  "proposed_comments": [],
-  "actions": []
+  "proposed_comments": [
+    {
+      "id": "mwb-process-bitness-clarity",
+      "kind": "inline",
+      "title": "Optional: express the process-bitness selector directly",
+      "severity": "low",
+      "path": "src/modules/MouseWithoutBorders/App/Core/InitAndCleanup.cs",
+      "line": 113,
+      "side": "RIGHT",
+      "in_diff": true,
+      "body": "**Severity:** `low` — optional, nonblocking.\r\n\r\n`IntPtr.Size == 8` describes the process ABI, while `Common.Is64bitOS` names the operating system. Consider using `Environment.Is64BitProcess` directly for the `SendInputEx` layout selection, then removing the mutable property in `Common.cs` and this startup assignment. That makes the process-width criterion explicit without storing a second copy of it. The existing initialization order is already correct; this is a clarity/refactoring suggestion, not an observed initialization failure. Please retain process-based selection rather than switching to `Environment.Is64BitOperatingSystem`.",
+      "confidence": {
+        "score": 82,
+        "rationale": "The pinned property, sole initialization and SendInputEx selector directly establish a process-width naming/state simplification; its necessity is optional, not a bug claim."
+      }
+    },
+    {
+      "id": "mwb-shared-disable-path",
+      "kind": "inline",
+      "title": "Optional: share the injector-disable bookkeeping",
+      "severity": "low",
+      "path": "src/modules/MouseWithoutBorders/App/Class/InputSimulation.cs",
+      "line": 91,
+      "side": "RIGHT",
+      "in_diff": true,
+      "body": "**Severity:** `low` — optional, nonblocking.\r\n\r\nBoth runtime catch blocks repeat the availability-disable and exception-log steps, although their `INPUT64`/`SendInput64` and `INPUT`/`SendInput` mappings correctly differ. Consider extracting just the shared disable/log bookkeeping into one helper and calling it from both catches, leaving the typed native fallback calls in their existing branches. This keeps future changes to the disabled state in one place without introducing a generic abstraction over the two ABI layouts. As a separate optional cleanup within that helper, the disabled `Injector` reference could also be cleared under the existing input-simulation serialization; no manual COM release or demonstrated resource leak is implied.",
+      "confidence": {
+        "score": 80,
+        "rationale": "Both current runtime handlers have identical disable/log bookkeeping. The suggestion deliberately preserves the different native layouts and makes no correctness or leak claim."
+      }
+    },
+    {
+      "id": "mwb-explicit-input64-size",
+      "kind": "inline",
+      "title": "Optional: make the INPUT64 size type explicit",
+      "severity": "low",
+      "path": "src/modules/MouseWithoutBorders/App/Class/InputSimulation.cs",
+      "line": 94,
+      "side": "RIGHT",
+      "in_diff": true,
+      "body": "**Severity:** `low` — optional, nonblocking.\r\n\r\nConsider using the parameterless, type-specific generic `Marshal.SizeOf` overload for `NativeMethods.INPUT64` in this `SendInput64` fallback call. That makes the intended ABI structure explicit without passing the current `input64` value to the size calculation. The current expression already obtains the marshaled size; this is a readability preference, not a demonstrated correctness or performance problem.",
+      "confidence": {
+        "score": 78,
+        "rationale": "The current call uses INPUT64 and the API exposes a type-only generic size form. Only the explicit-type readability preference is retained; no boxing, measured speedup or compiled replacement is claimed."
+      }
+    },
+    {
+      "id": "mwb-explicit-input-size",
+      "kind": "inline",
+      "title": "Optional: make the INPUT size type explicit",
+      "severity": "low",
+      "path": "src/modules/MouseWithoutBorders/App/Class/InputSimulation.cs",
+      "line": 116,
+      "side": "RIGHT",
+      "in_diff": true,
+      "body": "**Severity:** `low` — optional, nonblocking.\r\n\r\nConsider using the parameterless, type-specific generic `Marshal.SizeOf` overload for `NativeMethods.INPUT` in this `SendInput` fallback call. That makes the intended ABI structure explicit without passing the current `input` value to the size calculation. The current expression already obtains the marshaled size; this is a readability preference, not a demonstrated correctness or performance problem.",
+      "confidence": {
+        "score": 78,
+        "rationale": "The current call uses INPUT and the API exposes a type-only generic size form. Only the explicit-type readability preference is retained; no boxing, measured speedup or compiled replacement is claimed."
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "review-optional-notes",
+      "type": "post_review",
+      "label": "Review optional, nonblocking improvements",
+      "primary": true,
+      "review": {
+        "event": "COMMENT",
+        "head_sha": "8e544067a68aefbcecb87e117a2f5bb0dcf2818d",
+        "comment_ids": [
+          "mwb-process-bitness-clarity",
+          "mwb-shared-disable-path",
+          "mwb-explicit-input64-size",
+          "mwb-explicit-input-size"
+        ]
+      }
+    }
+  ]
 }
