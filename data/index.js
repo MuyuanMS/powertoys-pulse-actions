@@ -4286,16 +4286,7 @@ window.BOARD_INDEX = {
       }
     },
     {
-      "track": "review",
-      "stage": "review_in_progress",
-      "owes": "us",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": true,
-      "agent_status": "review",
       "issue_type": null,
-      "proposed_open": 0,
-      "primary_action": null,
       "priority": null,
       "review_decision": "REVIEW_REQUIRED",
       "ci_state": null,
@@ -4304,21 +4295,33 @@ window.BOARD_INDEX = {
       "kind": "pr",
       "number": 52379,
       "url": "https://github.com/microsoft/PowerToys/pull/52379",
-      "title": "[PT Run][VS Code Workspaces] Cache workspaces instead of re-reading VS Code storage on every keystroke",
       "author": "niels9001",
       "state": "open",
-      "is_draft": false,
       "is_community": false,
       "mine": false,
       "is_cmdpal": false,
+      "assignees": [],
+      "created_at": "2026-11-26T13:26:52Z",
+      "comments": 1,
+      "track": "review",
+      "stage": "awaiting_review_approval",
+      "owes": "author",
+      "pending_author": true,
+      "waiting_since": "2026-12-11T06:16:04Z",
+      "has_artifact": true,
+      "agent_status": "review",
+      "title": "[PT Run][VS Code Workspaces] Cache workspaces instead of re-reading VS Code storage on every keystroke",
+      "updated_at": "2026-12-11T06:16:04Z",
+      "is_draft": false,
       "labels": [
         "Product-PowerToys Run",
         "Ready for review"
       ],
-      "assignees": [],
-      "created_at": "2026-11-26T13:26:52Z",
-      "updated_at": "2026-12-11T06:16:04Z",
-      "comments": 1,
+      "proposed_open": 1,
+      "primary_action": {
+        "type": "post_review",
+        "label": "Post optional review comment"
+      },
       "assessment": {
         "policy": "pr-readiness-v1",
         "phase": "preflight",
@@ -4333,7 +4336,8 @@ window.BOARD_INDEX = {
           "volume": null
         },
         "eligibility_scope": "standard"
-      }
+      },
+      "needs_revalidation": false
     },
     {
       "track": null,
@@ -7809,6 +7813,20 @@ window.BOARD_INDEX = {
       "review_decision": "REVIEW_REQUIRED",
       "ci_state": null,
       "merge_state": "BLOCKED",
+      "id": "pr-51602",
+      "kind": "pr",
+      "number": 51602,
+      "url": "https://github.com/microsoft/PowerToys/pull/51602",
+      "author": "sanskarIN",
+      "state": "open",
+      "is_community": true,
+      "mine": false,
+      "is_cmdpal": false,
+      "assignees": [
+        "MuyuanMS"
+      ],
+      "created_at": "2026-10-27T02:29:11Z",
+      "comments": 9,
       "track": "review",
       "stage": "awaiting_review_approval",
       "owes": "none",
@@ -7816,32 +7834,20 @@ window.BOARD_INDEX = {
       "waiting_since": null,
       "has_artifact": true,
       "agent_status": "review",
-      "proposed_open": 3,
-      "primary_action": null,
-      "needs_revalidation": true,
-      "id": "pr-51602",
-      "kind": "pr",
-      "number": 51602,
-      "url": "https://github.com/microsoft/PowerToys/pull/51602",
       "title": "Keyboard Manager: Expand dialog interaction tests and improve validation",
-      "author": "sanskarIN",
-      "state": "open",
+      "updated_at": "2026-12-22T02:48:47Z",
       "is_draft": false,
-      "is_community": true,
-      "mine": false,
-      "is_cmdpal": false,
       "labels": [
         "Needs-Triage",
         "Needs-Team-Response",
         "Product-Keyboard Manager",
         "Ready for review"
       ],
-      "assignees": [
-        "MuyuanMS"
-      ],
-      "created_at": "2026-10-27T02:29:11Z",
-      "updated_at": "2026-12-22T02:48:47Z",
-      "comments": 9,
+      "proposed_open": 3,
+      "primary_action": {
+        "type": "post_review",
+        "label": "Post optional review comments"
+      },
       "assessment": {
         "policy": "pr-readiness-v3",
         "phase": "post_review",
@@ -7856,7 +7862,8 @@ window.BOARD_INDEX = {
           "volume": 4
         },
         "eligibility_scope": "standard"
-      }
+      },
+      "needs_revalidation": false
     },
     {
       "track": "review",

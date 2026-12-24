@@ -5,29 +5,64 @@
   "title": "[PT Run][VS Code Workspaces] Cache workspaces instead of re-reading VS Code storage on every keystroke",
   "url": "https://github.com/microsoft/PowerToys/pull/52379",
   "track": "review",
-  "stage": "review_in_progress",
+  "stage": "awaiting_review_approval",
   "owes": "author",
   "pending_author": true,
   "waiting_since": "2026-12-11T06:16:04Z",
-  "generated_at": "2026-12-05T06:43:55.972084+00:00",
-  "evaluated_at": "2026-12-05T06:43:55.972084+00:00",
+  "generated_at": "2026-12-24T05:38:12.910956+00:00",
+  "evaluated_at": "2026-12-24T05:38:12.910956+00:00",
   "source_updated_at": "2026-12-11T06:16:04Z",
   "head_sha": "4639e1b0b8983878cd61c86f45aa1c3effc4753d",
   "needs_revalidation": false,
-  "proposed_comments": [],
-  "actions": [],
+  "proposed_comments": [
+    {
+      "id": "52379-optional-cold-signature",
+      "kind": "inline",
+      "title": "Optional: avoid duplicate cold-load metadata sampling",
+      "severity": "low",
+      "path": "src/modules/launcher/Plugins/Community.PowerToys.Run.Plugin.VSCodeWorkspaces/WorkspacesHelper/VSCodeWorkspacesApi.cs",
+      "line": 153,
+      "side": "RIGHT",
+      "in_diff": true,
+      "body": "Optional cleanup: on the first successful load, `Workspaces` computes `GetStorageFilesSignature()` before finding that the cache is empty, then `LoadIfNotCached()` calls `Refresh()`, which computes the signature again before loading. The first signature is not used on that path.\n\nConsider deferring the getter's signature check until the cache is already populated, while keeping `Refresh()`'s pre-load signature sampling, `_refreshLock` serialization, and storage-change detection on cached queries. This avoids a redundant metadata scan, not a demonstrated correctness bug or measured latency regression. If adjusted, verify first load, concurrent first reads, cache reuse and storage-change invalidation.",
+      "confidence": {
+        "score": 96,
+        "rationale": "Exact cold call chain samples the metadata signature twice; optional cleanup without a latency claim."
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "review-52379-optional-metadata",
+      "type": "post_review",
+      "label": "Post optional review comment",
+      "note": "Nonblocking cleanup; the two existing author requests remain outstanding.",
+      "primary": true,
+      "review": {
+        "event": "COMMENT",
+        "head_sha": "4639e1b0b8983878cd61c86f45aa1c3effc4753d",
+        "repository": "microsoft/PowerToys",
+        "pr": 52379,
+        "comment_ids": [
+          "52379-optional-cold-signature"
+        ]
+      }
+    }
+  ],
   "author_wait_evidence": [
     {
+      "kind": "review_comment",
+      "created_at": "2026-12-11T06:16:04Z",
       "url": "https://github.com/microsoft/PowerToys/pull/52379#discussion_r4883956286",
-      "requested_at": "2026-12-11T06:16:04Z",
-      "author": "moooyo",
-      "summary": "Address first-query freshness on storage changes"
+      "author_reply_found": false,
+      "resolved": false
     },
     {
+      "kind": "review_comment",
+      "created_at": "2026-12-11T06:16:04Z",
       "url": "https://github.com/microsoft/PowerToys/pull/52379#discussion_r4883956300",
-      "requested_at": "2026-12-11T06:16:04Z",
-      "author": "moooyo",
-      "summary": "Preserve cached workspaces when a storage reader catches a read/parse failure"
+      "author_reply_found": false,
+      "resolved": false
     }
   ],
   "validation": {
