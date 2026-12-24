@@ -5,14 +5,47 @@
   "title": "[Light Switch] Avoid hiding LocationDialog during Page.Unloaded window teardown",
   "url": "https://github.com/microsoft/PowerToys/pull/52960",
   "track": "review",
-  "stage": "completed_no_action",
-  "owes": "none",
+  "stage": "awaiting_review_approval",
+  "owes": "maintainer",
   "pending_author": false,
-  "generated_at": "2026-12-21T02:53:44.5354098+00:00",
-  "evaluated_at": "2026-12-21T02:53:44.5354098+00:00",
+  "generated_at": "2026-12-24T03:28:54.6228439+00:00",
+  "evaluated_at": "2026-12-24T03:28:54.6228439+00:00",
   "source_updated_at": "2026-12-21T02:41:46Z",
   "head_sha": "482b4b67e221484b54eacd2232565d63851ae80d",
   "needs_revalidation": false,
-  "proposed_comments": [],
-  "actions": []
+  "proposed_comments": [
+    {
+      "id": "pending-geolocation-verification",
+      "kind": "companion",
+      "title": "Clarify pending-geolocation coverage (nonblocking)",
+      "severity": "low",
+      "in_diff": false,
+      "out_of_diff_reason": "Requests clarification of the PR verification notes and two conditional manual scenarios, not a source replacement at a RIGHT-side diff line.",
+      "body": "### Clarify pending-geolocation coverage (nonblocking)\r\n\r\n**Affected code:** `src/settings-ui/Settings.UI/SettingsXAML/Views/LightSwitchPage.xaml.cs`, particularly `OnNavigatingFrom`, `LightSwitchPage_Unloaded` and `GetGeoLocation_Click`.\r\n\r\n**Problem:** The verification notes describe modal-open window-close and navigation checks, but do not say whether a geolocation request was still pending.\r\n\r\n**Why it matters:** That case also exercises cancellation and late completion while the page navigates away or is disposed. The callback-based dialog-controller tests do not exercise native window teardown. The existing cancellation and stale-result guards are useful countermeasures; this is not a claim that a crash or stale update occurs.\r\n\r\n**Suggested change:**\r\n- Could you clarify whether the reported close and navigation checks included a pending geolocation request? If not, consider adding those two focused cases and recording the results in the verification notes.\r\n\r\n**Verification:** Start location detection, then close Settings or navigate away before it completes. Record whether either path crashes or a late result updates the departing page. This is an optional coverage clarification, not a request to repeat the broader build or UI checks already reported.",
+      "disposition": "proposed",
+      "confidence": {
+        "score": 90,
+        "rationale": "The native review explicitly names pending geolocation; the current verification notes report modal-open checks without identifying that state. Existing guards and successful reported checks make this optional, not a demonstrated defect."
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "review-pending-geolocation",
+      "type": "post_review",
+      "label": "Post optional general review note",
+      "note": "One nonblocking coverage clarification; no code replacement.",
+      "primary": true,
+      "review": {
+        "event": "COMMENT",
+        "head_sha": "482b4b67e221484b54eacd2232565d63851ae80d",
+        "repository": "microsoft/PowerToys",
+        "pr": 52960,
+        "comment_ids": [
+          "pending-geolocation-verification"
+        ],
+        "body_prefix": ""
+      }
+    }
+  ]
 }

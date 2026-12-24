@@ -5,14 +5,46 @@
   "title": "Update Microsoft.Extensions.AI to 11.1.0, Semantic Kernel and connectors to 1.83.0, and System.ClientModel to 1.18.0",
   "url": "https://github.com/microsoft/PowerToys/pull/52954",
   "track": "review",
-  "stage": "completed_no_action",
-  "owes": "none",
+  "stage": "awaiting_review_approval",
+  "owes": "maintainer",
   "pending_author": false,
-  "generated_at": "2026-12-22T02:41:58.0094714+00:00",
-  "evaluated_at": "2026-12-22T02:41:58.0094714+00:00",
+  "generated_at": "2026-12-24T03:28:13.3179126+00:00",
+  "evaluated_at": "2026-12-24T03:28:13.3179126+00:00",
   "source_updated_at": "2026-12-21T14:43:59Z",
   "head_sha": "ea6765dc1183a4049c6c8e871af4a236bbce47f4",
   "needs_revalidation": false,
-  "proposed_comments": [],
-  "actions": []
+  "proposed_comments": [
+    {
+      "id": "optional-provider-smoke-note",
+      "kind": "companion",
+      "title": "Optional: record a small live provider smoke check",
+      "severity": "low",
+      "in_diff": false,
+      "out_of_diff_reason": "This requests optional validation evidence across provider paths, not a source edit on a changed package-version line.",
+      "body": "**Affected code:** `Directory.Packages.props` updates the AI libraries used by `SemanticKernelPasteProvider` and the Foundry Local `AsIChatClient()` adapter.\r\n\r\n**Problem:** The validation notes explicitly exclude live AI requests, and the credential-dependent integration tests are ignored. That leaves actual provider request/response behavior outside the reported coverage; it does not demonstrate a regression.\r\n\r\n**Why it matters:** A small live text-generation check would add confidence in the upgraded connectors and adapter beyond dependency resolution and the reported unit tests.\r\n\r\n**Suggested change:** Optional, nonblocking follow-up when credentials and a local model are already available:\r\n- Run one simple text-only Advanced Paste custom action with a configured cloud provider.\r\n- Run the same action with Foundry Local, then record the provider/model and whether each returned usable text. Do not include credentials or sensitive input.\r\n\r\n**Verification:** A short, harmless prompt should produce a text response on each selected provider. If either environment is unavailable, retaining the existing explicit limitation is fine; this is not a request for a broad UI pass or to enable credentialed tests by default.",
+      "disposition": "proposed",
+      "confidence": {
+        "score": 78,
+        "rationale": "The native review explicitly requests provider smoke coverage, and the current validation excludes it. Its incremental value depends on an available configured provider and local model; no defect or mandatory gate is asserted."
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "post-optional-provider-validation",
+      "type": "post_review",
+      "label": "Post optional general validation comment",
+      "note": "Posts one separate general PR comment; the request is nonblocking.",
+      "primary": true,
+      "review": {
+        "event": "COMMENT",
+        "head_sha": "ea6765dc1183a4049c6c8e871af4a236bbce47f4",
+        "repository": "microsoft/PowerToys",
+        "pr": 52954,
+        "comment_ids": [
+          "optional-provider-smoke-note"
+        ]
+      }
+    }
+  ]
 }
