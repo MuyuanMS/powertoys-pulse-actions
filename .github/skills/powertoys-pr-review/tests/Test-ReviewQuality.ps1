@@ -20,11 +20,40 @@ try {
     [IO.File]::WriteAllText((Join-Path $repo '.gitattributes'), "* -text`n")
     $target = Join-Path $repo 'sample.ps1'
     [IO.File]::WriteAllText($target, "[int]`$value = 1`r`n", [Text.UTF8Encoding]::new($true))
+    $encodingCases = @(foreach ($bom in @($false, $true)) {
+        foreach ($eol in @("`n", "`r`n")) {
+            foreach ($terminated in @($false, $true)) {
+                $name = "encoding-$bom-$($eol.Length)-$terminated.md"
+                $prefix = if ($bom) { [char]0xfeff } else { '' }
+                $suffix = if ($terminated) { $eol } else { '' }
+                $original = "$prefix# caf$([char]0xe9)${eol}old${eol}tail$suffix"
+                $expectedBytes = [Text.Encoding]::UTF8.GetBytes("$prefix# caf$([char]0xe9)${eol}new${eol}tail$suffix")
+                [IO.File]::WriteAllBytes((Join-Path $repo $name), [Text.Encoding]::UTF8.GetBytes($original))
+                @{path = $name; bytes = $expectedBytes}
+            }
+        }
+    })
+    [IO.File]::WriteAllBytes((Join-Path $repo 'encoding-mixed.md'), [Text.Encoding]::UTF8.GetBytes("# header`r`nold`ntail"))
     & git -C $repo init -q
-    & git -C $repo add -- .gitattributes sample.ps1
+    & git -C $repo add -- .gitattributes sample.ps1 'encoding-*.md'
     & git -C $repo -c user.name=Fixture -c user.email=fixture@example.invalid commit -qm "Quality fixture`n`nCo-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>"
     if ($LASTEXITCODE -ne 0) { throw 'Cannot create isolated fixture.' }
     $head = (& git -C $repo rev-parse HEAD).Trim()
+    $encodingItem = [pscustomobject]@{
+        id = 'encoding'; kind = 'inline'; path = ''; line = 2; side = 'RIGHT'
+        body = '```suggestion' + "`nnew`n" + '```'
+    }
+    foreach ($case in $encodingCases) {
+        $encodingItem.path = $case.path
+        $files = @(Get-ReviewCandidateFiles $head @($encodingItem) $repo)
+        Assert ($files.Count -eq 1 -and
+            [Convert]::ToHexString($files[0].bytes) -ceq [Convert]::ToHexString($case.bytes)) `
+            "Literal reconstruction preserves prefix, BOM, EOL and final newline: $($case.path)."
+        $expectedHash = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($case.bytes)).ToLowerInvariant()
+        Assert ($files[0].sha256 -ceq $expectedHash) "Candidate hash covers exact preserved bytes: $($case.path)."
+    }
+    $encodingItem.path = 'encoding-mixed.md'
+    Fails { Get-ReviewCandidateFiles $head @($encodingItem) $repo } 'Mixed/unsupported line endings'
     $item = [pscustomobject]@{
         id = 'value'; kind = 'inline'; path = 'sample.ps1'; startLine = 1; line = 1; side = 'RIGHT'
         body = "### Correct the value`n`n**Severity:** ``medium```n`nUse the required value.`n`n" +
@@ -136,7 +165,7 @@ Write-Output 'Exact candidate parsed.'
                 id=$_.id; origin='upstream'; body_sha256=Get-FindingBodyHash $_.body
                 claim='The required value must be preserved.'; upstream_failure='The old value does not meet the boundary.'
                 counterevidence='Checked the unchanged consumer.'; why_not_already_fixed='The pinned assignment still uses the old value.'
-                verification='Read the pinned assignment.'; sources=@(@{path='sample.ps1'; start_line=1; end_line=1; excerpt='[int]$value = 1'})
+                verification='Read the pinned assignment.'; sources=@(@{path='sample.ps1'; start_line=1; end_line=1; excerpt=([string][char]0xfeff + '[int]$value = 1')})
             }
         })
     }

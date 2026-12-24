@@ -72,7 +72,7 @@ function Get-ReviewCandidateFiles {
         $bytes = Get-ReviewPinnedBytes $HeadSha $group.Name $SourceRepository
         $utf8 = [Text.UTF8Encoding]::new($false, $true)
         $text = $utf8.GetString($bytes)
-        $bom = $text.StartsWith([string][char]0xfeff)
+        $bom = $text.StartsWith([string][char]0xfeff, [StringComparison]::Ordinal)
         if ($bom) { $text = $text.Substring(1) }
         if ($text -match "`r(?!`n)" -or ($text.Contains("`r`n") -and $text -match "(?<!`r)`n")) {
             throw "Mixed/unsupported line endings in '$($group.Name)'; retain inline prose instead."
