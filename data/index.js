@@ -7898,18 +7898,6 @@ window.BOARD_INDEX = {
       "review_decision": "REVIEW_REQUIRED",
       "ci_state": null,
       "merge_state": "DIRTY",
-      "id": "pr-51531",
-      "kind": "pr",
-      "number": 51531,
-      "url": "https://github.com/microsoft/PowerToys/pull/51531",
-      "author": "yeelam-gordon",
-      "state": "open",
-      "is_community": false,
-      "mine": false,
-      "is_cmdpal": false,
-      "assignees": [],
-      "created_at": "2026-10-24T01:38:48Z",
-      "comments": 6,
       "track": "review",
       "stage": "review_in_progress",
       "owes": "reviewer",
@@ -7917,18 +7905,30 @@ window.BOARD_INDEX = {
       "waiting_since": null,
       "has_artifact": true,
       "agent_status": "review",
-      "title": "[Image Resizer] Strengthen behavior regression coverage",
-      "updated_at": "2026-12-24T09:54:34Z",
-      "is_draft": false,
-      "labels": [
-        "Product-Image Resizer",
-        "Ready for review"
-      ],
       "proposed_open": 1,
       "primary_action": {
         "type": "post_review",
         "label": "Post optional general fixture note"
       },
+      "id": "pr-51531",
+      "kind": "pr",
+      "number": 51531,
+      "url": "https://github.com/microsoft/PowerToys/pull/51531",
+      "title": "[Image Resizer] Strengthen behavior regression coverage",
+      "author": "yeelam-gordon",
+      "state": "open",
+      "is_draft": false,
+      "is_community": false,
+      "mine": false,
+      "is_cmdpal": false,
+      "labels": [
+        "Product-Image Resizer",
+        "Ready for review"
+      ],
+      "assignees": [],
+      "created_at": "2026-10-24T01:38:48Z",
+      "updated_at": "2026-12-24T09:54:34Z",
+      "comments": 6,
       "assessment": {
         "policy": "pr-readiness-v3",
         "phase": "post_review",
@@ -385491,7 +385491,7 @@ window.BOARD_INDEX = {
       ],
       "assignees": [],
       "created_at": "2026-12-21T06:30:34Z",
-      "updated_at": "2026-12-24T09:32:48Z",
+      "updated_at": "2026-12-24T09:55:31Z",
       "comments": 0
     },
     {
@@ -386013,18 +386013,6 @@ window.BOARD_INDEX = {
       "review_decision": null,
       "ci_state": null,
       "merge_state": null,
-      "id": "pr-53060",
-      "kind": "pr",
-      "number": 53060,
-      "url": "https://github.com/microsoft/PowerToys/pull/53060",
-      "author": "ychph",
-      "state": "open",
-      "is_community": true,
-      "mine": false,
-      "is_cmdpal": false,
-      "assignees": [],
-      "created_at": "2026-12-23T05:59:18Z",
-      "comments": 2,
       "track": "review",
       "stage": "review_posted",
       "owes": "author",
@@ -386032,15 +386020,28 @@ window.BOARD_INDEX = {
       "waiting_since": "2026-12-24T03:14:53Z",
       "has_artifact": true,
       "agent_status": "review",
+      "proposed_open": 0,
+      "primary_action": null,
+      "needs_revalidation": false,
+      "id": "pr-53060",
+      "kind": "pr",
+      "number": 53060,
+      "url": "https://github.com/microsoft/PowerToys/pull/53060",
       "title": "[ImageResizer] Add .tga image format support",
-      "updated_at": "2026-12-24T09:27:00Z",
+      "author": "ychph",
+      "state": "open",
       "is_draft": false,
+      "is_community": true,
+      "mine": false,
+      "is_cmdpal": false,
       "labels": [
         "Product-Image Resizer",
         "Ready for review"
       ],
-      "proposed_open": 0,
-      "primary_action": null,
+      "assignees": [],
+      "created_at": "2026-12-23T05:59:18Z",
+      "updated_at": "2026-12-24T09:27:00Z",
+      "comments": 2,
       "assessment": {
         "policy": "pr-readiness-v3",
         "phase": "preflight",
@@ -386055,8 +386056,7 @@ window.BOARD_INDEX = {
           "volume": null
         },
         "eligibility_scope": "standard"
-      },
-      "needs_revalidation": false
+      }
     },
     {
       "track": null,
@@ -386211,7 +386211,6 @@ window.BOARD_INDEX = {
     53004,
     53007
   ],
-  "pr_inventory_updated_at": "2026-12-24T09:48:48.1185502+00:00",
   "assessment_numbers": [
     52980,
     52979,
@@ -386342,5 +386341,6 @@ window.BOARD_INDEX = {
     53060,
     53098,
     53097
-  ]
+  ],
+  "pr_inventory_updated_at": "2026-12-24T10:09:25.2951759+00:00"
 };
