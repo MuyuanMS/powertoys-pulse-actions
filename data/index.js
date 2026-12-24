@@ -4389,16 +4389,7 @@ window.BOARD_INDEX = {
       }
     },
     {
-      "track": "review",
-      "stage": "completed_no_action",
-      "owes": "none",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": true,
-      "agent_status": "review",
       "issue_type": null,
-      "proposed_open": 0,
-      "primary_action": null,
       "priority": null,
       "review_decision": "REVIEW_REQUIRED",
       "ci_state": null,
@@ -4407,21 +4398,33 @@ window.BOARD_INDEX = {
       "kind": "pr",
       "number": 52338,
       "url": "https://github.com/microsoft/PowerToys/pull/52338",
-      "title": "[Runner] Return empty list from GetAllConflicts when no conflict exists",
       "author": "Agodoy31",
       "state": "open",
-      "is_draft": false,
       "is_community": true,
       "mine": false,
       "is_cmdpal": false,
+      "assignees": [],
+      "created_at": "2026-11-24T21:23:12Z",
+      "comments": 8,
+      "track": "review",
+      "stage": "reviewed",
+      "owes": "human",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": true,
+      "agent_status": "review",
+      "title": "[Runner] Return empty list from GetAllConflicts when no conflict exists",
+      "updated_at": "2026-12-18T04:30:27Z",
+      "is_draft": false,
       "labels": [
         "Product-General",
         "Ready for review"
       ],
-      "assignees": [],
-      "created_at": "2026-11-24T21:23:12Z",
-      "updated_at": "2026-12-18T04:30:27Z",
-      "comments": 8,
+      "proposed_open": 2,
+      "primary_action": {
+        "type": "post_review",
+        "label": "Post optional review feedback (inline note and general terminology comment)"
+      },
       "assessment": {
         "policy": "pr-readiness-v3",
         "phase": "preflight",
@@ -4436,7 +4439,8 @@ window.BOARD_INDEX = {
           "volume": null
         },
         "eligibility_scope": "standard"
-      }
+      },
+      "needs_revalidation": false
     },
     {
       "track": "review",
@@ -5450,16 +5454,7 @@ window.BOARD_INDEX = {
       }
     },
     {
-      "track": "review",
-      "stage": "completed_no_action",
-      "owes": "none",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": true,
-      "agent_status": "review",
       "issue_type": null,
-      "proposed_open": 0,
-      "primary_action": null,
       "priority": null,
       "review_decision": "CHANGES_REQUESTED",
       "ci_state": null,
@@ -5468,21 +5463,33 @@ window.BOARD_INDEX = {
       "kind": "pr",
       "number": 52130,
       "url": "https://github.com/microsoft/PowerToys/pull/52130",
-      "title": "[Keyboard Manager] Remap a key to an ordered key sequence",
       "author": "MasaYan24",
       "state": "open",
-      "is_draft": false,
       "is_community": true,
       "mine": false,
       "is_cmdpal": false,
+      "assignees": [],
+      "created_at": "2026-11-13T21:33:51Z",
+      "comments": 15,
+      "track": "review",
+      "stage": "review_proposed",
+      "owes": "reviewer",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": true,
+      "agent_status": "review",
+      "title": "[Keyboard Manager] Remap a key to an ordered key sequence",
+      "updated_at": "2026-12-06T20:10:32Z",
+      "is_draft": false,
       "labels": [
         "Product-Keyboard Manager",
         "Ready for review"
       ],
-      "assignees": [],
-      "created_at": "2026-11-13T21:33:51Z",
-      "updated_at": "2026-12-06T20:10:32Z",
-      "comments": 15,
+      "proposed_open": 3,
+      "primary_action": {
+        "type": "post_review",
+        "label": "Review three optional nonblocking comments"
+      },
       "assessment": {
         "policy": "pr-readiness-v1",
         "phase": "preflight",
@@ -5497,7 +5504,8 @@ window.BOARD_INDEX = {
           "volume": null
         },
         "eligibility_scope": "standard"
-      }
+      },
+      "needs_revalidation": false
     },
     {
       "track": "review",

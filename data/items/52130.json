@@ -4,14 +4,78 @@
   "title": "[Keyboard Manager] Remap a key to an ordered key sequence",
   "url": "https://github.com/microsoft/PowerToys/pull/52130",
   "track": "review",
-  "stage": "completed_no_action",
-  "owes": "none",
+  "stage": "review_proposed",
+  "owes": "reviewer",
   "pending_author": false,
-  "generated_at": "2026-12-16T09:21:10.6306642+00:00",
-  "evaluated_at": "2026-12-16T09:21:10.6306642+00:00",
+  "generated_at": "2026-12-24T02:26:01.9090647+00:00",
+  "evaluated_at": "2026-12-24T02:26:01.9090647+00:00",
   "source_updated_at": "2026-12-06T20:10:32Z",
   "head_sha": "2d1f256497149639001a8f99923f21875f238bba",
   "needs_revalidation": false,
-  "proposed_comments": [],
-  "actions": []
+  "proposed_comments": [
+    {
+      "id": "sequence-length-bound",
+      "kind": "inline",
+      "title": "Optional: bound sequence length",
+      "severity": "low",
+      "path": "src/modules/keyboardmanager/common/MappingConfiguration.cpp",
+      "line": 238,
+      "side": "RIGHT",
+      "in_diff": true,
+      "body": "### Optional: bound sequence length\r\n\r\n**Severity:** `low` — nonblocking.\r\n\r\nI see that having no sequence-length limit is intentional and documented. As optional hardening, would you consider choosing and documenting a maximum tap count, and rejecting an over-limit entry in `ParseKeySequence` before its vector grows past that count? That would bound the accepted sequence size without changing ordinary mappings. Please retain the existing preservation of the original JSON value, and add boundary cases for the chosen maximum and one extra tap. This is a policy improvement, not a demonstrated failure of the supported examples.",
+      "confidence": {
+        "score": 86,
+        "rationale": "The parser has no tap-count check; a maximum is optional policy, not a demonstrated supported-input defect."
+      }
+    },
+    {
+      "id": "sequence-generated-order",
+      "kind": "inline",
+      "title": "Optional: make generated sequence ordering stable",
+      "severity": "low",
+      "path": "src/modules/keyboardmanager/common/MappingConfiguration.cpp",
+      "line": 849,
+      "side": "RIGHT",
+      "in_diff": true,
+      "body": "### Optional: make generated sequence ordering stable\r\n\r\n**Severity:** `low` — nonblocking.\r\n\r\nWhen `storedSequenceRemaps` is absent, `ToSettingsJson` emits the sequence table in `unordered_map` iteration order. Could you sort the source keys before serializing that generated array, while leaving the stored-value branch unchanged? This would make equivalent code-built tables serialize consistently. Loaded profiles already preserve their original array order, so this is not a claim that ordinary load/save cycles reorder users' entries. A focused check could construct the same mappings in different insertion orders and compare the emitted sequence arrays.",
+      "confidence": {
+        "score": 91,
+        "rationale": "The exact fallback iterates an unordered_map; stored-value preservation confines the benefit to generated settings."
+      }
+    },
+    {
+      "id": "sequence-input-override",
+      "kind": "inline",
+      "title": "Optional: spell out the interface override",
+      "severity": "low",
+      "path": "src/modules/keyboardmanager/common/Input.h",
+      "line": 65,
+      "side": "RIGHT",
+      "in_diff": true,
+      "body": "### Optional: spell out the interface override\r\n\r\n**Severity:** `low` — nonblocking.\r\n\r\nCould you add `override` to the new `Input::GetFilterKeysRepeatMs` declaration? Its signature already matches `InputInterface`, so this is a maintainability improvement rather than a current behavior or compilation defect: the annotation makes the intended relationship explicit and helps catch a future signature change. The neighboring implementations also omit it; updating those can remain a separate consistency cleanup.",
+      "confidence": {
+        "score": 94,
+        "rationale": "The exact base and derived signatures match; explicit override documents intent without alleging a present defect."
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "post-optional-sequence-feedback",
+      "type": "post_review",
+      "label": "Review three optional nonblocking comments",
+      "note": "Optional prose requests; no apply-ready code suggestions.",
+      "review": {
+        "event": "COMMENT",
+        "head_sha": "2d1f256497149639001a8f99923f21875f238bba",
+        "repository": "microsoft/PowerToys",
+        "pr": 52130,
+        "comment_ids": [
+          "sequence-length-bound",
+          "sequence-generated-order",
+          "sequence-input-override"
+        ]
+      }
+    }
+  ]
 }

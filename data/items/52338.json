@@ -5,14 +5,61 @@
   "title": "[Runner] Return empty list from GetAllConflicts when no conflict exists",
   "url": "https://github.com/microsoft/PowerToys/pull/52338",
   "track": "review",
-  "stage": "completed_no_action",
-  "owes": "none",
+  "stage": "reviewed",
+  "owes": "human",
   "pending_author": false,
-  "generated_at": "2026-12-18T04:54:50.8385067+00:00",
-  "evaluated_at": "2026-12-18T04:54:50.8385067+00:00",
+  "generated_at": "2026-12-24T02:25:51.4083219+00:00",
+  "evaluated_at": "2026-12-24T02:25:51.4083888+00:00",
   "source_updated_at": "2026-12-18T04:30:27Z",
   "head_sha": "73687274816cd39df6c39263e561c7a2e63ea125",
   "needs_revalidation": false,
-  "proposed_comments": [],
-  "actions": []
+  "proposed_comments": [
+    {
+      "id": "explicit-utility-include",
+      "kind": "inline",
+      "title": "Optional: make the std::move dependency explicit",
+      "severity": "low",
+      "path": "src/runner/hotkey_conflict_detector.cpp",
+      "line": 66,
+      "side": "RIGHT",
+      "in_diff": true,
+      "body": "### Optional: make the std::move dependency explicit\r\n\r\n**Severity:** `low` — nonblocking\r\n\r\nPlease add a direct `#include <utility>` to `src/runner/hotkey_conflict_detector.cpp`, alongside its other standard-library includes, for the new constructor's `std::move(probe)`. The declaration is currently available transitively; making this dependency explicit avoids relying on unrelated headers to provide it. This is include hygiene, not a claim that the current build is broken.",
+      "confidence": {
+        "score": 93,
+        "rationale": "The new constructor directly uses std::move, but the translation unit has no direct utility include. This is explicitly optional dependency ownership, not a compiler failure."
+      }
+    },
+    {
+      "id": "system-conflict-terminology",
+      "kind": "companion",
+      "title": "Optional: describe the probe System-conflict result precisely",
+      "severity": "low",
+      "in_diff": false,
+      "out_of_diff_reason": "This general terminology note covers both the test name and the production comment, rather than one replacement range. Both locations are in the current diff; no apply-ready patch is offered.",
+      "body": "### Optional: describe the probe's System-conflict result precisely\r\n\r\n**Severity:** `low` — nonblocking\r\n\r\n**Affected code:** `src/runner/UnitTests/HotkeyConflictTests.cpp` (`GetAllConflicts_SystemReservedHotkey_ReturnsSystemConflict`) and the comment above the `HasConflictWithSystemHotkey` call in `src/runner/hotkey_conflict_detector.cpp` (`GetAllConflicts`).\r\n\r\n**Problem:** The test name and the \"system-reserved shortcut\" comment suggest that this path covers only OS-reserved shortcuts. The test actually injects a probe reporting a conflict for a chosen chord, while the default probe also treats a hotkey registered by another application as a System conflict.\r\n\r\n**Why it matters:** More precise wording would help readers distinguish the System result category from proof that Windows reserves the tested chord. The deterministic probe and current behavior do not need to change.\r\n\r\n**Suggested change:**\r\n1. Rename the test to describe a positive probe result, for example `GetAllConflicts_ProbeReportsConflict_ReturnsSystemConflict`; keep its stub and assertions unchanged.\r\n2. Reword the comment in `GetAllConflicts` to describe a system-level shortcut conflict, including reserved or registered hotkeys, rather than only a system-reserved shortcut.\r\n\r\n**Verification:** Confirm the test still injects the same callback and checks the same System result. After a rename, run the focused `HotkeyConflictTests` suite using the updated test name where applicable.",
+      "confidence": {
+        "score": 90,
+        "rationale": "The test uses a stub, and the default probe explicitly covers another application as well as the system. Naming and comment wording remain narrower than that documented behavior; no functional defect is claimed."
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "post-optional-review",
+      "type": "post_review",
+      "label": "Post optional review feedback (inline note and general terminology comment)",
+      "note": "Optional, nonblocking requests only; no apply-ready code suggestions.",
+      "primary": true,
+      "review": {
+        "event": "COMMENT",
+        "head_sha": "73687274816cd39df6c39263e561c7a2e63ea125",
+        "repository": "microsoft/PowerToys",
+        "pr": 52338,
+        "comment_ids": [
+          "explicit-utility-include",
+          "system-conflict-terminology"
+        ]
+      }
+    }
+  ]
 }
