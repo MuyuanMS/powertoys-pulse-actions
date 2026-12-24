@@ -1,77 +1,59 @@
 {
   "schema_version": 1,
   "policy": "pr-readiness-v3",
-  "phase": "post_review",
-  "head_sha": "482b4b67e221484b54eacd2232565d63851ae80d",
-  "assessed_at": "2026-12-24T04:21:52.0206498+00:00",
-  "source_updated_at": "2026-12-21T02:41:46Z",
-  "decision": "eligible",
-  "proposal_digest": "e42d56a0bcf0126e5535319ed6122fe075bb217611be527f436cabc199585885",
+  "phase": "preflight",
+  "head_sha": "47511afe79fad55048f1881e5842412aee2759f9",
+  "assessed_at": "2026-12-24T08:40:07.4806480+00:00",
+  "source_updated_at": "2026-12-24T08:23:54Z",
+  "decision": "awaiting_review",
   "maintainer_summary": null,
   "dimensions": {
     "feature_behavior": {
       "score": 4,
-      "rationale": "Preserves the established location-dialog/manual-entry and geolocation workflow while moving dismissal before page replacement to avoid teardown-time Hide. Cancellation and disposal remain. This is a bounded lifecycle correction within the existing supported workflow, not a new behavior policy requiring fresh direction approval.",
+      "rationale": "The current two-file diff preserves manual entry and geolocation, moving dialog dismissal before frame replacement rather than window teardown. The new head merges main; the page and tests are identical Git blobs to the preceding implementation. Cancellation and attached-root guards remain. This is a bounded correction to an established dialog/navigation workflow, not an unsettled supported-behavior policy.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/blob/482b4b67e221484b54eacd2232565d63851ae80d/src/settings-ui/Settings.UI/SettingsXAML/Views/LightSwitchPage.xaml.cs#L133-L154",
-        "https://github.com/microsoft/PowerToys/blob/482b4b67e221484b54eacd2232565d63851ae80d/src/settings-ui/Settings.UI/SettingsXAML/Views/LightSwitchPage.xaml.cs#L317-L331",
-        "https://github.com/microsoft/PowerToys/blob/482b4b67e221484b54eacd2232565d63851ae80d/src/settings-ui/Settings.UI/SettingsXAML/Views/LightSwitchPage.xaml.cs#L640-L649",
-        "https://github.com/microsoft/PowerToys/pull/52665"
+        "https://github.com/microsoft/PowerToys/blob/47511afe79fad55048f1881e5842412aee2759f9/src/settings-ui/Settings.UI/SettingsXAML/Views/LightSwitchPage.xaml.cs#L95-L154",
+        "https://github.com/microsoft/PowerToys/blob/47511afe79fad55048f1881e5842412aee2759f9/src/settings-ui/Settings.UI/SettingsXAML/Views/LightSwitchPage.xaml.cs#L317-L372",
+        "https://github.com/microsoft/PowerToys/pull/52665#discussion_r4868134304",
+        "https://github.com/microsoft/PowerToys/pull/52960"
       ],
       "needed": null
     },
     "architecture": {
       "score": 4,
-      "rationale": "Retains the existing page-owned LocationDialogController, ViewModel/watcher disposal and request cancellation. OnNavigatingFrom and XamlRoot guards are local lifecycle implementation choices within that ownership; no shared-host, dependency or cross-module boundary is redesigned. Native callback ordering remains a normal review/validation detail rather than a material ownership decision.",
+      "rationale": "The existing page owns its dialog controller, cancellation source, settings watcher and ViewModel disposal. OnNavigatingFrom and XamlRoot checks stay within that boundary. NavigationService is unchanged; the shell-only inherited merge change matches current base and does not change Frame navigation. No material ownership, shared-host or dependency decision remains open. Native callback ordering is a bounded review/validation detail, not evidence of an unagreed redesign.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/blob/482b4b67e221484b54eacd2232565d63851ae80d/src/settings-ui/Settings.UI/SettingsXAML/Views/LightSwitchPage.xaml.cs#L41-L52",
-        "https://github.com/microsoft/PowerToys/blob/482b4b67e221484b54eacd2232565d63851ae80d/src/settings-ui/Settings.UI/SettingsXAML/Views/LightSwitchPage.xaml.cs#L98-L154",
-        "https://github.com/microsoft/PowerToys/blob/482b4b67e221484b54eacd2232565d63851ae80d/src/settings-ui/Settings.UI/SettingsXAML/Views/LightSwitchPage.xaml.cs#L776-L839"
+        "https://github.com/microsoft/PowerToys/blob/47511afe79fad55048f1881e5842412aee2759f9/src/settings-ui/Settings.UI/SettingsXAML/Views/LightSwitchPage.xaml.cs#L95-L154",
+        "https://github.com/microsoft/PowerToys/blob/47511afe79fad55048f1881e5842412aee2759f9/src/settings-ui/Settings.UI/SettingsXAML/Views/LightSwitchPage.xaml.cs#L776-L837",
+        "https://github.com/microsoft/PowerToys/blob/47511afe79fad55048f1881e5842412aee2759f9/src/settings-ui/Settings.UI/Services/NavigationService.cs#L56-L78",
+        "https://github.com/microsoft/PowerToys/blob/47511afe79fad55048f1881e5842412aee2759f9/src/settings-ui/Settings.UI/SettingsXAML/Views/ShellPage.xaml.cs#L110-L124"
       ],
       "needed": null
     },
     "completeness": {
       "score": 4,
-      "rationale": "Core integration is present: navigation cancels requests and dismisses only an attached open dialog; unload still disposes resources without calling Hide; controller callers and tests are updated, including detached-root and null-callback cases. Reported runtime verification is author evidence, not independently rerun proof. Pending-geolocation native safety validation is localized and does not establish missing foundations or justify a direction hold.",
+      "rationale": "Core integration is present in the pinned source: navigation cancels pending requests and dismisses an attached open dialog; unload disposes without Hide; controller callers and tests cover detached roots and null callbacks. Existing cancellation, disposal and stale-result guards counter a speculative late-update defect. The reported native close/navigation checks are author evidence only; pending-geolocation coverage and unperformed builds remain localized validation details, not missing foundations. No build, CI or native safety pass is asserted.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/blob/482b4b67e221484b54eacd2232565d63851ae80d/src/settings-ui/Settings.UI/SettingsXAML/Views/LightSwitchPage.xaml.cs#L133-L154",
-        "https://github.com/microsoft/PowerToys/blob/482b4b67e221484b54eacd2232565d63851ae80d/src/settings-ui/Settings.UI/SettingsXAML/Views/LightSwitchPage.xaml.cs#L317-L322",
-        "https://github.com/microsoft/PowerToys/blob/482b4b67e221484b54eacd2232565d63851ae80d/src/settings-ui/Settings.UI/SettingsXAML/Views/LightSwitchPage.xaml.cs#L813-L837",
-        "https://github.com/microsoft/PowerToys/blob/482b4b67e221484b54eacd2232565d63851ae80d/src/settings-ui/Settings.UI.UnitTests/LightSwitchLocationDialogTests.cs#L224-L376",
+        "https://github.com/microsoft/PowerToys/blob/47511afe79fad55048f1881e5842412aee2759f9/src/settings-ui/Settings.UI/SettingsXAML/Views/LightSwitchPage.xaml.cs#L133-L154",
+        "https://github.com/microsoft/PowerToys/blob/47511afe79fad55048f1881e5842412aee2759f9/src/settings-ui/Settings.UI/SettingsXAML/Views/LightSwitchPage.xaml.cs#L317-L372",
+        "https://github.com/microsoft/PowerToys/blob/47511afe79fad55048f1881e5842412aee2759f9/src/settings-ui/Settings.UI/SettingsXAML/Views/LightSwitchPage.xaml.cs#L813-L837",
+        "https://github.com/microsoft/PowerToys/blob/47511afe79fad55048f1881e5842412aee2759f9/src/settings-ui/Settings.UI.UnitTests/LightSwitchLocationDialogTests.cs#L224-L376",
         "https://github.com/microsoft/PowerToys/pull/52960"
       ],
       "needed": null
     },
     "volume": {
-      "score": 5,
-      "rationale": "One distinct new optional general clarification asks whether close/navigation checks included pending geolocation. All live review-thread and inline pages are empty; three issue comments are non-finding intake/pipeline notices and the sole submitted review has an empty body. Manual-versus-external-automation origin of the empty approval is unknown but cannot add a finding. No current discussion or predecessor feedback duplicates this coverage question. No atomic group is split and the overall review prefix adds no hidden finding. Combined volume is one. This assessment does not establish native safety, passing CI or merge readiness.",
+      "score": null,
+      "rationale": "Final feedback volume is pending the actual complete proposal bundle for this new merge head and current discussion context. All current discussion pages were read: no thread roots or inline comments, three non-finding issue comments and one empty approval. These facts do not establish zero proposed comments. The prior-head optional proposal and digest are not relabeled as current; proposal deduplication and complete atomic-group coverage await the independent review lane.",
       "evidence": [
         "https://github.com/microsoft/PowerToys/pull/52960",
-        "https://github.com/microsoft/PowerToys/pull/52960#issuecomment-7847044249",
-        "https://github.com/microsoft/PowerToys/pull/52960#issuecomment-7898975023",
-        "https://github.com/microsoft/PowerToys/pull/52960#issuecomment-7898978532",
-        "https://github.com/microsoft/PowerToys/pull/52960#pullrequestreview-6434212012",
-        "https://github.com/microsoft/PowerToys/pull/52665#discussion_r4868134304"
+        "https://github.com/microsoft/PowerToys/pull/52960#pullrequestreview-6434212012"
       ],
       "needed": null
     }
   },
   "agreements": [],
-  "volume": {
-    "raw_proposed": 1,
-    "distinct_new": 1,
-    "existing_unresolved_automatic": 0,
-    "combined": 1,
-    "proposals": [
-      {
-        "id": "pending-geolocation-verification",
-        "decision": "new",
-        "reason": "One optional clarification of whether close/navigation verification included pending geolocation. No current-PR thread, inline root, issue comment or submitted-review body raises that question. The predecessor navigation/unload dismissal note concerns where to dismiss the dialog, not pending-request coverage. These are two scenarios of one coverage question, not separate hidden findings.",
-        "duplicate_of": null
-      }
-    ],
-    "existing_comments": []
-  },
+  "volume": null,
   "number": 52960,
   "kind": "pr_assessment"
 }

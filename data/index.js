@@ -90,7 +90,7 @@ window.BOARD_INDEX = {
     "open_issues": 11322,
     "community": 10450,
     "artifacts": 484,
-    "assessments": 128
+    "assessments": 129
   },
   "impact": {
     "as_of": "2026-12-21T12:31:50.9820146+08:00",
@@ -916,8 +916,19 @@ window.BOARD_INDEX = {
       "updated_at": "2026-12-24T08:23:54Z",
       "comments": 3,
       "assessment": {
-        "policy": "pr-readiness-v1",
-        "decision": "needs_revalidation"
+        "policy": "pr-readiness-v3",
+        "phase": "preflight",
+        "decision": "awaiting_review",
+        "head_sha": "47511afe79fad55048f1881e5842412aee2759f9",
+        "assessed_at": "2026-12-24T08:40:07.4806480+00:00",
+        "source_updated_at": "2026-12-24T08:23:54Z",
+        "scores": {
+          "feature_behavior": 4,
+          "architecture": 4,
+          "completeness": 4,
+          "volume": null
+        },
+        "eligibility_scope": "standard"
       }
     },
     {
@@ -2976,7 +2987,22 @@ window.BOARD_INDEX = {
       "assignees": [],
       "created_at": "2026-12-11T07:09:08Z",
       "updated_at": "2026-12-24T08:18:20Z",
-      "comments": 1
+      "comments": 1,
+      "assessment": {
+        "policy": "pr-readiness-v3",
+        "phase": "preflight",
+        "decision": "awaiting_review",
+        "head_sha": "cdded365bf01d4b22dbe6fe29c0b98faf39cfcbc",
+        "assessed_at": "2026-12-24T08:40:40.8188514+00:00",
+        "source_updated_at": "2026-12-24T08:18:20Z",
+        "scores": {
+          "feature_behavior": 5,
+          "architecture": 5,
+          "completeness": 4,
+          "volume": null
+        },
+        "eligibility_scope": "standard"
+      }
     },
     {
       "track": null,
@@ -386229,6 +386255,7 @@ window.BOARD_INDEX = {
     53004,
     53007
   ],
+  "pr_inventory_updated_at": "2026-12-24T08:40:55.5209538+00:00",
   "assessment_numbers": [
     52980,
     52979,
@@ -386357,7 +386384,7 @@ window.BOARD_INDEX = {
     53046,
     53036,
     53034,
-    53060
-  ],
-  "pr_inventory_updated_at": "2026-12-24T08:40:55.5209538+00:00"
+    53060,
+    52715
+  ]
 };

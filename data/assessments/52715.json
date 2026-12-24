@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "policy": "pr-readiness-v3",
+  "phase": "preflight",
+  "head_sha": "cdded365bf01d4b22dbe6fe29c0b98faf39cfcbc",
+  "assessed_at": "2026-12-24T08:40:40.8188514+00:00",
+  "source_updated_at": "2026-12-24T08:18:20Z",
+  "decision": "awaiting_review",
+  "maintainer_summary": null,
+  "dimensions": {
+    "feature_behavior": {
+      "score": 5,
+      "rationale": "Restores an already-supported Run Program action in the WinUI 3 selector: both existing native and managed enums define CloseAndEndTask=5, the engine already handles it, and the base editor omitted that sixth item. Bounds/default handling remains within the existing enum selection contract, not a new product policy.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/blob/cdded365bf01d4b22dbe6fe29c0b98faf39cfcbc/src/modules/keyboardmanager/KeyboardManagerEditorUI/Interop/ShortcutKeyMapping.cs#L43-L76",
+        "https://github.com/microsoft/PowerToys/blob/cdded365bf01d4b22dbe6fe29c0b98faf39cfcbc/src/modules/keyboardmanager/KeyboardManagerEngineLibrary/KeyboardEventHandlers.cpp#L1706-L1720",
+        "https://github.com/microsoft/PowerToys/blob/cdded365bf01d4b22dbe6fe29c0b98faf39cfcbc/src/modules/keyboardmanager/KeyboardManagerEditorUI/Controls/UnifiedMappingControl.xaml#L393-L405",
+        "https://github.com/microsoft/PowerToys/blob/075cc8b9de28b1d0302a975595e494ed78174c9f/src/modules/keyboardmanager/KeyboardManagerEditorUI/Interop/ShortcutKeyMapping.cs#L68-L76"
+      ],
+      "needed": null
+    },
+    "architecture": {
+      "score": 5,
+      "rationale": "Retains the existing ComboBox/index-to-enum UI contract, model, persistence and engine ownership. One internal pure helper is used by existing control getters, setters and reset paths; the PR introduces no new dependency, cross-process boundary or legacy-editor removal. The parent removal proposal does not make this localized parity repair depend on a redesign decision.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/blob/cdded365bf01d4b22dbe6fe29c0b98faf39cfcbc/src/modules/keyboardmanager/KeyboardManagerEditorUI/Helpers/ComboBoxIndexHelper.cs#L5-L54",
+        "https://github.com/microsoft/PowerToys/blob/cdded365bf01d4b22dbe6fe29c0b98faf39cfcbc/src/modules/keyboardmanager/KeyboardManagerEditorUI/Controls/UnifiedMappingControl.xaml.cs#L900-L919",
+        "https://github.com/microsoft/PowerToys/blob/cdded365bf01d4b22dbe6fe29c0b98faf39cfcbc/src/modules/keyboardmanager/KeyboardManagerEditorUI/Controls/UnifiedMappingControl.xaml.cs#L1264-L1277",
+        "https://github.com/microsoft/PowerToys/issues/52698"
+      ],
+      "needed": null
+    },
+    "completeness": {
+      "score": 4,
+      "rationale": "Core integration is present: the sixth localized item, all four enum-backed getters/setters and reset guards, helper, and existing unit-project resource wiring. Added tests cover invalid/empty indices, XAML/resource contracts, serialization/equality and reconciliation. Remaining questions are ordinary focused correctness/UI validation within that implemented scope, not missing foundations. Author test claims were not independently executed; intake asks for visual evidence but does not establish a material behavior or architectural decision.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/blob/cdded365bf01d4b22dbe6fe29c0b98faf39cfcbc/src/modules/keyboardmanager/KeyboardManagerEditorUI/Strings/en-US/Resources.resw#L395-L399",
+        "https://github.com/microsoft/PowerToys/blob/cdded365bf01d4b22dbe6fe29c0b98faf39cfcbc/src/modules/keyboardmanager/KeyboardManagerEditorUI/Controls/UnifiedMappingControl.xaml.cs#L1071-L1098",
+        "https://github.com/microsoft/PowerToys/blob/cdded365bf01d4b22dbe6fe29c0b98faf39cfcbc/src/modules/keyboardmanager/KeyboardManagerEditorUI/Controls/UnifiedMappingControl.xaml.cs#L1297-L1351",
+        "https://github.com/microsoft/PowerToys/blob/cdded365bf01d4b22dbe6fe29c0b98faf39cfcbc/src/modules/keyboardmanager/KeyboardManagerEditorUI.UnitTests/ComboBoxIndexHelperTests.cs#L53-L262",
+        "https://github.com/microsoft/PowerToys/blob/cdded365bf01d4b22dbe6fe29c0b98faf39cfcbc/src/modules/keyboardmanager/KeyboardManagerEditorUI.UnitTests/KeyboardManagerEditorUI.UnitTests.csproj#L24-L27",
+        "https://github.com/microsoft/PowerToys/pull/52715#issuecomment-8026292292"
+      ],
+      "needed": null
+    },
+    "volume": {
+      "score": null,
+      "rationale": "Pending the actual complete matching-head/current-context proposal payload and its duplicate/atomic-group audit. Live discussion presently has no inline roots, one non-finding automated intake notice and an empty approval; those observations do not establish the number of proposed new findings.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/pull/52715#issuecomment-8026292292",
+        "https://github.com/microsoft/PowerToys/pull/52715#pullrequestreview-6493305973"
+      ],
+      "needed": null
+    }
+  },
+  "agreements": [],
+  "volume": null,
+  "number": 52715,
+  "kind": "pr_assessment"
+}
