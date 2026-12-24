@@ -1,15 +1,69 @@
 {
+  "schemaVersion": 5,
   "number": 52311,
   "kind": "pr",
+  "repository": "microsoft/PowerToys",
   "title": "ZoomIt: send PasteChaperone Ctrl+V through shared input-injection helper",
   "url": "https://github.com/microsoft/PowerToys/pull/52311",
   "track": "review",
-  "stage": "completed_no_action",
-  "generated_at": "2026-12-18T04:09:43.053106+00:00",
-  "evaluated_at": "2026-12-18T04:09:43.053106+00:00",
+  "stage": "awaiting_review_approval",
+  "owes": "us",
+  "pending_author": false,
+  "generated_at": "2026-12-24T02:32:06.613938+00:00",
+  "evaluated_at": "2026-12-24T02:32:06.613938+00:00",
   "source_updated_at": "2026-12-18T03:54:00Z",
   "head_sha": "fea590e2ebcec4cb8bbd20f731ec41c4ad283733",
   "needs_revalidation": false,
-  "proposed_comments": [],
-  "actions": []
+  "proposed_comments": [
+    {
+      "id": "include-chrono-directly",
+      "kind": "inline",
+      "title": "Include chrono directly (optional)",
+      "severity": "low",
+      "path": "src/modules/ZoomIt/ZoomIt/PasteChaperone.cpp",
+      "line": 13,
+      "side": "RIGHT",
+      "in_diff": true,
+      "body": "### Include `<chrono>` directly (optional)\n\n**Severity:** `low`\n\nNonblocking: could you add a direct `<chrono>` include alongside this file's standard-library headers? `PasteChaperone.cpp` now names `std::chrono::milliseconds` for its timeout constants and sleep callback, so declaring that dependency here makes the translation unit's includes explicit. `input_injection.h` already supplies the declaration today; this is include hygiene, not a current compilation defect.",
+      "disposition": "proposed",
+      "confidence": {
+        "score": 92,
+        "rationale": "Direct chrono use and the absent direct include are visible on the pinned source; the existing transitive include rules out a present build defect."
+      }
+    },
+    {
+      "id": "cache-input-api",
+      "kind": "inline",
+      "title": "Reuse the input API instance (optional)",
+      "severity": "low",
+      "path": "src/modules/ZoomIt/ZoomIt/PasteChaperone.cpp",
+      "line": 257,
+      "side": "RIGHT",
+      "in_diff": true,
+      "body": "### Reuse the input API instance (optional)\n\n**Severity:** `low`\n\nNonblocking: consider giving the immutable API returned by `InputApi()` function-local static lifetime and reusing it across `SendPaste` calls, rather than constructing its `std::function` wrappers for each paste. Please retain the captureless wrappers that call `SendInput` and `GetAsyncKeyState`, so the unit tests keep their substitution seam instead of using the helper's defaults. This is a small construction-avoidance suggestion; no heap allocation or measurable paste-latency regression is established.",
+      "disposition": "proposed",
+      "confidence": {
+        "score": 78,
+        "rationale": "The object is immutable at this call site and wrappers capture no state. The optimization is optional and its runtime benefit has not been measured."
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "post-optional-paste-helper-review",
+      "type": "post_review",
+      "label": "Post 2 optional paste-helper review comments",
+      "primary": true,
+      "review": {
+        "event": "COMMENT",
+        "head_sha": "fea590e2ebcec4cb8bbd20f731ec41c4ad283733",
+        "repository": "microsoft/PowerToys",
+        "pr": 52311,
+        "comment_ids": [
+          "include-chrono-directly",
+          "cache-input-api"
+        ]
+      }
+    }
+  ]
 }

@@ -4,14 +4,109 @@
   "title": "ZoomIt: Fix LiveZoom taskbar duplication on Windows 11",
   "url": "https://github.com/microsoft/PowerToys/pull/50957",
   "track": "review",
-  "stage": "completed_no_action",
-  "owes": "none",
+  "stage": "review_pending_approval",
+  "owes": "operator",
   "pending_author": false,
-  "generated_at": "2026-12-16T09:21:58.6471135+00:00",
-  "evaluated_at": "2026-12-16T09:21:58.6471135+00:00",
+  "generated_at": "2026-12-24T02:32:38.6523702Z",
+  "evaluated_at": "2026-12-24T02:32:38.6523702Z",
   "source_updated_at": "2026-12-02T16:59:00Z",
   "head_sha": "ba65d4cace6bd92cb05d14087a75c983ba8bec68",
   "needs_revalidation": false,
-  "proposed_comments": [],
-  "actions": []
+  "proposed_comments": [
+    {
+      "id": "50957-optional-injection-failure-accounting",
+      "kind": "inline",
+      "title": "Optional: make injection-failure accounting explicit",
+      "severity": "low",
+      "path": "src/modules/ZoomIt/ZoomIt/DemoType.cpp",
+      "line": 230,
+      "side": "RIGHT",
+      "in_diff": true,
+      "body": "Optional, nonblocking cleanup: `PushInjection` registers an attempt before `SendInput`, and the return value is not checked, so the comment's “only once it is sent” wording is stronger than the implementation. Please make zero-input failure accounting explicit without moving registration blindly after `SendInput`: the keyboard hook needs the queued entry while delivery is in progress. Associate any cleanup with that specific attempt (or safely end/reset the typing session), update the comment to describe the actual guarantee, and add a failure-injection test alongside the existing skipped-key-down test. This is separate from the already-fixed integrity-rejected key-down bookkeeping, and is not a claim of a new regression.",
+      "confidence": {
+        "score": 88,
+        "rationale": "The enqueue-before-send sequence and unchecked return are directly visible; no new product failure is asserted."
+      }
+    },
+    {
+      "id": "50957-optional-manifest-filename",
+      "kind": "inline",
+      "title": "Optional: match the new manifest filename to its reference",
+      "severity": "low",
+      "path": "src/modules/ZoomIt/ZoomIt/binres.rc",
+      "line": 34,
+      "side": "RIGHT",
+      "in_diff": true,
+      "body": "Optional naming cleanup: could you rename the new `Zoomit.uiaccess.exe.manifest` to `ZoomIt.uiaccess.exe.manifest`, matching this resource reference exactly? The capitalization difference is real, but the normal Windows build uses case-insensitive lookup, so this is not a reported build failure. Matching the tracked filename to its reference would remove the ambiguity for readers and case-sensitive tooling.",
+      "confidence": {
+        "score": 88,
+        "rationale": "The exact tracked filename and resource spelling differ; this is explicitly optional, not a Windows build defect."
+      }
+    },
+    {
+      "id": "50957-optional-token-query-refactor",
+      "kind": "inline",
+      "title": "Optional: share the current-process token query",
+      "severity": "low",
+      "path": "src/modules/ZoomIt/ZoomIt/Utility.cpp",
+      "line": 968,
+      "side": "RIGHT",
+      "in_diff": true,
+      "body": "Optional refactor: `GetInputIntegrityLimit` obtains the current process's integrity through `GetProcessIntegrityLevel`, which opens and closes a token, then opens that token again for elevation. Could you extract a token-based query helper so this path reads both values using one acquired handle and closes it once? Keep `GetProcessIntegrityLevel(HANDLE)` usable for target processes, and preserve the conservative behavior when either query fails, including the Medium cap when elevation is unconfirmed. Both current handles are closed; this is a maintainability cleanup, not a leak or a demonstrated integrity-decision defect.",
+      "confidence": {
+        "score": 88,
+        "rationale": "Both token acquisitions and both closes are visible in the pinned helper implementations."
+      }
+    },
+    {
+      "id": "50957-optional-manifest-description",
+      "kind": "inline",
+      "title": "Optional: keep product spelling consistent in both manifests",
+      "severity": "low",
+      "path": "src/modules/ZoomIt/ZoomIt/Zoomit.uiaccess.exe.manifest",
+      "line": 10,
+      "side": "RIGHT",
+      "in_diff": true,
+      "body": "Optional consistency nit: the new manifest copies the existing `Sysinternals Zoomit` description, while its assembly name is `ZoomIt`. Could you use `Sysinternals ZoomIt` in both the new signed manifest and the existing unsigned manifest, so the two variants keep the same product spelling? This is cosmetic only; the existing unsigned description has the same capitalization, and no launch or manifest-selection defect is implied.",
+      "confidence": {
+        "score": 88,
+        "rationale": "The two descriptions are identical and differ from the adjacent ZoomIt assembly identity; only cosmetic consistency is requested."
+      }
+    },
+    {
+      "id": "50957-optional-unknown-target-tests",
+      "kind": "companion",
+      "title": "Optional: cover the real helper on unknown-target paths",
+      "severity": "low",
+      "in_diff": false,
+      "out_of_diff_reason": "New production-integrity-helper test coverage is not present in the changed consumer-test hunks; those hunks replace the helper with a Boolean stub, so no current RIGHT-side anchor contains the requested helper tests.",
+      "body": "**Affected code:** `src/modules/ZoomIt/ZoomIt/Utility.cpp`, `IsWindowAboveOurIntegrity`, and the ZoomIt unit-test coverage.\r\n\r\n**Problem:** The null-window and failed process-ID-query cases currently fall through to the existing unknown-integrity denial. The changed consumer tests substitute the integrity helper rather than exercising those branches of the real helper.\r\n\r\n**Why it matters:** Optional, nonblocking regression coverage would make that deliberately conservative contract explicit; this is not a claim that input should be allowed when no target can be identified.\r\n\r\n**Suggested change:**\r\n1. Add focused tests of the real integrity helper for a null window and for a process-ID query that fails or yields PID zero.\r\n2. Assert that both cases return `true` (deny), and keep that result if the implementation is clarified with an early return before opening a process.\r\n3. Keep the existing valid-target cases; do not change the separate foreground cache as part of this cleanup.\r\n\r\n**Verification:** Exercise the production helper with controlled Win32-query seams, rather than only setting the consumer tests' mocked integrity result. These are requested tests, not a claim that they have already been run.",
+      "confidence": {
+        "score": 87,
+        "rationale": "The production fail-closed path and both consumer-test macro substitutions are directly visible; the request is nonblocking coverage, not an alleged bypass."
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "review-50957-dec24-optional",
+      "type": "post_review",
+      "label": "Post selected optional review comments",
+      "note": "Four inline prose comments and one separate general test-coverage note; all are optional and nonblocking.",
+      "primary": true,
+      "review": {
+        "event": "COMMENT",
+        "head_sha": "ba65d4cace6bd92cb05d14087a75c983ba8bec68",
+        "repository": "microsoft/PowerToys",
+        "pr": 50957,
+        "comment_ids": [
+          "50957-optional-injection-failure-accounting",
+          "50957-optional-manifest-filename",
+          "50957-optional-token-query-refactor",
+          "50957-optional-manifest-description",
+          "50957-optional-unknown-target-tests"
+        ]
+      }
+    }
+  ]
 }

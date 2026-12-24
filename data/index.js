@@ -4546,16 +4546,7 @@ window.BOARD_INDEX = {
       }
     },
     {
-      "track": "review",
-      "stage": "completed_no_action",
-      "owes": "us",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": true,
-      "agent_status": "review",
       "issue_type": null,
-      "proposed_open": 0,
-      "primary_action": null,
       "priority": null,
       "review_decision": "REVIEW_REQUIRED",
       "ci_state": null,
@@ -4564,36 +4555,38 @@ window.BOARD_INDEX = {
       "kind": "pr",
       "number": 52311,
       "url": "https://github.com/microsoft/PowerToys/pull/52311",
-      "title": "ZoomIt: send PasteChaperone Ctrl+V through shared input-injection helper",
       "author": "crutkas",
       "state": "open",
-      "is_draft": false,
       "is_community": false,
       "mine": false,
       "is_cmdpal": false,
+      "assignees": [],
+      "created_at": "2026-11-23T18:04:27Z",
+      "comments": 1,
+      "track": "review",
+      "stage": "awaiting_review_approval",
+      "owes": "us",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": true,
+      "agent_status": "review",
+      "title": "ZoomIt: send PasteChaperone Ctrl+V through shared input-injection helper",
+      "updated_at": "2026-12-18T03:54:00Z",
+      "is_draft": false,
       "labels": [
         "Product-ZoomIt",
         "Ready for review"
       ],
-      "assignees": [],
-      "created_at": "2026-11-23T18:04:27Z",
-      "updated_at": "2026-12-18T03:54:00Z",
-      "comments": 1,
+      "proposed_open": 2,
+      "primary_action": {
+        "type": "post_review",
+        "label": "Post 2 optional paste-helper review comments"
+      },
       "assessment": {
-        "policy": "pr-readiness-v3",
-        "phase": "post_review",
-        "decision": "nothing_to_post",
-        "head_sha": "fea590e2ebcec4cb8bbd20f731ec41c4ad283733",
-        "assessed_at": "2026-12-18T04:25:07.5404016+00:00",
-        "source_updated_at": "2026-12-18T03:54:00Z",
-        "scores": {
-          "feature_behavior": 4,
-          "architecture": 5,
-          "completeness": 4,
-          "volume": 5
-        },
-        "eligibility_scope": "standard"
-      }
+        "policy": "pr-readiness-v1",
+        "decision": "needs_revalidation"
+      },
+      "needs_revalidation": false
     },
     {
       "track": "review",
@@ -9528,16 +9521,7 @@ window.BOARD_INDEX = {
       "comments": 0
     },
     {
-      "track": "review",
-      "stage": "completed_no_action",
-      "owes": "none",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": true,
-      "agent_status": "review",
       "issue_type": null,
-      "proposed_open": 0,
-      "primary_action": null,
       "priority": null,
       "review_decision": "REVIEW_REQUIRED",
       "ci_state": null,
@@ -9546,36 +9530,38 @@ window.BOARD_INDEX = {
       "kind": "pr",
       "number": 50957,
       "url": "https://github.com/microsoft/PowerToys/pull/50957",
-      "title": "ZoomIt: Fix LiveZoom taskbar duplication on Windows 11",
       "author": "SecondBrekfast",
       "state": "open",
-      "is_draft": false,
       "is_community": true,
       "mine": false,
       "is_cmdpal": false,
+      "assignees": [],
+      "created_at": "2026-10-02T12:15:25Z",
+      "comments": 4,
+      "track": "review",
+      "stage": "review_pending_approval",
+      "owes": "operator",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": true,
+      "agent_status": "review",
+      "title": "ZoomIt: Fix LiveZoom taskbar duplication on Windows 11",
+      "updated_at": "2026-12-02T16:59:00Z",
+      "is_draft": false,
       "labels": [
         "Product-ZoomIt",
         "Ready for review"
       ],
-      "assignees": [],
-      "created_at": "2026-10-02T12:15:25Z",
-      "updated_at": "2026-12-02T16:59:00Z",
-      "comments": 4,
+      "proposed_open": 5,
+      "primary_action": {
+        "type": "post_review",
+        "label": "Post selected optional review comments"
+      },
       "assessment": {
         "policy": "pr-readiness-v1",
-        "phase": "post_review",
-        "decision": "needs_context",
-        "head_sha": "ba65d4cace6bd92cb05d14087a75c983ba8bec68",
-        "assessed_at": "2026-12-15T03:33:12.3167779Z",
-        "source_updated_at": "2026-12-02T16:59:00Z",
-        "scores": {
-          "feature_behavior": 4,
-          "architecture": 3,
-          "completeness": 4,
-          "volume": 5
-        },
-        "eligibility_scope": "standard"
-      }
+        "decision": "needs_revalidation"
+      },
+      "needs_revalidation": false
     },
     {
       "track": "review",
