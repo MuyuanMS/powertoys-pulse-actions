@@ -6,21 +6,49 @@
   "title": "[Advanced Paste] Keep dots in transcoded file names",
   "url": "https://github.com/microsoft/PowerToys/pull/52599",
   "track": "review",
-  "stage": "review_posted",
-  "owes": "maintainer",
+  "stage": "awaiting_review_approval",
+  "owes": "us",
   "pending_author": false,
-  "generated_at": "2026-12-07T16:41:34.6920359+00:00",
-  "evaluated_at": "2026-12-07T16:41:34.6920359+00:00",
+  "generated_at": "2026-12-24T02:58:09.3802294+00:00",
+  "evaluated_at": "2026-12-24T02:58:09.3802294+00:00",
   "source_updated_at": "2026-12-23T01:53:53Z",
   "head_sha": "d5dd8088ba4b9fe075e863015832f1eacaa139c1",
   "confidence": "high",
   "needs_revalidation": false,
-  "proposed_comments": [],
-  "actions": [],
-  "validation": {
-    "upstream_head": {
-      "head_sha": "d5dd8088ba4b9fe075e863015832f1eacaa139c1",
-      "result": "passed"
+  "proposed_comments": [
+    {
+      "id": "optional-extension-normalization-and-coverage",
+      "kind": "inline",
+      "title": "Optional: accept bare extensions consistently",
+      "severity": "low",
+      "path": "src/modules/AdvancedPaste/AdvancedPaste/Helpers/TranscodeHelpers.cs",
+      "line": 63,
+      "side": "RIGHT",
+      "in_diff": true,
+      "body": "**Optional, nonblocking:** Could you normalize `extension` to include a leading `.` before both the case-insensitive same-format comparison and the final append, and add bare-extension rows to `TranscodeHelpersTests`?\r\n\r\nThe current MP3/MP4 entry points already pass `.mp3` and `.mp4`, so this is defensive hardening rather than a regression in the current conversion paths. A direct helper call with `video.mov` and `mp4` currently yields `videomp4`; accepting both extension forms would make the extracted helper less surprising to reuse.\r\n\r\nPlease cover `some.video.mov` + `mp4` producing `some.video.mp4`, and `some.video.MP4` + `mp4` producing `some.video_1.mp4`. Retain the existing dotted-extension cases and the append-based fix that preserves internal dots.",
+      "disposition": "proposed",
+      "confidence": {
+        "score": 90,
+        "rationale": "Exact source shows unnormalized comparison and concatenation; dotted current callers rule out present conversion harm. The proposal is explicitly optional reuse hardening with paired coverage, not a required regression fix."
+      }
     }
-  }
+  ],
+  "actions": [
+    {
+      "id": "post-optional-extension-feedback",
+      "type": "post_review",
+      "label": "Post optional extension-contract feedback",
+      "note": "One nonblocking inline prose comment; no apply-ready code block.",
+      "primary": true,
+      "review": {
+        "event": "COMMENT",
+        "head_sha": "d5dd8088ba4b9fe075e863015832f1eacaa139c1",
+        "repository": "microsoft/PowerToys",
+        "pr": 52599,
+        "comment_ids": [
+          "optional-extension-normalization-and-coverage"
+        ]
+      }
+    }
+  ]
 }

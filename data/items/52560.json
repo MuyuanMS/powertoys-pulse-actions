@@ -4,14 +4,59 @@
   "title": "ZoomIt: leave a saved recording on the clipboard",
   "url": "https://github.com/microsoft/PowerToys/pull/52560",
   "track": "review",
-  "stage": "completed_no_action",
-  "owes": "none",
+  "stage": "awaiting_review",
+  "owes": "maintainer",
   "pending_author": false,
-  "generated_at": "2026-12-16T09:50:11.3085452+00:00",
-  "evaluated_at": "2026-12-16T09:50:11.3085452+00:00",
+  "generated_at": "2026-12-24T02:50:26.2612049+00:00",
+  "evaluated_at": "2026-12-24T02:50:26.2612049+00:00",
   "source_updated_at": "2026-12-05T00:35:25Z",
   "head_sha": "6c051fde5f7c17d062903915f538612bc35bec6c",
   "needs_revalidation": false,
-  "proposed_comments": [],
-  "actions": []
+  "proposed_comments": [
+    {
+      "id": "optional-empty-clipboard-failure",
+      "kind": "companion",
+      "title": "Optional: make clipboard-emptying failure explicit",
+      "severity": "low",
+      "in_diff": false,
+      "out_of_diff_reason": "General prose guidance for the helper and its failure-injection fixture; no literal replacement or inline suggestion is included.",
+      "body": "### Optional: make clipboard-emptying failure explicit\r\n\r\n**Severity:** `low` (nonblocking)\r\n\r\n**Affected code:** `src/modules/ZoomIt/ZoomIt/RecordingClipboard.cpp`, `SaveToClipboard`, and `src/modules/ZoomIt/unittests/RecordingClipboardTests.cpp`.\r\n\r\n**Problem:** `EmptyClipboard()` is called without checking its result, so the helper proceeds to `SetClipboardData` even if emptying fails. The existing acceptance check already prevents freeing a successfully published block; this is optional defensive error handling, not a remaining ownership defect.\r\n\r\n**Why it matters:** An explicit failure branch would make the intended clipboard error policy easier to follow and cover in the focused tests.\r\n\r\n**Suggested change:**\r\n1. Consider checking `EmptyClipboard()` and, on failure, closing the clipboard, freeing the still-owned block, and returning `false` without calling `SetClipboardData`.\r\n2. Make `TestEmptyClipboard` able to fail, track clipboard-close calls, and add a focused test for that branch.\r\n\r\n**Verification:** With emptying forced to fail, check for `false`, zero publication calls, one free, and one close. Keep the existing successful-publication and other failure-path cases passing.",
+      "confidence": {
+        "score": 88,
+        "rationale": "The unchecked call and always-successful test shim are present on the exact head. The existing transfer check limits this to optional defensive policy, not a required ownership correction."
+      }
+    },
+    {
+      "id": "optional-single-path-scan",
+      "kind": "companion",
+      "title": "Optional: scan the saved path only once",
+      "severity": "low",
+      "in_diff": false,
+      "out_of_diff_reason": "General optional cleanup request in prose; no literal replacement or inline suggestion is included.",
+      "body": "### Optional: scan the saved path only once\r\n\r\n**Severity:** `low` (nonblocking)\r\n\r\n**Affected code:** `src/modules/ZoomIt/ZoomIt/RecordingClipboard.cpp`, the input guard and `characterCount` calculation in `SaveToClipboard`.\r\n\r\n**Problem:** A valid nonempty `filePath` is scanned by `wcslen` in the guard and then scanned again for `characterCount`.\r\n\r\n**Why it matters:** Reusing one length avoids redundant work and keeps the path-length calculation in one place. This is a small cleanup, not a demonstrated correctness issue or measured performance regression.\r\n\r\n**Suggested change:**\r\n1. Consider keeping the null path and null window checks before reading the string.\r\n2. Calculate the path length once, reject a zero length, and reuse that value plus one for `characterCount`; preserve the extra terminating WCHAR in the allocation.\r\n\r\n**Verification:** Check that null and empty inputs still return `false` without allocating, and that a valid path still publishes unchanged with both terminating null characters.",
+      "confidence": {
+        "score": 90,
+        "rationale": "Both wcslen calls are visible on the accepted nonempty path. The request is an optional simplification only; no measured slowdown or correctness harm is asserted."
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "review-52560-optional-notes",
+      "type": "post_review",
+      "label": "Review two optional general notes (prose only)",
+      "note": "Optional, nonblocking requests for operator selection; posts separate general PR comments, not code replacements.",
+      "primary": true,
+      "review": {
+        "event": "COMMENT",
+        "head_sha": "6c051fde5f7c17d062903915f538612bc35bec6c",
+        "repository": "microsoft/PowerToys",
+        "pr": 52560,
+        "comment_ids": [
+          "optional-empty-clipboard-failure",
+          "optional-single-path-scan"
+        ]
+      }
+    }
+  ]
 }

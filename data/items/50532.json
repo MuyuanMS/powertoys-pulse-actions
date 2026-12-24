@@ -4,14 +4,109 @@
   "title": "[Settings] Defer shortcut editor construction until first open",
   "url": "https://github.com/microsoft/PowerToys/pull/50532",
   "track": "review",
-  "stage": "completed_no_action",
-  "owes": "none",
+  "stage": "review_proposed",
+  "owes": "operator",
   "pending_author": false,
-  "generated_at": "2026-12-16T09:21:10.9024297+00:00",
-  "evaluated_at": "2026-12-16T09:21:10.9024297+00:00",
+  "generated_at": "2026-12-24T02:53:03.0198610+00:00",
+  "evaluated_at": "2026-12-24T02:53:03.0198610+00:00",
   "source_updated_at": "2026-12-11T09:58:34Z",
   "head_sha": "2052b631945c5e9d194e9f6672332524a71ecac1",
   "needs_revalidation": false,
-  "proposed_comments": [],
-  "actions": []
+  "proposed_comments": [
+    {
+      "id": "reflection-null-diagnostic-optional",
+      "kind": "inline",
+      "title": "Optional: make fixture reflection failures actionable",
+      "severity": "low",
+      "path": "src/settings-ui/Settings.UI.UnitTests/Controls/ShortcutControlTests.cs",
+      "line": 35,
+      "side": "RIGHT",
+      "in_diff": true,
+      "body": "### Optional: make fixture reflection failures actionable\n\n**Severity:** `low` — nonblocking test diagnostics.\n\n`RepositoryField`, `Field<T>` and `Invoke` dereference reflection results directly. The current member names exist, but a future rename would report a null-reference failure rather than identify the missing member. Please add explicit missing-member assertions before these dereferences, including the repository lookup before its first `GetValue`, with the expected type and member name in the message. Keep this as a test failure rather than treating an internal rename as an unsupported-host skip.",
+      "confidence": {
+        "score": 90,
+        "rationale": "Only maintainability and failure diagnostics after a future internal change; no current product failure. Source facts and the concrete optional request were rechecked against the unchanged current head."
+      }
+    },
+    {
+      "id": "headless-ci-skip-deliberate-scope",
+      "kind": "inline",
+      "title": "Optional: provide an executing interactive CI lane",
+      "severity": "low",
+      "path": "src/settings-ui/Settings.UI.UnitTests/Controls/ShortcutControlTests.cs",
+      "line": 368,
+      "side": "RIGHT",
+      "in_diff": true,
+      "body": "### Optional: provide an executing interactive CI lane\n\n**Severity:** `low` — nonblocking coverage follow-up.\n\nThe intentional `TF_BUILD=true` guard skips this fixture even before the desktop-capability checks, and skipped cases cannot provide ongoing lifecycle coverage. As a follow-up, please add an opt-in interactive test job and a narrowly scoped host-policy path that permits that job only after the required desktop capabilities are verified; retain the skip on ordinary headless agents. Have the job report the executed lifecycle-case count and fail if those cases are all skipped. This is not a request to remove the existing safety guard or a claim that the reported local run failed.",
+      "confidence": {
+        "score": 88,
+        "rationale": "Optional automated coverage improvement; no failed existing CI or production behavior is asserted. Source facts and the concrete optional request were rechecked against the unchanged current head."
+      }
+    },
+    {
+      "id": "shortcut-fixture-cached-repository-isolation",
+      "kind": "inline",
+      "title": "Optional: isolate the helper repository cache",
+      "severity": "low",
+      "path": "src/settings-ui/Settings.UI.UnitTests/Controls/ShortcutControlTests.cs",
+      "line": 55,
+      "side": "RIGHT",
+      "in_diff": true,
+      "body": "### Optional: isolate the helper repository cache\n\n**Severity:** `low` — nonblocking fixture isolation.\n\nThe fixture restores `SettingsRepository<GeneralSettings>.settingsRepository`, but `HotkeyConflictIgnoreHelper` keeps the repository captured by its static constructor in a separate readonly field. Restoring the singleton therefore does not retarget an already-initialized helper. For stronger fixture isolation, please run these lifecycle cases in a dedicated test process, or introduce a scoped injectable helper dependency with deterministic restoration, rather than trying to overwrite the readonly cache through reflection. Verify both helper-first and fixture-first initialization orders if choosing the injectable approach. This is hardening for process reuse; no currently failing later test is established.",
+      "confidence": {
+        "score": 80,
+        "rationale": "Optional isolation for future/reused test hosts, not a demonstrated current product or suite failure. Source facts and the concrete optional request were rechecked against the unchanged current head."
+      }
+    },
+    {
+      "id": "fixture-cleanup-finally",
+      "kind": "inline",
+      "title": "Optional: restore the repository after shutdown failures",
+      "severity": "low",
+      "path": "src/settings-ui/Settings.UI.UnitTests/Controls/ShortcutControlTests.cs",
+      "line": 95,
+      "side": "RIGHT",
+      "in_diff": true,
+      "body": "### Optional: restore the repository after shutdown failures\n\n**Severity:** `low` — nonblocking test-failure containment.\n\n`Cleanup` asserts successful enqueue and thread shutdown before restoring the process-wide repository. If either assertion fails, execution exits before the repository-restoration block. Please put restoration of the previous repository and its bookkeeping in a `finally` around shutdown, preserving the original shutdown failure and not treating a still-running UI thread as successfully stopped. This limits leftover fixture state after an already-failing shutdown; it is not evidence that normal cleanup or any current test run fails.",
+      "confidence": {
+        "score": 92,
+        "rationale": "Defensive test cleanup only; no production impact or mandatory regression claim. Source facts and the concrete optional request were rechecked against the unchanged current head."
+      }
+    },
+    {
+      "id": "rooted-first-open-coverage",
+      "kind": "inline",
+      "title": "Optional: cover a rooted dialog open and reopen",
+      "severity": "low",
+      "path": "src/settings-ui/Settings.UI/SettingsXAML/Controls/ShortcutControl/ShortcutControl.xaml.cs",
+      "line": 714,
+      "side": "RIGHT",
+      "in_diff": true,
+      "body": "### Optional: cover a rooted dialog open and reopen\n\n**Severity:** `low` — nonblocking integration coverage.\n\nThe existing cases exercise `PrepareEditor` and handlers without displaying a rooted modal dialog, as the PR's validation limits correctly explain. As a follow-up, please add a dedicated interactive rooted-window case that opens the editor through the real open path, closes it, unloads/reloads the same control and opens it again. Check successful presentation and reuse after the second open, with deterministic dialog/window cleanup. This would complement the current state tests at the `PrepareEditor`/`ShowAsync` boundary; it does not assert an observed first-open or reopen defect.",
+      "confidence": {
+        "score": 86,
+        "rationale": "Optional integration coverage only; no product defect or failed required check. Source facts and the concrete optional request were rechecked against the unchanged current head."
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "post-review-50532-dec24",
+      "type": "post_review",
+      "label": "Review optional improvements",
+      "note": "Five independent, nonblocking prose comments; select only the optional changes you want to request.",
+      "primary": true,
+      "review": {
+        "event": "COMMENT",
+        "head_sha": "2052b631945c5e9d194e9f6672332524a71ecac1",
+        "comment_ids": [
+          "reflection-null-diagnostic-optional",
+          "headless-ci-skip-deliberate-scope",
+          "shortcut-fixture-cached-repository-isolation",
+          "fixture-cleanup-finally",
+          "rooted-first-open-coverage"
+        ]
+      }
+    }
+  ]
 }

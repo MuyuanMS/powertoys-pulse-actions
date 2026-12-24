@@ -4,14 +4,91 @@
   "title": "[PowerDisplay] Verify and retry continuous VCP writes in Maximum Compatibility Mode",
   "url": "https://github.com/microsoft/PowerToys/pull/52495",
   "track": "review",
-  "stage": "completed_no_action",
-  "owes": "none",
+  "stage": "awaiting_review_approval",
+  "owes": "human",
   "pending_author": false,
-  "generated_at": "2026-12-16T09:49:05.6145731+00:00",
-  "evaluated_at": "2026-12-16T09:49:05.6145731+00:00",
+  "generated_at": "2026-12-24T02:51:44.505803+00:00",
+  "evaluated_at": "2026-12-24T02:51:44.505803+00:00",
   "source_updated_at": "2026-12-07T12:54:45Z",
   "head_sha": "d6f6f13f16d7fb8b269cf04097b186309fd3044c",
   "needs_revalidation": false,
-  "proposed_comments": [],
-  "actions": []
+  "proposed_comments": [
+    {
+      "id": "optional-readback-exception-diagnostics",
+      "kind": "companion",
+      "title": "Optional: retain readback exception diagnostics",
+      "severity": "low",
+      "in_diff": false,
+      "out_of_diff_reason": "Standalone nonblocking improvement request with affected methods identified in the body; no literal implementation or GitHub Apply patch is prescribed.",
+      "body": "**Affected code:** `src/modules/powerdisplay/PowerDisplay.Lib/Drivers/DDC/DdcCiController.cs`, `VerifyWrittenVcpValueAsync` (lines 1179–1184).\n\n**Problem:** Optional/nonblocking: the catch returns `MismatchOrTransient(null, lastError)` without recording the caught exception. The later retry/exhaustion messages therefore lack that exception's type and message, even though they retain any earlier native error.\n\n**Why it matters:** A managed reader exception is harder to distinguish from an ordinary indeterminate readback when diagnosing a monitor report; this is not evidence that the retry or optimistic fallback policy is incorrect.\n\n**Suggested change:**\n- Consider logging the exception here with the VCP code and read attempt. Keep cancellation/out-of-memory exclusions and the existing result policy; do not reinterpret a managed exception's HResult as a Win32 DDC error.\n\n**Verification:** If changed, exercise a reader that throws a managed exception and check that its diagnostic context is retained without changing cancellation propagation or the intended no-value fallback.",
+      "disposition": "proposed",
+      "confidence": {
+        "score": 90,
+        "rationale": "Exact current source supports the narrowly stated optional improvement; existing safeguards and the absence of a demonstrated product defect are explicit."
+      }
+    },
+    {
+      "id": "optional-scripted-write-exhaustion-message",
+      "kind": "companion",
+      "title": "Optional: clarify scripted writer exhaustion",
+      "severity": "low",
+      "in_diff": false,
+      "out_of_diff_reason": "Standalone nonblocking improvement request with affected methods identified in the body; no literal implementation or GitHub Apply patch is prescribed.",
+      "body": "**Affected code:** `src/modules/powerdisplay/PowerDisplay.Lib.UnitTests/DdcFakes.cs`, `RecordingVcpWriter.Write` (lines 76–80).\n\n**Problem:** Optional/nonblocking: exhausting the scripted write results produces the generic `Queue.Dequeue()` exception rather than identifying which write exhausted the script.\n\n**Why it matters:** `CallCount` and `Writes` already make excess calls observable, so this is test-failure clarity rather than a production defect.\n\n**Suggested change:**\n- Consider an explicit empty-script guard with a descriptive exception message including `CallCount`, VCP code and value. Keep recording the attempted call, and keep exhaustion as an error instead of returning a default or repeating the last result.\n\n**Verification:** If changed, cover an extra write after the scripted results are consumed and check the diagnostic context and recorded call; existing retry-count assertions should remain meaningful.",
+      "disposition": "proposed",
+      "confidence": {
+        "score": 90,
+        "rationale": "Exact current source supports the narrowly stated optional improvement; existing safeguards and the absence of a demonstrated product defect are explicit."
+      }
+    },
+    {
+      "id": "optional-slow-native-drain-containment",
+      "kind": "companion",
+      "title": "Optional follow-up: diagnose stalled native drains safely",
+      "severity": "low",
+      "in_diff": false,
+      "out_of_diff_reason": "Standalone nonblocking improvement request with affected methods identified in the body; no literal implementation or GitHub Apply patch is prescribed.",
+      "body": "**Affected code:** `src/modules/powerdisplay/PowerDisplay.Lib/Drivers/DDC/DdcCiController.cs`, `RunExclusiveAsync` and `DrainTearDown`; `PhysicalMonitorHandleManager.UpdateHandleMap`.\n\n**Problem:** Optional resilience follow-up: if a synchronous native DDC call never returns, `_drainedEvent.Wait()` can also wait indefinitely, including during handle replacement or controller disposal.\n\n**Why it matters:** A driver/device stall would leave these callers waiting. Waiting for native return is nevertheless essential to the current handle-lifetime guarantee; a plain timeout followed by destruction would be unsafe. This is a conditional scenario, not a reproduced device regression.\n\n**Suggested change:**\n- Consider threshold-based diagnostics for unusually long drains and document the native-return requirement. If bounded completion is pursued, define deferred ownership/cleanup of the still-in-use handle and synchronization state rather than treating timeout as permission to destroy them.\n\n**Verification:** For a follow-up, hold a fake native call until explicitly released; check that a slow-drain diagnostic can appear while destruction remains blocked, then that cleanup completes only after release.",
+      "disposition": "proposed",
+      "confidence": {
+        "score": 90,
+        "rationale": "Exact current source supports the narrowly stated optional improvement; existing safeguards and the absence of a demonstrated product defect are explicit."
+      }
+    },
+    {
+      "id": "optional-readonly-destruction-callback-view",
+      "kind": "companion",
+      "title": "Optional: harden the destruction callback boundary",
+      "severity": "low",
+      "in_diff": false,
+      "out_of_diff_reason": "Standalone nonblocking improvement request with affected methods identified in the body; no literal implementation or GitHub Apply patch is prescribed.",
+      "body": "**Affected code:** `src/modules/powerdisplay/PowerDisplay.Lib/Drivers/DDC/PhysicalMonitorHandleManager.cs`, `UpdateHandleMap` (lines 59–68).\n\n**Problem:** Optional defensive hardening: the callbacks are typed as `IReadOnlyList<IntPtr>`, but receive the same runtime `List<IntPtr>` that is used for destruction.\n\n**Why it matters:** The current controller callbacks only enumerate the handles, so there is no demonstrated mutation or handle leak. A read-only runtime view would make accidental mutation by a future callback harder without relying solely on the declared interface.\n\n**Suggested change:**\n- Consider passing a read-only wrapper to both callbacks while retaining the original private list for `DestroyHandles`. Preserve the existing drain-before-destruction and post-destruction callback ordering.\n\n**Verification:** If changed, use a callback that attempts mutation through a mutable collection interface; confirm it cannot alter the destruction set and that both callbacks still observe the intended handles.",
+      "disposition": "proposed",
+      "confidence": {
+        "score": 90,
+        "rationale": "Exact current source supports the narrowly stated optional improvement; existing safeguards and the absence of a demonstrated product defect are explicit."
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "post-optional-review-52495",
+      "type": "post_review",
+      "label": "Post optional general review comments",
+      "note": "Four separate nonblocking general PR comments, subject to your selection and approval.",
+      "primary": true,
+      "review": {
+        "event": "COMMENT",
+        "head_sha": "d6f6f13f16d7fb8b269cf04097b186309fd3044c",
+        "repository": "microsoft/PowerToys",
+        "pr": 52495,
+        "comment_ids": [
+          "optional-readback-exception-diagnostics",
+          "optional-scripted-write-exhaustion-message",
+          "optional-slow-native-drain-containment",
+          "optional-readonly-destruction-callback-view"
+        ]
+      }
+    }
+  ]
 }
