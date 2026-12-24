@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 5,
+  "number": 51531,
+  "kind": "pr",
+  "repository": "microsoft/PowerToys",
+  "title": "[Image Resizer] Strengthen behavior regression coverage",
+  "url": "https://github.com/microsoft/PowerToys/pull/51531",
+  "track": "review",
+  "stage": "review_in_progress",
+  "owes": "reviewer",
+  "pending_author": false,
+  "generated_at": "2026-12-24T02:37:09.1510669+00:00",
+  "evaluated_at": "2026-12-24T02:37:09.1510669+00:00",
+  "source_updated_at": "2026-12-24T02:03:52Z",
+  "head_sha": "264cb007724ce7a2bbeba5dc18c8ff0041c812eb",
+  "proposed_comments": [
+    {
+      "id": "51531-optional-resource-hook-lifetime",
+      "kind": "companion",
+      "title": "Optional: restore the shared resource lookup after ResizeSizeTests",
+      "severity": "low",
+      "in_diff": false,
+      "out_of_diff_reason": "The relevant class initializer is unchanged and outside current diff hunks; this is optional whole-fixture lifetime feedback, not an inline patch.",
+      "body": "**Affected code:** `src/modules/imageresizer/tests/Models/ResizeSizeTests.cs`, `ResizeSizeTests.ClassInit`.\n\n**Problem:** Optional fixture-hardening: `ClassInit` replaces the process-wide `ResourceLoaderInstance.GetString` delegate with an identity lookup, but this class has no matching cleanup. This is inherited fixture behavior, not a regression introduced by these additional cases.\n\n**Why it matters:** `ResizeSize.ReplaceTokens` uses that shared delegate. A later fixture can therefore inherit the identity lookup rather than the delegate that was installed before this class ran. The save/restore pattern in the new localization and view-model fixtures does not undo this earlier replacement. This is an isolation improvement, not a reported production defect or a demonstrated failing test.\n\n**Suggested change:**\n- Consider capturing the incoming delegate during class initialization and restoring it in class cleanup, following the save/restore pattern already used by the neighboring fixtures.\n- Keep the change limited to test-fixture lifetime handling.\n\n**Verification:** After such a change, run `ResizeSizeTests` together with `LocalizedErrorFallbackTests` and `MainViewModelTests` in one test process, exercising both class orders if the runner supports it, and check that the delegate after `ResizeSizeTests` is the same instance as before it. This targeted check is optional follow-up; it is not a request for full-suite certification.",
+      "disposition": "proposed",
+      "confidence": {
+        "score": 91,
+        "rationale": "Pinned source and base comparison establish inherited shared-hook lifetime; no runtime failure is asserted."
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "post-optional-fixture-note",
+      "type": "post_review",
+      "label": "Post optional general fixture note",
+      "note": "Posts one separate general PR comment; optional follow-up, not a merge-blocking request.",
+      "primary": true,
+      "review": {
+        "event": "COMMENT",
+        "head_sha": "264cb007724ce7a2bbeba5dc18c8ff0041c812eb",
+        "repository": "microsoft/PowerToys",
+        "pr": 51531,
+        "comment_ids": [
+          "51531-optional-resource-hook-lifetime"
+        ]
+      }
+    }
+  ]
+}

@@ -4,14 +4,79 @@
   "title": "[UI Tests] Add weekly main health monitoring and stabilization skill",
   "url": "https://github.com/microsoft/PowerToys/pull/52467",
   "track": "review",
-  "stage": "completed_no_action",
-  "owes": "none",
+  "stage": "awaiting_review_approval",
+  "owes": "us",
   "pending_author": false,
-  "generated_at": "2026-12-16T09:46:07.5641864+00:00",
-  "evaluated_at": "2026-12-16T09:46:07.5641864+00:00",
+  "generated_at": "2026-12-24T02:47:04.2640589+00:00",
+  "evaluated_at": "2026-12-24T02:47:04.2640589+00:00",
   "source_updated_at": "2026-12-08T19:39:42Z",
   "head_sha": "c8216e68d0edda62979788702ac1c831ca7aad7f",
   "needs_revalidation": false,
-  "proposed_comments": [],
-  "actions": []
+  "proposed_comments": [
+    {
+      "id": "latest-stage-map",
+      "kind": "inline",
+      "title": "Optional: collect latest stage attempts once",
+      "severity": "low",
+      "path": ".github/skills/ui-tests-weekly-stabilization/scripts/notify-weekly-ui-tests.mjs",
+      "line": 104,
+      "side": "RIGHT",
+      "in_diff": true,
+      "body": "### Optional: collect latest stage attempts once\r\n\r\n**Severity:** `low` — optional, nonblocking.\r\n\r\nCould you collect the latest `Stage` record per identifier in one pass, then check `requiredStages` against that map? The current loop filters the timeline and sorts matching attempts separately for each of the five required stages. This would avoid repeated scans and temporary arrays; it is a small optimization, not a demonstrated correctness or latency problem. Please preserve highest-attempt selection, first-record behavior for equal attempts, missing-stage handling, and the ordering of reported stage identifiers, and extend the latest-attempt test to cover both timeline orders.",
+      "confidence": {
+        "score": 87,
+        "rationale": "Repeated scans/sorts are explicit in the source; the benefit is bounded, nonblocking work/allocation reduction, not a measured bottleneck."
+      }
+    },
+    {
+      "id": "wrapper-reader-seam",
+      "kind": "inline",
+      "title": "Optional: expose the wrapper's Azure reader seam",
+      "severity": "low",
+      "path": ".github/skills/ui-tests-weekly-stabilization/scripts/notify-weekly-ui-tests.mjs",
+      "line": 147,
+      "side": "RIGHT",
+      "in_diff": true,
+      "body": "### Optional: expose the wrapper's Azure reader seam\r\n\r\n**Severity:** `low` — optional, nonblocking.\r\n\r\nCould you add an optional `readAzure` argument to `notifyWeeklyUiTests`, default it to `getAzureJson`, and forward it to `inspectWeeklyRun`? The lower-level inspection and issue-sync functions already have mocked tests, but the wrapper currently always chooses the real Azure reader. Passing the reader through would let tests exercise the wrapper's alert/no-alert orchestration without Azure calls, while preserving the workflow's existing two-argument call. Please add mocked wrapper cases for an alert and no alert, fixing the test clock inside a Saturday monitoring window and asserting the expected GitHub writes or lack of writes.",
+      "confidence": {
+        "score": 90,
+        "rationale": "The wrapper omits the already-supported reader argument; the tests import only the two lower-level functions. An optional forwarded argument preserves existing callers."
+      }
+    },
+    {
+      "id": "action-version-labels",
+      "kind": "inline",
+      "title": "Optional: avoid separately maintained action-version labels",
+      "severity": "low",
+      "path": ".github/workflows/weekly-ui-test-alert.yml",
+      "line": 27,
+      "side": "RIGHT",
+      "in_diff": true,
+      "body": "### Optional: avoid separately maintained action-version labels\r\n\r\n**Severity:** `low` — optional, nonblocking.\r\n\r\nAs a maintenance preference, could you remove the trailing `# v7.0.1` and `# v9.0.0` annotations from the two action pins, leaving their commit SHAs unchanged? The annotations are currently accurate; this is not a dependency mismatch or a correctness issue. Omitting the duplicate version labels would remove the need to keep those labels synchronized when the pins are updated.",
+      "confidence": {
+        "score": 76,
+        "rationale": "The duplicate labels exist and entail maintenance, but they are accurate and useful for readability. Removal is an explicitly optional style tradeoff, not a defect correction."
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "review-optional-notes",
+      "type": "post_review",
+      "label": "Review three optional notes",
+      "note": "Optional, nonblocking inline prose; no apply-ready code suggestions.",
+      "primary": true,
+      "review": {
+        "event": "COMMENT",
+        "head_sha": "c8216e68d0edda62979788702ac1c831ca7aad7f",
+        "repository": "microsoft/PowerToys",
+        "pr": 52467,
+        "comment_ids": [
+          "latest-stage-map",
+          "wrapper-reader-seam",
+          "action-version-labels"
+        ]
+      }
+    }
+  ]
 }

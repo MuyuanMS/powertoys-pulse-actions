@@ -4,14 +4,94 @@
   "title": "Fix Auto Hide Cursor recovery and Crosshairs auto-hide",
   "url": "https://github.com/microsoft/PowerToys/pull/51547",
   "track": "review",
-  "stage": "completed_no_action",
-  "owes": "none",
+  "stage": "review_drafted",
+  "owes": "operator",
   "pending_author": false,
-  "generated_at": "2026-12-16T09:21:46.5692722+00:00",
-  "evaluated_at": "2026-12-16T09:21:46.5692722+00:00",
+  "generated_at": "2026-12-24T02:36:06.0208282+00:00",
+  "evaluated_at": "2026-12-24T02:36:06.0231949+00:00",
   "source_updated_at": "2026-12-11T16:33:04Z",
   "head_sha": "4be737c4e7c0fae189613b20d8e3257e2c744ba8",
   "needs_revalidation": false,
-  "proposed_comments": [],
-  "actions": []
+  "proposed_comments": [
+    {
+      "id": "cursor-visibility-shared-ownership",
+      "kind": "inline",
+      "title": "Optional: make the shared visibility helper dependency explicit",
+      "severity": "low",
+      "path": "src/modules/MouseUtils/AutoHideCursor/UnitTests/CursorVisibilityTests.cpp",
+      "line": 10,
+      "side": "RIGHT",
+      "in_diff": true,
+      "body": "Optional, nonblocking: could you move `CursorVisibility.h` to a shared MouseUtils location and update both the Crosshairs consumer and this test to use that shared include path? This test currently reaches into the sibling Crosshairs directory, so a shared location would make the intended ownership clearer. The existing relative include resolves; this is a source-organization improvement, not a reported build failure.",
+      "confidence": {
+        "score": 90,
+        "rationale": "Exact current source supports this nonblocking maintainability preference; no correctness, timing, or runtime failure is asserted."
+      }
+    },
+    {
+      "id": "cursor-probe-bulk-pixels",
+      "kind": "inline",
+      "title": "Optional: use a bulk pixel read in the polled cursor probe",
+      "severity": "low",
+      "path": "src/modules/MouseUtils/MouseUtils.UITests/MouseUtilsTestHelper.cs",
+      "line": 241,
+      "side": "RIGHT",
+      "in_diff": true,
+      "body": "Optional, nonblocking: could you replace the nested `GetPixel` calls in `IsSystemCursorVisible` with a bulk pixel read, preserving the first-non-magenta-pixel result? If using `LockBits`, account for the bitmap format and stride and release the lock in `finally`. The bitmap is only 64 by 64 and the scan exits early, so this is a small per-poll optimization, not a claim that the current tests are slow or flaky.",
+      "confidence": {
+        "score": 90,
+        "rationale": "Exact current source supports this nonblocking maintainability preference; no correctness, timing, or runtime failure is asserted."
+      }
+    },
+    {
+      "id": "crosshairs-explicit-optional-include",
+      "kind": "inline",
+      "title": "Optional: include optional where nullopt is used",
+      "severity": "low",
+      "path": "src/modules/MouseUtils/MousePointerCrosshairs/InclusiveCrosshairs.cpp",
+      "line": 574,
+      "side": "RIGHT",
+      "in_diff": true,
+      "body": "Optional, nonblocking: please add a direct `<optional>` include to this file's include block, since `UpdateCursorVisibility` now uses `std::nullopt` directly. `CursorVisibility.h` already includes it and exposes `std::optional`, so the current dependency is valid; the direct include would simply document this translation unit's own use and keep that dependency explicit during future refactoring.",
+      "confidence": {
+        "score": 90,
+        "rationale": "Exact current source supports this nonblocking maintainability preference; no correctness, timing, or runtime failure is asserted."
+      }
+    },
+    {
+      "id": "cursor-probe-win32-names",
+      "kind": "inline",
+      "title": "Optional: name the cursor identifier and drawing flags",
+      "severity": "low",
+      "path": "src/modules/MouseUtils/MouseUtils.UITests/MouseUtilsTestHelper.cs",
+      "line": 220,
+      "side": "RIGHT",
+      "in_diff": true,
+      "body": "Optional, nonblocking: could you introduce named constants for `IDC_ARROW` (32512) and `DI_NORMAL` (3), then use them in the `LoadCursor` and `DrawIconEx` calls in `IsSystemCursorVisible`? This would make the selected cursor and drawing mode explicit without consulting the Win32 numeric definitions. The current values are correct; no behavior change is requested.",
+      "confidence": {
+        "score": 90,
+        "rationale": "Exact current source supports this nonblocking maintainability preference; no correctness, timing, or runtime failure is asserted."
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "post-optional-review",
+      "type": "post_review",
+      "label": "Review four optional code comments",
+      "primary": true,
+      "review": {
+        "event": "COMMENT",
+        "head_sha": "4be737c4e7c0fae189613b20d8e3257e2c744ba8",
+        "repository": "microsoft/PowerToys",
+        "pr": 51547,
+        "comment_ids": [
+          "cursor-visibility-shared-ownership",
+          "cursor-probe-bulk-pixels",
+          "crosshairs-explicit-optional-include",
+          "cursor-probe-win32-names"
+        ]
+      }
+    }
+  ]
 }

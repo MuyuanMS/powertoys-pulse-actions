@@ -89,7 +89,7 @@ window.BOARD_INDEX = {
     "open_prs": 264,
     "open_issues": 11322,
     "community": 10452,
-    "artifacts": 487,
+    "artifacts": 489,
     "assessments": 132
   },
   "impact": {
@@ -586,7 +586,9 @@ window.BOARD_INDEX = {
     53034,
     53046,
     53059,
-    53080
+    53080,
+    51531,
+    53060
   ],
   "items": [
     {
@@ -3853,16 +3855,7 @@ window.BOARD_INDEX = {
       "comments": 2
     },
     {
-      "track": "review",
-      "stage": "completed_no_action",
-      "owes": "none",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": true,
-      "agent_status": "review",
       "issue_type": null,
-      "proposed_open": 0,
-      "primary_action": null,
       "priority": null,
       "review_decision": "REVIEW_REQUIRED",
       "ci_state": null,
@@ -3871,35 +3864,37 @@ window.BOARD_INDEX = {
       "kind": "pr",
       "number": 52467,
       "url": "https://github.com/microsoft/PowerToys/pull/52467",
-      "title": "[UI Tests] Add weekly main health monitoring and stabilization skill",
       "author": "khmyznikov",
       "state": "open",
-      "is_draft": false,
       "is_community": false,
       "mine": false,
       "is_cmdpal": false,
+      "assignees": [],
+      "created_at": "2026-12-01T23:41:19Z",
+      "comments": 1,
+      "track": "review",
+      "stage": "awaiting_review_approval",
+      "owes": "us",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": true,
+      "agent_status": "review",
+      "title": "[UI Tests] Add weekly main health monitoring and stabilization skill",
+      "updated_at": "2026-12-08T19:39:42Z",
+      "is_draft": false,
       "labels": [
         "Ready for review"
       ],
-      "assignees": [],
-      "created_at": "2026-12-01T23:41:19Z",
-      "updated_at": "2026-12-08T19:39:42Z",
-      "comments": 1,
+      "proposed_open": 3,
+      "primary_action": {
+        "type": "post_review",
+        "label": "Review three optional notes"
+      },
       "assessment": {
         "policy": "pr-readiness-v1",
-        "phase": "post_review",
-        "decision": "needs_context",
-        "head_sha": "c8216e68d0edda62979788702ac1c831ca7aad7f",
-        "assessed_at": "2026-12-15T03:28:38.5839834Z",
-        "source_updated_at": "2026-12-08T19:39:42Z",
-        "scores": {
-          "feature_behavior": 4,
-          "architecture": 3,
-          "completeness": 4,
-          "volume": 5
-        },
-        "eligibility_scope": "standard"
-      }
+        "decision": "needs_revalidation"
+      },
+      "needs_revalidation": false
     },
     {
       "issue_type": null,
@@ -4142,16 +4137,7 @@ window.BOARD_INDEX = {
       }
     },
     {
-      "track": "review",
-      "stage": "completed_no_action",
-      "owes": "none",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": true,
-      "agent_status": "review",
       "issue_type": null,
-      "proposed_open": 0,
-      "primary_action": null,
       "priority": null,
       "review_decision": "REVIEW_REQUIRED",
       "ci_state": null,
@@ -4160,36 +4146,38 @@ window.BOARD_INDEX = {
       "kind": "pr",
       "number": 52412,
       "url": "https://github.com/microsoft/PowerToys/pull/52412",
-      "title": "[FancyZones] Detect virtual desktop switches via the registry",
       "author": "SuperTonySGV",
       "state": "open",
-      "is_draft": false,
       "is_community": true,
       "mine": false,
       "is_cmdpal": false,
+      "assignees": [],
+      "created_at": "2026-11-28T01:28:36Z",
+      "comments": 3,
+      "track": "review",
+      "stage": "review_proposed",
+      "owes": "operator",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": true,
+      "agent_status": "review",
+      "title": "[FancyZones] Detect virtual desktop switches via the registry",
+      "updated_at": "2026-11-28T01:29:07Z",
+      "is_draft": false,
       "labels": [
         "Product-FancyZones",
         "Ready for review"
       ],
-      "assignees": [],
-      "created_at": "2026-11-28T01:28:36Z",
-      "updated_at": "2026-11-28T01:29:07Z",
-      "comments": 3,
+      "proposed_open": 2,
+      "primary_action": {
+        "type": "post_review",
+        "label": "Post selected optional review comments"
+      },
       "assessment": {
         "policy": "pr-readiness-v1",
-        "phase": "post_review",
-        "decision": "nothing_to_post",
-        "head_sha": "c2951d2befc87281d635a93b43290e0253a06e0c",
-        "assessed_at": "2026-12-15T03:28:36.5277284Z",
-        "source_updated_at": "2026-11-28T01:29:07Z",
-        "scores": {
-          "feature_behavior": 5,
-          "architecture": 4,
-          "completeness": 4,
-          "volume": 5
-        },
-        "eligibility_scope": "standard"
-      }
+        "decision": "needs_revalidation"
+      },
+      "needs_revalidation": false
     },
     {
       "track": "review",
@@ -7732,16 +7720,7 @@ window.BOARD_INDEX = {
       "comments": 0
     },
     {
-      "track": "review",
-      "stage": "review_in_progress",
-      "owes": "none",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": true,
-      "agent_status": "review",
       "issue_type": null,
-      "proposed_open": 0,
-      "primary_action": null,
       "priority": null,
       "review_decision": "REVIEW_REQUIRED",
       "ci_state": null,
@@ -7750,25 +7729,34 @@ window.BOARD_INDEX = {
       "kind": "pr",
       "number": 51602,
       "url": "https://github.com/microsoft/PowerToys/pull/51602",
-      "title": "Keyboard Manager: Expand dialog interaction tests and improve validation",
       "author": "sanskarIN",
       "state": "open",
-      "is_draft": false,
       "is_community": true,
       "mine": false,
       "is_cmdpal": false,
+      "assignees": [
+        "MuyuanMS"
+      ],
+      "created_at": "2026-10-27T02:29:11Z",
+      "comments": 9,
+      "track": "review",
+      "stage": "awaiting_review_approval",
+      "owes": "none",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": true,
+      "agent_status": "review",
+      "title": "Keyboard Manager: Expand dialog interaction tests and improve validation",
+      "updated_at": "2026-12-22T02:48:47Z",
+      "is_draft": false,
       "labels": [
         "Needs-Triage",
         "Needs-Team-Response",
         "Product-Keyboard Manager",
         "Ready for review"
       ],
-      "assignees": [
-        "MuyuanMS"
-      ],
-      "created_at": "2026-10-27T02:29:11Z",
-      "updated_at": "2026-12-22T02:48:47Z",
-      "comments": 9,
+      "proposed_open": 3,
+      "primary_action": null,
       "assessment": {
         "policy": "pr-readiness-v3",
         "phase": "preflight",
@@ -7783,7 +7771,8 @@ window.BOARD_INDEX = {
           "volume": null
         },
         "eligibility_scope": "standard"
-      }
+      },
+      "needs_revalidation": true
     },
     {
       "track": "review",
@@ -7900,16 +7889,7 @@ window.BOARD_INDEX = {
       "comments": 1
     },
     {
-      "track": "review",
-      "stage": "completed_no_action",
-      "owes": "none",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": true,
-      "agent_status": "review",
       "issue_type": null,
-      "proposed_open": 0,
-      "primary_action": null,
       "priority": null,
       "review_decision": "REVIEW_REQUIRED",
       "ci_state": null,
@@ -7918,49 +7898,42 @@ window.BOARD_INDEX = {
       "kind": "pr",
       "number": 51547,
       "url": "https://github.com/microsoft/PowerToys/pull/51547",
-      "title": "Fix Auto Hide Cursor recovery and Crosshairs auto-hide",
       "author": "DamianEdwards",
       "state": "open",
-      "is_draft": false,
       "is_community": false,
       "mine": false,
       "is_cmdpal": false,
+      "assignees": [],
+      "created_at": "2026-10-24T23:54:03Z",
+      "comments": 1,
+      "track": "review",
+      "stage": "review_drafted",
+      "owes": "operator",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": true,
+      "agent_status": "review",
+      "title": "Fix Auto Hide Cursor recovery and Crosshairs auto-hide",
+      "updated_at": "2026-12-11T16:33:04Z",
+      "is_draft": false,
       "labels": [
         "Product-Mouse Utilities",
         "Product-Mouse Pointer Crosshairs",
         "Ready for review"
       ],
-      "assignees": [],
-      "created_at": "2026-10-24T23:54:03Z",
-      "updated_at": "2026-12-11T16:33:04Z",
-      "comments": 1,
+      "proposed_open": 4,
+      "primary_action": {
+        "type": "post_review",
+        "label": "Review four optional code comments"
+      },
       "assessment": {
         "policy": "pr-readiness-v1",
-        "phase": "post_review",
-        "decision": "nothing_to_post",
-        "head_sha": "4be737c4e7c0fae189613b20d8e3257e2c744ba8",
-        "assessed_at": "2026-12-15T03:25:21.1098865Z",
-        "source_updated_at": "2026-12-11T16:33:04Z",
-        "scores": {
-          "feature_behavior": 5,
-          "architecture": 5,
-          "completeness": 4,
-          "volume": 5
-        },
-        "eligibility_scope": "standard"
-      }
+        "decision": "needs_revalidation"
+      },
+      "needs_revalidation": false
     },
     {
-      "track": null,
-      "stage": null,
-      "owes": "us",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": false,
-      "agent_status": "none",
       "issue_type": null,
-      "proposed_open": 0,
-      "primary_action": null,
       "priority": null,
       "review_decision": "REVIEW_REQUIRED",
       "ci_state": null,
@@ -7969,20 +7942,33 @@ window.BOARD_INDEX = {
       "kind": "pr",
       "number": 51531,
       "url": "https://github.com/microsoft/PowerToys/pull/51531",
-      "title": "[Image Resizer] Strengthen behavior regression coverage",
       "author": "yeelam-gordon",
       "state": "open",
-      "is_draft": true,
       "is_community": false,
       "mine": false,
       "is_cmdpal": false,
-      "labels": [
-        "Product-Image Resizer"
-      ],
       "assignees": [],
       "created_at": "2026-10-24T01:38:48Z",
-      "updated_at": "2026-12-24T00:47:47Z",
-      "comments": 4
+      "comments": 4,
+      "track": "review",
+      "stage": "review_in_progress",
+      "owes": "reviewer",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": true,
+      "agent_status": "review",
+      "title": "[Image Resizer] Strengthen behavior regression coverage",
+      "updated_at": "2026-12-24T02:03:52Z",
+      "is_draft": false,
+      "labels": [
+        "Product-Image Resizer",
+        "Ready for review"
+      ],
+      "proposed_open": 1,
+      "primary_action": {
+        "type": "post_review",
+        "label": "Post optional general fixture note"
+      }
     },
     {
       "track": null,
@@ -386122,50 +386108,43 @@ window.BOARD_INDEX = {
       "kind": "pr",
       "number": 53060,
       "url": "https://github.com/microsoft/PowerToys/pull/53060",
-      "title": "[ImageResizer] Add .tga image format support",
       "author": "ychph",
       "state": "open",
-      "is_draft": false,
       "is_community": true,
       "mine": false,
       "is_cmdpal": false,
-      "track": null,
-      "stage": null,
-      "owes": "us",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": false,
-      "agent_status": "none",
       "issue_type": null,
-      "proposed_open": 0,
-      "primary_action": null,
-      "labels": [
-        "Product-Image Resizer",
-        "Ready for review"
-      ],
       "assignees": [],
       "created_at": "2026-12-23T05:59:18Z",
-      "updated_at": "2026-12-23T06:14:51Z",
       "comments": 2,
       "priority": null,
       "review_decision": null,
       "ci_state": null,
       "merge_state": null,
+      "track": "review",
+      "stage": "awaiting_review_approval",
+      "owes": "maintainer",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": true,
+      "agent_status": "review",
+      "title": "[ImageResizer] Add .tga image format support",
+      "updated_at": "2026-12-24T02:27:17Z",
+      "is_draft": false,
+      "labels": [
+        "Product-Image Resizer",
+        "Ready for review"
+      ],
+      "proposed_open": 1,
+      "primary_action": {
+        "type": "post_review",
+        "label": "Post the TGA alpha-handling comment"
+      },
       "assessment": {
-        "policy": "pr-readiness-v3",
-        "phase": "preflight",
-        "decision": "awaiting_review",
-        "head_sha": "a6a8939691447385086a1ebde50e4cb775f95430",
-        "assessed_at": "2026-12-24T01:38:08.2881327+00:00",
-        "source_updated_at": "2026-12-23T06:14:51Z",
-        "scores": {
-          "feature_behavior": 4,
-          "architecture": 4,
-          "completeness": 4,
-          "volume": null
-        },
-        "eligibility_scope": "standard"
-      }
+        "policy": "pr-readiness-v1",
+        "decision": "needs_revalidation"
+      },
+      "needs_revalidation": false
     },
     {
       "id": "pr-53059",

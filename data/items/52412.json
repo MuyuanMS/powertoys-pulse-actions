@@ -4,14 +4,63 @@
   "title": "[FancyZones] Detect virtual desktop switches via the registry",
   "url": "https://github.com/microsoft/PowerToys/pull/52412",
   "track": "review",
-  "stage": "completed_no_action",
-  "owes": "none",
+  "stage": "review_proposed",
+  "owes": "operator",
   "pending_author": false,
-  "generated_at": "2026-12-16T09:42:53.6314549+00:00",
-  "evaluated_at": "2026-12-16T09:42:53.6314549+00:00",
+  "generated_at": "2026-12-24T02:34:55.0533443+00:00",
+  "evaluated_at": "2026-12-24T02:34:55.0533443+00:00",
   "source_updated_at": "2026-11-28T01:29:07Z",
   "head_sha": "c2951d2befc87281d635a93b43290e0253a06e0c",
   "needs_revalidation": false,
-  "proposed_comments": [],
-  "actions": []
+  "proposed_comments": [
+    {
+      "id": "optional-watcher-diagnostic-containment",
+      "kind": "inline",
+      "title": "Optional: make the GUID diagnostic best-effort",
+      "severity": "low",
+      "path": "src/modules/fancyzones/FancyZonesLib/VirtualDesktop.cpp",
+      "line": 279,
+      "side": "RIGHT",
+      "in_diff": true,
+      "body": "Optional, nonblocking: consider making the GUID diagnostic best-effort so an allocation failure while formatting it does not prevent the desktop-switch message from being posted. `GuidToString` is itself `noexcept` and constructs a `std::wstring`, so adding a catch only around the thread would not contain an exception terminating inside that helper; `value_or` also constructs a string here.\r\n\r\nPlease coordinate a recoverable GUID-formatting boundary in `FancyZonesUtils::GuidToString` with a guarded diagnostic call in the watcher, keeping `PostMessageW` outside the diagnostic failure path. Keep any fallback reporting nonthrowing. This is defensive resource-exhaustion hardening, not a demonstrated normal-operation regression.\r\n\r\nTo verify a change, inject a formatting/allocation failure and check that notification still proceeds and shutdown still joins the worker.",
+      "confidence": {
+        "score": 87,
+        "rationale": "The noexcept helper, string construction and ordering before PostMessageW are explicit in source; the request is optional resource-failure containment, not a demonstrated ordinary crash."
+      }
+    },
+    {
+      "id": "optional-watcher-transient-recovery",
+      "kind": "inline",
+      "title": "Optional: recover registry monitoring after transient failures",
+      "severity": "low",
+      "path": "src/modules/fancyzones/FancyZonesLib/VirtualDesktop.cpp",
+      "line": 271,
+      "side": "RIGHT",
+      "in_diff": true,
+      "body": "Optional, nonblocking: could the watcher retry recoverable event/registry-notification failures with a bounded, stop-aware backoff instead of permanently exiting? The failure branches return from the worker, and `FancyZones::Run` calls `Start` only once, so there is no later retry in the current lifecycle. The legacy name-change hook remains, but it is the signal reported missing on the affected Windows builds.\r\n\r\nPlease keep recovery inside the worker: recreate or reopen the failed resources as needed, cap the retries, and make every backoff wait interruptible by the stop event. Preserve key-before-notification-event teardown and the existing join-before-window-destruction order; merely clearing the joinable guard would not schedule another attempt.\r\n\r\nVerify a transient registration failure followed by recovery, persistent failure reaching the retry limit without spinning, and `Stop` during backoff. This is a resilience improvement rather than a claim that the normal switch path is broken.",
+      "confidence": {
+        "score": 89,
+        "rationale": "One-shot Start and explicit early exits directly establish the absence of in-run recovery; no frequency of transient failure or new mandatory retry contract is assumed."
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "post-optional-review-52412",
+      "type": "post_review",
+      "label": "Post selected optional review comments",
+      "note": "Two nonblocking inline prose requests; no apply-ready code suggestions.",
+      "primary": true,
+      "review": {
+        "event": "COMMENT",
+        "head_sha": "c2951d2befc87281d635a93b43290e0253a06e0c",
+        "repository": "microsoft/PowerToys",
+        "pr": 52412,
+        "comment_ids": [
+          "optional-watcher-diagnostic-containment",
+          "optional-watcher-transient-recovery"
+        ]
+      }
+    }
+  ]
 }

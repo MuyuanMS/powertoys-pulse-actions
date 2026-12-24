@@ -5,14 +5,82 @@
   "title": "Keyboard Manager: Expand dialog interaction tests and improve validation",
   "url": "https://github.com/microsoft/PowerToys/pull/51602",
   "track": "review",
-  "stage": "review_in_progress",
+  "stage": "awaiting_review_approval",
   "owes": "none",
   "pending_author": false,
-  "generated_at": "2026-12-17T10:27:47.8117090Z",
-  "evaluated_at": "2026-12-17T10:27:47.8117090Z",
-  "source_updated_at": "2026-12-15T12:14:06Z",
+  "generated_at": "2026-12-24T02:46:46.8496009+00:00",
+  "evaluated_at": "2026-12-24T02:46:46.8496009+00:00",
+  "source_updated_at": "2026-12-22T02:48:47Z",
   "head_sha": "c041f4ae8fbb6a93f187d25ac748c72392e8ed9c",
   "needs_revalidation": true,
-  "proposed_comments": [],
-  "actions": []
+  "proposed_comments": [
+    {
+      "id": "optional-ui-language-contract",
+      "kind": "inline",
+      "title": "Make the UI test language contract explicit (optional)",
+      "severity": "low",
+      "path": "src/modules/keyboardmanager/Tests/KeyboardManager.UITests/KeyboardManagerDialogValidationTests.cs",
+      "line": 242,
+      "side": "RIGHT",
+      "in_diff": true,
+      "body": "Optional, nonblocking: please make the language dependency of these new UI tests explicit. Prefer stable automation IDs/state for locating controls; where the visible label is the assertion, centralize the expected labels and resolve them for the selected UI language, or document and enforce an English-language test fixture.\r\n\r\n`SelectAction` locates the combo box by ID but chooses the option by its visible name; the Save, Select/Cancel, and selected-count checks have the same dependency. Existing tests also use English, so this is a portability improvement, not a demonstrated new supported-locale regression. Keep the selected-count assertions, including the expected number, rather than replacing them with `IsEnabled` alone.",
+      "disposition": "proposed",
+      "confidence": {
+        "score": 82,
+        "rationale": "Exact current call sites use English names alongside stable control IDs; the existing English suite is explicit counterevidence to mandatory multilingual support."
+      }
+    },
+    {
+      "id": "optional-profile-comparison-policy",
+      "kind": "inline",
+      "title": "Clarify the snapshot comparison invariant (optional)",
+      "severity": "low",
+      "path": "src/modules/keyboardmanager/Tests/KeyboardManager.UITests/KeyboardManagerEditorCancellationTests.cs",
+      "line": 277,
+      "side": "RIGHT",
+      "in_diff": true,
+      "body": "Optional, nonblocking: please make the profile-snapshot comparison policy explicit in a shared assertion used by the cancellation, dialog-validation, and cross-category tests. If the intended contract is unchanged mapping content, compare parsed profiles with `JsonNode.DeepEquals` and keep `ToJsonString()` for diagnostics, preserving array order and exact text values.\r\n\r\nThe current snapshots already parse the same file, so input whitespace is normalized and no flaky execution is established here. Structural comparison would additionally allow object-property reordering; if detecting that rewrite is intentional, retain the serialized comparison and document that stronger invariant instead.",
+      "disposition": "proposed",
+      "confidence": {
+        "score": 78,
+        "rationale": "Serialized parsed-profile comparisons are present in all three classes. The request explicitly preserves the alternative intentional no-reordering invariant and does not allege reproduced flakiness."
+      }
+    },
+    {
+      "id": "optional-whitespace-comment-wording",
+      "kind": "inline",
+      "title": "Correct the whitespace comment wording (optional)",
+      "severity": "low",
+      "path": "src/modules/keyboardmanager/KeyboardManagerEditorUI/Controls/UnifiedMappingControl.xaml.cs",
+      "line": 1246,
+      "side": "RIGHT",
+      "in_diff": true,
+      "body": "Optional nit: please change “intentional inserted text” to “intentionally inserted text” in this comment. The validation logic can stay as it is; this is only a wording correction.",
+      "disposition": "proposed",
+      "confidence": {
+        "score": 98,
+        "rationale": "The exact current changed comment still contains the quoted phrase. This requests only a nonblocking grammar correction."
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "review-optional-improvements",
+      "type": "post_review",
+      "label": "Post optional review comments",
+      "note": "Three nonblocking inline prose comments; review and select before posting.",
+      "primary": true,
+      "review": {
+        "event": "COMMENT",
+        "head_sha": "c041f4ae8fbb6a93f187d25ac748c72392e8ed9c",
+        "repository": "microsoft/PowerToys",
+        "pr": 51602,
+        "comment_ids": [
+          "optional-ui-language-contract",
+          "optional-profile-comparison-policy",
+          "optional-whitespace-comment-wording"
+        ]
+      }
+    }
+  ]
 }
