@@ -5,15 +5,15 @@
   "title": "Build/run module",
   "url": "https://github.com/microsoft/PowerToys/pull/52293",
   "track": "review",
-  "stage": "review_in_progress",
+  "stage": "awaiting_review_approval",
   "owes": "reviewer",
   "pending_author": false,
-  "generated_at": "2026-11-27T05:30:51.480131+00:00",
-  "evaluated_at": "2026-11-27T05:30:51.480131+00:00",
+  "generated_at": "2026-12-24T02:15:27.0605088+00:00",
+  "evaluated_at": "2026-12-24T02:15:27.0605088+00:00",
   "source_updated_at": "2026-12-16T19:06:04Z",
   "head_sha": "4f7040d343c7a6966164382b28691278444a0890",
   "confidence": "high",
-  "needs_revalidation": true,
+  "needs_revalidation": false,
   "proposed_comments": [
     {
       "id": "runner-ownership",
@@ -103,9 +103,42 @@
         "score": 96,
         "rationale": "The new wrapper flattens a string array before the legacy helper splits it; captured argument vectors reproduce the loss."
       }
+    },
+    {
+      "id": "prune-project-discovery",
+      "kind": "inline",
+      "title": "Optional: prune excluded directories during project discovery",
+      "severity": "low",
+      "path": "tools/build/run-module.ps1",
+      "line": 168,
+      "start_line": 167,
+      "side": "RIGHT",
+      "in_diff": true,
+      "body": "### Optional: prune excluded directories during project discovery\r\n\r\n**Severity:** `low` (nonblocking)\r\n\r\n`Get-ChildItem -Recurse` descends into the module tree, while the following `Where-Object` only removes project files after enumeration. Thus `obj`, `bin`, and `packages` are excluded from the build list, but not from the directory walk.\r\n\r\nConsider replacing this discovery pipeline with a directory walk that skips those folder names before descending, while retaining the current project-extension and test-project filters. This would avoid unnecessary traversal in modules with generated output or restored packages; no particular slowdown is assumed here. A focused discovery test should verify that excluded subtrees are not visited and that nested source projects remain discoverable.",
+      "disposition": "proposed",
+      "confidence": {
+        "score": 88,
+        "rationale": "The current recursive provider call and downstream exclusion directly establish avoidable traversal; this is optional optimization, not a measured performance defect."
+      }
     }
   ],
-  "actions": [],
+  "actions": [
+    {
+      "id": "post-optional-discovery-review",
+      "type": "post_review",
+      "label": "Post optional discovery improvement",
+      "primary": true,
+      "review": {
+        "event": "COMMENT",
+        "head_sha": "4f7040d343c7a6966164382b28691278444a0890",
+        "repository": "microsoft/PowerToys",
+        "pr": 52293,
+        "comment_ids": [
+          "prune-project-discovery"
+        ]
+      }
+    }
+  ],
   "author_wait_evidence": [
     {
       "kind": "posted_review_comment",
@@ -137,6 +170,6 @@
     }
   ],
   "freshness": {
-    "checkpoint_at": "2026-12-17T03:28:36.7097847+00:00"
+    "checkpoint_at": "2026-12-17T11:28:36.7097847+08:00"
   }
 }

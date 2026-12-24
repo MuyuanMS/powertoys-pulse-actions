@@ -4,14 +4,82 @@
   "title": "[Peek] Preview the target of shortcut files",
   "url": "https://github.com/microsoft/PowerToys/pull/50730",
   "track": "review",
-  "stage": "completed_no_action",
-  "owes": "none",
+  "stage": "review_proposed",
+  "owes": "reviewer",
   "pending_author": false,
-  "generated_at": "2026-12-16T09:23:48.1551087+00:00",
-  "evaluated_at": "2026-12-16T09:23:48.1551087+00:00",
+  "generated_at": "2026-12-24T02:09:00.1185778+00:00",
+  "evaluated_at": "2026-12-24T02:09:00.1185778+00:00",
   "source_updated_at": "2026-12-02T12:50:45Z",
   "head_sha": "3d50f76575ea5ce1f9ba8fedc78cbcb0200f56f6",
   "needs_revalidation": false,
-  "proposed_comments": [],
-  "actions": []
+  "proposed_comments": [
+    {
+      "id": "shortcut-fixture-com-lifetime",
+      "kind": "inline",
+      "title": "Optional COM lifetime cleanup in shortcut tests",
+      "severity": "low",
+      "path": "src/modules/peek/Peek.Common.UnitTests/ShortcutHelperTests.cs",
+      "line": 163,
+      "side": "RIGHT",
+      "in_diff": true,
+      "body": "### Optional: release the shortcut test's COM wrappers deterministically\r\n\r\n**Severity:** `low` — optional, nonblocking\r\n\r\n`CreateShortcut` creates both a WSH shell object and a shortcut object, then returns without explicitly releasing either wrapper. Could you retain both as owned locals, assert that shell creation succeeded, and release the shortcut before the shell in a `finally` block, including when setup fails partway through? The unique test directory and best-effort cleanup already limit the impact; this is test-fixture hygiene, not a claim of a reproduced flaky test or a product leak. After the change, check successful creation and an early setup failure, and confirm the fixture directory can be removed.",
+      "disposition": "proposed",
+      "confidence": {
+        "score": 89,
+        "rationale": "Owned WSH wrappers and the cleanup handlers are present on the exact head; the proposal is explicitly limited to optional test hygiene, not demonstrated flakiness."
+      }
+    },
+    {
+      "id": "shortcut-missing-target-ui-coverage",
+      "kind": "inline",
+      "title": "Optional missing-target UI regression coverage",
+      "severity": "low",
+      "path": "src/modules/peek/Peek.UITests/PeekFilePreviewTests.cs",
+      "line": 182,
+      "side": "RIGHT",
+      "in_diff": true,
+      "body": "### Optional: cover the missing-target shortcut card in a UI test\r\n\r\n**Severity:** `low` — optional, nonblocking\r\n\r\nThe missing-target unit test checks the retained path and `TargetExists(false)`, while `PeekShortcutTargetPreview` exercises an existing target and Back navigation. Could you add a separate UI case that creates a disposable target and shortcut, deletes the target before opening Peek on the shortcut, and asserts that the stored target remains displayed while **Open in Peek** is disabled? Keep the selected-shortcut-first behavior and do not wait for a target window in this case. This would cover the presentation bindings; the production existence flag and command guard are already present, so this is additional regression coverage rather than a reported navigation defect.",
+      "disposition": "proposed",
+      "confidence": {
+        "score": 94,
+        "rationale": "The UI scenario follows an existing image target; missing-target unit assertions and production display/enablement bindings are independently visible on the pinned source."
+      }
+    },
+    {
+      "id": "shortcut-hidden-tooltip-formatting",
+      "kind": "inline",
+      "title": "Optional hidden Back tooltip formatting cleanup",
+      "severity": "low",
+      "path": "src/modules/peek/Peek.UI/PeekXAML/Views/TitleBar.xaml.cs",
+      "line": 319,
+      "side": "RIGHT",
+      "in_diff": true,
+      "body": "### Optional: skip tooltip formatting while Back is hidden\r\n\r\n**Severity:** `low` — optional, nonblocking\r\n\r\n`OnShortcutPropertyChanged` computes `isVisible` but still formats `ShortcutButtonToolTip` when Back is collapsed. Consider keeping the tooltip empty in that state and formatting the localized name only when Back is visible, to avoid unnecessary formatting during hidden-state updates. The collapsed button cannot show the empty-name tooltip, so this is a small cleanup, not a user-visible text defect. Check visible-to-hidden-to-visible transitions so the localized tooltip is restored when Back reappears.",
+      "disposition": "proposed",
+      "confidence": {
+        "score": 86,
+        "rationale": "Formatting is unconditional after the visibility condition; the only consumer is collapsed when hidden. The request makes no performance measurement or visible-tooltip defect claim."
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "review-optional-shortcut-feedback",
+      "type": "post_review",
+      "label": "Review three optional comments",
+      "note": "Optional, nonblocking inline review comments; no code suggestions.",
+      "primary": true,
+      "review": {
+        "event": "COMMENT",
+        "head_sha": "3d50f76575ea5ce1f9ba8fedc78cbcb0200f56f6",
+        "repository": "microsoft/PowerToys",
+        "pr": 50730,
+        "comment_ids": [
+          "shortcut-fixture-com-lifetime",
+          "shortcut-missing-target-ui-coverage",
+          "shortcut-hidden-tooltip-formatting"
+        ]
+      }
+    }
+  ]
 }

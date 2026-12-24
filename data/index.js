@@ -4684,16 +4684,7 @@ window.BOARD_INDEX = {
       }
     },
     {
-      "track": "review",
-      "stage": "review_in_progress",
-      "owes": "reviewer",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": true,
-      "agent_status": "review",
       "issue_type": null,
-      "proposed_open": 0,
-      "primary_action": null,
       "priority": null,
       "review_decision": "REVIEW_REQUIRED",
       "ci_state": null,
@@ -4702,20 +4693,32 @@ window.BOARD_INDEX = {
       "kind": "pr",
       "number": 52293,
       "url": "https://github.com/microsoft/PowerToys/pull/52293",
-      "title": "Build/run module",
       "author": "Official-Echo",
       "state": "open",
-      "is_draft": false,
       "is_community": true,
       "mine": false,
       "is_cmdpal": false,
+      "assignees": [],
+      "created_at": "2026-11-23T04:31:34Z",
+      "comments": 2,
+      "track": "review",
+      "stage": "awaiting_review_approval",
+      "owes": "reviewer",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": true,
+      "agent_status": "review",
+      "title": "Build/run module",
+      "updated_at": "2026-12-16T19:06:04Z",
+      "is_draft": false,
       "labels": [
         "Ready for review"
       ],
-      "assignees": [],
-      "created_at": "2026-11-23T04:31:34Z",
-      "updated_at": "2026-12-16T19:06:04Z",
-      "comments": 2,
+      "proposed_open": 1,
+      "primary_action": {
+        "type": "post_review",
+        "label": "Post optional discovery improvement"
+      },
       "assessment": {
         "policy": "pr-readiness-v3",
         "phase": "preflight",
@@ -4730,7 +4733,8 @@ window.BOARD_INDEX = {
           "volume": null
         },
         "eligibility_scope": "standard"
-      }
+      },
+      "needs_revalidation": false
     },
     {
       "track": null,
@@ -6355,19 +6359,7 @@ window.BOARD_INDEX = {
       }
     },
     {
-      "track": "review",
-      "stage": "awaiting_review_approval",
-      "owes": "us",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": true,
-      "agent_status": "review",
       "issue_type": null,
-      "proposed_open": 1,
-      "primary_action": {
-        "type": "post_review",
-        "label": "Review the baseline expiration window"
-      },
       "priority": null,
       "review_decision": "REVIEW_REQUIRED",
       "ci_state": null,
@@ -6376,24 +6368,37 @@ window.BOARD_INDEX = {
       "kind": "pr",
       "number": 51939,
       "url": "https://github.com/microsoft/PowerToys/pull/51939",
-      "title": "Auto-generated baselines by 1ES Pipeline Templates",
       "author": "microsoft-github-policy-service",
       "state": "open",
-      "is_draft": false,
       "is_community": true,
       "mine": false,
       "is_cmdpal": false,
+      "assignees": [],
+      "created_at": "2026-11-05T08:48:51Z",
+      "comments": 2,
+      "track": "review",
+      "stage": "awaiting_review_approval",
+      "owes": "us",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": true,
+      "agent_status": "review",
+      "title": "Auto-generated baselines by 1ES Pipeline Templates",
+      "updated_at": "2026-12-23T07:48:06Z",
+      "is_draft": false,
       "labels": [
         "Ready for review"
       ],
-      "assignees": [],
-      "created_at": "2026-11-05T08:48:51Z",
-      "updated_at": "2026-12-23T07:48:06Z",
-      "comments": 2,
+      "proposed_open": 4,
+      "primary_action": {
+        "type": "post_review",
+        "label": "Review baseline metadata and optional improvements"
+      },
       "assessment": {
         "policy": "pr-readiness-v1",
         "decision": "needs_revalidation"
-      }
+      },
+      "needs_revalidation": false
     },
     {
       "track": "review",
@@ -8890,16 +8895,7 @@ window.BOARD_INDEX = {
       }
     },
     {
-      "track": "review",
-      "stage": "completed_no_action",
-      "owes": "none",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": true,
-      "agent_status": "review",
       "issue_type": null,
-      "proposed_open": 0,
-      "primary_action": null,
       "priority": null,
       "review_decision": "REVIEW_REQUIRED",
       "ci_state": null,
@@ -8908,21 +8904,33 @@ window.BOARD_INDEX = {
       "kind": "pr",
       "number": 51131,
       "url": "https://github.com/microsoft/PowerToys/pull/51131",
-      "title": "[Docs] Add notice for Boost and Boost.Regex under PowerRename",
       "author": "daverayment",
       "state": "open",
-      "is_draft": false,
       "is_community": false,
       "mine": false,
       "is_cmdpal": false,
+      "assignees": [],
+      "created_at": "2026-10-08T20:57:26Z",
+      "comments": 9,
+      "track": "review",
+      "stage": "review_proposed",
+      "owes": "operator",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": true,
+      "agent_status": "review",
+      "title": "[Docs] Add notice for Boost and Boost.Regex under PowerRename",
+      "updated_at": "2026-12-16T03:09:46Z",
+      "is_draft": false,
       "labels": [
         "Issue-Docs",
         "Ready for review"
       ],
-      "assignees": [],
-      "created_at": "2026-10-08T20:57:26Z",
-      "updated_at": "2026-12-16T03:09:46Z",
-      "comments": 9,
+      "proposed_open": 1,
+      "primary_action": {
+        "type": "post_review",
+        "label": "Post optional license-link comment"
+      },
       "assessment": {
         "policy": "pr-readiness-v1",
         "phase": "preflight",
@@ -8937,7 +8945,8 @@ window.BOARD_INDEX = {
           "volume": null
         },
         "eligibility_scope": "standard"
-      }
+      },
+      "needs_revalidation": false
     },
     {
       "track": "review",
@@ -9846,16 +9855,7 @@ window.BOARD_INDEX = {
       }
     },
     {
-      "track": "review",
-      "stage": "completed_no_action",
-      "owes": "none",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": true,
-      "agent_status": "review",
       "issue_type": null,
-      "proposed_open": 0,
-      "primary_action": null,
       "priority": null,
       "review_decision": "REVIEW_REQUIRED",
       "ci_state": null,
@@ -9864,25 +9864,37 @@ window.BOARD_INDEX = {
       "kind": "pr",
       "number": 50730,
       "url": "https://github.com/microsoft/PowerToys/pull/50730",
-      "title": "[Peek] Preview the target of shortcut files",
       "author": "Unicuex",
       "state": "open",
-      "is_draft": false,
       "is_community": true,
       "mine": false,
       "is_cmdpal": false,
+      "assignees": [
+        "MuyuanMS"
+      ],
+      "created_at": "2026-09-23T04:38:38Z",
+      "comments": 9,
+      "track": "review",
+      "stage": "review_proposed",
+      "owes": "reviewer",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": true,
+      "agent_status": "review",
+      "title": "[Peek] Preview the target of shortcut files",
+      "updated_at": "2026-12-02T12:50:45Z",
+      "is_draft": false,
       "labels": [
         "Needs-Triage",
         "Needs-Team-Response",
         "Product-Peek",
         "Ready for review"
       ],
-      "assignees": [
-        "MuyuanMS"
-      ],
-      "created_at": "2026-09-23T04:38:38Z",
-      "updated_at": "2026-12-02T12:50:45Z",
-      "comments": 9,
+      "proposed_open": 3,
+      "primary_action": {
+        "type": "post_review",
+        "label": "Review three optional comments"
+      },
       "assessment": {
         "policy": "pr-readiness-v1",
         "phase": "preflight",
@@ -9897,7 +9909,8 @@ window.BOARD_INDEX = {
           "volume": null
         },
         "eligibility_scope": "standard"
-      }
+      },
+      "needs_revalidation": false
     },
     {
       "track": null,

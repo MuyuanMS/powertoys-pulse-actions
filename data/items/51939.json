@@ -9,52 +9,95 @@
   "stage": "awaiting_review_approval",
   "owes": "us",
   "pending_author": false,
-  "generated_at": "2026-11-06T16:41:20.9845783+08:00",
-  "evaluated_at": "2026-11-06T16:41:20.9845783+08:00",
-  "source_updated_at": "2026-11-05T08:49:14Z",
-  "head_sha": "466dfe760a15e5b64dbab04a89f6cf301d8c667a",
+  "generated_at": "2026-12-24T02:16:02.015102+00:00",
+  "evaluated_at": "2026-12-24T02:16:02.015102+00:00",
+  "source_updated_at": "2026-12-23T07:48:06Z",
+  "head_sha": "de5d633083d1580d80cb996ab198d916621a172f",
   "needs_revalidation": false,
   "proposed_comments": [
     {
-      "id": "round2-expiration-window",
+      "id": "baseline-expiration-window",
       "kind": "inline",
-      "title": "Align the generated baseline expiration window",
+      "title": "Keep the generated expiration and stated duration consistent",
       "severity": "medium",
-      "confidence": {
-        "score": 96,
-        "rationale": "The pinned blob has six entries with identical expiration and justification timestamps; the interval is exactly 170 days."
-      },
       "path": ".config/guardian/.gdnbaselines",
-      "line": 31,
+      "line": 145,
       "side": "RIGHT",
       "in_diff": true,
+      "body": "### Keep the generated expiration and stated duration consistent\n\n**Severity:** `medium`\n\nAll ten entries say their expiration is 180 days from the timestamp in `justification`, but the configured interval is 170 days. For example, 180 days after `2026-12-23 07:47:38Z` is June 21, 2027, not the configured June 11; the six older entries have the same ten-day discrepancy.\n\nPlease make the generator derive `expirationDate` and its justification from the same authoritative duration, then regenerate all ten entries. If 170 days is intentional, update the stated duration instead. This avoids documenting a validity window ten days longer than the configured one; it does not assume which policy duration is intended.",
       "disposition": "proposed",
-      "body": "### Align the generated baseline expiration window\n\n**Severity:** `medium`\n\n**Affected code:** The six generated entries in `.config/guardian/.gdnbaselines` (for example, lines 29–31).\n\n**Problem:** Each entry's justification says the expiration is 180 days from `2026-11-05 08:46:18Z`, but the configured `2027-04-24 08:46:18Z` expiration is exactly 170 days later.\n\n**Why it matters:** The generated file's expiry date and stated policy disagree, so the baseline's actual validity period is ambiguous and may end ten days earlier than the justification promises.\n\n**Suggested change:** Update the 1ES autobaselining source/configuration so the expiration date and justification are derived from the same authoritative timestamp and represent the intended 180-day interval, then regenerate all six entries rather than editing the generated file manually.\n\n**Verification:** Regenerate the baseline and confirm all six expiration dates match the stated 180-day interval and the pipeline accepts the generated file."
+      "confidence": {
+        "score": 99,
+        "rationale": "All ten exact-head entries have 170-day intervals while their justification states 180 days."
+      }
+    },
+    {
+      "id": "baseline-last-updated",
+      "kind": "inline",
+      "title": "Refresh the baseline-level update timestamp",
+      "severity": "low",
+      "path": ".config/guardian/.gdnbaselines",
+      "line": 10,
+      "side": "RIGHT",
+      "in_diff": true,
+      "body": "### Refresh the baseline-level update timestamp\n\n**Severity:** `low`\n\nOptional, nonblocking.\n\n`baselines.default.lastUpdatedDate` still says `2026-11-05 07:54:30Z`, although four results belonging to `default` have December 23 creation dates. This makes the baseline-level metadata less useful to someone checking when its contents last changed; no scanner behavior is assumed here.\n\nCould the generator refresh `lastUpdatedDate` when it adds results to the baseline, while preserving the original `createdDate`, and then regenerate this file? If the field intentionally tracks a different event, documenting that meaning in the generation source would also remove the ambiguity.",
+      "disposition": "proposed",
+      "confidence": {
+        "score": 87,
+        "rationale": "The default baseline still reports November 5 while four results belonging to it were added with December 23 creation dates; this is optional audit metadata feedback."
+      }
+    },
+    {
+      "id": "yaml-date-scalar-type",
+      "kind": "inline",
+      "title": "Make the generated date scalar type explicit",
+      "severity": "low",
+      "path": ".config/1espt/PipelineAutobaseliningConfig.yml",
+      "line": 21,
+      "side": "RIGHT",
+      "in_diff": true,
+      "body": "### Make the generated date scalar type explicit\n\n**Severity:** `low`\n\nOptional, nonblocking.\n\nThe `lastModifiedDate` values are bare date scalars, so their date-versus-string interpretation depends on the consuming YAML resolver. There is no demonstrated failure in the current pipeline; this is an interoperability suggestion.\n\nConsider defining the expected scalar type in the generation source and, if these fields are strings, emitting quoted values such as `'2026-12-23'`. Add a round-trip check with the supported consumer so the intended type is preserved. Please make this change in the generator rather than manually editing the file marked as generated.",
+      "disposition": "proposed",
+      "confidence": {
+        "score": 82,
+        "rationale": "The seven bare date values resolve to dates versus strings under different installed parser resolver modes; no failing production consumer is claimed."
+      }
+    },
+    {
+      "id": "suppression-specific-rationale",
+      "kind": "inline",
+      "title": "Record why the targeted plaintext-conversion suppressions are appropriate",
+      "severity": "low",
+      "path": ".config/guardian/.gdnbaselines",
+      "line": 107,
+      "side": "RIGHT",
+      "in_diff": true,
+      "body": "### Record why the targeted plaintext-conversion suppressions are appropriate\n\n**Severity:** `low`\n\nOptional, nonblocking.\n\nThe six `PSAvoidUsingConvertToSecureStringWithPlainText` entries explain only their expiration, not why each particular conversion is acceptable. The exact target/signature and finite expiry already limit the suppression; this is not a claim that the scripts mishandle credentials.\n\nConsider including a short target-specific reason and any relevant test-environment safeguards in the generated justification, while retaining the expiration information. This would let a future reviewer distinguish an intentional test-only exception from a suppression that needs investigation, without requiring an unnecessary credential-handling rewrite or an arbitrary tracking issue.",
+      "disposition": "proposed",
+      "confidence": {
+        "score": 85,
+        "rationale": "Six exact-head entries suppress the named analyzer rule but their justification contains only the expiration statement; this is optional documentation, not a credential-handling defect."
+      }
     }
   ],
   "actions": [
     {
-      "id": "post-review-51939-expiration-window",
+      "id": "review-generated-baseline-metadata",
       "type": "post_review",
-      "label": "Review the baseline expiration window",
-      "note": "Post the grounded expiration mismatch as one inline review comment.",
-      "head_sha": "466dfe760a15e5b64dbab04a89f6cf301d8c667a",
-      "source_updated_at": "2026-11-05T08:49:14Z",
+      "label": "Review baseline metadata and optional improvements",
+      "note": "One duration inconsistency and three explicitly nonblocking metadata suggestions; select the comments to include.",
       "review": {
         "event": "COMMENT",
+        "head_sha": "de5d633083d1580d80cb996ab198d916621a172f",
+        "repository": "microsoft/PowerToys",
+        "pr": 51939,
         "comment_ids": [
-          "round2-expiration-window"
-        ],
-        "head_sha": "466dfe760a15e5b64dbab04a89f6cf301d8c667a",
-        "commit_id": "466dfe760a15e5b64dbab04a89f6cf301d8c667a"
-      },
-      "requires_confirmation": true
+          "baseline-expiration-window",
+          "baseline-last-updated",
+          "yaml-date-scalar-type",
+          "suppression-specific-rationale"
+        ]
+      }
     }
-  ],
-  "validation": {
-    "upstream_head": {
-      "head_sha": "466dfe760a15e5b64dbab04a89f6cf301d8c667a",
-      "result": "passed"
-    }
-  }
+  ]
 }
