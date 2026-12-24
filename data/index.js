@@ -7923,6 +7923,18 @@ window.BOARD_INDEX = {
       "review_decision": "REVIEW_REQUIRED",
       "ci_state": null,
       "merge_state": "DIRTY",
+      "id": "pr-51531",
+      "kind": "pr",
+      "number": 51531,
+      "url": "https://github.com/microsoft/PowerToys/pull/51531",
+      "author": "yeelam-gordon",
+      "state": "open",
+      "is_community": false,
+      "mine": false,
+      "is_cmdpal": false,
+      "assignees": [],
+      "created_at": "2026-10-24T01:38:48Z",
+      "comments": 5,
       "track": "review",
       "stage": "review_in_progress",
       "owes": "reviewer",
@@ -7930,44 +7942,21 @@ window.BOARD_INDEX = {
       "waiting_since": null,
       "has_artifact": true,
       "agent_status": "review",
+      "title": "[Image Resizer] Strengthen behavior regression coverage",
+      "updated_at": "2026-12-24T03:48:15Z",
+      "is_draft": false,
+      "labels": [
+        "Product-Image Resizer",
+        "Ready for review"
+      ],
       "proposed_open": 1,
       "primary_action": {
         "type": "post_review",
         "label": "Post optional general fixture note"
       },
-      "id": "pr-51531",
-      "kind": "pr",
-      "number": 51531,
-      "url": "https://github.com/microsoft/PowerToys/pull/51531",
-      "title": "[Image Resizer] Strengthen behavior regression coverage",
-      "author": "yeelam-gordon",
-      "state": "open",
-      "is_draft": false,
-      "is_community": false,
-      "mine": false,
-      "is_cmdpal": false,
-      "labels": [
-        "Product-Image Resizer",
-        "Ready for review"
-      ],
-      "assignees": [],
-      "created_at": "2026-10-24T01:38:48Z",
-      "updated_at": "2026-12-24T02:03:52Z",
-      "comments": 5,
       "assessment": {
-        "policy": "pr-readiness-v3",
-        "phase": "post_review",
-        "decision": "eligible",
-        "head_sha": "264cb007724ce7a2bbeba5dc18c8ff0041c812eb",
-        "assessed_at": "2026-12-24T02:42:32.7993716+00:00",
-        "source_updated_at": "2026-12-24T02:03:52Z",
-        "scores": {
-          "feature_behavior": 5,
-          "architecture": 4,
-          "completeness": 4,
-          "volume": 5
-        },
-        "eligibility_scope": "standard"
+        "policy": "pr-readiness-v1",
+        "decision": "needs_revalidation"
       }
     },
     {
