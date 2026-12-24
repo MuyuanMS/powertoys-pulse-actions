@@ -89,7 +89,7 @@ window.BOARD_INDEX = {
     "open_prs": 262,
     "open_issues": 11322,
     "community": 10450,
-    "artifacts": 487,
+    "artifacts": 488,
     "assessments": 131
   },
   "impact": {
@@ -586,7 +586,8 @@ window.BOARD_INDEX = {
     53059,
     53080,
     51531,
-    53060
+    53060,
+    53058
   ],
   "items": [
     {
@@ -386199,16 +386200,7 @@ window.BOARD_INDEX = {
       }
     },
     {
-      "track": null,
-      "stage": null,
-      "owes": "us",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": false,
-      "agent_status": "none",
       "issue_type": null,
-      "proposed_open": 0,
-      "primary_action": null,
       "priority": null,
       "review_decision": null,
       "ci_state": null,
@@ -386217,20 +386209,33 @@ window.BOARD_INDEX = {
       "kind": "pr",
       "number": 53058,
       "url": "https://github.com/microsoft/PowerToys/pull/53058",
-      "title": "[Settings] Bind the reload dispatcher before starting the watcher",
       "author": "moooyo",
       "state": "open",
-      "is_draft": true,
       "is_community": false,
       "mine": false,
       "is_cmdpal": false,
-      "labels": [
-        "Product-Settings"
-      ],
       "assignees": [],
       "created_at": "2026-12-23T05:12:27Z",
-      "updated_at": "2026-12-23T09:28:41Z",
-      "comments": 0
+      "comments": 0,
+      "track": "review",
+      "stage": "review_ready",
+      "owes": "operator",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": true,
+      "agent_status": "review",
+      "title": "[Settings] Bind the reload dispatcher before starting the watcher",
+      "updated_at": "2026-12-24T03:48:09Z",
+      "is_draft": false,
+      "labels": [
+        "Product-Settings",
+        "Ready for review"
+      ],
+      "proposed_open": 0,
+      "primary_action": {
+        "type": "approve",
+        "label": "Approve"
+      }
     }
   ],
   "investigation_numbers": [
