@@ -113,6 +113,18 @@ Record `validation.requires_build_slot: false` only when the actual saved checks
 are source/parser/data-only. A missing compiler is not a barrier to these checks.
 Do not silently remove genuinely required compiled/runtime validation.
 
+Small safe edits remain suggestion-first, including optional feedback.
+Never instruct workers to prefer prose merely because compilation is busy or
+the operation is bounded. Ask for the minimal exact candidate and its focused
+checks; put it in `needs_validation`/`waiting_validation`, preserve its head,
+item IDs, literal/range and next command, and release the worker until the build
+slot is available. A no-compilation assignment is a preparation operation, not
+permission to mark a missing receipt as `exact_patch_validation_failed`.
+A failed artifact evidence gate is not a failed compiler. Do not finalize the
+same finding as prose to clear the queue. Continue independent source work and
+deliver independently validated findings; genuine unsafe/out-of-diff remedies
+may still use the PR skill's evidenced prose exceptions.
+
 Diagnose a non-progressing accepted build/deployment once with its immutable
 source, actual status/jobs and provider response. Keep one saved next check via
 the existing schedule or callback; do not renew watchers indefinitely instead
@@ -170,6 +182,10 @@ Pass upstream number/head, configured fork and existing lane, private saved
 state/receipt locations, suite revision, assigned action and normal-run deadline
 if any. Tell workers to load `powertoys-pr-review`, execute directly without
 nested agents, and return its outcome contract.
+Preserve the PR skill's suggestion-first policy in assignment prompts; do not
+override it with blanket prose preferences. For an otherwise applicable small
+edit without compiler evidence, assign candidate preparation followed by the
+focused validation operation, not a prose-only completion.
 Fork pushes/replies/resolution are allowed; dashboard writes and all upstream
 writes are not. Do not paste this entire coordinator guide into every worker.
 

@@ -667,7 +667,7 @@ function Test-ReviewDataDocument {
                 $errors.Add("$prefix $errorMessage")
             }
             foreach ($errorMessage in Test-InlineSuggestionTriage -Items $items `
-                -Grounding $validation.findingGrounding) {
+                -Grounding $validation.findingGrounding -CheckSources:$CheckGitHub) {
                 $errors.Add("$prefix $errorMessage")
             }
         }

@@ -72,6 +72,12 @@ Assert-True ($drain -match 'never a new terminal neutral/no-action result' -and
     $normal -match 'Repair a legacy neutral/no-action output' -and
     $normal -match 'reuse the saved review instead of requesting again') 'both update paths repair legacy neutral cloud outcomes without new requests'
 Assert-True ($build -match 'literal|verbatim') 'literal suggestion validation remains required'
+Assert-True ($worker -match 'Prefer native code suggestions for small safe edits' -and
+    $drafting -match 'Optional severity is not\s+a reason to downgrade' -and
+    $drain -match 'do not\s+override it with blanket prose preferences') 'workers and coordinator preserve suggestion-first small optional edits'
+Assert-True ($drafting -match 'pending validation' -and
+    $drain -match 'A failed artifact evidence gate is not a failed compiler' -and
+    $drain -match 'needs_validation.*waiting_validation') 'missing execution evidence queues focused validation instead of fabricating patch failure'
 Assert-True ($batch -match 'Validation after\s+cap/architecture exits is allowed') 'batch validation does not require impossible post-cap convergence'
 Assert-True ($batch -match 'Do not hold the\s+lock while waiting') 'cloud waits do not reserve compilation'
 Assert-True ($migration -notmatch 'Rebuild after every cross-session resume') 'resume verifies receipts instead of unconditionally rebuilding'

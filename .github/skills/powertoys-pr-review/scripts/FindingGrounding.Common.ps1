@@ -7,7 +7,9 @@ function Get-FindingBodyHash {
 function Test-InlineSuggestionTriage {
     param(
         [AllowEmptyCollection()][object[]]$Items,
-        [AllowNull()]$Grounding
+        [AllowNull()]$Grounding,
+        [switch]$CheckSources,
+        [string]$SourceRepository
     )
     $errors = [Collections.Generic.List[string]]::new()
     $allowedReasons = @(
@@ -29,6 +31,55 @@ function Test-InlineSuggestionTriage {
         if ([string]$assessment.reason -notin $allowedReasons -or
             [string]::IsNullOrWhiteSpace([string]$assessment.detail)) {
             $errors.Add("finding '$($item.id)' is inline prose without a suggestion; private suggestion_assessment needs a concrete reason and detail")
+        }
+        if ([string]$assessment.reason -eq 'exact_patch_validation_failed') {
+            try {
+                if (-not (Get-Command Get-ReviewCommandReceiptErrors -ErrorAction SilentlyContinue)) {
+                    . (Join-Path $PSScriptRoot 'ReviewPayload.Common.ps1')
+                }
+                $attempts = @($assessment.attempted_items | Where-Object { $null -ne $_ })
+                if (-not $attempts.Count -or
+                    [string]::IsNullOrWhiteSpace([string]$assessment.command_receipt)) {
+                    throw 'Supply attempted_items and a retained failed command_receipt; missing receipts or a build-slot wait mean validation is pending.'
+                }
+                $matching = @($attempts | Where-Object { $_.id -ceq $item.id })
+                if ($matching.Count -ne 1 -or $matching[0].path -cne $item.path -or
+                    $matching[0].line -ne $item.line -or
+                    @($attempts.id | Select-Object -Unique).Count -ne $attempts.Count -or
+                    @($attempts | Where-Object { $_.id -cnotin @($Items.id) }).Count -or
+                    @(Get-ReviewLiterals $attempts).Count -ne $attempts.Count) {
+                    throw 'The attempted native items must match the final finding IDs and inline anchor.'
+                }
+                foreach ($group in @($Items | Where-Object { $_.selectionGroup.atomic } | Group-Object { $_.selectionGroup.id })) {
+                    $chosen = @($attempts | Where-Object { $_.id -cin @($group.Group.id) })
+                    if ($chosen.Count -and $chosen.Count -ne $group.Count) {
+                        throw 'Failure evidence must cover the complete atomic suggestion group.'
+                    }
+                }
+                foreach ($group in @($attempts | Where-Object { $_.selectionGroup.atomic } | Group-Object { $_.selectionGroup.id })) {
+                    if (@($group.Group.selectionGroup.total | Select-Object -Unique).Count -ne 1 -or
+                        [int]$group.Group[0].selectionGroup.total -ne $group.Count -or
+                        (@($group.Group.selectionGroup.position | Sort-Object) -join ',') -cne ((1..$group.Count) -join ',')) {
+                        throw 'Failure evidence must cover the complete atomic suggestion group.'
+                    }
+                }
+                $receipt = Read-JsonFile ([string]$assessment.command_receipt)
+                if ($receipt.validation_kind -notin @('parser', 'build', 'test') -or
+                    (@($receipt.applied_item_ids | Sort-Object) -join "`n") -cne
+                    (@($attempts.id | Sort-Object) -join "`n")) {
+                    throw 'Failure evidence must cover the attempted items in a focused parser/build/test execution.'
+                }
+                $files = if ($CheckSources) {
+                    @(Get-ReviewCandidateFiles $Grounding.head_sha $attempts $SourceRepository)
+                } else { $null }
+                $digest = Get-ReviewLiteralDigest $Grounding.head_sha $attempts
+                foreach ($message in Get-ReviewCommandReceiptErrors -Path $assessment.command_receipt `
+                    -HeadSha $Grounding.head_sha -LiteralDigest $digest -ExpectedFiles $files -ExpectedResult failed) {
+                    $errors.Add("finding '$($item.id)' exact_patch_validation_failed: $message")
+                }
+            } catch {
+                $errors.Add("finding '$($item.id)' exact_patch_validation_failed requires retained failed patch evidence: $($_.Exception.Message)")
+            }
         }
     }
     return $errors.ToArray()

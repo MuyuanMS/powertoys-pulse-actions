@@ -205,6 +205,24 @@ mandatory line-mapping pass against the live head: try a safe apply-ready
 suggestion first, otherwise emit exact inline prose, otherwise use a companion
 with `outOfDiffReason`. If no inline item is possible, label the approval
 action clearly as general review notes with no inline suggestions.
+
+Small edits are suggestion-first, including optional/low-severity feedback:
+test-method renames, single test rows, local conditions, include additions
+and comment wording should retain a native block when the actual replacement
+is in the current diff and can be safely validated. Optional severity is not
+a reason to downgrade a concrete edit to prose. Do not invent extra edits
+merely to obtain an apply button.
+
+Missing compiler receipts, an occupied build slot, an unavailable toolchain,
+a deadline or an artifact/schema validator rejecting missing evidence are
+**pending validation**, not a failed/unsafe patch. Preserve the exact minimal
+candidate and focused command privately; return `needs_validation` with the
+next operation so the coordinator can queue it. Do not finalize that finding
+as prose merely to avoid its compiler gate, or recategorize it as nonlocal.
+Independently validated findings may still be delivered without waiting for
+this candidate. Genuine mixed-EOL, out-of-diff or nonlocal remedies may remain
+concrete prose with their evidence; do not hide valid feedback.
+
 For **each** mapped inline finding, inspect the converged fix alongside the
 exact upstream lines. Extract the smallest localized replacement and attempt
 to validate it on the pinned upstream tree, including a single-line call or
@@ -221,8 +239,10 @@ specific `reason` and `detail`: `mixed_line_endings` (cite the checked blob),
 `replacement_outside_diff` (name the actual target), `nonlocal_rewrite`
 (explain why no localized replacement exists),
 `atomic_patch_not_safe` (explain why the coordinated edits cannot form a
-safe complete group), or `exact_patch_validation_failed` (record the attempted
-block and failing command). This is not public comment text. An unexplained
+safe complete group), or `exact_patch_validation_failed` (retain `attempted_items`
+and an actual failed `command_receipt` as specified in
+[finding-grounding.md](./finding-grounding.md)). An evidence-gate rejection is
+not such an execution. This is not public comment text. An unexplained
 prose-only inline item fails the processed-review gate. Do not invent a
 failure or label an unattempted patch as failed; finish its validation instead.
 When the same root-cause fix requires two or more independently line-addressable

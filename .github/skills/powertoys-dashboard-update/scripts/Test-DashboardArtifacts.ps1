@@ -289,7 +289,7 @@ foreach ($path in @($paths)) {
           $errors.Add("$prefix $message")
         }
         foreach ($message in Test-InlineSuggestionTriage -Items $proposedComments `
-          -Grounding $records[0].findingGrounding) {
+          -Grounding $records[0].findingGrounding -CheckSources -SourceRepository $SourceRepository) {
           $errors.Add("$prefix $message")
         }
       }

@@ -207,6 +207,41 @@ Write-Output 'Exact candidate parsed.'
     Fails { & $runner @failedArguments } 'exit 9'
     $failedReceipt = Join-Path $failedArguments.OutputDirectory 'receipt.json'
     Assert (@(Get-ReviewCommandReceiptErrors $failedReceipt $head (Get-ReviewLiteralDigest $head @($item)) $expected) -match 'passing execution') 'Failed observed execution is retained but never promoted.'
+    $prose = Copy-Value $item
+    $prose.body = 'Please use the required value.'
+    $triage = [pscustomobject]@{
+        version = 1; head_sha = $head
+        findings = @([pscustomobject]@{
+            id = $item.id
+            suggestion_assessment = [pscustomobject]@{
+                reason = 'exact_patch_validation_failed'
+                detail = 'The artifact validator reported missing compiler receipts; no compiler ran.'
+                attempted_items = @($item)
+                command_receipt = ''
+            }
+        })
+    }
+    Assert (@(Test-InlineSuggestionTriage @($prose) $triage) -match 'retained failed') 'Missing compiler receipts are pending validation, not a failed patch.'
+    $assessment = $triage.findings[0].suggestion_assessment
+    $assessment.command_receipt = $receiptPath
+    Assert (@(Test-InlineSuggestionTriage @($prose) $triage) -match 'failed execution') 'A passing command cannot justify dropping a native suggestion.'
+    $assessment.command_receipt = $failedReceipt
+    $assessment.detail = 'The focused exact-candidate check executed and returned exit 9.'
+    Assert (@(Test-InlineSuggestionTriage @($prose) $triage -CheckSources -SourceRepository $repo).Count -eq 0) 'A retained failed execution bound to the exact candidate permits prose.'
+    $groupedProse = Copy-Value $prose
+    $groupedProse | Add-Member selectionGroup @{ id = 'pair'; atomic = $true; total = 2; position = 1 }
+    $groupedOther = Copy-Value $groupedProse
+    $groupedOther.id = 'other'; $groupedOther.selectionGroup.position = 2
+    Assert (@(Test-InlineSuggestionTriage -Items @($groupedProse, $groupedOther) -Grounding $triage) -match 'complete atomic') 'A failed independent attempt cannot justify dropping half of an atomic correction.'
+    $assessment.attempted_items = @($changed)
+    Assert (@(Test-InlineSuggestionTriage @($prose) $triage) -match 'exact head/literals') 'Failure evidence cannot transfer to a different replacement.'
+    $assessment.attempted_items = @($item)
+    $assessment.command_receipt = $portableReceipt
+    Assert (@(Test-InlineSuggestionTriage @($prose) $triage) -match 'missing or changed') 'Failure triage verifies retained logs rather than trusting a path.'
+    $assessment.command_receipt = $failedReceipt
+    $triage.head_sha = 'f' * 40
+    Assert (@(Test-InlineSuggestionTriage @($prose) $triage) -match 'exact head/literals') 'A failed patch receipt is pinned to its upstream head.'
+    $triage.head_sha = $head
     $mutatingProof = Join-Path $root 'mutating-proof.ps1'
     [IO.File]::WriteAllText($mutatingProof, 'Add-Content -LiteralPath $PSCommandPath -Value "# Changed during execution."')
     $mutatingArguments = $arguments.Clone()
@@ -215,6 +250,8 @@ Write-Output 'Exact candidate parsed.'
     Fails { & $runner @mutatingArguments } 'input changed during execution'
     $mutatingReceipt = Get-Content (Join-Path $mutatingArguments.OutputDirectory 'receipt.json') -Raw | ConvertFrom-Json
     Assert ($mutatingReceipt.result -eq 'failed' -and $mutatingReceipt.exit_code -eq 0) 'Exit zero cannot certify an input that changed while executing.'
+    $assessment.command_receipt = Join-Path $mutatingArguments.OutputDirectory 'receipt.json'
+    Assert (@(Test-InlineSuggestionTriage @($prose) $triage) -match 'failed execution') 'An input-integrity failure is not proof that the literal patch failed.'
     $headProof = Join-Path $root 'mutating-head.ps1'
     [IO.File]::WriteAllText($headProof, @'
 & git -c user.name=Fixture -c user.email=fixture@example.invalid commit --allow-empty -qm "Changed validation HEAD`n`nCo-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>"

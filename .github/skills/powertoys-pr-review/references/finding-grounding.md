@@ -117,6 +117,22 @@ author-facing body. For processed reviews, the grounding validators check this
 decision as well as the source and body hash. Legacy whole-feed validation
 does not retroactively invalidate older drafts.
 
+For `exact_patch_validation_failed`, also store `attempted_items` (the complete
+native inline item payloads, with IDs, path/range, RIGHT side, body containing
+the literal block, and any atomic group) and `command_receipt` (the retained
+`Invoke-ReviewValidation.ps1` receipt path). IDs must belong to this review;
+the finding's attempted path/end line must match its final prose anchor.
+The receipt must bind those exact items and upstream head, retain unchanged
+logs/inputs, and record a nonzero parser/build/test exit with no candidate/input
+integrity error. Source-enabled validation also reconstructs the candidate
+bytes from the pinned blobs. A passing check cannot justify removing a block.
+Inspect the actual failure, repair the candidate and retry when feasible;
+environment/prerequisite failures remain pending, not proof of an unsafe fix.
+An artifact validator's missing-receipt error, an unrun compiler, a held build
+slot or a timeout is not failed patch validation and cannot use this reason.
+Save `needs_validation`, the literal candidate and focused next command instead.
+Other concrete prose-only reasons remain supported without invented execution.
+
 The body digest is SHA-256 of UTF-8 text with CRLF normalized to LF, preserving
 all other whitespace. Dot-source `scripts/FindingGrounding.Common.ps1` and use
 `Get-FindingBodyHash` rather than hand-calculating it.

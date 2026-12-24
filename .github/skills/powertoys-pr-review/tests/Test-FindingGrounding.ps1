@@ -136,6 +136,14 @@ try {
     $artifact.proposed_comments[0].body = $item.body
     $output = & pwsh -NoProfile -File $validator -Dashboard $temp -Numbers 50472 -RequireFindingGrounding -GroundingPath $dossierPath -SourceRepository $temp 2>&1
     Assert-True ($LASTEXITCODE -ne 0 -and "$output" -match 'suggestion_assessment') 'Processed dashboard prose-only finding requires private triage.'
+    $falseFailure = Copy-Object $evidence
+    $falseFailure.findings[0].suggestion_assessment = [pscustomobject]@{
+        reason = 'exact_patch_validation_failed'
+        detail = 'The artifact gate rejected a missing compiler receipt; no compiler executed.'
+    }
+    @{ prs = @(@{ number = 50472; findingGrounding = $falseFailure }) } | ConvertTo-Json -Depth 30 | Set-Content $dossierPath
+    $output = & pwsh -NoProfile -File $validator -Dashboard $temp -Numbers 50472 -RequireFindingGrounding -GroundingPath $dossierPath -SourceRepository $temp 2>&1
+    Assert-True ($LASTEXITCODE -ne 0 -and "$output" -match 'retained failed') 'Processed dashboard findings cannot treat missing compiler evidence as a failed patch, even without the quality flag.'
     @{ prs = @(@{ number = 50472; findingGrounding = $evidence }) } | ConvertTo-Json -Depth 30 | Set-Content $dossierPath
     $output = & pwsh -NoProfile -File $validator -Dashboard $temp -Numbers 50472 -RequireFindingGrounding -SourceRepository $temp 2>&1
     Assert-True ($LASTEXITCODE -ne 0 -and "$output" -match 'exactly one private grounding record') 'Processed proposals require dossier; missing disposition is still proposed.'

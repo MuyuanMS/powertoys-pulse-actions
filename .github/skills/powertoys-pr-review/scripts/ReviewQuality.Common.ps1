@@ -106,14 +106,18 @@ function Get-ReviewCandidateFiles {
 }
 
 function Get-ReviewCommandReceiptErrors {
-    param([string]$Path, [string]$HeadSha, [string]$LiteralDigest, [object[]]$ExpectedFiles)
+    param([string]$Path, [string]$HeadSha, [string]$LiteralDigest, [object[]]$ExpectedFiles,
+        [ValidateSet('passed', 'failed')][string]$ExpectedResult = 'passed')
     try {
         $receipt = Read-JsonFile $Path
+        $validExit = if ($ExpectedResult -eq 'failed') { $receipt.exit_code -ne 0 } else { $receipt.exit_code -eq 0 }
         if ($receipt.version -ne 1 -or $receipt.kind -cne 'review-command' -or
             $receipt.head_sha -cne $HeadSha -or $receipt.literal_digest -cne $LiteralDigest -or
             ($receipt.exit_code -isnot [long] -and $receipt.exit_code -isnot [int]) -or
-            $receipt.exit_code -ne 0 -or $receipt.result -cne 'passed') {
-            'Command receipt does not prove a passing execution for the exact head/literals.'
+            -not $validExit -or $receipt.result -cne $ExpectedResult -or
+            -not [string]::IsNullOrWhiteSpace([string]$receipt.candidate_error)) {
+            $description = if ($ExpectedResult -eq 'failed') { 'failed' } else { 'passing' }
+            "Command receipt does not prove a $description execution for the exact head/literals."
         }
         $start = [datetimeoffset]::MinValue
         $end = [datetimeoffset]::MinValue
