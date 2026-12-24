@@ -7,36 +7,23 @@
   "url": "https://github.com/microsoft/PowerToys/pull/49276",
   "track": "review",
   "stage": "review_drafted",
-  "owes": "us",
-  "pending_author": false,
-  "generated_at": "2026-12-24T01:41:10.117270+00:00",
-  "evaluated_at": "2026-12-24T01:41:10.117270+00:00",
-  "source_updated_at": "2026-12-23T05:42:27Z",
+  "owes": "author",
+  "pending_author": true,
+  "waiting_since": "2026-12-24T05:55:25Z",
+  "generated_at": "2026-12-24T06:13:36.488402+00:00",
+  "evaluated_at": "2026-12-24T06:13:36.488402+00:00",
+  "source_updated_at": "2026-12-24T05:55:25Z",
   "head_sha": "118cac49e61ac26602a85e1487260a21f78539bd",
   "needs_revalidation": false,
   "proposed_comments": [
     {
-      "id": "49276-unmapped-hysteresis",
-      "kind": "companion",
-      "title": "Break the consecutive-key run when an unassigned keyboard is used",
-      "severity": "medium",
-      "in_diff": false,
-      "out_of_diff_reason": "Cross-file caller/policy invariant and its production-callback regression; this general request does not prescribe or expose an uncompiled replacement.",
-      "body": "### Break the consecutive-key run on an unassigned keyboard\r\n\r\n**Severity:** `medium`\r\n\r\n**Affected code:** `KeyboardManager.cpp::OnRawKeyEvent` and `AutoSwitchPolicy.h::OnKeyDown`.\r\n\r\n**Problem:** With Home active, no pending switch or failure, and auto-switch enabled, consider ordinary physical key-downs from Work's assigned keyboard, an unassigned keyboard, then Work's keyboard again. The unassigned-device branch returns before `OnKeyDown`, and `OnProfileApplied(Home)` does not clear the pending count. The second Work key therefore reaches the two-key threshold despite the intervening key.\r\n\r\n**Why it matters:** This can request a profile switch after an interrupted run, contrary to the dialog's two-key-presses-in-a-row rule. Keeping the current profile on the unassigned key need not preserve another keyboard's partial run.\r\n\r\n**Suggested change:**\r\n- Break the pending consecutive-key run on a physical, non-modifier key-down from a known unassigned keyboard, without clearing per-profile failure backoff.\r\n- Cover the production callback's unmapped-device branch, not only direct calls to the extracted policy.\r\n\r\n**Verification:** Add a controlled callback regression with Home active: Work / unassigned / Work must not request Work; one further Work key should. Preserve the existing ignored modifier, key-up and injected-input behavior and failure-backoff tests.",
-      "disposition": "proposed",
-      "confidence": {
-        "score": 93,
-        "rationale": "The production unmapped-device return bypasses the policy counter; OnProfileApplied does not clear it. This is a source trace, not an observed callback run."
-      }
-    },
-    {
       "id": "49276-delete-profile-id-boundary",
       "kind": "companion",
-      "title": "Validate persisted profile IDs before deletion filesystem access",
+      "title": "Validate profile IDs at the deletion boundary",
       "severity": "medium",
       "in_diff": false,
-      "out_of_diff_reason": "End-to-end persisted-ID boundary across discovery, picker and destructive store operations, with regression cases; no apply-ready guard implementation is proposed.",
-      "body": "### Validate persisted profile IDs before deletion filesystem access\r\n\r\n**Severity:** `medium`\r\n\r\n**Affected code:** `ProfileManager.cs::GetProfiles`, `ConfigPath` and `DeleteProfileWithResult`.\r\n\r\n**Problem:** `GetProfiles()` accepts arbitrary nonempty strings from `keyboardConfigurations`. Deletion rejects only whitespace and `default` before using that string in `ConfigPath` and the set-aside `File.Move`. If a malformed persisted ID is `..\\FancyZones\\settings`, these paths resolve into the sibling FancyZones folder rather than staying in Keyboard Manager.\r\n\r\n**Why it matters:** If the referenced JSON file exists and the transaction lock is acquired, deleting that entry can move an unrelated settings file before the remaining commit/rollback steps. The Create dialog's name validation and the directory scan's reserved-name filter do not validate strings read from the persisted list.\r\n\r\n**Suggested change:**\r\n- Enforce the profile-ID filename/reserved-sidecar boundary at the deletion entry point before any target-file access, including for IDs loaded from settings; do not rely solely on validation during creation.\r\n- Filter malformed persisted IDs from selectable profiles as well.\r\n\r\n**Verification:** Add store regressions using traversal, rooted and reserved-sidecar IDs from the persisted list. Assert that rejection leaves both the stores and any referenced outside file untouched; retain normal deletion, rollback and default-profile protections.",
+      "out_of_diff_reason": "Deletion-entry guard and malformed-input store regressions; no apply-ready implementation is proposed. The already-posted picker/activation request is not repeated.",
+      "body": "### Validate profile IDs at the deletion boundary\r\n\r\n**Severity:** `medium`\r\n\r\n**Affected code:** `ProfileManager.cs::DeleteProfileWithResult` and `ConfigPath`.\r\n\r\n**Problem:** Deletion rejects only whitespace and `default` before using the supplied profile ID in `ConfigPath` and the set-aside `File.Move`. A malformed persisted ID such as `..\\FancyZones\\settings` resolves into the sibling FancyZones folder rather than staying in Keyboard Manager.\r\n\r\n**Why it matters:** If the referenced JSON file exists and the transaction lock is acquired, deleting that entry can move an unrelated settings file before the remaining commit/rollback steps. Validation during profile creation does not protect this deletion entry point.\r\n\r\n**Suggested change:**\r\n- Validate the profile-ID filename/reserved-sidecar boundary inside `DeleteProfileWithResult`, before any target-file access, independently of picker or activation validation.\r\n\r\n**Verification:** Add direct deletion-store regressions for traversal, rooted and reserved-sidecar IDs. Assert that rejection leaves both the stores and any referenced outside file untouched; retain normal deletion, rollback and default-profile protections.",
       "disposition": "proposed",
       "confidence": {
         "score": 94,
@@ -48,11 +35,48 @@
     {
       "id": "49276-source-boundaries",
       "type": "post_review",
-      "label": "Post two general source-grounded review comments",
-      "note": "Posts separate general PR comments; no inline apply-ready code.",
+      "label": "Post the remaining deletion-boundary review comment",
+      "note": "One general comment; existing reviewer requests are not reposted.",
       "review": {
         "event": "COMMENT"
       }
+    }
+  ],
+  "author_wait_evidence": [
+    {
+      "kind": "review_thread",
+      "created_at": "2026-12-24T05:55:24Z",
+      "url": "https://github.com/microsoft/PowerToys/pull/49276#discussion_r5042759618",
+      "author_reply_found": false,
+      "resolved": false
+    },
+    {
+      "kind": "review_thread",
+      "created_at": "2026-12-24T05:55:25Z",
+      "url": "https://github.com/microsoft/PowerToys/pull/49276#discussion_r5042759626",
+      "author_reply_found": false,
+      "resolved": false
+    },
+    {
+      "kind": "review_thread",
+      "created_at": "2026-12-24T05:55:25Z",
+      "url": "https://github.com/microsoft/PowerToys/pull/49276#discussion_r5042759636",
+      "author_reply_found": false,
+      "resolved": false
+    },
+    {
+      "kind": "review_thread",
+      "created_at": "2026-12-24T05:55:25Z",
+      "url": "https://github.com/microsoft/PowerToys/pull/49276#discussion_r5042759643",
+      "author_reply_found": false,
+      "resolved": false
+    },
+    {
+      "kind": "review_thread",
+      "created_at": "2026-12-24T05:55:25Z",
+      "url": "https://github.com/microsoft/PowerToys/pull/49276#discussion_r5042759652",
+      "author_reply_found": false,
+      "resolved": false
     }
   ],
   "validation": {

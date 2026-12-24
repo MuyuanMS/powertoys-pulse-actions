@@ -11066,38 +11066,37 @@ window.BOARD_INDEX = {
       "review_decision": "CHANGES_REQUESTED",
       "ci_state": null,
       "merge_state": "BLOCKED",
-      "track": "review",
-      "stage": "review_drafted",
-      "owes": "us",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": true,
-      "agent_status": "review",
-      "proposed_open": 2,
-      "primary_action": {
-        "type": "post_review",
-        "label": "Post two general source-grounded review comments"
-      },
-      "needs_revalidation": false,
       "id": "pr-49276",
       "kind": "pr",
       "number": 49276,
       "url": "https://github.com/microsoft/PowerToys/pull/49276",
-      "title": "[Keyboard Manager] Per-keyboard remap profiles (auto-switch + cycle hotkey)",
       "author": "MasaYan24",
       "state": "open",
-      "is_draft": false,
       "is_community": true,
       "mine": false,
       "is_cmdpal": false,
+      "assignees": [],
+      "created_at": "2026-07-11T21:23:17Z",
+      "comments": 61,
+      "track": "review",
+      "stage": "review_drafted",
+      "owes": "author",
+      "pending_author": true,
+      "waiting_since": "2026-12-24T05:55:25Z",
+      "has_artifact": true,
+      "agent_status": "review",
+      "title": "[Keyboard Manager] Per-keyboard remap profiles (auto-switch + cycle hotkey)",
+      "updated_at": "2026-12-24T05:55:25Z",
+      "is_draft": false,
       "labels": [
         "Product-Keyboard Manager",
         "Ready for review"
       ],
-      "assignees": [],
-      "created_at": "2026-07-11T21:23:17Z",
-      "updated_at": "2026-12-23T05:42:27Z",
-      "comments": 61,
+      "proposed_open": 1,
+      "primary_action": {
+        "type": "post_review",
+        "label": "Post the remaining deletion-boundary review comment"
+      },
       "assessment": {
         "policy": "pr-readiness-v3",
         "phase": "preflight",
@@ -11112,7 +11111,8 @@ window.BOARD_INDEX = {
           "volume": null
         },
         "eligibility_scope": "standard"
-      }
+      },
+      "needs_revalidation": false
     },
     {
       "track": "review",
