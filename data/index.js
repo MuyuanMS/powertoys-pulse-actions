@@ -7931,16 +7931,16 @@ window.BOARD_INDEX = {
       },
       "assessment": {
         "policy": "pr-readiness-v3",
-        "phase": "preflight",
-        "decision": "awaiting_review",
+        "phase": "post_review",
+        "decision": "eligible",
         "head_sha": "be61aa72af209e46adda56632259490bb2e46dda",
-        "assessed_at": "2026-12-24T09:57:10.374401+00:00",
+        "assessed_at": "2026-12-24T10:03:54.217821+00:00",
         "source_updated_at": "2026-12-24T09:54:34Z",
         "scores": {
           "feature_behavior": 5,
           "architecture": 4,
           "completeness": 4,
-          "volume": null
+          "volume": 5
         },
         "eligibility_scope": "standard"
       }
