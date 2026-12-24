@@ -1223,36 +1223,36 @@ window.BOARD_INDEX = {
       "review_decision": "REVIEW_REQUIRED",
       "ci_state": null,
       "merge_state": "BLOCKED",
-      "track": "review",
-      "stage": "review_posted",
-      "owes": "us",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": true,
-      "agent_status": "review",
-      "proposed_open": 0,
-      "primary_action": null,
       "id": "pr-52929",
       "kind": "pr",
       "number": 52929,
       "url": "https://github.com/microsoft/PowerToys/pull/52929",
-      "title": "[PT Run][History] Skip history entries whose plugin is not loaded",
       "author": "rahulhansraj-repo",
       "state": "open",
-      "is_draft": false,
       "is_community": true,
       "mine": false,
       "is_cmdpal": false,
-      "labels": [
-        "Product-PowerToys Run",
-        "Ready for review"
-      ],
       "assignees": [
         "MuyuanMS"
       ],
       "created_at": "2026-12-17T15:34:41Z",
-      "updated_at": "2026-12-24T07:08:07Z",
       "comments": 11,
+      "track": "review",
+      "stage": "review_posted",
+      "owes": "author",
+      "pending_author": true,
+      "waiting_since": "2026-12-24T06:17:27Z",
+      "has_artifact": true,
+      "agent_status": "review",
+      "title": "[PT Run][History] Skip history entries whose plugin is not loaded",
+      "updated_at": "2026-12-24T07:08:07Z",
+      "is_draft": false,
+      "labels": [
+        "Product-PowerToys Run",
+        "Ready for review"
+      ],
+      "proposed_open": 0,
+      "primary_action": null,
       "assessment": {
         "policy": "pr-readiness-v3",
         "phase": "preflight",
@@ -386122,37 +386122,39 @@ window.BOARD_INDEX = {
       "review_decision": null,
       "ci_state": null,
       "merge_state": null,
-      "track": "review",
-      "stage": "review_in_progress",
-      "owes": "automation",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": true,
-      "agent_status": "review",
-      "proposed_open": 0,
-      "primary_action": null,
-      "needs_revalidation": false,
       "id": "pr-53080",
       "kind": "pr",
       "number": 53080,
       "url": "https://github.com/microsoft/PowerToys/pull/53080",
-      "title": "[PT Run][System] Show the decimals of Gbps adapter speeds",
       "author": "rahulhansraj-repo",
       "state": "open",
-      "is_draft": false,
       "is_community": true,
       "mine": false,
       "is_cmdpal": false,
-      "labels": [
-        "Product-PowerToys Run",
-        "Ready for review"
-      ],
       "assignees": [
         "MuyuanMS"
       ],
       "created_at": "2026-12-23T17:21:34Z",
-      "updated_at": "2026-12-24T07:08:44Z",
       "comments": 10,
+      "track": "review",
+      "stage": "review_ready",
+      "owes": "human",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": true,
+      "agent_status": "review",
+      "title": "[PT Run][System] Show the decimals of Gbps adapter speeds",
+      "updated_at": "2026-12-24T07:08:44Z",
+      "is_draft": false,
+      "labels": [
+        "Product-PowerToys Run",
+        "Ready for review"
+      ],
+      "proposed_open": 0,
+      "primary_action": {
+        "type": "approve",
+        "label": "Approve"
+      },
       "assessment": {
         "policy": "pr-readiness-v3",
         "phase": "preflight",
@@ -386167,7 +386169,8 @@ window.BOARD_INDEX = {
           "volume": null
         },
         "eligibility_scope": "standard"
-      }
+      },
+      "needs_revalidation": false
     },
     {
       "track": null,
