@@ -1,68 +1,105 @@
 {
   "schema_version": 1,
-  "policy": "pr-readiness-v1",
+  "policy": "pr-readiness-v3",
   "phase": "post_review",
   "head_sha": "8e544067a68aefbcecb87e117a2f5bb0dcf2818d",
-  "assessed_at": "2026-12-16T06:23:17.6467382+00:00",
+  "assessed_at": "2026-12-24T02:53:16.4795818+00:00",
   "source_updated_at": "2026-11-10T07:29:04Z",
-  "decision": "nothing_to_post",
-  "proposal_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-  "maintainer_summary": null,
+  "decision": "hold",
+  "proposal_digest": "5f7c1ba0078f98dd498c834985009edf9740377efa19190ba93c3d0b844e52a2",
+  "maintainer_summary": "Direction and integration are within the established injector/native-fallback design (4/5/4), without new approval or unperformed runtime/build claims. Retain all four optional, nonblocking prose requests. The two already-posted automatic roots remain in the feedback inventory even though current source fixes their issues: the EOF thread is still unresolved, and the standalone access-denied root has no explicit closure/withdrawal. Four new plus two existing roots gives six, so v3 volume is 3/hold. This is human feedback triage, not a claim that those old defects persist or permission to post. Original private executable replacements remain uncompiled and are not enabled by these prose proposals.",
   "dimensions": {
     "feature_behavior": {
-      "score": 5,
-      "rationale": "An unavailable injection API should take the existing fallback instead of breaking remote input/connections.",
+      "score": 4,
+      "rationale": "The baseline already combines InputInjector with the native SendInput fallback. This focused fix makes the startup probe exercise the injector and keeps the current input on the existing fallback when the API refuses it. The prior injector performance rationale and contributor concern about disabling after a transient refusal were read, not treated as settled: retry frequency is a bounded recovery-policy review detail within the existing input contract, not a missing product-direction decision. No new maintainer agreement or performance validation is claimed.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/pull/51392",
-        "https://github.com/microsoft/PowerToys/pull/51392/files"
+        "https://github.com/microsoft/PowerToys/blob/bd916bd7738e0d0170649998450f923bfd7a1648/src/modules/MouseWithoutBorders/App/Class/InputSimulation.cs#L51-L106",
+        "https://github.com/microsoft/PowerToys/blob/8e544067a68aefbcecb87e117a2f5bb0dcf2818d/src/modules/MouseWithoutBorders/App/Core/InitAndCleanup.cs#L113-L130",
+        "https://github.com/microsoft/PowerToys/blob/8e544067a68aefbcecb87e117a2f5bb0dcf2818d/src/modules/MouseWithoutBorders/App/Class/InputSimulation.cs#L83-L124",
+        "https://github.com/microsoft/PowerToys/pull/27229",
+        "https://github.com/microsoft/PowerToys/issues/43292",
+        "https://github.com/microsoft/PowerToys/pull/51392#issuecomment-6498876035"
       ],
       "needed": null
     },
     "architecture": {
       "score": 5,
-      "rationale": "Retains the existing injector/SendInput boundary and broadens startup/runtime exception guards.",
+      "rationale": "Uses the established startup initializer, serialized input-simulation path, InputInjector and the existing process-ABI-specific INPUT64/SendInput64 and INPUT/SendInput boundaries. It adds local expected-exception recovery without replacing dependencies, moving ownership or changing a privilege boundary. The optional helper, naming and type-expression proposals are ordinary implementation review, not a material redesign needing fresh sign-off.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/pull/51392",
-        "https://github.com/microsoft/PowerToys/pull/51392/files"
+        "https://github.com/microsoft/PowerToys/blob/8e544067a68aefbcecb87e117a2f5bb0dcf2818d/src/modules/MouseWithoutBorders/App/Class/InputSimulation.cs#L52-L127",
+        "https://github.com/microsoft/PowerToys/blob/8e544067a68aefbcecb87e117a2f5bb0dcf2818d/src/modules/MouseWithoutBorders/App/Core/InitAndCleanup.cs#L113-L139",
+        "https://github.com/microsoft/PowerToys/blob/8e544067a68aefbcecb87e117a2f5bb0dcf2818d/src/modules/MouseWithoutBorders/App/Core/Common.cs#L483-L496"
       ],
       "needed": null
     },
     "completeness": {
       "score": 4,
-      "rationale": "Both pointer-width branches, startup probe ordering and fallback-state updates are implemented; reply claims do not close remaining discussion.",
+      "rationale": "The complete two-file change includes the corrected probe order, startup failure guards, and native fallback/logging/state updates for both ABI branches; access-denied handling is visibly present in the current source, not merely claimed by the author. Core outcome and integration are present. Remaining retry/style choices are localized. Missing new tests or independently executed build/UI/runtime checks do not prove missing foundations; no such validation is asserted.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/pull/51392",
-        "https://github.com/microsoft/PowerToys/pull/51392/files"
+        "https://github.com/microsoft/PowerToys/blob/8e544067a68aefbcecb87e117a2f5bb0dcf2818d/src/modules/MouseWithoutBorders/App/Core/InitAndCleanup.cs#L113-L130",
+        "https://github.com/microsoft/PowerToys/blob/8e544067a68aefbcecb87e117a2f5bb0dcf2818d/src/modules/MouseWithoutBorders/App/Class/InputSimulation.cs#L83-L124",
+        "https://github.com/microsoft/PowerToys/blob/8e544067a68aefbcecb87e117a2f5bb0dcf2818d/src/modules/MouseWithoutBorders/App/Class/InputSimulation.cs#L303-L321",
+        "https://github.com/microsoft/PowerToys/blob/8e544067a68aefbcecb87e117a2f5bb0dcf2818d/src/modules/MouseWithoutBorders/App/Class/Program.cs#L240-L245",
+        "https://github.com/microsoft/PowerToys/pull/51392#issuecomment-6761651985"
       ],
       "needed": null
     },
     "volume": {
-      "score": 5,
-      "rationale": "Final supported proposal bundle is empty (0 new). Two existing automatic roots remain unresolved: the outdated inline EOF-style root and the standalone access-denied finding. Source fixes and author acknowledgements do not resolve either root. Empty submitted-review bodies add no findings. This is feedback-volume metadata only, not a clean-review, native-validation or approval claim.",
+      "score": 3,
+      "rationale": "The exact current four-comment optional prose bundle has four distinct concrete inline proposals, with every saved comment and its separate ABI target retained. Two existing automatic roots also count: the explicitly unresolved outdated EOF thread and the unwithdrawn standalone access-denied finding. Their source fixes/author acknowledgements are not resolution events. Empty review bodies, CI/intake notices, ordinary AI-assisted contributor discussion and follow-up replies add no automatic roots. Combined volume is six, exceeding the v3 four-comment budget; this is a feedback-volume hold, not a product-direction or correctness failure.",
       "evidence": [
+        "https://github.com/microsoft/PowerToys/pull/51392",
         "https://github.com/microsoft/PowerToys/pull/51392#discussion_r4521666716",
-        "https://github.com/microsoft/PowerToys/pull/51392#issuecomment-6760391051"
+        "https://github.com/microsoft/PowerToys/pull/51392#issuecomment-6760391051",
+        "https://github.com/microsoft/PowerToys/pull/51392#issuecomment-6498876035",
+        "https://github.com/microsoft/PowerToys/blob/8e544067a68aefbcecb87e117a2f5bb0dcf2818d/src/modules/MouseWithoutBorders/App/Core/InitAndCleanup.cs#L113",
+        "https://github.com/microsoft/PowerToys/blob/8e544067a68aefbcecb87e117a2f5bb0dcf2818d/src/modules/MouseWithoutBorders/App/Class/InputSimulation.cs#L89-L116"
       ],
-      "needed": null
+      "needed": "Human triage of the complete six-comment feedback inventory under the four-comment v3 budget; explicitly dispose/resolve existing automatic roots or deliberately revise and revalidate the complete proposal bundle. Do not silently drop valid optional prose, split batches, infer resolution from source fixes, or post based on this assessment."
     }
   },
   "agreements": [],
   "volume": {
-    "raw_proposed": 0,
-    "distinct_new": 0,
+    "raw_proposed": 4,
+    "distinct_new": 4,
     "existing_unresolved_automatic": 2,
-    "combined": 2,
-    "proposals": [],
+    "combined": 6,
+    "proposals": [
+      {
+        "id": "mwb-process-bitness-clarity",
+        "decision": "new",
+        "reason": "New optional process-width naming/state clarification at startup; no existing upstream root requests it. It does not duplicate injector-disable bookkeeping or either typed Marshal.SizeOf call.",
+        "duplicate_of": null
+      },
+      {
+        "id": "mwb-shared-disable-path",
+        "decision": "new",
+        "reason": "New optional shared disable/log bookkeeping request, preserving both typed native calls. Existing access-denied coverage concerns exception filters, not extracting this bookkeeping. No overlap with process-width or type-only size requests.",
+        "duplicate_of": null
+      },
+      {
+        "id": "mwb-explicit-input64-size",
+        "decision": "new",
+        "reason": "New optional explicit INPUT64 size request at the 64-bit fallback call. Its concrete edit target and required type differ from the INPUT proposal; neither proposal asks to change the other call. Retain both actual independently editable ABI-specific comments rather than collapsing saved comments to lower the budget.",
+        "duplicate_of": null
+      },
+      {
+        "id": "mwb-explicit-input-size",
+        "decision": "new",
+        "reason": "New optional explicit INPUT size request at the non-64-bit fallback call. Although it shares a readability theme with the INPUT64 request, it addresses a different native layout and separate call site, not a repeated request on that site. No existing public root covers either size request.",
+        "duplicate_of": null
+      }
+    ],
     "existing_comments": [
       {
         "url": "https://github.com/microsoft/PowerToys/pull/51392#discussion_r4521666716",
         "is_resolved": false,
-        "automation_evidence": "This specific root contains the powertoys-pulse:pr:51392:076f17bc423bcb38ccef476f02559ef1fcbd2712:mwb-eof-sa1518 posting marker. User identity alone is not the automation evidence."
+        "automation_evidence": "The exact root contains powertoys-pulse:pr:51392:076f17bc423bcb38ccef476f02559ef1fcbd2712:mwb-eof-sa1518. The live review thread isResolved=false; isOutdated=true and an author-reported/source-visible fix do not resolve it. Provenance is the root marker, not the human-looking account name."
       },
       {
         "url": "https://github.com/microsoft/PowerToys/pull/51392#issuecomment-6760391051",
         "is_resolved": false,
-        "automation_evidence": "This specific standalone issue-comment finding contains powertoys-pulse:pr:51392:076f17bc423bcb38ccef476f02559ef1fcbd2712:mwb-access-denied-fallback. Its automation provenance is established by its payload marker, not the human-looking username."
+        "automation_evidence": "The standalone finding contains powertoys-pulse:pr:51392:076f17bc423bcb38ccef476f02559ef1fcbd2712:mwb-access-denied-fallback. It has no native review-thread resolution flag and no explicit withdrawal/closure; conservatively retain it as an outstanding automatic root. Source fixes and the author reply are counterevidence about the defect, not a fabricated resolution event."
       }
     ]
   },

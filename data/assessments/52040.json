@@ -1,72 +1,60 @@
 {
   "schema_version": 1,
   "policy": "pr-readiness-v3",
-  "phase": "post_review",
-  "head_sha": "c992f669d2ad460aa6ca1e9265c260cf70ecfa8c",
-  "assessed_at": "2026-12-23T02:15:51.0300199+00:00",
-  "source_updated_at": "2026-12-22T16:37:58Z",
-  "decision": "nothing_to_post",
-  "proposal_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+  "phase": "preflight",
+  "head_sha": "5bf529fcd05ea2bb295951050e5e323164b841b9",
+  "assessed_at": "2026-12-24T02:54:55.3317117+00:00",
+  "source_updated_at": "2026-12-24T01:35:37Z",
+  "decision": "awaiting_review",
   "maintainer_summary": null,
   "dimensions": {
     "feature_behavior": {
       "score": 5,
-      "rationale": "Restores the established expectation that Alt chords reach the foreground application and the activation modifier releases normally. The latest Win/Start question does not establish an expanded requirement: this PR targets Alt+F4, and source applicability to shared modifier code is not proof of a Win fix. The unreproduced timing explanation remains a validation limitation, not a new product-direction decision.",
+      "rationale": "Restores the established modifier-chord/passthrough behavior rather than adding a product policy: normal chords should reach applications while modifier-drag remains available. The current head retains the opposite-resize-modifier exception and tracks partial modifier insertion. The Dec24 author reply expressly excludes the separate Win-tap report from the claimed fix. Intermittent reproduction and the proposed timing explanation remain unverified correctness questions, not a material unresolved behavior decision.",
       "evidence": [
         "https://github.com/microsoft/PowerToys/issues/52022#issuecomment-6752208696",
-        "https://github.com/microsoft/PowerToys/pull/52040#issuecomment-7106812185",
-        "https://github.com/microsoft/PowerToys/pull/52040#issuecomment-7959114129",
-        "https://github.com/microsoft/PowerToys/blob/c992f669d2ad460aa6ca1e9265c260cf70ecfa8c/src/modules/GrabAndMove/GrabAndMove/main.cpp#L2490-L2539"
+        "https://github.com/microsoft/PowerToys/blob/10bd9ffa7bd15a602fdb5b1ef90e24195178046b/src/modules/GrabAndMove/GrabAndMove/main.cpp#L2789-L2920",
+        "https://github.com/microsoft/PowerToys/blob/5bf529fcd05ea2bb295951050e5e323164b841b9/src/modules/GrabAndMove/GrabAndMove/main.cpp#L2907-L2953",
+        "https://github.com/microsoft/PowerToys/pull/52040#issuecomment-8016264326"
       ],
       "needed": null
     },
     "architecture": {
       "score": 5,
-      "rationale": "Retains the existing low-level-hook modifier session, SendInput boundary and replay bookkeeping. The combined chord batch and balanced-release recovery are localized changes within that established ownership, not a new host or architectural boundary. The unchanged standalone Win DownAndUp release path does not certify resolution of the separately reported Start-menu symptom.",
+      "rationale": "Uses the existing native hook, ModifierSession, SendInput replay and chain/swallow contracts; no new process, privilege boundary, ownership model or dependency. The existing mouse passthrough already records an accepted modifier prefix separately from complete event insertion. Pairing chord replay and balancing modifier-up inside that architecture is an established-pattern implementation change. Retry, input ordering and session cleanup are bounded review details, not a material redesign requiring new agreement.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/blob/c992f669d2ad460aa6ca1e9265c260cf70ecfa8c/src/modules/GrabAndMove/GrabAndMove/main.cpp#L1957-L2029",
-        "https://github.com/microsoft/PowerToys/blob/c992f669d2ad460aa6ca1e9265c260cf70ecfa8c/src/modules/GrabAndMove/GrabAndMove/main.cpp#L2413-L2547",
-        "https://github.com/microsoft/PowerToys/issues/47446#issuecomment-7959105267"
+        "https://github.com/microsoft/PowerToys/blob/5bf529fcd05ea2bb295951050e5e323164b841b9/src/modules/GrabAndMove/GrabAndMove/main.cpp#L2278-L2353",
+        "https://github.com/microsoft/PowerToys/blob/5bf529fcd05ea2bb295951050e5e323164b841b9/src/modules/GrabAndMove/GrabAndMove/main.cpp#L2796-L2953",
+        "https://github.com/microsoft/PowerToys/blob/5bf529fcd05ea2bb295951050e5e323164b841b9/src/modules/GrabAndMove/GrabAndMove/main.cpp#L2979-L3001",
+        "https://github.com/microsoft/PowerToys/blob/10bd9ffa7bd15a602fdb5b1ef90e24195178046b/src/modules/GrabAndMove/GrabAndMove/main.cpp#L2278-L2336"
       ],
       "needed": null
     },
     "completeness": {
       "score": 4,
-      "rationale": "Core chord replay, release/recovery integration and an existing-suite Alt+F4 fixture test are present. The posted conditional partial-insertion accounting gap is localized and does not remove these foundations. Neither the author nor this assessment demonstrates a Windows reproduction, actual short insertion, event ordering, passing native/UI execution or Win-fix coverage; these limitations remain separate from direction/completeness scoring.",
+      "rationale": "Core production integration is present: the keyboard hook calls paired replay, records accepted modifier-down on a nonzero insertion, swallows only a complete pair, and routes release and later-event recovery through modifier-up handling. The existing UI-test class adds Alt+F4 closure, Alt-up, plain Esc and subsequent drag checks with fixture observation support. Remaining partial-insertion/recovery corner cases and whether the intermittent Windows failure is exercised are localized validation/review gaps, not missing substantial foundations. No build, native execution or UI pass is claimed.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/blob/c992f669d2ad460aa6ca1e9265c260cf70ecfa8c/src/modules/GrabAndMove/GrabAndMove/main.cpp#L2413-L2539",
-        "https://github.com/microsoft/PowerToys/blob/c992f669d2ad460aa6ca1e9265c260cf70ecfa8c/src/modules/GrabAndMove/Tests/GrabAndMove.UITests/GrabAndMoveTests.cs#L163-L214",
-        "https://github.com/microsoft/PowerToys/blob/c992f669d2ad460aa6ca1e9265c260cf70ecfa8c/src/modules/GrabAndMove/Tests/GrabAndMove.UITests/TestWindow.cs#L181-L190",
-        "https://github.com/microsoft/PowerToys/pull/52040#pullrequestreview-6345929587",
+        "https://github.com/microsoft/PowerToys/blob/5bf529fcd05ea2bb295951050e5e323164b841b9/src/modules/GrabAndMove/GrabAndMove/main.cpp#L2303-L2319",
+        "https://github.com/microsoft/PowerToys/blob/5bf529fcd05ea2bb295951050e5e323164b841b9/src/modules/GrabAndMove/GrabAndMove/main.cpp#L2845-L2940",
+        "https://github.com/microsoft/PowerToys/blob/5bf529fcd05ea2bb295951050e5e323164b841b9/src/modules/GrabAndMove/Tests/GrabAndMove.UITests/GrabAndMoveTests.cs#L164-L215",
+        "https://github.com/microsoft/PowerToys/blob/5bf529fcd05ea2bb295951050e5e323164b841b9/src/modules/GrabAndMove/Tests/GrabAndMove.UITests/TestWindow.cs#L47-L66",
+        "https://github.com/microsoft/PowerToys/blob/5bf529fcd05ea2bb295951050e5e323164b841b9/src/modules/GrabAndMove/Tests/GrabAndMove.UITests/TestWindow.cs#L190-L201",
         "https://github.com/microsoft/PowerToys/pull/52040#issuecomment-7106812185"
       ],
       "needed": null
     },
     "volume": {
-      "score": 5,
-      "rationale": "Actual current-head/current-context review has zero active proposals and one wholly posted companion. Complete live pagination finds no inline threads, one standalone review with an explicit exact-head Pulse automation marker, and four issue comments. Count that still-open substantive review finding once; exclude CI, ordinary reproduction discussion and the new reporter question. Combined volume is 0 new plus 1 existing automatic obligation. Nothing to repost; this is not clean-review approval.",
+      "score": null,
+      "rationale": "Pending an actual final proposal bundle pinned to this changed head and current discussion, followed by its digest-bound deduplication and complete atomic-group/root disposition audit. The available review belongs to the old head; complete live discussion retrieval does not turn it into a current review or justify zero new comments.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/pull/52040#pullrequestreview-6345929587",
-        "https://github.com/microsoft/PowerToys/pull/52040#issuecomment-7959114129"
+        "https://github.com/microsoft/PowerToys/pull/52040",
+        "https://github.com/microsoft/PowerToys/pull/52040#pullrequestreview-6345929587"
       ],
       "needed": null
     }
   },
   "agreements": [],
-  "volume": {
-    "raw_proposed": 0,
-    "distinct_new": 0,
-    "existing_unresolved_automatic": 1,
-    "combined": 1,
-    "proposals": [],
-    "existing_comments": [
-      {
-        "url": "https://github.com/microsoft/PowerToys/pull/52040#pullrequestreview-6345929587",
-        "is_resolved": false,
-        "automation_evidence": "Exact-head powertoys-pulse marker identifies partial-chord-insertion in standalone review 6345929587. The substantive request matches the posted companion, remains COMMENTED, and has no subsequent resolution/withdrawal or correcting source change; no inline thread resolution is inferred."
-      }
-    ]
-  },
+  "volume": null,
   "number": 52040,
   "kind": "pr_assessment"
 }

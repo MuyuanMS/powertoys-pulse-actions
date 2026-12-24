@@ -2596,8 +2596,19 @@ window.BOARD_INDEX = {
       "updated_at": "2026-12-23T06:06:29Z",
       "comments": 8,
       "assessment": {
-        "policy": "pr-readiness-v1",
-        "decision": "needs_revalidation"
+        "policy": "pr-readiness-v3",
+        "phase": "preflight",
+        "decision": "awaiting_review",
+        "head_sha": "b316b2f85e9d0c72cbddae8183b437274c41a089",
+        "assessed_at": "2026-12-24T02:59:32.0425558+00:00",
+        "source_updated_at": "2026-12-24T02:16:37Z",
+        "scores": {
+          "feature_behavior": 5,
+          "architecture": 5,
+          "completeness": 5,
+          "volume": null
+        },
+        "eligibility_scope": "standard"
       }
     },
     {
@@ -5984,8 +5995,19 @@ window.BOARD_INDEX = {
       "updated_at": "2026-12-24T01:32:05Z",
       "comments": 4,
       "assessment": {
-        "policy": "pr-readiness-v1",
-        "decision": "needs_revalidation"
+        "policy": "pr-readiness-v3",
+        "phase": "preflight",
+        "decision": "awaiting_review",
+        "head_sha": "5bf529fcd05ea2bb295951050e5e323164b841b9",
+        "assessed_at": "2026-12-24T02:54:55.3317117+00:00",
+        "source_updated_at": "2026-12-24T01:35:37Z",
+        "scores": {
+          "feature_behavior": 5,
+          "architecture": 5,
+          "completeness": 4,
+          "volume": null
+        },
+        "eligibility_scope": "standard"
       }
     },
     {
@@ -8403,11 +8425,22 @@ window.BOARD_INDEX = {
         "type": "post_review",
         "label": "Review optional, nonblocking improvements"
       },
+      "needs_revalidation": false,
       "assessment": {
-        "policy": "pr-readiness-v1",
-        "decision": "needs_revalidation"
-      },
-      "needs_revalidation": false
+        "policy": "pr-readiness-v3",
+        "phase": "post_review",
+        "decision": "hold",
+        "head_sha": "8e544067a68aefbcecb87e117a2f5bb0dcf2818d",
+        "assessed_at": "2026-12-24T02:53:16.4795818+00:00",
+        "source_updated_at": "2026-11-10T07:29:04Z",
+        "scores": {
+          "feature_behavior": 4,
+          "architecture": 5,
+          "completeness": 4,
+          "volume": 3
+        },
+        "eligibility_scope": "standard"
+      }
     },
     {
       "track": "review",
