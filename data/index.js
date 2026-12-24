@@ -1223,50 +1223,39 @@ window.BOARD_INDEX = {
       "review_decision": "REVIEW_REQUIRED",
       "ci_state": null,
       "merge_state": "BLOCKED",
+      "id": "pr-52929",
+      "kind": "pr",
+      "number": 52929,
+      "url": "https://github.com/microsoft/PowerToys/pull/52929",
+      "author": "rahulhansraj-repo",
+      "state": "open",
+      "is_community": true,
+      "mine": false,
+      "is_cmdpal": false,
+      "assignees": [
+        "MuyuanMS"
+      ],
+      "created_at": "2026-12-17T15:34:41Z",
+      "comments": 6,
       "track": "review",
-      "stage": "review_in_progress",
+      "stage": "review_posted",
       "owes": "us",
       "pending_author": false,
       "waiting_since": null,
       "has_artifact": true,
       "agent_status": "review",
-      "proposed_open": 0,
-      "primary_action": null,
-      "id": "pr-52929",
-      "kind": "pr",
-      "number": 52929,
-      "url": "https://github.com/microsoft/PowerToys/pull/52929",
       "title": "[PT Run][History] Skip history entries whose plugin is not loaded",
-      "author": "rahulhansraj-repo",
-      "state": "open",
+      "updated_at": "2026-12-24T07:08:07Z",
       "is_draft": false,
-      "is_community": true,
-      "mine": false,
-      "is_cmdpal": false,
       "labels": [
         "Product-PowerToys Run",
         "Ready for review"
       ],
-      "assignees": [
-        "MuyuanMS"
-      ],
-      "created_at": "2026-12-17T15:34:41Z",
-      "updated_at": "2026-12-24T06:17:29Z",
-      "comments": 6,
+      "proposed_open": 0,
+      "primary_action": null,
       "assessment": {
-        "policy": "pr-readiness-v3",
-        "phase": "preflight",
-        "decision": "awaiting_review",
-        "head_sha": "f03cb61c24a4399345f3c24707fb6862b0d22d3f",
-        "assessed_at": "2026-12-24T06:36:12.6764926+00:00",
-        "source_updated_at": "2026-12-24T06:17:29Z",
-        "scores": {
-          "feature_behavior": 5,
-          "architecture": 5,
-          "completeness": 4,
-          "volume": null
-        },
-        "eligibility_scope": "standard"
+        "policy": "pr-readiness-v1",
+        "decision": "needs_revalidation"
       }
     },
     {
@@ -386122,55 +386111,41 @@ window.BOARD_INDEX = {
       "review_decision": null,
       "ci_state": null,
       "merge_state": null,
-      "track": "review",
-      "stage": "review_ready",
-      "owes": "human",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": true,
-      "agent_status": "review",
-      "proposed_open": 0,
-      "primary_action": {
-        "type": "approve",
-        "label": "Approve"
-      },
-      "needs_revalidation": false,
       "id": "pr-53080",
       "kind": "pr",
       "number": 53080,
       "url": "https://github.com/microsoft/PowerToys/pull/53080",
-      "title": "[PT Run][System] Show the decimals of Gbps adapter speeds",
       "author": "rahulhansraj-repo",
       "state": "open",
-      "is_draft": false,
       "is_community": true,
       "mine": false,
       "is_cmdpal": false,
-      "labels": [
-        "Product-PowerToys Run",
-        "Ready for review"
-      ],
       "assignees": [
         "MuyuanMS"
       ],
       "created_at": "2026-12-23T17:21:34Z",
-      "updated_at": "2026-12-24T05:42:56Z",
       "comments": 7,
+      "track": "review",
+      "stage": "review_in_progress",
+      "owes": "automation",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": true,
+      "agent_status": "review",
+      "title": "[PT Run][System] Show the decimals of Gbps adapter speeds",
+      "updated_at": "2026-12-24T07:08:44Z",
+      "is_draft": false,
+      "labels": [
+        "Product-PowerToys Run",
+        "Ready for review"
+      ],
+      "proposed_open": 0,
+      "primary_action": null,
       "assessment": {
-        "policy": "pr-readiness-v3",
-        "phase": "post_review",
-        "decision": "nothing_to_post",
-        "head_sha": "94aa24ba836c630edbd1964edecd4480e710ffdd",
-        "assessed_at": "2026-12-24T05:59:41.8320840+00:00",
-        "source_updated_at": "2026-12-24T05:42:56Z",
-        "scores": {
-          "feature_behavior": 5,
-          "architecture": 5,
-          "completeness": 5,
-          "volume": 5
-        },
-        "eligibility_scope": "standard"
-      }
+        "policy": "pr-readiness-v1",
+        "decision": "needs_revalidation"
+      },
+      "needs_revalidation": false
     },
     {
       "track": null,
