@@ -8939,11 +8939,11 @@ window.BOARD_INDEX = {
       "updated_at": "2026-12-16T03:09:46Z",
       "comments": 9,
       "assessment": {
-        "policy": "pr-readiness-v1",
+        "policy": "pr-readiness-v3",
         "phase": "preflight",
         "decision": "awaiting_review",
         "head_sha": "2067152b561f44b7881ba346e30f8638db0c4871",
-        "assessed_at": "2026-12-16T06:23:05.6818096+00:00",
+        "assessed_at": "2026-12-24T03:33:19.7176419+00:00",
         "source_updated_at": "2026-12-16T03:09:46Z",
         "scores": {
           "feature_behavior": 5,
