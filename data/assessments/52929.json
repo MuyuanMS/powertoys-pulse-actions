@@ -2,47 +2,49 @@
   "schema_version": 1,
   "policy": "pr-readiness-v3",
   "phase": "preflight",
-  "head_sha": "f03cb61c24a4399345f3c24707fb6862b0d22d3f",
-  "assessed_at": "2026-12-24T06:36:12.6764926+00:00",
-  "source_updated_at": "2026-12-24T06:17:29Z",
+  "head_sha": "3fc7e668c09d4b876f4a6c0c2604e8ba8e8bd36d",
+  "assessed_at": "2026-12-24T07:32:22.3501646+00:00",
+  "source_updated_at": "2026-12-24T07:08:07Z",
   "decision": "awaiting_review",
   "maintainer_summary": null,
   "dimensions": {
     "feature_behavior": {
       "score": 5,
-      "rationale": "Restores the existing best-effort History behavior: entries without plugin IDs and results that cannot be reconstructed are already skipped. The new guard skips an absent plugin before QueryForPlugin rejects a null pair, preserving valid entries, ordering and filtering instead of replacing the entire list with an error. This matches issue 51841; the contribution request is not treated as maintainer agreement.",
+      "rationale": "Preserves the established best-effort History contract: entries without plugin IDs or reconstructable results are already skipped. The new missing-plugin guard avoids the existing QueryForPlugin null-pair exception while retaining valid-entry reconstruction, ordering and filtering. Current source and the linked issue support the scope; the author contribution request is not treated as maintainer agreement.",
       "evidence": [
         "https://github.com/microsoft/PowerToys/issues/51841",
-        "https://github.com/microsoft/PowerToys/blob/f03cb61c24a4399345f3c24707fb6862b0d22d3f/src/modules/launcher/Plugins/Microsoft.PowerToys.Run.Plugin.History/Main.cs#L30-L94",
-        "https://github.com/microsoft/PowerToys/blob/f03cb61c24a4399345f3c24707fb6862b0d22d3f/src/modules/launcher/PowerLauncher/Plugin/PluginManager.cs#L195-L207"
+        "https://github.com/microsoft/PowerToys/blob/3fc7e668c09d4b876f4a6c0c2604e8ba8e8bd36d/src/modules/launcher/Plugins/Microsoft.PowerToys.Run.Plugin.History/Main.cs#L30-L94",
+        "https://github.com/microsoft/PowerToys/blob/3fc7e668c09d4b876f4a6c0c2604e8ba8e8bd36d/src/modules/launcher/PowerLauncher/Plugin/PluginManager.cs#L195-L207"
       ],
       "needed": null
     },
     "architecture": {
       "score": 5,
-      "rationale": "Uses the established History query loop and its existing skip pattern; plugin discovery, reconstruction, persistence, interfaces and QueryForPlugin ownership are unchanged. The regression test uses the existing SetAllPlugins test seam. The test-project reference adjustment is localized integration work, not a new architectural boundary or redesign requiring a direction decision.",
+      "rationale": "Keeps the existing History query loop, plugin reconstruction and persistence ownership, interfaces and plugin-manager boundaries. The test uses the existing SetAllPlugins seam. The sole latest-head change restores an established test-project dependency beside the added History reference; it does not introduce a redesign or material ownership decision.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/blob/f03cb61c24a4399345f3c24707fb6862b0d22d3f/src/modules/launcher/Plugins/Microsoft.PowerToys.Run.Plugin.History/Main.cs#L40-L65",
-        "https://github.com/microsoft/PowerToys/blob/f03cb61c24a4399345f3c24707fb6862b0d22d3f/src/modules/launcher/Plugins/Microsoft.PowerToys.Run.Plugin.History/Main.cs#L115-L162",
-        "https://github.com/microsoft/PowerToys/blob/f03cb61c24a4399345f3c24707fb6862b0d22d3f/src/modules/launcher/PowerLauncher/Plugin/PluginManager.cs#L39-L45",
-        "https://github.com/microsoft/PowerToys/blob/f03cb61c24a4399345f3c24707fb6862b0d22d3f/src/modules/launcher/Wox.Test/HistoryPluginTest.cs#L20-L38"
+        "https://github.com/microsoft/PowerToys/blob/3fc7e668c09d4b876f4a6c0c2604e8ba8e8bd36d/src/modules/launcher/Plugins/Microsoft.PowerToys.Run.Plugin.History/Main.cs#L40-L65",
+        "https://github.com/microsoft/PowerToys/blob/3fc7e668c09d4b876f4a6c0c2604e8ba8e8bd36d/src/modules/launcher/Plugins/Microsoft.PowerToys.Run.Plugin.History/Main.cs#L115-L162",
+        "https://github.com/microsoft/PowerToys/blob/3fc7e668c09d4b876f4a6c0c2604e8ba8e8bd36d/src/modules/launcher/PowerLauncher/Plugin/PluginManager.cs#L39-L45",
+        "https://github.com/microsoft/PowerToys/blob/3fc7e668c09d4b876f4a6c0c2604e8ba8e8bd36d/src/modules/launcher/Wox.Test/Wox.Test.csproj#L24-L34"
       ],
       "needed": null
     },
     "completeness": {
       "score": 4,
-      "rationale": "The core guard, an orphan-before-valid regression test and the History project reference are present. Against the current merged base, the project edit replaces the OneNote reference even though OneNotePluginTest still imports and constructs that plugin. Preserving that existing dependency is bounded test integration within the accepted contract, not missing substantial foundations or an unresolved direction decision. Compilation and transitive-reference impact remain unverified; neither the author-reported tests nor this source assessment certify a passing build.",
+      "rationale": "Core guard, orphan-before-valid regression test and History reference are present; the current project also retains exactly one OneNote reference, so the former dependency omission and its build hold are obsolete. The remaining already-posted optional cleanup is localized: the regression test replaces process-wide plugin state without restoration. This is a bounded test-isolation detail, not missing core integration or a material direction question. No compiler/runtime success is certified, and pending CI or missing broad UI coverage is not the reason for this score.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/blob/f03cb61c24a4399345f3c24707fb6862b0d22d3f/src/modules/launcher/Plugins/Microsoft.PowerToys.Run.Plugin.History/Main.cs#L47-L59",
-        "https://github.com/microsoft/PowerToys/blob/f03cb61c24a4399345f3c24707fb6862b0d22d3f/src/modules/launcher/Wox.Test/HistoryPluginTest.cs#L19-L67",
-        "https://github.com/microsoft/PowerToys/blob/f03cb61c24a4399345f3c24707fb6862b0d22d3f/src/modules/launcher/Wox.Test/Wox.Test.csproj#L24-L34",
-        "https://github.com/microsoft/PowerToys/blob/f03cb61c24a4399345f3c24707fb6862b0d22d3f/src/modules/launcher/Wox.Test/Plugins/OneNotePluginTest.cs#L8-L56"
+        "https://github.com/microsoft/PowerToys/blob/3fc7e668c09d4b876f4a6c0c2604e8ba8e8bd36d/src/modules/launcher/Plugins/Microsoft.PowerToys.Run.Plugin.History/Main.cs#L47-L59",
+        "https://github.com/microsoft/PowerToys/blob/3fc7e668c09d4b876f4a6c0c2604e8ba8e8bd36d/src/modules/launcher/Wox.Test/HistoryPluginTest.cs#L19-L68",
+        "https://github.com/microsoft/PowerToys/blob/3fc7e668c09d4b876f4a6c0c2604e8ba8e8bd36d/src/modules/launcher/PowerLauncher/Plugin/PluginManager.cs#L39-L45",
+        "https://github.com/microsoft/PowerToys/blob/3fc7e668c09d4b876f4a6c0c2604e8ba8e8bd36d/src/modules/launcher/Wox.Test/Wox.Test.csproj#L24-L34",
+        "https://github.com/microsoft/PowerToys/pull/52929#issuecomment-8024282922",
+        "https://github.com/microsoft/PowerToys/pull/52929#discussion_r5042939931"
       ],
       "needed": null
     },
     "volume": {
       "score": null,
-      "rationale": "Pending the final current-context proposal bundle and provenance reconciliation. The earlier test-isolation proposal is already posted as one actually unresolved inline root. A human login and Pulse marker alone do not establish whether it was posted automatically; no final combined count or volume score is inferred.",
+      "rationale": "The actual current-head/current-context proposal bundle is empty. The already-posted optional test-state cleanup remains unresolved, but its manual or automatic posting origin is unestablished after a complete paginated discussion/root audit. Final unresolved automatic-root count and volume score remain pending; neither zero total feedback nor approval is inferred.",
       "evidence": [
         "https://github.com/microsoft/PowerToys/pull/52929#discussion_r5042939931",
         "https://github.com/microsoft/PowerToys/pull/52929"
