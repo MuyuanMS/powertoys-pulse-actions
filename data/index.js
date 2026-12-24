@@ -8060,7 +8060,7 @@ window.BOARD_INDEX = {
       "has_artifact": true,
       "agent_status": "review",
       "title": "[Image Resizer] Strengthen behavior regression coverage",
-      "updated_at": "2026-12-24T03:48:15Z",
+      "updated_at": "2026-12-24T05:32:54Z",
       "is_draft": false,
       "labels": [
         "Product-Image Resizer",
@@ -8072,19 +8072,8 @@ window.BOARD_INDEX = {
         "label": "Post optional general fixture note"
       },
       "assessment": {
-        "policy": "pr-readiness-v3",
-        "phase": "post_review",
-        "decision": "eligible",
-        "head_sha": "b69e85400dff7a6a51761abac76a5f3ad7df1054",
-        "assessed_at": "2026-12-24T05:12:27.8011098+00:00",
-        "source_updated_at": "2026-12-24T03:48:15Z",
-        "scores": {
-          "feature_behavior": 5,
-          "architecture": 4,
-          "completeness": 4,
-          "volume": 5
-        },
-        "eligibility_scope": "standard"
+        "policy": "pr-readiness-v1",
+        "decision": "needs_revalidation"
       }
     },
     {
