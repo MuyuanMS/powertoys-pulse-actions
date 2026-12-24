@@ -4532,8 +4532,19 @@ window.BOARD_INDEX = {
       "updated_at": "2026-12-18T03:54:00Z",
       "comments": 1,
       "assessment": {
-        "policy": "pr-readiness-v1",
-        "decision": "needs_revalidation"
+        "policy": "pr-readiness-v3",
+        "phase": "post_review",
+        "decision": "eligible",
+        "head_sha": "fea590e2ebcec4cb8bbd20f731ec41c4ad283733",
+        "assessed_at": "2026-12-24T03:54:36.3598392+00:00",
+        "source_updated_at": "2026-12-18T03:54:00Z",
+        "scores": {
+          "feature_behavior": 4,
+          "architecture": 5,
+          "completeness": 4,
+          "volume": 5
+        },
+        "eligibility_scope": "standard"
       }
     },
     {
@@ -5433,11 +5444,11 @@ window.BOARD_INDEX = {
       "updated_at": "2026-12-06T20:10:32Z",
       "comments": 15,
       "assessment": {
-        "policy": "pr-readiness-v1",
+        "policy": "pr-readiness-v3",
         "phase": "preflight",
         "decision": "needs_context",
         "head_sha": "2d1f256497149639001a8f99923f21875f238bba",
-        "assessed_at": "2026-12-16T06:04:48.7728574+00:00",
+        "assessed_at": "2026-12-24T04:04:26.7926966+00:00",
         "source_updated_at": "2026-12-06T20:10:32Z",
         "scores": {
           "feature_behavior": 3,
@@ -6157,8 +6168,19 @@ window.BOARD_INDEX = {
         "label": "Review three optional border improvements"
       },
       "assessment": {
-        "policy": "pr-readiness-v1",
-        "decision": "needs_revalidation"
+        "policy": "pr-readiness-v3",
+        "phase": "post_review",
+        "decision": "eligible",
+        "head_sha": "a3d8a6b5c7fe26b4157de3ee08dda195778932ce",
+        "assessed_at": "2026-12-24T03:58:12.5980516+00:00",
+        "source_updated_at": "2026-12-24T03:19:31Z",
+        "scores": {
+          "feature_behavior": 4,
+          "architecture": 4,
+          "completeness": 4,
+          "volume": 4
+        },
+        "eligibility_scope": "standard"
       }
     },
     {
