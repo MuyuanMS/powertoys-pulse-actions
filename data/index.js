@@ -385708,37 +385708,23 @@ window.BOARD_INDEX = {
       "created_at": "2026-12-21T14:27:24Z",
       "comments": 2,
       "track": "review",
-      "stage": "review_ready",
-      "owes": "human",
-      "pending_author": false,
-      "waiting_since": null,
+      "stage": "awaiting_author",
+      "owes": "author",
+      "pending_author": true,
+      "waiting_since": "2026-12-24T03:50:12Z",
       "has_artifact": true,
       "agent_status": "review",
       "title": "[Docs] Fix incorrect Peek CLI navigation guidance",
-      "updated_at": "2026-12-21T14:28:04Z",
+      "updated_at": "2026-12-24T03:50:19Z",
       "is_draft": false,
       "labels": [
         "Ready for review"
       ],
       "proposed_open": 0,
-      "primary_action": {
-        "type": "approve",
-        "label": "Approve documentation correction"
-      },
+      "primary_action": null,
       "assessment": {
-        "policy": "pr-readiness-v3",
-        "phase": "post_review",
-        "decision": "nothing_to_post",
-        "head_sha": "5275d214ac5c0b2bd3eed14b42fa9a7b80aeea71",
-        "assessed_at": "2026-12-22T03:44:41.8361751+00:00",
-        "source_updated_at": "2026-12-21T14:28:04Z",
-        "scores": {
-          "feature_behavior": 5,
-          "architecture": 5,
-          "completeness": 5,
-          "volume": 5
-        },
-        "eligibility_scope": "standard"
+        "policy": "pr-readiness-v1",
+        "decision": "needs_revalidation"
       }
     },
     {
@@ -386010,44 +385996,41 @@ window.BOARD_INDEX = {
       "review_decision": null,
       "ci_state": null,
       "merge_state": null,
-      "track": "review",
-      "stage": "awaiting_review_approval",
-      "owes": "us",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": true,
-      "agent_status": "review",
-      "proposed_open": 1,
-      "primary_action": {
-        "type": "post_review",
-        "label": "Post optional midpoint-coverage comment"
-      },
-      "needs_revalidation": false,
       "id": "pr-53080",
       "kind": "pr",
       "number": 53080,
       "url": "https://github.com/microsoft/PowerToys/pull/53080",
-      "title": "[PT Run][System] Show the decimals of Gbps adapter speeds",
       "author": "rahulhansraj-repo",
       "state": "open",
-      "is_draft": false,
       "is_community": true,
       "mine": false,
       "is_cmdpal": false,
-      "labels": [
-        "Product-PowerToys Run",
-        "Ready for review"
-      ],
       "assignees": [
         "MuyuanMS"
       ],
       "created_at": "2026-12-23T17:21:34Z",
-      "updated_at": "2026-12-24T03:09:12Z",
       "comments": 7,
+      "track": "review",
+      "stage": "waiting_on_author",
+      "owes": "author",
+      "pending_author": true,
+      "waiting_since": "2026-12-24T03:08:45Z",
+      "has_artifact": true,
+      "agent_status": "review",
+      "title": "[PT Run][System] Show the decimals of Gbps adapter speeds",
+      "updated_at": "2026-12-24T03:09:12Z",
+      "is_draft": false,
+      "labels": [
+        "Product-PowerToys Run",
+        "Ready for review"
+      ],
+      "proposed_open": 0,
+      "primary_action": null,
       "assessment": {
         "policy": "pr-readiness-v1",
         "decision": "needs_revalidation"
-      }
+      },
+      "needs_revalidation": false
     },
     {
       "track": null,
@@ -386089,53 +386072,39 @@ window.BOARD_INDEX = {
       "review_decision": null,
       "ci_state": null,
       "merge_state": null,
-      "track": "review",
-      "stage": "awaiting_review_approval",
-      "owes": "maintainer",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": true,
-      "agent_status": "review",
-      "proposed_open": 1,
-      "primary_action": {
-        "type": "post_review",
-        "label": "Post the TGA alpha-handling comment"
-      },
-      "needs_revalidation": false,
       "id": "pr-53060",
       "kind": "pr",
       "number": 53060,
       "url": "https://github.com/microsoft/PowerToys/pull/53060",
-      "title": "[ImageResizer] Add .tga image format support",
       "author": "ychph",
       "state": "open",
-      "is_draft": false,
       "is_community": true,
       "mine": false,
       "is_cmdpal": false,
+      "assignees": [],
+      "created_at": "2026-12-23T05:59:18Z",
+      "comments": 2,
+      "track": "review",
+      "stage": "review_posted",
+      "owes": "author",
+      "pending_author": true,
+      "waiting_since": "2026-12-24T03:14:53Z",
+      "has_artifact": true,
+      "agent_status": "review",
+      "title": "[ImageResizer] Add .tga image format support",
+      "updated_at": "2026-12-24T03:17:34Z",
+      "is_draft": false,
       "labels": [
         "Product-Image Resizer",
         "Ready for review"
       ],
-      "assignees": [],
-      "created_at": "2026-12-23T05:59:18Z",
-      "updated_at": "2026-12-24T02:27:17Z",
-      "comments": 2,
+      "proposed_open": 0,
+      "primary_action": null,
       "assessment": {
-        "policy": "pr-readiness-v3",
-        "phase": "preflight",
-        "decision": "awaiting_review",
-        "head_sha": "a6a8939691447385086a1ebde50e4cb775f95430",
-        "assessed_at": "2026-12-24T02:49:55.5226010+00:00",
-        "source_updated_at": "2026-12-24T02:27:17Z",
-        "scores": {
-          "feature_behavior": 4,
-          "architecture": 4,
-          "completeness": 4,
-          "volume": null
-        },
-        "eligibility_scope": "standard"
-      }
+        "policy": "pr-readiness-v1",
+        "decision": "needs_revalidation"
+      },
+      "needs_revalidation": false
     },
     {
       "issue_type": null,
@@ -386143,6 +386112,18 @@ window.BOARD_INDEX = {
       "review_decision": null,
       "ci_state": null,
       "merge_state": null,
+      "id": "pr-53059",
+      "kind": "pr",
+      "number": 53059,
+      "url": "https://github.com/microsoft/PowerToys/pull/53059",
+      "author": "LegendaryBlair",
+      "state": "open",
+      "is_community": false,
+      "mine": false,
+      "is_cmdpal": false,
+      "assignees": [],
+      "created_at": "2026-12-23T05:17:58Z",
+      "comments": 1,
       "track": "review",
       "stage": "review_ready",
       "owes": "maintainer",
@@ -386150,43 +386131,20 @@ window.BOARD_INDEX = {
       "waiting_since": null,
       "has_artifact": true,
       "agent_status": "review",
+      "title": "docs(skills): add Screen Ruler verification profile, checklist, and fixture",
+      "updated_at": "2026-12-24T03:30:31Z",
+      "is_draft": false,
+      "labels": [
+        "Ready for review"
+      ],
       "proposed_open": 0,
       "primary_action": {
         "type": "approve",
         "label": "Approve"
       },
-      "id": "pr-53059",
-      "kind": "pr",
-      "number": 53059,
-      "url": "https://github.com/microsoft/PowerToys/pull/53059",
-      "title": "docs(skills): add Screen Ruler verification profile, checklist, and fixture",
-      "author": "LegendaryBlair",
-      "state": "open",
-      "is_draft": false,
-      "is_community": false,
-      "mine": false,
-      "is_cmdpal": false,
-      "labels": [
-        "Ready for review"
-      ],
-      "assignees": [],
-      "created_at": "2026-12-23T05:17:58Z",
-      "updated_at": "2026-12-23T07:24:19Z",
-      "comments": 1,
       "assessment": {
-        "policy": "pr-readiness-v3",
-        "phase": "post_review",
-        "decision": "nothing_to_post",
-        "head_sha": "23db6e0f8683a6ece609c34cd667d3bf39bf32d7",
-        "assessed_at": "2026-12-24T02:43:37.7836991+00:00",
-        "source_updated_at": "2026-12-23T07:24:19Z",
-        "scores": {
-          "feature_behavior": 4,
-          "architecture": 4,
-          "completeness": 4,
-          "volume": 5
-        },
-        "eligibility_scope": "standard"
+        "policy": "pr-readiness-v1",
+        "decision": "needs_revalidation"
       }
     },
     {
