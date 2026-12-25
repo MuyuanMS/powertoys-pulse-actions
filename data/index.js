@@ -386890,22 +386890,22 @@ window.BOARD_INDEX = {
         "type": "approve",
         "label": "Approve reviewed change"
       },
+      "needs_revalidation": false,
       "assessment": {
         "policy": "pr-readiness-v3",
-        "phase": "preflight",
-        "decision": "awaiting_review",
+        "phase": "post_review",
+        "decision": "nothing_to_post",
         "head_sha": "2a34d21b3348f74e99a57ddb0bb9235dda733a45",
-        "assessed_at": "2026-12-25T09:43:06.3323605+00:00",
+        "assessed_at": "2026-12-25T10:09:18.1071716+00:00",
         "source_updated_at": "2026-12-25T08:52:11Z",
         "scores": {
           "feature_behavior": 5,
           "architecture": 5,
           "completeness": 5,
-          "volume": null
+          "volume": 5
         },
         "eligibility_scope": "standard"
-      },
-      "needs_revalidation": false
+      }
     },
     {
       "track": null,
@@ -386984,6 +386984,7 @@ window.BOARD_INDEX = {
     53004,
     53007
   ],
+  "pr_inventory_updated_at": "2026-12-25T10:02:22.8082837+00:00",
   "assessment_numbers": [
     52980,
     52979,
@@ -387120,6 +387121,5 @@ window.BOARD_INDEX = {
     53123,
     53134,
     53142
-  ],
-  "pr_inventory_updated_at": "2026-12-25T10:02:22.8082837+00:00"
+  ]
 };
