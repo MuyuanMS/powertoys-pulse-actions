@@ -86,11 +86,11 @@ window.BOARD_INDEX = {
   },
   "counts": {
     "investigations": 8,
-    "open_prs": 277,
+    "open_prs": 276,
     "open_issues": 11322,
-    "community": 10452,
-    "artifacts": 491,
-    "assessments": 136
+    "community": 10451,
+    "artifacts": 490,
+    "assessments": 135
   },
   "impact": {
     "as_of": "2026-12-21T12:31:50.9820146+08:00",
@@ -588,7 +588,6 @@ window.BOARD_INDEX = {
     53012,
     53108,
     53112,
-    53113,
     53123,
     53134
   ],
@@ -3825,22 +3824,11 @@ window.BOARD_INDEX = {
         "MuyuanMS"
       ],
       "created_at": "2026-12-01T18:33:39Z",
-      "updated_at": "2026-12-25T02:32:56Z",
-      "comments": 12,
+      "updated_at": "2026-12-25T07:29:18Z",
+      "comments": 13,
       "assessment": {
-        "policy": "pr-readiness-v3",
-        "phase": "preflight",
-        "decision": "awaiting_review",
-        "head_sha": "953fa1b5b08385caa7d894204c97f3e6668ec4ef",
-        "assessed_at": "2026-12-25T03:38:16.5003745+00:00",
-        "source_updated_at": "2026-12-25T02:32:56Z",
-        "scores": {
-          "feature_behavior": 4,
-          "architecture": 4,
-          "completeness": 4,
-          "volume": null
-        },
-        "eligibility_scope": "standard"
+        "policy": "pr-readiness-v1",
+        "decision": "needs_revalidation"
       }
     },
     {
@@ -10954,22 +10942,11 @@ window.BOARD_INDEX = {
       ],
       "assignees": [],
       "created_at": "2026-07-11T21:23:17Z",
-      "updated_at": "2026-12-24T05:55:25Z",
-      "comments": 61,
+      "updated_at": "2026-12-25T08:02:52Z",
+      "comments": 62,
       "assessment": {
-        "policy": "pr-readiness-v3",
-        "phase": "preflight",
-        "decision": "awaiting_review",
-        "head_sha": "118cac49e61ac26602a85e1487260a21f78539bd",
-        "assessed_at": "2026-12-24T06:24:38.5066139+00:00",
-        "source_updated_at": "2026-12-24T05:55:25Z",
-        "scores": {
-          "feature_behavior": 5,
-          "architecture": 4,
-          "completeness": 4,
-          "volume": null
-        },
-        "eligibility_scope": "standard"
+        "policy": "pr-readiness-v1",
+        "decision": "needs_revalidation"
       }
     },
     {
@@ -385663,22 +385640,11 @@ window.BOARD_INDEX = {
       ],
       "assignees": [],
       "created_at": "2026-12-21T06:29:55Z",
-      "updated_at": "2026-12-25T06:05:39Z",
+      "updated_at": "2026-12-25T07:35:06Z",
       "comments": 1,
       "assessment": {
-        "policy": "pr-readiness-v3",
-        "phase": "preflight",
-        "decision": "awaiting_review",
-        "head_sha": "bc46b4d93a121dc4f6f4ea9a4555ba61bf007b8a",
-        "assessed_at": "2026-12-25T06:10:39.7443025+00:00",
-        "source_updated_at": "2026-12-25T06:05:39Z",
-        "scores": {
-          "feature_behavior": 4,
-          "architecture": 4,
-          "completeness": 4,
-          "volume": null
-        },
-        "eligibility_scope": "standard"
+        "policy": "pr-readiness-v1",
+        "decision": "needs_revalidation"
       }
     },
     {
@@ -386117,75 +386083,11 @@ window.BOARD_INDEX = {
       ],
       "assignees": [],
       "created_at": "2026-12-24T17:26:42Z",
-      "updated_at": "2026-12-25T07:10:26Z",
+      "updated_at": "2026-12-25T07:45:15Z",
       "comments": 0,
       "assessment": {
-        "policy": "pr-readiness-v3",
-        "phase": "preflight",
-        "decision": "awaiting_review",
-        "head_sha": "cb2546b8d0af427a2fad473d934669bf3ba04931",
-        "assessed_at": "2026-12-25T07:23:16.1092043+00:00",
-        "source_updated_at": "2026-12-25T07:10:26Z",
-        "scores": {
-          "feature_behavior": 5,
-          "architecture": 4,
-          "completeness": 4,
-          "volume": null
-        },
-        "eligibility_scope": "standard"
-      }
-    },
-    {
-      "issue_type": null,
-      "priority": null,
-      "review_decision": null,
-      "ci_state": null,
-      "merge_state": null,
-      "track": "review",
-      "stage": "review_ready",
-      "owes": "us",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": true,
-      "agent_status": "review",
-      "proposed_open": 0,
-      "primary_action": {
-        "type": "approve",
-        "label": "Approve PR (as me)"
-      },
-      "id": "pr-53113",
-      "kind": "pr",
-      "number": 53113,
-      "url": "https://github.com/microsoft/PowerToys/pull/53113",
-      "title": "[Registry Preview] Show quoted values that start with hex: or dword: as strings",
-      "author": "rahulhansraj-repo",
-      "state": "open",
-      "is_draft": false,
-      "is_community": true,
-      "mine": false,
-      "is_cmdpal": false,
-      "labels": [
-        "Product-Registry Preview",
-        "Ready for review"
-      ],
-      "assignees": [],
-      "created_at": "2026-12-24T16:57:18Z",
-      "updated_at": "2026-12-25T05:41:52Z",
-      "comments": 8,
-      "assessment": {
-        "policy": "pr-readiness-v3",
-        "phase": "post_review",
-        "decision": "nothing_to_post",
-        "head_sha": "e47fc6b3037e6264a9d11a717c3d9296b055e179",
-        "assessed_at": "2026-12-25T05:53:53.1218167+00:00",
-        "source_updated_at": "2026-12-25T05:41:52Z",
-        "scores": {
-          "feature_behavior": 5,
-          "architecture": 5,
-          "completeness": 4,
-          "volume": 5
-        },
-        "eligibility_scope": "standard"
+        "policy": "pr-readiness-v1",
+        "decision": "needs_revalidation"
       }
     },
     {
@@ -386224,22 +386126,11 @@ window.BOARD_INDEX = {
       ],
       "assignees": [],
       "created_at": "2026-12-24T16:55:08Z",
-      "updated_at": "2026-12-25T05:26:01Z",
-      "comments": 5,
+      "updated_at": "2026-12-25T08:00:37Z",
+      "comments": 7,
       "assessment": {
-        "policy": "pr-readiness-v3",
-        "phase": "post_review",
-        "decision": "nothing_to_post",
-        "head_sha": "e24a12e9f1289abbba130a311457271db5db7bd0",
-        "assessed_at": "2026-12-25T05:47:15.3057783+00:00",
-        "source_updated_at": "2026-12-25T05:26:01Z",
-        "scores": {
-          "feature_behavior": 5,
-          "architecture": 5,
-          "completeness": 4,
-          "volume": 5
-        },
-        "eligibility_scope": "standard"
+        "policy": "pr-readiness-v1",
+        "decision": "needs_revalidation"
       }
     },
     {
@@ -386809,18 +386700,6 @@ window.BOARD_INDEX = {
       "review_decision": null,
       "ci_state": null,
       "merge_state": null,
-      "id": "pr-53134",
-      "kind": "pr",
-      "number": 53134,
-      "url": "https://github.com/microsoft/PowerToys/pull/53134",
-      "author": "LegendaryBlair",
-      "state": "open",
-      "is_community": false,
-      "mine": false,
-      "is_cmdpal": false,
-      "assignees": [],
-      "created_at": "2026-12-25T06:13:03Z",
-      "comments": 1,
       "track": "review",
       "stage": "review_in_progress",
       "owes": "operator",
@@ -386828,32 +386707,47 @@ window.BOARD_INDEX = {
       "waiting_since": null,
       "has_artifact": true,
       "agent_status": "review",
+      "proposed_open": 0,
+      "primary_action": null,
+      "needs_revalidation": true,
+      "id": "pr-53134",
+      "kind": "pr",
+      "number": 53134,
+      "url": "https://github.com/microsoft/PowerToys/pull/53134",
       "title": "docs(skills): add Mouse Utilities verification profile, checklist, and helpers",
-      "updated_at": "2026-12-25T07:20:55Z",
+      "author": "LegendaryBlair",
+      "state": "open",
       "is_draft": false,
+      "is_community": false,
+      "mine": false,
+      "is_cmdpal": false,
       "labels": [
         "Ready for review"
       ],
-      "proposed_open": 0,
-      "primary_action": null,
+      "assignees": [],
+      "created_at": "2026-12-25T06:13:03Z",
+      "updated_at": "2026-12-25T07:44:41Z",
+      "comments": 1,
       "assessment": {
-        "policy": "pr-readiness-v3",
-        "phase": "preflight",
-        "decision": "awaiting_review",
-        "head_sha": "f9c5d5a026eacad0adba26f26447bf2d03a28cf7",
-        "assessed_at": "2026-12-25T07:32:03.8651166+00:00",
-        "source_updated_at": "2026-12-25T07:20:55Z",
-        "scores": {
-          "feature_behavior": 4,
-          "architecture": 4,
-          "completeness": 4,
-          "volume": null
-        },
-        "eligibility_scope": "standard"
-      },
-      "needs_revalidation": true
+        "policy": "pr-readiness-v1",
+        "decision": "needs_revalidation"
+      }
     },
     {
+      "track": null,
+      "stage": null,
+      "owes": "us",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": false,
+      "agent_status": "none",
+      "issue_type": null,
+      "proposed_open": 0,
+      "primary_action": null,
+      "priority": null,
+      "review_decision": null,
+      "ci_state": null,
+      "merge_state": null,
       "id": "pr-53138",
       "kind": "pr",
       "number": 53138,
@@ -386865,6 +386759,15 @@ window.BOARD_INDEX = {
       "is_community": false,
       "mine": false,
       "is_cmdpal": false,
+      "labels": [
+        "Product-Keyboard Manager"
+      ],
+      "assignees": [],
+      "created_at": "2026-12-25T07:12:46Z",
+      "updated_at": "2026-12-25T07:47:31Z",
+      "comments": 0
+    },
+    {
       "track": null,
       "stage": null,
       "owes": "us",
@@ -386875,19 +386778,10 @@ window.BOARD_INDEX = {
       "issue_type": null,
       "proposed_open": 0,
       "primary_action": null,
-      "labels": [
-        "Product-Keyboard Manager"
-      ],
-      "assignees": [],
-      "created_at": "2026-12-25T07:12:46Z",
-      "updated_at": "2026-12-25T07:21:28Z",
-      "comments": 0,
       "priority": null,
       "review_decision": null,
       "ci_state": null,
-      "merge_state": null
-    },
-    {
+      "merge_state": null,
       "id": "pr-53137",
       "kind": "pr",
       "number": 53137,
@@ -386899,6 +386793,15 @@ window.BOARD_INDEX = {
       "is_community": false,
       "mine": false,
       "is_cmdpal": false,
+      "labels": [
+        "Product-Workspaces"
+      ],
+      "assignees": [],
+      "created_at": "2026-12-25T07:10:53Z",
+      "updated_at": "2026-12-25T07:41:59Z",
+      "comments": 0
+    },
+    {
       "track": null,
       "stage": null,
       "owes": "us",
@@ -386909,19 +386812,10 @@ window.BOARD_INDEX = {
       "issue_type": null,
       "proposed_open": 0,
       "primary_action": null,
-      "labels": [
-        "Product-Workspaces"
-      ],
-      "assignees": [],
-      "created_at": "2026-12-25T07:10:53Z",
-      "updated_at": "2026-12-25T07:20:01Z",
-      "comments": 0,
       "priority": null,
       "review_decision": null,
       "ci_state": null,
-      "merge_state": null
-    },
-    {
+      "merge_state": null,
       "id": "pr-53136",
       "kind": "pr",
       "number": 53136,
@@ -386933,27 +386827,13 @@ window.BOARD_INDEX = {
       "is_community": false,
       "mine": false,
       "is_cmdpal": false,
-      "track": null,
-      "stage": null,
-      "owes": "us",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": false,
-      "agent_status": "none",
-      "issue_type": null,
-      "proposed_open": 0,
-      "primary_action": null,
       "labels": [
         "Product-Peek"
       ],
       "assignees": [],
       "created_at": "2026-12-25T07:05:25Z",
-      "updated_at": "2026-12-25T07:16:24Z",
-      "comments": 0,
-      "priority": null,
-      "review_decision": null,
-      "ci_state": null,
-      "merge_state": null
+      "updated_at": "2026-12-25T08:02:43Z",
+      "comments": 0
     }
   ],
   "investigation_numbers": [
@@ -386966,7 +386846,6 @@ window.BOARD_INDEX = {
     53004,
     53007
   ],
-  "pr_inventory_updated_at": "2026-12-25T07:24:09.4918784+00:00",
   "assessment_numbers": [
     52980,
     52979,
@@ -387097,12 +386976,12 @@ window.BOARD_INDEX = {
     53098,
     53097,
     53114,
-    53113,
     53112,
     53110,
     53108,
     52496,
     53123,
     53134
-  ]
+  ],
+  "pr_inventory_updated_at": "2026-12-25T08:02:58.9315186+00:00"
 };
