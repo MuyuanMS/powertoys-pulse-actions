@@ -385753,36 +385753,28 @@ window.BOARD_INDEX = {
       "created_at": "2026-12-22T09:31:35Z",
       "comments": 1,
       "track": "review",
-      "stage": "review_in_progress",
+      "stage": "review_looping",
       "owes": "reviewer",
       "pending_author": false,
       "waiting_since": null,
       "has_artifact": true,
       "agent_status": "review",
-      "title": "docs(skills): add optional Dev preview PR verification via Scenario B",
-      "updated_at": "2026-12-25T05:06:38Z",
+      "title": "docs(skills): add optional Dev preview PR verification via verification skill (Scenario B)",
+      "updated_at": "2026-12-25T05:37:30Z",
       "is_draft": false,
       "labels": [
         "Ready for review"
       ],
-      "proposed_open": 0,
-      "primary_action": null,
-      "needs_revalidation": true,
+      "proposed_open": 1,
+      "primary_action": {
+        "type": "post_review",
+        "label": "Post documentation suggestion"
+      },
       "assessment": {
-        "policy": "pr-readiness-v3",
-        "phase": "preflight",
-        "decision": "awaiting_review",
-        "head_sha": "db1247f07750d2c2e7e499ae4d802e37d083b2c1",
-        "assessed_at": "2026-12-25T05:15:57.3026817+00:00",
-        "source_updated_at": "2026-12-25T05:06:38Z",
-        "scores": {
-          "feature_behavior": 4,
-          "architecture": 4,
-          "completeness": 4,
-          "volume": null
-        },
-        "eligibility_scope": "standard"
-      }
+        "policy": "pr-readiness-v1",
+        "decision": "needs_revalidation"
+      },
+      "needs_revalidation": false
     },
     {
       "track": null,
