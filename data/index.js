@@ -7940,7 +7940,7 @@ window.BOARD_INDEX = {
         "phase": "preflight",
         "decision": "awaiting_review",
         "head_sha": "d0119a2dff21ac9c5c4a4c523c76d875ab2c73c3",
-        "assessed_at": "2026-12-25T03:41:12.296864+00:00",
+        "assessed_at": "2026-12-25T03:48:52.547140+00:00",
         "source_updated_at": "2026-12-25T03:06:08Z",
         "scores": {
           "feature_behavior": 5,
