@@ -2,48 +2,59 @@
   "schema_version": 1,
   "policy": "pr-readiness-v3",
   "phase": "preflight",
-  "head_sha": "12577065ba9eaf5ccb57c40068567c421247fbcf",
-  "assessed_at": "2026-12-25T06:42:51.1024205+00:00",
-  "source_updated_at": "2026-12-25T06:34:53Z",
+  "head_sha": "55d37d27fbd4fe6cb82f87012d598d9c4efb1f18",
+  "assessed_at": "2026-12-25T07:01:00.1575811+00:00",
+  "source_updated_at": "2026-12-25T06:53:01Z",
   "decision": "awaiting_review",
   "maintainer_summary": null,
   "dimensions": {
     "feature_behavior": {
       "score": 5,
-      "rationale": "Restores the established same-or-nested-install-directory peer identity contract for installations reached through NTFS junctions. The original source already accepts sibling components in one install tree; issue 53067 describes that supported clipboard-sharing path being rejected. Canonicalizing both image paths restores physical-directory comparison without introducing a new clipboard policy. This is source-grounded restoration, not inferred maintainer agreement.",
+      "rationale": "Changed-head reassessment retains 5: established same/nested physical install-directory identity and junction-supported clipboard sharing remain the baseline from issue 53067 and the prior verifier. New long-path native-access representation restores that same path, not a new clipboard or trust policy. Current source inspection confirms the process/session/user, expected-image and signing/component policies unchanged; prior representative evidence is retained, not timestamp-relabelled. No maintainer agreement is inferred from the empty discussion or AI-generated description.",
       "evidence": [
         "https://github.com/microsoft/PowerToys/issues/53067",
         "https://github.com/microsoft/PowerToys/blob/12577065ba9eaf5ccb57c40068567c421247fbcf/src/settings-ui/Settings.UI.Library/Utilities/NamedPipePeerVerification.cs#L141-L195",
-        "https://github.com/microsoft/PowerToys/blob/12577065ba9eaf5ccb57c40068567c421247fbcf/src/settings-ui/Settings.UI.Library/Utilities/NamedPipePeerVerification.cs#L212-L265"
+        "https://github.com/microsoft/PowerToys/blob/12577065ba9eaf5ccb57c40068567c421247fbcf/src/settings-ui/Settings.UI.Library/Utilities/NamedPipePeerVerification.cs#L212-L265",
+        "https://github.com/microsoft/PowerToys/blob/55d37d27fbd4fe6cb82f87012d598d9c4efb1f18/src/settings-ui/Settings.UI.Library/Utilities/NamedPipePeerVerification.cs#L212-L282",
+        "https://github.com/microsoft/PowerToys/blob/55d37d27fbd4fe6cb82f87012d598d9c4efb1f18/src/settings-ui/Settings.UI.UnitTests/MouseWithoutBordersIpcSecurityTests.cs#L604-L781"
       ],
       "needed": null
     },
     "architecture": {
       "score": 4,
-      "rationale": "The change stays inside the existing shared NamedPipePeerVerification utility and its NativeMethods boundary. Process-instance handle retention, session and user checks, signing policy and signed product identity checks remain in the existing verification chain. The Win32 final-path resolver, lexical fallback and buffer/prefix handling are bounded implementation choices within that architecture, not a new process ownership or privilege-boundary design needing fresh approval.",
+      "rationale": "Changed-head reassessment retains 4: extended-length input, raw final-path prefix retention, native-access prefix threshold and prefix-free directory comparisons remain bounded implementation choices inside the existing verifier/NativeMethods contract. The process ownership, identity and signing policies are source-identical to the prior head after transport EOL normalization. No material architecture/privilege/ownership decision is introduced by the new pipe-test launch aliases; the existing fixture/project integration is reused.",
       "evidence": [
         "https://github.com/microsoft/PowerToys/blob/12577065ba9eaf5ccb57c40068567c421247fbcf/src/settings-ui/Settings.UI.Library/Utilities/NamedPipePeerVerification.cs#L103-L195",
         "https://github.com/microsoft/PowerToys/blob/12577065ba9eaf5ccb57c40068567c421247fbcf/src/settings-ui/Settings.UI.Library/Utilities/NamedPipePeerVerification.cs#L240-L265",
         "https://github.com/microsoft/PowerToys/blob/12577065ba9eaf5ccb57c40068567c421247fbcf/src/settings-ui/Settings.UI.Library/Utilities/NamedPipePeerVerification.cs#L709-L727",
-        "https://github.com/microsoft/PowerToys/blob/12577065ba9eaf5ccb57c40068567c421247fbcf/src/settings-ui/Settings.UI.Library/Utilities/NamedPipePeerVerification.cs#L777-L831"
+        "https://github.com/microsoft/PowerToys/blob/12577065ba9eaf5ccb57c40068567c421247fbcf/src/settings-ui/Settings.UI.Library/Utilities/NamedPipePeerVerification.cs#L777-L831",
+        "https://github.com/microsoft/PowerToys/blob/55d37d27fbd4fe6cb82f87012d598d9c4efb1f18/src/settings-ui/Settings.UI.Library/Utilities/NamedPipePeerVerification.cs#L103-L195",
+        "https://github.com/microsoft/PowerToys/blob/55d37d27fbd4fe6cb82f87012d598d9c4efb1f18/src/settings-ui/Settings.UI.Library/Utilities/NamedPipePeerVerification.cs#L241-L282",
+        "https://github.com/microsoft/PowerToys/blob/55d37d27fbd4fe6cb82f87012d598d9c4efb1f18/src/settings-ui/Settings.UI.Library/Utilities/NamedPipePeerVerification.cs#L789-L871",
+        "https://github.com/microsoft/PowerToys/blob/55d37d27fbd4fe6cb82f87012d598d9c4efb1f18/src/modules/MouseWithoutBorders/MouseWithoutBorders.UnitTests/ClipboardHelperPipeTests.cs#L90-L172"
       ],
       "needed": null
     },
     "completeness": {
       "score": 4,
-      "rationale": "The core resolver is implemented and wired into the production peer-image verification path, own-image signing path and directory relationship helper. Three integrated Settings.UI.UnitTests cases cover junction aliases in both directions, nested directories and rejection of an escaping junction. Existing signer and directory policy tests remain. Buffer growth, fallback/error-path coverage and end-to-end execution are localized review/validation considerations, not missing core foundations. Author-reported test results have not been independently rerun; current upstream builds are still pending.",
+      "rationale": "Changed-head reassessment retains 4: original production resolver wiring and nested/escaping-junction regression cases remain; the delta adds signed >280-character path checks in both directions including signing/product identity, and process-to-process synthetic exchange with server-only/client-only/both junction launch rows in the existing integrated fixture. Concurrent output draining, timeout termination and long-path cleanup support those tests. Core outcome/integration is present; fallback/buffer edges and actual execution remain localized review/validation considerations. Current upstream builds are pending; description test-pass claims are not independent validation.",
       "evidence": [
         "https://github.com/microsoft/PowerToys/blob/12577065ba9eaf5ccb57c40068567c421247fbcf/src/settings-ui/Settings.UI.Library/Utilities/NamedPipePeerVerification.cs#L141-L195",
         "https://github.com/microsoft/PowerToys/blob/12577065ba9eaf5ccb57c40068567c421247fbcf/src/settings-ui/Settings.UI.Library/Utilities/NamedPipePeerVerification.cs#L212-L265",
         "https://github.com/microsoft/PowerToys/blob/12577065ba9eaf5ccb57c40068567c421247fbcf/src/settings-ui/Settings.UI.Library/Utilities/NamedPipePeerVerification.cs#L777-L831",
         "https://github.com/microsoft/PowerToys/blob/12577065ba9eaf5ccb57c40068567c421247fbcf/src/settings-ui/Settings.UI.UnitTests/MouseWithoutBordersIpcSecurityTests.cs#L604-L711",
-        "https://github.com/microsoft/PowerToys/blob/12577065ba9eaf5ccb57c40068567c421247fbcf/src/settings-ui/Settings.UI.UnitTests/MouseWithoutBordersIpcSecurityTests.cs#L1267-L1316"
+        "https://github.com/microsoft/PowerToys/blob/12577065ba9eaf5ccb57c40068567c421247fbcf/src/settings-ui/Settings.UI.UnitTests/MouseWithoutBordersIpcSecurityTests.cs#L1267-L1316",
+        "https://github.com/microsoft/PowerToys/blob/55d37d27fbd4fe6cb82f87012d598d9c4efb1f18/src/settings-ui/Settings.UI.UnitTests/MouseWithoutBordersIpcSecurityTests.cs#L604-L781",
+        "https://github.com/microsoft/PowerToys/blob/55d37d27fbd4fe6cb82f87012d598d9c4efb1f18/src/modules/MouseWithoutBorders/MouseWithoutBorders.UnitTests/ClipboardHelperPipeTests.cs#L90-L220",
+        "https://github.com/microsoft/PowerToys/blob/55d37d27fbd4fe6cb82f87012d598d9c4efb1f18/src/settings-ui/Settings.UI.Library/Utilities/NamedPipePeerVerification.cs#L241-L282",
+        "https://github.com/microsoft/PowerToys/blob/55d37d27fbd4fe6cb82f87012d598d9c4efb1f18/src/modules/MouseWithoutBorders/MouseWithoutBorders.UnitTests/MouseWithoutBorders.UnitTests.csproj#L29-L61",
+        "https://github.com/microsoft/PowerToys/blob/55d37d27fbd4fe6cb82f87012d598d9c4efb1f18/src/modules/MouseWithoutBorders/Tests/ClipboardHelper.PipeTestHost/Program.cs"
       ],
       "needed": null
     },
     "volume": {
       "score": null,
-      "rationale": "Pending a genuine matching-head reviewed proposal bundle and its readiness proposal digest. The complete current PR review/thread/issue-comment inventories are empty, but zero existing roots is not zero final feedback volume. No completed proposal bundle exists in the inspected current review output; no cloud review or build was requested for these scores.",
+      "rationale": "Final volume remains null: complete new-head paginated reviews/comments/threads have zero existing roots, but no genuine matching-head completed reviewed proposal bundle exists in the inspected canonical item or preserved review worker. Zero existing roots is not zero proposed feedback. Old automatic fork request lifetime 1 belongs to the independent review lane and does not gate these first-three scores. No fabricated digest, scope, origin or atomic group is supplied.",
       "evidence": [
         "https://github.com/microsoft/PowerToys/pull/53114"
       ],
