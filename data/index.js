@@ -90,7 +90,7 @@ window.BOARD_INDEX = {
     "open_issues": 11322,
     "community": 10452,
     "artifacts": 485,
-    "assessments": 132
+    "assessments": 133
   },
   "impact": {
     "as_of": "2026-12-21T12:31:50.9820146+08:00",
@@ -7921,8 +7921,19 @@ window.BOARD_INDEX = {
         "label": "Post optional general fixture note"
       },
       "assessment": {
-        "policy": "pr-readiness-v1",
-        "decision": "needs_revalidation"
+        "policy": "pr-readiness-v3",
+        "phase": "post_review",
+        "decision": "eligible",
+        "head_sha": "d0119a2dff21ac9c5c4a4c523c76d875ab2c73c3",
+        "assessed_at": "2026-12-25T02:32:11.164834+00:00",
+        "source_updated_at": "2026-12-24T14:02:23Z",
+        "scores": {
+          "feature_behavior": 5,
+          "architecture": 4,
+          "completeness": 4,
+          "volume": 5
+        },
+        "eligibility_scope": "standard"
       }
     },
     {
@@ -8386,8 +8397,19 @@ window.BOARD_INDEX = {
       "updated_at": "2026-12-24T15:57:01Z",
       "comments": 7,
       "assessment": {
-        "policy": "pr-readiness-v1",
-        "decision": "needs_revalidation"
+        "policy": "pr-readiness-v3",
+        "phase": "preflight",
+        "decision": "needs_context",
+        "head_sha": "19e1a407e99e73fe194b88c8eb698fb80aec2879",
+        "assessed_at": "2026-12-25T02:37:04.9709278+00:00",
+        "source_updated_at": "2026-12-24T15:57:01Z",
+        "scores": {
+          "feature_behavior": 3,
+          "architecture": 5,
+          "completeness": 4,
+          "volume": null
+        },
+        "eligibility_scope": "standard"
       }
     },
     {
@@ -386342,7 +386364,22 @@ window.BOARD_INDEX = {
       ],
       "proposed_open": 0,
       "primary_action": null,
-      "needs_revalidation": true
+      "needs_revalidation": true,
+      "assessment": {
+        "policy": "pr-readiness-v3",
+        "phase": "post_review",
+        "decision": "nothing_to_post",
+        "head_sha": "9c6a20914a2ff4697bb919e78da89319b8f14148",
+        "assessed_at": "2026-12-25T02:31:27.3867861+00:00",
+        "source_updated_at": "2026-12-24T15:46:15Z",
+        "scores": {
+          "feature_behavior": 4,
+          "architecture": 4,
+          "completeness": 4,
+          "volume": 5
+        },
+        "eligibility_scope": "standard"
+      }
     }
   ],
   "investigation_numbers": [
@@ -386488,6 +386525,7 @@ window.BOARD_INDEX = {
     53113,
     53108,
     53110,
-    53012
+    53012,
+    52496
   ]
 };

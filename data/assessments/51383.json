@@ -1,44 +1,53 @@
 {
   "schema_version": 1,
-  "policy": "pr-readiness-v1",
-  "phase": "post_review",
-  "head_sha": "032518ff5f7fedf397363ec08b9d3331296d0ff8",
-  "assessed_at": "2026-12-14T03:48:53.7054714Z",
-  "source_updated_at": "2026-12-02T09:20:56Z",
+  "policy": "pr-readiness-v3",
+  "phase": "preflight",
+  "head_sha": "19e1a407e99e73fe194b88c8eb698fb80aec2879",
+  "assessed_at": "2026-12-25T02:37:04.9709278+00:00",
+  "source_updated_at": "2026-12-24T15:57:01Z",
   "decision": "needs_context",
-  "proposal_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-  "maintainer_summary": null,
+  "maintainer_summary": "The all-installed-layout suppression policy for explicitly configured shortcuts remains a material behavior decision. The local implementation and integration are present. Warning feedback is already posted by humans and must not be duplicated. Final proposal volume is still unknown; retained native and optional findings are not discarded.",
   "dimensions": {
     "feature_behavior": {
       "score": 3,
-      "rationale": "Avoiding AltGr character theft is established intent, but skipping a shortcut for any installed layout rather than only the current layout is an explicit unresolved behavior choice.",
+      "rationale": "Restoring AltGr typing is established by issue 37143, but the implementation suppresses an explicitly configured Ctrl+Alt shortcut whenever any installed layout collides, even when the active layout would not. Previously these paths attempted registration. Whether to remove this supported shortcut globally or scope the policy differently is a material behavior decision, not merely warning placement or missing fresh sign-off. The author explicitly requests that decision; the current discussion supplies no scoped maintainer answer. Notification placement remains a bounded review detail and is not an independent score penalty.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/pull/51383",
-        "https://github.com/microsoft/PowerToys/pull/51383/files"
+        "https://github.com/microsoft/PowerToys/blob/19e1a407e99e73fe194b88c8eb698fb80aec2879/src/modules/ZoomIt/ZoomIt/Zoomit.cpp#L496-L527",
+        "https://github.com/microsoft/PowerToys/pull/51383#issuecomment-6705048631",
+        "https://github.com/microsoft/PowerToys/pull/51383#issuecomment-6847194520",
+        "https://github.com/microsoft/PowerToys/pull/51383#issuecomment-6856594063",
+        "https://github.com/microsoft/PowerToys/pull/51383#issuecomment-6876909942",
+        "https://github.com/microsoft/PowerToys/issues/37143#issuecomment-3589545418"
       ],
-      "needed": "Confirm whether installed-layout conflicts should disable the shortcut globally, and how the skipped shortcut should be communicated or re-evaluated."
+      "needed": "Decide whether a collision on any installed, potentially inactive layout should suppress explicitly configured shortcuts globally, or whether collision handling must preserve another supported activation path. Existing warning-placement feedback does not settle that policy."
     },
     "architecture": {
       "score": 5,
-      "rationale": "Uses a local registration wrapper and existing Win32 layout/probing APIs.",
+      "rationale": "The change stays inside ZoomIt: a local registration wrapper calls the existing RegisterHotKey API on noncolliding bindings, and a Utility predicate probes Win32 keyboard layouts without changing keyboard state. Startup, settings updates, Options and RegisterAllHotkeys retain the same ownership. No shared service, new dependency or process boundary is introduced. The all-installed-layout choice belongs to behavior; local enumeration efficiency, naming and wrapper coverage are bounded review details, not unsettled architecture.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/pull/51383",
+        "https://github.com/microsoft/PowerToys/blob/19e1a407e99e73fe194b88c8eb698fb80aec2879/src/modules/ZoomIt/ZoomIt/Utility.cpp#L759-L789",
+        "https://github.com/microsoft/PowerToys/blob/19e1a407e99e73fe194b88c8eb698fb80aec2879/src/modules/ZoomIt/ZoomIt/Utility.h#L24-L25",
+        "https://github.com/microsoft/PowerToys/blob/19e1a407e99e73fe194b88c8eb698fb80aec2879/src/modules/ZoomIt/ZoomIt/Zoomit.cpp#L506-L527",
         "https://github.com/microsoft/PowerToys/pull/51383/files"
       ],
       "needed": null
     },
     "completeness": {
       "score": 4,
-      "rationale": "Registration callsites, layout helper and focused native test project integration are present.",
+      "rationale": "The core collision predicate, wrapper and configurable registration integration are implemented, and AltGrHotkeyTests is included in the existing native unit-test project with German, French, US, modifier and no-repeat cases. Existing tests are not removed. Noninteractive early returns can produce false-green layout results and wrapper fallthrough lacks focused coverage; these are localized test corrections within present integration, not missing foundations. Warning behavior is already under discussion. This source assessment does not certify tests, literal suggestions, builds or runtime behavior.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/pull/51383",
-        "https://github.com/microsoft/PowerToys/pull/51383/files"
+        "https://github.com/microsoft/PowerToys/blob/19e1a407e99e73fe194b88c8eb698fb80aec2879/src/modules/ZoomIt/ZoomIt/Utility.cpp#L766-L789",
+        "https://github.com/microsoft/PowerToys/blob/19e1a407e99e73fe194b88c8eb698fb80aec2879/src/modules/ZoomIt/ZoomIt/Zoomit.cpp#L3722-L3731",
+        "https://github.com/microsoft/PowerToys/blob/19e1a407e99e73fe194b88c8eb698fb80aec2879/src/modules/ZoomIt/unittests/AltGrHotkeyTests.cpp#L29-L35",
+        "https://github.com/microsoft/PowerToys/blob/19e1a407e99e73fe194b88c8eb698fb80aec2879/src/modules/ZoomIt/unittests/AltGrHotkeyTests.cpp#L68-L145",
+        "https://github.com/microsoft/PowerToys/blob/19e1a407e99e73fe194b88c8eb698fb80aec2879/src/modules/ZoomIt/unittests/ZoomItAnimation.UnitTests.vcxproj#L73-L77",
+        "https://github.com/microsoft/PowerToys/pull/51383#issuecomment-6856594063"
       ],
       "needed": null
     },
     "volume": {
-      "score": 5,
-      "rationale": "The retained current review has no active proposals and no unresolved review threads or submitted reviews. Human discussion about warning behavior and maintainer direction is not automatic feedback; its uncertainty remains explicitly preserved in the first-three scores.",
+      "score": null,
+      "rationale": "Pending a genuine complete current-head final proposal payload and its readiness proposal digest. The published review has an older head; the retained current candidate is explicitly nonfinal and preserves native and optional findings. Complete current upstream pagination finds no review threads, submitted reviews or inline roots, but zero existing roots is not zero final proposed feedback. No final volume or localized-feedback exception is inferred from pending or stale artifacts.",
       "evidence": [
         "https://github.com/microsoft/PowerToys/pull/51383"
       ],
@@ -46,14 +55,7 @@
     }
   },
   "agreements": [],
-  "volume": {
-    "raw_proposed": 0,
-    "distinct_new": 0,
-    "existing_unresolved_automatic": 0,
-    "combined": 0,
-    "proposals": [],
-    "existing_comments": []
-  },
+  "volume": null,
   "number": 51383,
   "kind": "pr_assessment"
 }
