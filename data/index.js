@@ -386450,22 +386450,22 @@ window.BOARD_INDEX = {
         "type": "post_review",
         "label": "Post dependency-feed review"
       },
+      "needs_revalidation": false,
       "assessment": {
         "policy": "pr-readiness-v3",
-        "phase": "preflight",
-        "decision": "awaiting_review",
+        "phase": "post_review",
+        "decision": "eligible",
         "head_sha": "4ad3782bba2a2e1ddb0b10c8e95d1f0934cdbeff",
-        "assessed_at": "2026-12-25T04:42:41.8345747+00:00",
+        "assessed_at": "2026-12-25T04:55:57.4450061+00:00",
         "source_updated_at": "2026-12-25T04:21:15Z",
         "scores": {
           "feature_behavior": 5,
           "architecture": 5,
           "completeness": 4,
-          "volume": null
+          "volume": 5
         },
         "eligibility_scope": "standard"
-      },
-      "needs_revalidation": false
+      }
     },
     {
       "track": null,
