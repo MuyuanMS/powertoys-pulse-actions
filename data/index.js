@@ -86,7 +86,7 @@ window.BOARD_INDEX = {
   },
   "counts": {
     "investigations": 8,
-    "open_prs": 274,
+    "open_prs": 277,
     "open_issues": 11322,
     "community": 10452,
     "artifacts": 490,
@@ -386116,22 +386116,11 @@ window.BOARD_INDEX = {
       ],
       "assignees": [],
       "created_at": "2026-12-24T17:26:42Z",
-      "updated_at": "2026-12-25T06:53:01Z",
+      "updated_at": "2026-12-25T07:10:26Z",
       "comments": 0,
       "assessment": {
-        "policy": "pr-readiness-v3",
-        "phase": "preflight",
-        "decision": "awaiting_review",
-        "head_sha": "55d37d27fbd4fe6cb82f87012d598d9c4efb1f18",
-        "assessed_at": "2026-12-25T07:01:00.1575811+00:00",
-        "source_updated_at": "2026-12-25T06:53:01Z",
-        "scores": {
-          "feature_behavior": 5,
-          "architecture": 4,
-          "completeness": 4,
-          "volume": null
-        },
-        "eligibility_scope": "standard"
+        "policy": "pr-readiness-v1",
+        "decision": "needs_revalidation"
       }
     },
     {
@@ -386833,23 +386822,114 @@ window.BOARD_INDEX = {
       ],
       "assignees": [],
       "created_at": "2026-12-25T06:13:03Z",
-      "updated_at": "2026-12-25T06:59:54Z",
+      "updated_at": "2026-12-25T07:20:55Z",
       "comments": 1,
       "assessment": {
-        "policy": "pr-readiness-v3",
-        "phase": "preflight",
-        "decision": "awaiting_review",
-        "head_sha": "5a81e46e209ffe16a355e58b1a8fdd6a541144d8",
-        "assessed_at": "2026-12-25T07:11:15.1441250+00:00",
-        "source_updated_at": "2026-12-25T06:59:54Z",
-        "scores": {
-          "feature_behavior": 4,
-          "architecture": 4,
-          "completeness": 4,
-          "volume": null
-        },
-        "eligibility_scope": "standard"
+        "policy": "pr-readiness-v1",
+        "decision": "needs_revalidation"
       }
+    },
+    {
+      "id": "pr-53138",
+      "kind": "pr",
+      "number": 53138,
+      "url": "https://github.com/microsoft/PowerToys/pull/53138",
+      "title": "Improve Keyboard Manager testability and reliable coverage",
+      "author": "yeelam-gordon",
+      "state": "open",
+      "is_draft": true,
+      "is_community": false,
+      "mine": false,
+      "is_cmdpal": false,
+      "track": null,
+      "stage": null,
+      "owes": "us",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": false,
+      "agent_status": "none",
+      "issue_type": null,
+      "proposed_open": 0,
+      "primary_action": null,
+      "labels": [
+        "Product-Keyboard Manager"
+      ],
+      "assignees": [],
+      "created_at": "2026-12-25T07:12:46Z",
+      "updated_at": "2026-12-25T07:21:28Z",
+      "comments": 0,
+      "priority": null,
+      "review_decision": null,
+      "ci_state": null,
+      "merge_state": null
+    },
+    {
+      "id": "pr-53137",
+      "kind": "pr",
+      "number": 53137,
+      "url": "https://github.com/microsoft/PowerToys/pull/53137",
+      "title": "[Workspaces] Layer regression coverage and reduce desktop UI/checklist scope",
+      "author": "yeelam-gordon",
+      "state": "open",
+      "is_draft": true,
+      "is_community": false,
+      "mine": false,
+      "is_cmdpal": false,
+      "track": null,
+      "stage": null,
+      "owes": "us",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": false,
+      "agent_status": "none",
+      "issue_type": null,
+      "proposed_open": 0,
+      "primary_action": null,
+      "labels": [
+        "Product-Workspaces"
+      ],
+      "assignees": [],
+      "created_at": "2026-12-25T07:10:53Z",
+      "updated_at": "2026-12-25T07:20:01Z",
+      "comments": 0,
+      "priority": null,
+      "review_decision": null,
+      "ci_state": null,
+      "merge_state": null
+    },
+    {
+      "id": "pr-53136",
+      "kind": "pr",
+      "number": 53136,
+      "url": "https://github.com/microsoft/PowerToys/pull/53136",
+      "title": "Consolidate Peek desktop coverage into five tests",
+      "author": "yeelam-gordon",
+      "state": "open",
+      "is_draft": true,
+      "is_community": false,
+      "mine": false,
+      "is_cmdpal": false,
+      "track": null,
+      "stage": null,
+      "owes": "us",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": false,
+      "agent_status": "none",
+      "issue_type": null,
+      "proposed_open": 0,
+      "primary_action": null,
+      "labels": [
+        "Product-Peek"
+      ],
+      "assignees": [],
+      "created_at": "2026-12-25T07:05:25Z",
+      "updated_at": "2026-12-25T07:16:24Z",
+      "comments": 0,
+      "priority": null,
+      "review_decision": null,
+      "ci_state": null,
+      "merge_state": null
     }
   ],
   "investigation_numbers": [
@@ -386862,7 +386942,6 @@ window.BOARD_INDEX = {
     53004,
     53007
   ],
-  "pr_inventory_updated_at": "2026-12-25T07:02:08.0965382+00:00",
   "assessment_numbers": [
     52980,
     52979,
@@ -387000,5 +387079,6 @@ window.BOARD_INDEX = {
     52496,
     53123,
     53134
-  ]
+  ],
+  "pr_inventory_updated_at": "2026-12-25T07:24:09.4918784+00:00"
 };
