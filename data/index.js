@@ -386737,9 +386737,9 @@ window.BOARD_INDEX = {
         "policy": "pr-readiness-v3",
         "phase": "preflight",
         "decision": "awaiting_review",
-        "head_sha": "e19b7e945d48bd51c3a7b2c4e0b812bdf1420baa",
-        "assessed_at": "2026-12-25T08:33:55.1320070+00:00",
-        "source_updated_at": "2026-12-25T08:29:30Z",
+        "head_sha": "4c7aaa413f3a2418de713b67e8007662c86a87e7",
+        "assessed_at": "2026-12-25T09:56:48.9606830+00:00",
+        "source_updated_at": "2026-12-25T09:12:48Z",
         "scores": {
           "feature_behavior": 4,
           "architecture": 4,
