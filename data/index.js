@@ -3795,6 +3795,20 @@ window.BOARD_INDEX = {
       "review_decision": "APPROVED",
       "ci_state": "passed",
       "merge_state": "BLOCKED",
+      "id": "pr-52466",
+      "kind": "pr",
+      "number": 52466,
+      "url": "https://github.com/microsoft/PowerToys/pull/52466",
+      "author": "thomastv",
+      "state": "open",
+      "is_community": true,
+      "mine": false,
+      "is_cmdpal": false,
+      "assignees": [
+        "MuyuanMS"
+      ],
+      "created_at": "2026-12-01T18:33:39Z",
+      "comments": 13,
       "track": "review",
       "stage": "review_in_progress",
       "owes": "reviewer",
@@ -3802,34 +3816,20 @@ window.BOARD_INDEX = {
       "waiting_since": null,
       "has_artifact": true,
       "agent_status": "review",
-      "proposed_open": 0,
-      "primary_action": null,
-      "needs_revalidation": true,
-      "id": "pr-52466",
-      "kind": "pr",
-      "number": 52466,
-      "url": "https://github.com/microsoft/PowerToys/pull/52466",
       "title": "Feature/peek sqlite ux enhancements",
-      "author": "thomastv",
-      "state": "open",
+      "updated_at": "2026-12-25T07:29:18Z",
       "is_draft": false,
-      "is_community": true,
-      "mine": false,
-      "is_cmdpal": false,
       "labels": [
         "Product-Peek",
         "Ready for review"
       ],
-      "assignees": [
-        "MuyuanMS"
-      ],
-      "created_at": "2026-12-01T18:33:39Z",
-      "updated_at": "2026-12-25T07:29:18Z",
-      "comments": 13,
+      "proposed_open": 0,
+      "primary_action": null,
       "assessment": {
         "policy": "pr-readiness-v1",
         "decision": "needs_revalidation"
-      }
+      },
+      "needs_revalidation": true
     },
     {
       "track": null,
@@ -386107,6 +386107,18 @@ window.BOARD_INDEX = {
       "review_decision": null,
       "ci_state": null,
       "merge_state": null,
+      "id": "pr-53112",
+      "kind": "pr",
+      "number": 53112,
+      "url": "https://github.com/microsoft/PowerToys/pull/53112",
+      "author": "rahulhansraj-repo",
+      "state": "open",
+      "is_community": true,
+      "mine": false,
+      "is_cmdpal": false,
+      "assignees": [],
+      "created_at": "2026-12-24T16:55:08Z",
+      "comments": 7,
       "track": "review",
       "stage": "review_ready",
       "owes": "maintainer",
@@ -386114,31 +386126,18 @@ window.BOARD_INDEX = {
       "waiting_since": null,
       "has_artifact": true,
       "agent_status": "review",
+      "title": "[Settings] Show Space as the Peek shortcut on Home when Space activation is on",
+      "updated_at": "2026-12-25T08:00:37Z",
+      "is_draft": false,
+      "labels": [
+        "Product-Settings",
+        "Ready for review"
+      ],
       "proposed_open": 0,
       "primary_action": {
         "type": "approve",
         "label": "Approve reviewed change"
       },
-      "needs_revalidation": false,
-      "id": "pr-53112",
-      "kind": "pr",
-      "number": 53112,
-      "url": "https://github.com/microsoft/PowerToys/pull/53112",
-      "title": "[Settings] Show Space as the Peek shortcut on Home when Space activation is on",
-      "author": "rahulhansraj-repo",
-      "state": "open",
-      "is_draft": false,
-      "is_community": true,
-      "mine": false,
-      "is_cmdpal": false,
-      "labels": [
-        "Product-Settings",
-        "Ready for review"
-      ],
-      "assignees": [],
-      "created_at": "2026-12-24T16:55:08Z",
-      "updated_at": "2026-12-25T08:00:37Z",
-      "comments": 7,
       "assessment": {
         "policy": "pr-readiness-v3",
         "phase": "preflight",
@@ -386153,7 +386152,8 @@ window.BOARD_INDEX = {
           "volume": null
         },
         "eligibility_scope": "standard"
-      }
+      },
+      "needs_revalidation": false
     },
     {
       "issue_type": null,
