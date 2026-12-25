@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "policy": "pr-readiness-v3",
+  "phase": "preflight",
+  "head_sha": "e47fc6b3037e6264a9d11a717c3d9296b055e179",
+  "assessed_at": "2026-12-25T01:39:10.9533161+00:00",
+  "source_updated_at": "2026-12-24T17:01:55Z",
+  "decision": "awaiting_review",
+  "maintainer_summary": null,
+  "dimensions": {
+    "feature_behavior": {
+      "score": 5,
+      "rationale": "Restores the established quoted REG_SZ contract reported in issue #30713. The parser initializes named values as REG_SZ and now leaves quoted hex:/dword: text in that type rather than reinterpreting stripped contents. Unquoted typed values still enter the existing conversion branches. This is a scoped bug correction, not a new product policy.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/issues/30713",
+        "https://github.com/microsoft/PowerToys/blob/e47fc6b3037e6264a9d11a717c3d9296b055e179/src/modules/registrypreview/RegistryPreviewUILib/RegistryPreviewMainPage.Utilities.cs#L335-L395"
+      ],
+      "needed": null
+    },
+    "architecture": {
+      "score": 5,
+      "rationale": "Uses the existing ParseRegistryFile classification chain, RegistryValue model and downstream rendering/conversion paths, with no new dependency or ownership boundary. The linked contributor warning is conditional on destabilizing the layered parser; it does not require redesign or reject the quoted-string contract. Remaining parser edge cases are bounded implementation review, not a material unresolved architectural choice.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/blob/e47fc6b3037e6264a9d11a717c3d9296b055e179/src/modules/registrypreview/RegistryPreviewUILib/RegistryPreviewMainPage.Utilities.cs#L335-L430",
+        "https://github.com/microsoft/PowerToys/issues/30713#issuecomment-2532926924"
+      ],
+      "needed": null
+    },
+    "completeness": {
+      "score": 4,
+      "rationale": "The core classification change is integrated into the actual parser. A new existing-suite UI regression fixture checks both quoted hex and dword data, REG_SZ, and absence of binary/dword types; the existing adjacent test continues to cover genuine binary values. Broader malformed-input/type coverage is a localized review detail. Author-reported test results are not independently verified; no compiler, runtime or UI certification is claimed.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/blob/e47fc6b3037e6264a9d11a717c3d9296b055e179/src/modules/registrypreview/RegistryPreviewUILib/RegistryPreviewMainPage.Utilities.cs#L354-L395",
+        "https://github.com/microsoft/PowerToys/blob/e47fc6b3037e6264a9d11a717c3d9296b055e179/src/modules/registrypreview/Tests/RegistryPreview.UITests/RegistryPreviewEditorTests.cs#L120-L177",
+        "https://github.com/microsoft/PowerToys/pull/53113"
+      ],
+      "needed": null
+    },
+    "volume": {
+      "score": null,
+      "rationale": "Pending a genuine matching-head review proposal bundle and its readiness proposal digest. Complete current discussion contains no reviews or inline roots, but absence of existing automatic findings cannot determine future proposal volume.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/pull/53113"
+      ],
+      "needed": null
+    }
+  },
+  "agreements": [],
+  "volume": null,
+  "number": 53113,
+  "kind": "pr_assessment"
+}

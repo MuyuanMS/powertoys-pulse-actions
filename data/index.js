@@ -90,7 +90,7 @@ window.BOARD_INDEX = {
     "open_issues": 11322,
     "community": 10452,
     "artifacts": 483,
-    "assessments": 127
+    "assessments": 129
   },
   "impact": {
     "as_of": "2026-12-21T12:31:50.9820146+08:00",
@@ -386076,7 +386076,22 @@ window.BOARD_INDEX = {
       "priority": null,
       "review_decision": null,
       "ci_state": null,
-      "merge_state": null
+      "merge_state": null,
+      "assessment": {
+        "policy": "pr-readiness-v3",
+        "phase": "preflight",
+        "decision": "awaiting_review",
+        "head_sha": "e47fc6b3037e6264a9d11a717c3d9296b055e179",
+        "assessed_at": "2026-12-25T01:39:10.9533161+00:00",
+        "source_updated_at": "2026-12-24T17:01:55Z",
+        "scores": {
+          "feature_behavior": 5,
+          "architecture": 5,
+          "completeness": 4,
+          "volume": null
+        },
+        "eligibility_scope": "standard"
+      }
     },
     {
       "id": "pr-53112",
@@ -386111,7 +386126,22 @@ window.BOARD_INDEX = {
       "priority": null,
       "review_decision": null,
       "ci_state": null,
-      "merge_state": null
+      "merge_state": null,
+      "assessment": {
+        "policy": "pr-readiness-v3",
+        "phase": "preflight",
+        "decision": "awaiting_review",
+        "head_sha": "e24a12e9f1289abbba130a311457271db5db7bd0",
+        "assessed_at": "2026-12-25T01:38:00Z",
+        "source_updated_at": "2026-12-24T17:01:46Z",
+        "scores": {
+          "feature_behavior": 5,
+          "architecture": 5,
+          "completeness": 4,
+          "volume": null
+        },
+        "eligibility_scope": "standard"
+      }
     },
     {
       "id": "pr-53110",
@@ -386229,6 +386259,7 @@ window.BOARD_INDEX = {
     53004,
     53007
   ],
+  "pr_inventory_updated_at": "2026-12-25T01:33:14.1974278+00:00",
   "assessment_numbers": [
     52980,
     52979,
@@ -386356,7 +386387,8 @@ window.BOARD_INDEX = {
     53036,
     53060,
     53098,
-    53097
-  ],
-  "pr_inventory_updated_at": "2026-12-25T01:33:14.1974278+00:00"
+    53097,
+    53112,
+    53113
+  ]
 };
