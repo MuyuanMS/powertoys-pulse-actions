@@ -1588,16 +1588,7 @@ window.BOARD_INDEX = {
       }
     },
     {
-      "track": "review",
-      "stage": "review_in_progress",
-      "owes": "author",
-      "pending_author": true,
-      "waiting_since": "12/14/2026 18:32:06",
-      "has_artifact": true,
-      "agent_status": "review",
       "issue_type": null,
-      "proposed_open": 0,
-      "primary_action": null,
       "priority": null,
       "review_decision": "APPROVED",
       "ci_state": "passed",
@@ -1606,25 +1597,35 @@ window.BOARD_INDEX = {
       "kind": "pr",
       "number": 52812,
       "url": "https://github.com/microsoft/PowerToys/pull/52812",
-      "title": "Settings: Use built-in WinUI TitleBar with tall caption buttons",
       "author": "niels9001",
       "state": "open",
-      "is_draft": false,
       "is_community": false,
       "mine": false,
       "is_cmdpal": false,
+      "assignees": [],
+      "created_at": "2026-12-14T18:31:43Z",
+      "comments": 1,
+      "track": "review",
+      "stage": "review_in_progress",
+      "owes": "author",
+      "pending_author": true,
+      "waiting_since": "2026-12-14T18:32:06Z",
+      "has_artifact": true,
+      "agent_status": "review",
+      "title": "Settings: Use built-in WinUI TitleBar with tall caption buttons",
+      "updated_at": "2026-12-24T16:57:46Z",
+      "is_draft": false,
       "labels": [
         "Needs-Author-Feedback",
         "Product-Settings"
       ],
-      "assignees": [],
-      "created_at": "2026-12-14T18:31:43Z",
-      "updated_at": "2026-12-24T16:57:46Z",
-      "comments": 1,
+      "proposed_open": 0,
+      "primary_action": null,
       "assessment": {
         "policy": "pr-readiness-v1",
         "decision": "needs_revalidation"
-      }
+      },
+      "needs_revalidation": true
     },
     {
       "track": null,
@@ -385918,6 +385919,18 @@ window.BOARD_INDEX = {
       "review_decision": null,
       "ci_state": null,
       "merge_state": null,
+      "id": "pr-53098",
+      "kind": "pr",
+      "number": 53098,
+      "url": "https://github.com/microsoft/PowerToys/pull/53098",
+      "author": "Robotcell",
+      "state": "open",
+      "is_community": true,
+      "mine": false,
+      "is_cmdpal": false,
+      "assignees": [],
+      "created_at": "2026-12-24T08:36:38Z",
+      "comments": 3,
       "track": "review",
       "stage": "review_ready",
       "owes": "maintainer",
@@ -385925,35 +385938,23 @@ window.BOARD_INDEX = {
       "waiting_since": null,
       "has_artifact": true,
       "agent_status": "review",
+      "title": "docs: use HTTPS for MSDN link in NativeMethods.cs",
+      "updated_at": "2026-12-24T16:38:40Z",
+      "is_draft": false,
+      "labels": [
+        "Product-Mouse Without Borders",
+        "Ready for review"
+      ],
       "proposed_open": 0,
       "primary_action": {
         "type": "approve",
         "label": "Approve"
       },
-      "needs_revalidation": false,
-      "id": "pr-53098",
-      "kind": "pr",
-      "number": 53098,
-      "url": "https://github.com/microsoft/PowerToys/pull/53098",
-      "title": "docs: use HTTPS for MSDN link in NativeMethods.cs",
-      "author": "Robotcell",
-      "state": "open",
-      "is_draft": false,
-      "is_community": true,
-      "mine": false,
-      "is_cmdpal": false,
-      "labels": [
-        "Product-Mouse Without Borders",
-        "Ready for review"
-      ],
-      "assignees": [],
-      "created_at": "2026-12-24T08:36:38Z",
-      "updated_at": "2026-12-24T16:38:40Z",
-      "comments": 3,
       "assessment": {
         "policy": "pr-readiness-v1",
         "decision": "needs_revalidation"
-      }
+      },
+      "needs_revalidation": false
     },
     {
       "issue_type": null,
