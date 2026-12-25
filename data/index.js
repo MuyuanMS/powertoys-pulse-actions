@@ -386207,6 +386207,18 @@ window.BOARD_INDEX = {
       "review_decision": null,
       "ci_state": null,
       "merge_state": null,
+      "id": "pr-53112",
+      "kind": "pr",
+      "number": 53112,
+      "url": "https://github.com/microsoft/PowerToys/pull/53112",
+      "author": "rahulhansraj-repo",
+      "state": "open",
+      "is_community": true,
+      "mine": false,
+      "is_cmdpal": false,
+      "assignees": [],
+      "created_at": "2026-12-24T16:55:08Z",
+      "comments": 4,
       "track": "review",
       "stage": "review_ready",
       "owes": "maintainer",
@@ -386214,46 +386226,23 @@ window.BOARD_INDEX = {
       "waiting_since": null,
       "has_artifact": true,
       "agent_status": "review",
+      "title": "[Settings] Show Space as the Peek shortcut on Home when Space activation is on",
+      "updated_at": "2026-12-25T05:26:01Z",
+      "is_draft": false,
+      "labels": [
+        "Product-Settings",
+        "Ready for review"
+      ],
       "proposed_open": 0,
       "primary_action": {
         "type": "approve",
         "label": "Approve reviewed change"
       },
-      "needs_revalidation": false,
-      "id": "pr-53112",
-      "kind": "pr",
-      "number": 53112,
-      "url": "https://github.com/microsoft/PowerToys/pull/53112",
-      "title": "[Settings] Show Space as the Peek shortcut on Home when Space activation is on",
-      "author": "rahulhansraj-repo",
-      "state": "open",
-      "is_draft": false,
-      "is_community": true,
-      "mine": false,
-      "is_cmdpal": false,
-      "labels": [
-        "Product-Settings",
-        "Ready for review"
-      ],
-      "assignees": [],
-      "created_at": "2026-12-24T16:55:08Z",
-      "updated_at": "2026-12-24T17:01:46Z",
-      "comments": 4,
       "assessment": {
-        "policy": "pr-readiness-v3",
-        "phase": "post_review",
-        "decision": "nothing_to_post",
-        "head_sha": "e24a12e9f1289abbba130a311457271db5db7bd0",
-        "assessed_at": "2026-12-25T02:43:45.7183362+00:00",
-        "source_updated_at": "2026-12-24T17:01:46Z",
-        "scores": {
-          "feature_behavior": 5,
-          "architecture": 5,
-          "completeness": 4,
-          "volume": 5
-        },
-        "eligibility_scope": "standard"
-      }
+        "policy": "pr-readiness-v1",
+        "decision": "needs_revalidation"
+      },
+      "needs_revalidation": false
     },
     {
       "issue_type": null,
@@ -386440,7 +386429,7 @@ window.BOARD_INDEX = {
       "has_artifact": true,
       "agent_status": "review",
       "title": "Bump YamlDotNet from 18.1.1 to 18.1.2",
-      "updated_at": "2026-12-25T04:21:15Z",
+      "updated_at": "2026-12-25T05:24:24Z",
       "is_draft": false,
       "labels": [
         "Ready for review"
@@ -386450,7 +386439,6 @@ window.BOARD_INDEX = {
         "type": "post_review",
         "label": "Post dependency-feed review"
       },
-      "needs_revalidation": false,
       "assessment": {
         "policy": "pr-readiness-v3",
         "phase": "preflight",
@@ -386465,7 +386453,8 @@ window.BOARD_INDEX = {
           "volume": null
         },
         "eligibility_scope": "standard"
-      }
+      },
+      "needs_revalidation": false
     },
     {
       "track": null,
