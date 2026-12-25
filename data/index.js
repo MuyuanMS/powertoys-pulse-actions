@@ -89,7 +89,7 @@ window.BOARD_INDEX = {
     "open_prs": 278,
     "open_issues": 11322,
     "community": 10452,
-    "artifacts": 490,
+    "artifacts": 491,
     "assessments": 135
   },
   "impact": {
@@ -589,7 +589,8 @@ window.BOARD_INDEX = {
     53112,
     53123,
     53134,
-    53114
+    53114,
+    53142
   ],
   "items": [
     {
@@ -386705,6 +386706,18 @@ window.BOARD_INDEX = {
       "review_decision": null,
       "ci_state": null,
       "merge_state": null,
+      "id": "pr-53134",
+      "kind": "pr",
+      "number": 53134,
+      "url": "https://github.com/microsoft/PowerToys/pull/53134",
+      "author": "LegendaryBlair",
+      "state": "open",
+      "is_community": false,
+      "mine": false,
+      "is_cmdpal": false,
+      "assignees": [],
+      "created_at": "2026-12-25T06:13:03Z",
+      "comments": 1,
       "track": "review",
       "stage": "review_in_progress",
       "owes": "author",
@@ -386712,27 +386725,14 @@ window.BOARD_INDEX = {
       "waiting_since": null,
       "has_artifact": true,
       "agent_status": "review",
-      "proposed_open": 0,
-      "primary_action": null,
-      "needs_revalidation": false,
-      "id": "pr-53134",
-      "kind": "pr",
-      "number": 53134,
-      "url": "https://github.com/microsoft/PowerToys/pull/53134",
       "title": "docs(skills): add Mouse Utilities verification profile, checklist, and helpers",
-      "author": "LegendaryBlair",
-      "state": "open",
+      "updated_at": "2026-12-25T09:12:48Z",
       "is_draft": false,
-      "is_community": false,
-      "mine": false,
-      "is_cmdpal": false,
       "labels": [
         "Ready for review"
       ],
-      "assignees": [],
-      "created_at": "2026-12-25T06:13:03Z",
-      "updated_at": "2026-12-25T09:12:48Z",
-      "comments": 1,
+      "proposed_open": 0,
+      "primary_action": null,
       "assessment": {
         "policy": "pr-readiness-v3",
         "phase": "preflight",
@@ -386747,7 +386747,8 @@ window.BOARD_INDEX = {
           "volume": null
         },
         "eligibility_scope": "standard"
-      }
+      },
+      "needs_revalidation": false
     },
     {
       "track": null,
@@ -386852,16 +386853,7 @@ window.BOARD_INDEX = {
       "comments": 0
     },
     {
-      "track": null,
-      "stage": null,
-      "owes": "us",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": false,
-      "agent_status": "none",
       "issue_type": null,
-      "proposed_open": 0,
-      "primary_action": null,
       "priority": null,
       "review_decision": null,
       "ci_state": null,
@@ -386870,22 +386862,34 @@ window.BOARD_INDEX = {
       "kind": "pr",
       "number": 53142,
       "url": "https://github.com/microsoft/PowerToys/pull/53142",
-      "title": "build(deps): bump actions/upload-pages-artifact from 5.0.0 to 5.0.1",
       "author": "dependabot",
       "state": "open",
-      "is_draft": false,
       "is_community": true,
       "mine": false,
       "is_cmdpal": false,
+      "assignees": [],
+      "created_at": "2026-12-25T08:51:46Z",
+      "comments": 2,
+      "track": "review",
+      "stage": "review_ready",
+      "owes": "maintainer",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": true,
+      "agent_status": "review",
+      "title": "build(deps): bump actions/upload-pages-artifact from 5.0.0 to 5.0.1",
+      "updated_at": "2026-12-25T08:52:11Z",
+      "is_draft": false,
       "labels": [
         "dependencies",
         "github_actions",
         "Ready for review"
       ],
-      "assignees": [],
-      "created_at": "2026-12-25T08:51:46Z",
-      "updated_at": "2026-12-25T08:52:11Z",
-      "comments": 2,
+      "proposed_open": 0,
+      "primary_action": {
+        "type": "approve",
+        "label": "Approve reviewed change"
+      },
       "assessment": {
         "policy": "pr-readiness-v3",
         "phase": "preflight",
@@ -386900,7 +386904,8 @@ window.BOARD_INDEX = {
           "volume": null
         },
         "eligibility_scope": "standard"
-      }
+      },
+      "needs_revalidation": false
     },
     {
       "track": null,
