@@ -2046,11 +2046,22 @@ window.BOARD_INDEX = {
         "type": "post_review",
         "label": "Post inline DLL-lifetime regression request"
       },
+      "needs_revalidation": false,
       "assessment": {
-        "policy": "pr-readiness-v1",
-        "decision": "needs_revalidation"
-      },
-      "needs_revalidation": false
+        "policy": "pr-readiness-v3",
+        "phase": "post_review",
+        "decision": "eligible",
+        "head_sha": "969ba7e459ea234f93f0fb9a580437bceb798264",
+        "assessed_at": "2026-12-25T03:02:22.3531217+00:00",
+        "source_updated_at": "2026-12-12T20:31:49Z",
+        "scores": {
+          "feature_behavior": 5,
+          "architecture": 4,
+          "completeness": 5,
+          "volume": 5
+        },
+        "eligibility_scope": "standard"
+      }
     },
     {
       "track": "review",
