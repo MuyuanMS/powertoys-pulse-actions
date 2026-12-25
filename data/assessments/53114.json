@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "policy": "pr-readiness-v3",
+  "phase": "preflight",
+  "head_sha": "12577065ba9eaf5ccb57c40068567c421247fbcf",
+  "assessed_at": "2026-12-25T06:42:51.1024205+00:00",
+  "source_updated_at": "2026-12-25T06:34:53Z",
+  "decision": "awaiting_review",
+  "maintainer_summary": null,
+  "dimensions": {
+    "feature_behavior": {
+      "score": 5,
+      "rationale": "Restores the established same-or-nested-install-directory peer identity contract for installations reached through NTFS junctions. The original source already accepts sibling components in one install tree; issue 53067 describes that supported clipboard-sharing path being rejected. Canonicalizing both image paths restores physical-directory comparison without introducing a new clipboard policy. This is source-grounded restoration, not inferred maintainer agreement.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/issues/53067",
+        "https://github.com/microsoft/PowerToys/blob/12577065ba9eaf5ccb57c40068567c421247fbcf/src/settings-ui/Settings.UI.Library/Utilities/NamedPipePeerVerification.cs#L141-L195",
+        "https://github.com/microsoft/PowerToys/blob/12577065ba9eaf5ccb57c40068567c421247fbcf/src/settings-ui/Settings.UI.Library/Utilities/NamedPipePeerVerification.cs#L212-L265"
+      ],
+      "needed": null
+    },
+    "architecture": {
+      "score": 4,
+      "rationale": "The change stays inside the existing shared NamedPipePeerVerification utility and its NativeMethods boundary. Process-instance handle retention, session and user checks, signing policy and signed product identity checks remain in the existing verification chain. The Win32 final-path resolver, lexical fallback and buffer/prefix handling are bounded implementation choices within that architecture, not a new process ownership or privilege-boundary design needing fresh approval.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/blob/12577065ba9eaf5ccb57c40068567c421247fbcf/src/settings-ui/Settings.UI.Library/Utilities/NamedPipePeerVerification.cs#L103-L195",
+        "https://github.com/microsoft/PowerToys/blob/12577065ba9eaf5ccb57c40068567c421247fbcf/src/settings-ui/Settings.UI.Library/Utilities/NamedPipePeerVerification.cs#L240-L265",
+        "https://github.com/microsoft/PowerToys/blob/12577065ba9eaf5ccb57c40068567c421247fbcf/src/settings-ui/Settings.UI.Library/Utilities/NamedPipePeerVerification.cs#L709-L727",
+        "https://github.com/microsoft/PowerToys/blob/12577065ba9eaf5ccb57c40068567c421247fbcf/src/settings-ui/Settings.UI.Library/Utilities/NamedPipePeerVerification.cs#L777-L831"
+      ],
+      "needed": null
+    },
+    "completeness": {
+      "score": 4,
+      "rationale": "The core resolver is implemented and wired into the production peer-image verification path, own-image signing path and directory relationship helper. Three integrated Settings.UI.UnitTests cases cover junction aliases in both directions, nested directories and rejection of an escaping junction. Existing signer and directory policy tests remain. Buffer growth, fallback/error-path coverage and end-to-end execution are localized review/validation considerations, not missing core foundations. Author-reported test results have not been independently rerun; current upstream builds are still pending.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/blob/12577065ba9eaf5ccb57c40068567c421247fbcf/src/settings-ui/Settings.UI.Library/Utilities/NamedPipePeerVerification.cs#L141-L195",
+        "https://github.com/microsoft/PowerToys/blob/12577065ba9eaf5ccb57c40068567c421247fbcf/src/settings-ui/Settings.UI.Library/Utilities/NamedPipePeerVerification.cs#L212-L265",
+        "https://github.com/microsoft/PowerToys/blob/12577065ba9eaf5ccb57c40068567c421247fbcf/src/settings-ui/Settings.UI.Library/Utilities/NamedPipePeerVerification.cs#L777-L831",
+        "https://github.com/microsoft/PowerToys/blob/12577065ba9eaf5ccb57c40068567c421247fbcf/src/settings-ui/Settings.UI.UnitTests/MouseWithoutBordersIpcSecurityTests.cs#L604-L711",
+        "https://github.com/microsoft/PowerToys/blob/12577065ba9eaf5ccb57c40068567c421247fbcf/src/settings-ui/Settings.UI.UnitTests/MouseWithoutBordersIpcSecurityTests.cs#L1267-L1316"
+      ],
+      "needed": null
+    },
+    "volume": {
+      "score": null,
+      "rationale": "Pending a genuine matching-head reviewed proposal bundle and its readiness proposal digest. The complete current PR review/thread/issue-comment inventories are empty, but zero existing roots is not zero final feedback volume. No completed proposal bundle exists in the inspected current review output; no cloud review or build was requested for these scores.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/pull/53114"
+      ],
+      "needed": null
+    }
+  },
+  "agreements": [],
+  "volume": null,
+  "number": 53114,
+  "kind": "pr_assessment"
+}

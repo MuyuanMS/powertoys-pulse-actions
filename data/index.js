@@ -90,7 +90,7 @@ window.BOARD_INDEX = {
     "open_issues": 11322,
     "community": 10452,
     "artifacts": 490,
-    "assessments": 134
+    "assessments": 136
   },
   "impact": {
     "as_of": "2026-12-21T12:31:50.9820146+08:00",
@@ -386115,7 +386115,22 @@ window.BOARD_INDEX = {
       "assignees": [],
       "created_at": "2026-12-24T17:26:42Z",
       "updated_at": "2026-12-24T17:27:06Z",
-      "comments": 0
+      "comments": 0,
+      "assessment": {
+        "policy": "pr-readiness-v3",
+        "phase": "preflight",
+        "decision": "awaiting_review",
+        "head_sha": "12577065ba9eaf5ccb57c40068567c421247fbcf",
+        "assessed_at": "2026-12-25T06:42:51.1024205+00:00",
+        "source_updated_at": "2026-12-25T06:34:53Z",
+        "scores": {
+          "feature_behavior": 5,
+          "architecture": 4,
+          "completeness": 4,
+          "volume": null
+        },
+        "eligibility_scope": "standard"
+      }
     },
     {
       "issue_type": null,
@@ -386814,7 +386829,22 @@ window.BOARD_INDEX = {
       "priority": null,
       "review_decision": null,
       "ci_state": null,
-      "merge_state": null
+      "merge_state": null,
+      "assessment": {
+        "policy": "pr-readiness-v3",
+        "phase": "preflight",
+        "decision": "awaiting_review",
+        "head_sha": "4761b05de7e77a55d0e896e1d2e4f1e5ab87ea6e",
+        "assessed_at": "2026-12-25T06:42:40.7341022+00:00",
+        "source_updated_at": "2026-12-25T06:31:08Z",
+        "scores": {
+          "feature_behavior": 4,
+          "architecture": 4,
+          "completeness": 4,
+          "volume": null
+        },
+        "eligibility_scope": "standard"
+      }
     }
   ],
   "investigation_numbers": [
@@ -386827,6 +386857,7 @@ window.BOARD_INDEX = {
     53004,
     53007
   ],
+  "pr_inventory_updated_at": "2026-12-25T06:17:54.6910350+00:00",
   "assessment_numbers": [
     52980,
     52979,
@@ -386961,7 +386992,8 @@ window.BOARD_INDEX = {
     53110,
     53108,
     52496,
-    53123
-  ],
-  "pr_inventory_updated_at": "2026-12-25T06:17:54.6910350+00:00"
+    53123,
+    53114,
+    53134
+  ]
 };
