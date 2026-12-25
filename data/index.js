@@ -7937,16 +7937,16 @@ window.BOARD_INDEX = {
       },
       "assessment": {
         "policy": "pr-readiness-v3",
-        "phase": "post_review",
-        "decision": "eligible",
+        "phase": "preflight",
+        "decision": "awaiting_review",
         "head_sha": "d0119a2dff21ac9c5c4a4c523c76d875ab2c73c3",
-        "assessed_at": "2026-12-25T02:32:11.164834+00:00",
-        "source_updated_at": "2026-12-24T14:02:23Z",
+        "assessed_at": "2026-12-25T03:41:12.296864+00:00",
+        "source_updated_at": "2026-12-25T03:06:08Z",
         "scores": {
           "feature_behavior": 5,
           "architecture": 4,
           "completeness": 4,
-          "volume": 5
+          "volume": null
         },
         "eligibility_scope": "standard"
       }
