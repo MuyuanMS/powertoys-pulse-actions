@@ -9,10 +9,10 @@
   "stage": "review_in_progress",
   "owes": "reviewer",
   "pending_author": false,
-  "generated_at": "2026-12-24T09:56:53.9347579+00:00",
-  "evaluated_at": "2026-12-24T09:56:53.9347579+00:00",
-  "source_updated_at": "2026-12-24T09:54:34Z",
-  "head_sha": "be61aa72af209e46adda56632259490bb2e46dda",
+  "generated_at": "2026-12-25T01:42:21.1903467+00:00",
+  "evaluated_at": "2026-12-25T01:42:21.1903467+00:00",
+  "source_updated_at": "2026-12-24T14:02:23Z",
+  "head_sha": "d0119a2dff21ac9c5c4a4c523c76d875ab2c73c3",
   "proposed_comments": [
     {
       "id": "51531-optional-resource-hook-lifetime",
@@ -21,11 +21,11 @@
       "severity": "low",
       "in_diff": false,
       "out_of_diff_reason": "The relevant class initializer is unchanged and outside current diff hunks; this is optional whole-fixture lifetime feedback, not an inline patch.",
-      "body": "**Affected code:** `src/modules/imageresizer/tests/Models/ResizeSizeTests.cs`, `ResizeSizeTests.ClassInit`.\n\n**Problem:** Optional fixture-hardening: `ClassInit` replaces the process-wide `ResourceLoaderInstance.GetString` delegate with an identity lookup, but this class has no matching cleanup. This is inherited fixture behavior, not a regression introduced by these additional cases.\n\n**Why it matters:** `ResizeSize.ReplaceTokens` uses that shared delegate. A later fixture can therefore inherit the identity lookup rather than the delegate that was installed before this class ran. The save/restore pattern in the new localization and view-model fixtures does not undo this earlier replacement. This is an isolation improvement, not a reported production defect or a demonstrated failing test.\n\n**Suggested change:**\n- Consider capturing the incoming delegate during class initialization and restoring it in class cleanup, following the save/restore pattern already used by the neighboring fixtures.\n- Keep the change limited to test-fixture lifetime handling.\n\n**Verification:** After such a change, run `ResizeSizeTests` together with `LocalizedErrorFallbackTests` and `MainViewModelTests` in one test process, exercising both class orders if the runner supports it, and check that the delegate after `ResizeSizeTests` is the same instance as before it. This targeted check is optional follow-up; it is not a request for full-suite certification.",
+      "body": "**Affected code:** `src/modules/imageresizer/tests/Models/ResizeSizeTests.cs`, `ClassInit`.\r\n\r\n**Problem:** Optional fixture isolation: this initializer installs `key => key` in the shared `ResourceLoaderInstance.GetString` delegate without restoring the incoming delegate when the class finishes. The initializer predates these added cases; this is not a new production regression.\r\n\r\n**Why it matters:** `ResizeSize.ReplaceTokens` reads that same delegate. `LocalizedErrorFallbackTests` and `MainViewModelTests` save and restore the value they receive, so they cannot recover the pre-`ResizeSizeTests` value if this class has already replaced it. This is a possible cross-fixture state leak, not an observed test failure.\r\n\r\n**Suggested change:** Consider the neighboring fixtures' save/restore approach:\r\n- Capture the incoming delegate in `ClassInit`.\r\n- Restore that saved instance in a matching class cleanup.\r\n\r\n**Verification:** If adopted, run those three fixtures in one test process and check that the delegate after `ResizeSizeTests` matches the instance present before it ran; exercise both class orders if supported.",
       "disposition": "proposed",
       "confidence": {
         "score": 91,
-        "rationale": "Pinned source and base comparison establish inherited shared-hook lifetime; no runtime failure is asserted."
+        "rationale": "Fresh exact-head whole-fixture read and shared consumer/neighbor cleanup tracing; explicitly inherited and optional, no runtime failure asserted."
       }
     }
   ],
@@ -38,7 +38,7 @@
       "primary": true,
       "review": {
         "event": "COMMENT",
-        "head_sha": "be61aa72af209e46adda56632259490bb2e46dda",
+        "head_sha": "d0119a2dff21ac9c5c4a4c523c76d875ab2c73c3",
         "repository": "microsoft/PowerToys",
         "pr": 51531,
         "comment_ids": [
