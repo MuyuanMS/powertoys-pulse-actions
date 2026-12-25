@@ -386190,8 +386190,8 @@ window.BOARD_INDEX = {
         "phase": "preflight",
         "decision": "awaiting_review",
         "head_sha": "e47fc6b3037e6264a9d11a717c3d9296b055e179",
-        "assessed_at": "2026-12-25T05:39:25.8570559+00:00",
-        "source_updated_at": "2026-12-25T05:23:54Z",
+        "assessed_at": "2026-12-25T05:46:53.3798278+00:00",
+        "source_updated_at": "2026-12-25T05:41:52Z",
         "scores": {
           "feature_behavior": 5,
           "architecture": 5,
@@ -386238,11 +386238,22 @@ window.BOARD_INDEX = {
         "type": "approve",
         "label": "Approve reviewed change"
       },
+      "needs_revalidation": false,
       "assessment": {
-        "policy": "pr-readiness-v1",
-        "decision": "needs_revalidation"
-      },
-      "needs_revalidation": false
+        "policy": "pr-readiness-v3",
+        "phase": "post_review",
+        "decision": "nothing_to_post",
+        "head_sha": "e24a12e9f1289abbba130a311457271db5db7bd0",
+        "assessed_at": "2026-12-25T05:47:15.3057783+00:00",
+        "source_updated_at": "2026-12-25T05:26:01Z",
+        "scores": {
+          "feature_behavior": 5,
+          "architecture": 5,
+          "completeness": 4,
+          "volume": 5
+        },
+        "eligibility_scope": "standard"
+      }
     },
     {
       "issue_type": null,
