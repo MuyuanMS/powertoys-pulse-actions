@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "policy": "pr-readiness-v3",
+  "phase": "preflight",
+  "head_sha": "2b5d796aa3f663145657a300e9ba528f39a57563",
+  "assessed_at": "2026-12-25T10:23:15.7626536+00:00",
+  "source_updated_at": "2026-12-25T10:10:47Z",
+  "decision": "awaiting_review",
+  "maintainer_summary": null,
+  "dimensions": {
+    "feature_behavior": {
+      "score": 5,
+      "rationale": "Restores established normal-text preview behavior by serializing decoded file text as UTF-8 for the existing UTF-8 renderer. The original bug reports UTF-16/UTF-32 NUL characters; input detection, BOM-aware reading and formatting remain unchanged. The explicitly scoped no-BOM detection limitation is pre-existing, not a removed supported path or a material new behavior policy. No fresh sign-off is required to assess this restoration; author-reported testing is not independent verification.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/issues/40762",
+        "https://github.com/microsoft/PowerToys/pull/53147",
+        "https://github.com/microsoft/PowerToys/blob/2b5d796aa3f663145657a300e9ba528f39a57563/src/modules/previewpane/MonacoPreviewHandler/MonacoPreviewHandlerControl.cs#L378-L429",
+        "https://github.com/microsoft/PowerToys/blob/2b5d796aa3f663145657a300e9ba528f39a57563/src/Monaco/index.html#L22-L31"
+      ],
+      "needed": null
+    },
+    "architecture": {
+      "score": 5,
+      "rationale": "Uses the established string-to-UTF-8-to-Base64 boundary already used by Peek with the same shared Monaco HTML. The complete diff changes only the outgoing byte encoding and adds its explanation; there is no decoder replacement, dependency change, process ownership change or new architectural boundary. Existing source establishes the contract without inventing maintainer agreement.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/blob/2b5d796aa3f663145657a300e9ba528f39a57563/src/modules/previewpane/MonacoPreviewHandler/MonacoPreviewHandlerControl.cs#L378-L429",
+        "https://github.com/microsoft/PowerToys/blob/2b5d796aa3f663145657a300e9ba528f39a57563/src/Monaco/index.html#L22-L31",
+        "https://github.com/microsoft/PowerToys/blob/2b5d796aa3f663145657a300e9ba528f39a57563/src/modules/peek/Peek.FilePreviewer/Previewers/WebBrowserPreviewer/Helpers/MonacoHelper.cs#L63-L99"
+      ],
+      "needed": null
+    },
+    "completeness": {
+      "score": 4,
+      "rationale": "The core correction is present in the live handler path: DoPreview calls initialization, the decoded/formatted text is encoded as UTF-8, injected into the existing shared HTML, and navigated in WebView2. Project integration is unchanged. Automated regression coverage is not added and the reported File Explorer scenarios have not been independently rerun, leaving bounded validation details rather than missing foundations. Broader encoding detection remains an explicit pre-existing follow-up, not a prerequisite to this scoped transport correction.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/blob/2b5d796aa3f663145657a300e9ba528f39a57563/src/modules/previewpane/MonacoPreviewHandler/MonacoPreviewHandlerControl.cs#L112-L165",
+        "https://github.com/microsoft/PowerToys/blob/2b5d796aa3f663145657a300e9ba528f39a57563/src/modules/previewpane/MonacoPreviewHandler/MonacoPreviewHandlerControl.cs#L378-L429",
+        "https://github.com/microsoft/PowerToys/pull/53147",
+        "https://github.com/microsoft/PowerToys/blob/2b5d796aa3f663145657a300e9ba528f39a57563/src/modules/previewpane/MonacoPreviewHandler/MonacoPreviewHandler.csproj"
+      ],
+      "needed": null
+    },
+    "volume": {
+      "score": null,
+      "rationale": "Pending an actual supported matching-head review proposal bundle. All original discussion pages were inspected: zero submitted reviews, inline comments and review threads; the only issue comment is an Azure Pipelines intake notice, not an automatic finding. These observed counts cannot establish final new-proposal volume or a zero-comment review.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/pull/53147",
+        "https://github.com/microsoft/PowerToys/pull/53147#issuecomment-8063146562"
+      ],
+      "needed": null
+    }
+  },
+  "agreements": [],
+  "volume": null,
+  "number": 53147,
+  "kind": "pr_assessment"
+}
