@@ -385624,9 +385624,9 @@ window.BOARD_INDEX = {
       "created_at": "2026-12-21T06:29:55Z",
       "comments": 1,
       "track": "review",
-      "stage": "review_in_progress",
-      "owes": "maintainer",
-      "pending_author": false,
+      "stage": "awaiting_author",
+      "owes": "author",
+      "pending_author": true,
       "waiting_since": null,
       "has_artifact": true,
       "agent_status": "review",
@@ -385639,7 +385639,6 @@ window.BOARD_INDEX = {
       ],
       "proposed_open": 0,
       "primary_action": null,
-      "needs_revalidation": true,
       "assessment": {
         "policy": "pr-readiness-v3",
         "phase": "preflight",
@@ -385654,7 +385653,8 @@ window.BOARD_INDEX = {
           "volume": null
         },
         "eligibility_scope": "standard"
-      }
+      },
+      "needs_revalidation": false
     },
     {
       "issue_type": null,
