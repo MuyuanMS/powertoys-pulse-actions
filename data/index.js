@@ -386090,6 +386090,18 @@ window.BOARD_INDEX = {
       "review_decision": null,
       "ci_state": null,
       "merge_state": null,
+      "id": "pr-53112",
+      "kind": "pr",
+      "number": 53112,
+      "url": "https://github.com/microsoft/PowerToys/pull/53112",
+      "author": "rahulhansraj-repo",
+      "state": "open",
+      "is_community": true,
+      "mine": false,
+      "is_cmdpal": false,
+      "assignees": [],
+      "created_at": "2026-12-24T16:55:08Z",
+      "comments": 8,
       "track": "review",
       "stage": "review_ready",
       "owes": "maintainer",
@@ -386097,35 +386109,23 @@ window.BOARD_INDEX = {
       "waiting_since": null,
       "has_artifact": true,
       "agent_status": "review",
+      "title": "[Settings] Show Space as the Peek shortcut on Home when Space activation is on",
+      "updated_at": "2026-12-25T08:55:53Z",
+      "is_draft": false,
+      "labels": [
+        "Product-Settings",
+        "Ready for review"
+      ],
       "proposed_open": 0,
       "primary_action": {
         "type": "approve",
         "label": "Approve reviewed change"
       },
-      "needs_revalidation": false,
-      "id": "pr-53112",
-      "kind": "pr",
-      "number": 53112,
-      "url": "https://github.com/microsoft/PowerToys/pull/53112",
-      "title": "[Settings] Show Space as the Peek shortcut on Home when Space activation is on",
-      "author": "rahulhansraj-repo",
-      "state": "open",
-      "is_draft": false,
-      "is_community": true,
-      "mine": false,
-      "is_cmdpal": false,
-      "labels": [
-        "Product-Settings",
-        "Ready for review"
-      ],
-      "assignees": [],
-      "created_at": "2026-12-24T16:55:08Z",
-      "updated_at": "2026-12-25T08:55:53Z",
-      "comments": 8,
       "assessment": {
         "policy": "pr-readiness-v1",
         "decision": "needs_revalidation"
-      }
+      },
+      "needs_revalidation": false
     },
     {
       "issue_type": null,
