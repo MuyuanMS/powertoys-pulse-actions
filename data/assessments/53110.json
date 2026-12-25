@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "policy": "pr-readiness-v3",
+  "phase": "preflight",
+  "head_sha": "de0bc114e3f808ef596bdad6f66226c2df98e367",
+  "assessed_at": "2026-12-25T01:47:48.3750422+00:00",
+  "source_updated_at": "2026-12-24T14:52:09Z",
+  "decision": "awaiting_review",
+  "maintainer_summary": null,
+  "dimensions": {
+    "feature_behavior": {
+      "score": 5,
+      "rationale": "Restores the established selected-provider credential contract: custom actions and advanced AI already resolve an explicit provider and acquire its credential. Moderation now uses that same resolved OpenAI provider instead of the unrelated default. Azure fallback, moderation enablement, policy checks and the moderation endpoint remain unchanged. The linked reproduction confirms the supported override path, not a new feature; no material product decision is unresolved.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/issues/52657",
+        "https://github.com/microsoft/PowerToys/blob/de0bc114e3f808ef596bdad6f66226c2df98e367/src/modules/AdvancedPaste/AdvancedPaste/Services/CustomActions/CustomActionTransformService.cs#L155-L221",
+        "https://github.com/microsoft/PowerToys/blob/de0bc114e3f808ef596bdad6f66226c2df98e367/src/modules/AdvancedPaste/AdvancedPaste/Services/AdvancedAIKernelService.cs#L111-L139",
+        "https://github.com/microsoft/PowerToys/blob/de0bc114e3f808ef596bdad6f66226c2df98e367/src/modules/AdvancedPaste/AdvancedPaste/Services/OpenAI/PromptModerationService.cs#L25-L52"
+      ],
+      "needed": null
+    },
+    "architecture": {
+      "score": 5,
+      "rationale": "Uses the existing provider-specific IAICredentialsProvider.GetKey overload and the already-resolved runtime/provider configuration. Passing type and provider identity through the existing moderation interface does not alter credential ownership, vault storage, provider resolution, policy boundaries or service lifetime. Azure handling is explicitly preserved. API shape and local implementation questions are bounded review details within the established architecture, not a material redesign requiring new agreement.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/blob/de0bc114e3f808ef596bdad6f66226c2df98e367/src/modules/AdvancedPaste/AdvancedPaste/Services/IAICredentialsProvider.cs#L19-L42",
+        "https://github.com/microsoft/PowerToys/blob/de0bc114e3f808ef596bdad6f66226c2df98e367/src/modules/AdvancedPaste/AdvancedPaste/Services/EnhancedVaultCredentialsProvider.cs#L44-L69",
+        "https://github.com/microsoft/PowerToys/blob/de0bc114e3f808ef596bdad6f66226c2df98e367/src/modules/AdvancedPaste/AdvancedPaste/Services/IPromptModerationService.cs#L6-L14",
+        "https://github.com/microsoft/PowerToys/blob/de0bc114e3f808ef596bdad6f66226c2df98e367/src/modules/AdvancedPaste/AdvancedPaste/Services/KernelServiceBase.cs#L175-L204",
+        "https://github.com/microsoft/PowerToys/blob/de0bc114e3f808ef596bdad6f66226c2df98e367/src/modules/AdvancedPaste/AdvancedPaste/Services/CustomActions/PasteAIConfig.cs#L11-L21"
+      ],
+      "needed": null
+    },
+    "completeness": {
+      "score": 4,
+      "rationale": "The core credential selection change is implemented in the moderation service and wired through both custom action and advanced AI callers. Provider identity is populated from resolved configuration; existing interface mocks are updated and two focused override regressions are added. Policy-disabled and missing-credential skip cases remain represented. Remaining test-depth or real-provider verification questions are localized, not missing core integration. The author reports passing tests but this assessment did not run a build, unit tests or live API calls and does not certify runtime behavior.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/blob/de0bc114e3f808ef596bdad6f66226c2df98e367/src/modules/AdvancedPaste/AdvancedPaste/Services/OpenAI/PromptModerationService.cs#L25-L52",
+        "https://github.com/microsoft/PowerToys/blob/de0bc114e3f808ef596bdad6f66226c2df98e367/src/modules/AdvancedPaste/AdvancedPaste/Services/CustomActions/CustomActionTransformService.cs#L75-L81",
+        "https://github.com/microsoft/PowerToys/blob/de0bc114e3f808ef596bdad6f66226c2df98e367/src/modules/AdvancedPaste/AdvancedPaste/Services/KernelServiceBase.cs#L196-L204",
+        "https://github.com/microsoft/PowerToys/blob/de0bc114e3f808ef596bdad6f66226c2df98e367/src/modules/AdvancedPaste/AdvancedPaste.UnitTests/ServicesTests/ProviderPolicyBoundaryTests.cs#L99-L141",
+        "https://github.com/microsoft/PowerToys/blob/de0bc114e3f808ef596bdad6f66226c2df98e367/src/modules/AdvancedPaste/AdvancedPaste.UnitTests/ServicesTests/PromptModerationServiceTests.cs#L16-L42",
+        "https://github.com/microsoft/PowerToys/pull/53110"
+      ],
+      "needed": null
+    },
+    "volume": {
+      "score": null,
+      "rationale": "Pending a genuine matching-head completed review proposal bundle and its readiness proposal digest. Complete live discussions currently contain no submitted reviews, inline roots or review threads, and only an Azure Pipelines intake notice; those observations do not establish zero future proposals. No synthetic empty review or full-artifact hash is substituted for a proposal digest.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/pull/53110",
+        "https://github.com/microsoft/PowerToys/pull/53110#issuecomment-8036876509"
+      ],
+      "needed": null
+    }
+  },
+  "agreements": [],
+  "volume": null,
+  "number": 53110,
+  "kind": "pr_assessment"
+}
