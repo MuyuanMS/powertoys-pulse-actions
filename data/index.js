@@ -3113,6 +3113,18 @@ window.BOARD_INDEX = {
       "review_decision": "APPROVED",
       "ci_state": "failed",
       "merge_state": "UNSTABLE",
+      "id": "pr-52599",
+      "kind": "pr",
+      "number": 52599,
+      "url": "https://github.com/microsoft/PowerToys/pull/52599",
+      "author": "seifheakal",
+      "state": "open",
+      "is_community": true,
+      "mine": false,
+      "is_cmdpal": false,
+      "assignees": [],
+      "created_at": "2026-12-07T12:38:33Z",
+      "comments": 17,
       "track": "review",
       "stage": "awaiting_review_approval",
       "owes": "us",
@@ -3120,46 +3132,23 @@ window.BOARD_INDEX = {
       "waiting_since": null,
       "has_artifact": true,
       "agent_status": "review",
+      "title": "[Advanced Paste] Keep dots in transcoded file names",
+      "updated_at": "2026-12-25T01:53:21Z",
+      "is_draft": false,
+      "labels": [
+        "Product-Advanced Paste",
+        "Ready for review"
+      ],
       "proposed_open": 1,
       "primary_action": {
         "type": "post_review",
         "label": "Post optional extension-contract feedback"
       },
-      "needs_revalidation": false,
-      "id": "pr-52599",
-      "kind": "pr",
-      "number": 52599,
-      "url": "https://github.com/microsoft/PowerToys/pull/52599",
-      "title": "[Advanced Paste] Keep dots in transcoded file names",
-      "author": "seifheakal",
-      "state": "open",
-      "is_draft": false,
-      "is_community": true,
-      "mine": false,
-      "is_cmdpal": false,
-      "labels": [
-        "Product-Advanced Paste",
-        "Ready for review"
-      ],
-      "assignees": [],
-      "created_at": "2026-12-07T12:38:33Z",
-      "updated_at": "2026-12-23T01:53:53Z",
-      "comments": 17,
       "assessment": {
-        "policy": "pr-readiness-v3",
-        "phase": "post_review",
-        "decision": "eligible",
-        "head_sha": "d5dd8088ba4b9fe075e863015832f1eacaa139c1",
-        "assessed_at": "2026-12-24T04:17:44.7677079+00:00",
-        "source_updated_at": "2026-12-23T01:53:53Z",
-        "scores": {
-          "feature_behavior": 5,
-          "architecture": 5,
-          "completeness": 5,
-          "volume": 5
-        },
-        "eligibility_scope": "standard"
-      }
+        "policy": "pr-readiness-v1",
+        "decision": "needs_revalidation"
+      },
+      "needs_revalidation": false
     },
     {
       "issue_type": null,
@@ -3306,6 +3295,18 @@ window.BOARD_INDEX = {
       "review_decision": "REVIEW_REQUIRED",
       "ci_state": null,
       "merge_state": "BLOCKED",
+      "id": "pr-52541",
+      "kind": "pr",
+      "number": 52541,
+      "url": "https://github.com/microsoft/PowerToys/pull/52541",
+      "author": "MuyuanMS",
+      "state": "open",
+      "is_community": false,
+      "mine": true,
+      "is_cmdpal": false,
+      "assignees": [],
+      "created_at": "2026-12-04T08:59:12Z",
+      "comments": 7,
       "track": "review",
       "stage": "review_ready",
       "owes": "human",
@@ -3313,47 +3314,24 @@ window.BOARD_INDEX = {
       "waiting_since": null,
       "has_artifact": true,
       "agent_status": "review",
-      "proposed_open": 0,
-      "primary_action": {
-        "type": "approve",
-        "label": "Approve pull request"
-      },
-      "needs_revalidation": false,
-      "id": "pr-52541",
-      "kind": "pr",
-      "number": 52541,
-      "url": "https://github.com/microsoft/PowerToys/pull/52541",
       "title": "PowerScripts: Make Advanced Paste scriptable with a reusable host (Part 1)",
-      "author": "MuyuanMS",
-      "state": "open",
+      "updated_at": "2026-12-25T01:36:00Z",
       "is_draft": false,
-      "is_community": false,
-      "mine": true,
-      "is_cmdpal": false,
       "labels": [
         "Product-Advanced Paste",
         "Product-Mouse Without Borders",
         "Ready for review"
       ],
-      "assignees": [],
-      "created_at": "2026-12-04T08:59:12Z",
-      "updated_at": "2026-12-24T07:16:46Z",
-      "comments": 7,
+      "proposed_open": 0,
+      "primary_action": {
+        "type": "approve",
+        "label": "Approve pull request"
+      },
       "assessment": {
-        "policy": "pr-readiness-v3",
-        "phase": "post_review",
-        "decision": "hold",
-        "head_sha": "d07223d5d0b4bc6a4bdab70ac5d68f71c2553a97",
-        "assessed_at": "2026-12-24T07:41:27.7583969+00:00",
-        "source_updated_at": "2026-12-24T07:16:46Z",
-        "scores": {
-          "feature_behavior": 4,
-          "architecture": 2,
-          "completeness": 4,
-          "volume": 5
-        },
-        "eligibility_scope": "standard"
-      }
+        "policy": "pr-readiness-v1",
+        "decision": "needs_revalidation"
+      },
+      "needs_revalidation": false
     },
     {
       "track": null,
