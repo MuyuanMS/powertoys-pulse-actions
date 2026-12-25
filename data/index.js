@@ -385621,13 +385621,14 @@ window.BOARD_INDEX = {
         "type": "approve",
         "label": "Approve"
       },
+      "needs_revalidation": false,
       "assessment": {
         "policy": "pr-readiness-v3",
         "phase": "preflight",
         "decision": "awaiting_review",
         "head_sha": "d21f5b9f8e36f9719986efa088ead1d82822c655",
-        "assessed_at": "2026-12-25T02:13:59.1094733+00:00",
-        "source_updated_at": "2026-12-24T13:03:03Z",
+        "assessed_at": "2026-12-25T03:11:11.5075785+00:00",
+        "source_updated_at": "2026-12-25T03:06:39Z",
         "scores": {
           "feature_behavior": 4,
           "architecture": 4,
@@ -385635,8 +385636,7 @@ window.BOARD_INDEX = {
           "volume": null
         },
         "eligibility_scope": "standard"
-      },
-      "needs_revalidation": false
+      }
     },
     {
       "issue_type": null,
