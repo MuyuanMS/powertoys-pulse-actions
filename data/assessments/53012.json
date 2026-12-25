@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "policy": "pr-readiness-v3",
+  "phase": "preflight",
+  "head_sha": "d21f5b9f8e36f9719986efa088ead1d82822c655",
+  "assessed_at": "2026-12-25T02:13:59.1094733+00:00",
+  "source_updated_at": "2026-12-24T13:03:03Z",
+  "decision": "awaiting_review",
+  "maintainer_summary": null,
+  "dimensions": {
+    "feature_behavior": {
+      "score": 4,
+      "rationale": "A bounded correction preserves the existing Settings empty-shortcut representation (all modifiers false and code zero) instead of restoring the default binding. Configured chords remain preserved; modifier-only, missing and malformed values retain the default fallback. The module enable state and named-event activation are not redesigned. The existing HotkeySettings.IsEmpty contract establishes scope without inventing maintainer agreement.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/blob/d21f5b9f8e36f9719986efa088ead1d82822c655/src/settings-ui/Settings.UI.Library/HotkeySettings.cs#L236-L239",
+        "https://github.com/microsoft/PowerToys/blob/d21f5b9f8e36f9719986efa088ead1d82822c655/src/modules/MeasureTool/MeasureToolModuleInterface/ActivationShortcut.h#L35-L47",
+        "https://github.com/microsoft/PowerToys/blob/d21f5b9f8e36f9719986efa088ead1d82822c655/src/modules/MeasureTool/MeasureToolModuleInterface/dllmain.cpp#L58-L97",
+        "https://github.com/microsoft/PowerToys/pull/53012#pullrequestreview-6491008147"
+      ],
+      "needed": null
+    },
+    "architecture": {
+      "score": 4,
+      "rationale": "The fix stays in the existing module-interface settings parser and Hotkey contract. The small helper provides parsing/default-selection logic used by the production parser and existing native test project; get_hotkeys already returns zero when the key is zero. No new process, ownership boundary, dependency or registration architecture is introduced. Local helper/test choices are bounded review details, not a material unresolved redesign.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/blob/d21f5b9f8e36f9719986efa088ead1d82822c655/src/modules/MeasureTool/MeasureToolModuleInterface/dllmain.cpp#L58-L97",
+        "https://github.com/microsoft/PowerToys/blob/d21f5b9f8e36f9719986efa088ead1d82822c655/src/modules/MeasureTool/MeasureToolModuleInterface/dllmain.cpp#L282-L296",
+        "https://github.com/microsoft/PowerToys/blob/d21f5b9f8e36f9719986efa088ead1d82822c655/src/modules/MeasureTool/Tests/MeasureToolCore.UnitTests/MeasureToolCore.UnitTests.vcxproj"
+      ],
+      "needed": null
+    },
+    "completeness": {
+      "score": 4,
+      "rationale": "The production parse path commits a valid explicitly cleared shortcut and preserves fallback for modifier-only or invalid inputs. Existing project files include the helper and native tests. Native cases cover cleared, modifier-only, custom and invalid numeric inputs; an integrated UI regression clears through Settings with the module enabled, checks the default chord immediately and after Runner restart, verifies persistence, and exercises named-event activation. These directly address the two resolved review roots. This establishes the core implementation and integration, not proof that builds or runtime tests pass.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/blob/d21f5b9f8e36f9719986efa088ead1d82822c655/src/modules/MeasureTool/Tests/MeasureToolCore.UnitTests/ActivationShortcutTests.cpp#L17-L87",
+        "https://github.com/microsoft/PowerToys/blob/d21f5b9f8e36f9719986efa088ead1d82822c655/src/modules/MeasureTool/Tests/ScreenRuler.UITests/TestShortcutActivation.cs#L125-L186",
+        "https://github.com/microsoft/PowerToys/blob/d21f5b9f8e36f9719986efa088ead1d82822c655/src/modules/MeasureTool/Tests/ScreenRuler.UITests/TestHelper.cs#L190-L263",
+        "https://github.com/microsoft/PowerToys/pull/53012#discussion_r5042058352",
+        "https://github.com/microsoft/PowerToys/pull/53012#discussion_r5042058358"
+      ],
+      "needed": null
+    },
+    "volume": {
+      "score": null,
+      "rationale": "Pending a genuine current-head final proposal bundle and its readiness proposal digest. Complete current upstream discussion was inspected, but a saved waiting review or absence of a finalized payload cannot establish zero new proposals or final atomic-group/duplicate counts.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/pull/53012"
+      ],
+      "needed": null
+    }
+  },
+  "agreements": [],
+  "volume": null,
+  "number": 53012,
+  "kind": "pr_assessment"
+}
