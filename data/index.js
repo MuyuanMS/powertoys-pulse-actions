@@ -89,7 +89,7 @@ window.BOARD_INDEX = {
     "open_prs": 263,
     "open_issues": 11322,
     "community": 10452,
-    "artifacts": 488,
+    "artifacts": 489,
     "assessments": 133
   },
   "impact": {
@@ -587,7 +587,8 @@ window.BOARD_INDEX = {
     52496,
     53012,
     53108,
-    53112
+    53112,
+    53113
   ],
   "items": [
     {
@@ -386121,49 +386122,41 @@ window.BOARD_INDEX = {
       "kind": "pr",
       "number": 53113,
       "url": "https://github.com/microsoft/PowerToys/pull/53113",
-      "title": "[Registry Preview] Show quoted values that start with hex: or dword: as strings",
       "author": "rahulhansraj-repo",
       "state": "open",
-      "is_draft": false,
       "is_community": true,
       "mine": false,
       "is_cmdpal": false,
-      "track": null,
-      "stage": null,
-      "owes": "us",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": false,
-      "agent_status": "none",
       "issue_type": null,
-      "proposed_open": 0,
-      "primary_action": null,
-      "labels": [
-        "Product-Registry Preview",
-        "Ready for review"
-      ],
       "assignees": [],
       "created_at": "2026-12-24T16:57:18Z",
-      "updated_at": "2026-12-24T17:01:55Z",
       "comments": 4,
       "priority": null,
       "review_decision": null,
       "ci_state": null,
       "merge_state": null,
+      "track": "review",
+      "stage": "review_ready",
+      "owes": "us",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": true,
+      "agent_status": "review",
+      "title": "[Registry Preview] Show quoted values that start with hex: or dword: as strings",
+      "updated_at": "2026-12-25T02:47:28Z",
+      "is_draft": false,
+      "labels": [
+        "Product-Registry Preview",
+        "Ready for review"
+      ],
+      "proposed_open": 0,
+      "primary_action": {
+        "type": "approve",
+        "label": "Approve PR (as me)"
+      },
       "assessment": {
-        "policy": "pr-readiness-v3",
-        "phase": "preflight",
-        "decision": "awaiting_review",
-        "head_sha": "e47fc6b3037e6264a9d11a717c3d9296b055e179",
-        "assessed_at": "2026-12-25T01:39:10.9533161+00:00",
-        "source_updated_at": "2026-12-24T17:01:55Z",
-        "scores": {
-          "feature_behavior": 5,
-          "architecture": 5,
-          "completeness": 4,
-          "volume": null
-        },
-        "eligibility_scope": "standard"
+        "policy": "pr-readiness-v1",
+        "decision": "needs_revalidation"
       }
     },
     {
