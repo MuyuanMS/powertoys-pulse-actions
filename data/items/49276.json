@@ -6,82 +6,21 @@
   "title": "[Keyboard Manager] Per-keyboard remap profiles (auto-switch + cycle hotkey)",
   "url": "https://github.com/microsoft/PowerToys/pull/49276",
   "track": "review",
-  "stage": "review_drafted",
-  "owes": "author",
-  "pending_author": true,
+  "stage": "review_in_progress",
+  "owes": "us",
+  "pending_author": false,
   "waiting_since": "2026-12-24T05:55:25Z",
-  "generated_at": "2026-12-24T06:13:36.488402+00:00",
-  "evaluated_at": "2026-12-24T06:13:36.488402+00:00",
-  "source_updated_at": "2026-12-24T05:55:25Z",
-  "head_sha": "118cac49e61ac26602a85e1487260a21f78539bd",
-  "needs_revalidation": false,
-  "proposed_comments": [
-    {
-      "id": "49276-delete-profile-id-boundary",
-      "kind": "companion",
-      "title": "Validate profile IDs at the deletion boundary",
-      "severity": "medium",
-      "in_diff": false,
-      "out_of_diff_reason": "Deletion-entry guard and malformed-input store regressions; no apply-ready implementation is proposed. The already-posted picker/activation request is not repeated.",
-      "body": "### Validate profile IDs at the deletion boundary\r\n\r\n**Severity:** `medium`\r\n\r\n**Affected code:** `ProfileManager.cs::DeleteProfileWithResult` and `ConfigPath`.\r\n\r\n**Problem:** Deletion rejects only whitespace and `default` before using the supplied profile ID in `ConfigPath` and the set-aside `File.Move`. A malformed persisted ID such as `..\\FancyZones\\settings` resolves into the sibling FancyZones folder rather than staying in Keyboard Manager.\r\n\r\n**Why it matters:** If the referenced JSON file exists and the transaction lock is acquired, deleting that entry can move an unrelated settings file before the remaining commit/rollback steps. Validation during profile creation does not protect this deletion entry point.\r\n\r\n**Suggested change:**\r\n- Validate the profile-ID filename/reserved-sidecar boundary inside `DeleteProfileWithResult`, before any target-file access, independently of picker or activation validation.\r\n\r\n**Verification:** Add direct deletion-store regressions for traversal, rooted and reserved-sidecar IDs. Assert that rejection leaves both the stores and any referenced outside file untouched; retain normal deletion, rollback and default-profile protections.",
-      "disposition": "proposed",
-      "confidence": {
-        "score": 94,
-        "rationale": "The persisted-string list reaches a deletion entry point with only whitespace/default checks, then ConfigPath and File.Move. The conclusion is conditional on malformed persisted input, not ordinary profile creation."
-      }
-    }
-  ],
-  "actions": [
-    {
-      "id": "49276-source-boundaries",
-      "type": "post_review",
-      "label": "Post the remaining deletion-boundary review comment",
-      "note": "One general comment; existing reviewer requests are not reposted.",
-      "review": {
-        "event": "COMMENT"
-      }
-    }
-  ],
-  "author_wait_evidence": [
-    {
-      "kind": "review_thread",
-      "created_at": "2026-12-24T05:55:24Z",
-      "url": "https://github.com/microsoft/PowerToys/pull/49276#discussion_r5042759618",
-      "author_reply_found": false,
-      "resolved": false
-    },
-    {
-      "kind": "review_thread",
-      "created_at": "2026-12-24T05:55:25Z",
-      "url": "https://github.com/microsoft/PowerToys/pull/49276#discussion_r5042759626",
-      "author_reply_found": false,
-      "resolved": false
-    },
-    {
-      "kind": "review_thread",
-      "created_at": "2026-12-24T05:55:25Z",
-      "url": "https://github.com/microsoft/PowerToys/pull/49276#discussion_r5042759636",
-      "author_reply_found": false,
-      "resolved": false
-    },
-    {
-      "kind": "review_thread",
-      "created_at": "2026-12-24T05:55:25Z",
-      "url": "https://github.com/microsoft/PowerToys/pull/49276#discussion_r5042759643",
-      "author_reply_found": false,
-      "resolved": false
-    },
-    {
-      "kind": "review_thread",
-      "created_at": "2026-12-24T05:55:25Z",
-      "url": "https://github.com/microsoft/PowerToys/pull/49276#discussion_r5042759652",
-      "author_reply_found": false,
-      "resolved": false
-    }
-  ],
+  "generated_at": "2026-12-25T08:29:40.874655+00:00",
+  "evaluated_at": "2026-12-25T08:29:40.874655+00:00",
+  "source_updated_at": "2026-12-25T08:02:58Z",
+  "head_sha": "943a4aea88a3debc576183ba5d9ac6f2fcd4a233",
+  "needs_revalidation": true,
+  "proposed_comments": [],
+  "actions": [],
+  "author_wait_evidence": [],
   "validation": {
     "upstream_head": {
-      "head_sha": "118cac49e61ac26602a85e1487260a21f78539bd",
+      "head_sha": "943a4aea88a3debc576183ba5d9ac6f2fcd4a233",
       "result": "not_run"
     }
   }

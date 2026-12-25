@@ -89,7 +89,7 @@ window.BOARD_INDEX = {
     "open_prs": 276,
     "open_issues": 11322,
     "community": 10451,
-    "artifacts": 490,
+    "artifacts": 491,
     "assessments": 135
   },
   "impact": {
@@ -589,7 +589,8 @@ window.BOARD_INDEX = {
     53108,
     53112,
     53123,
-    53134
+    53134,
+    53114
   ],
   "items": [
     {
@@ -10912,42 +10913,39 @@ window.BOARD_INDEX = {
       "review_decision": "CHANGES_REQUESTED",
       "ci_state": null,
       "merge_state": "BLOCKED",
-      "track": "review",
-      "stage": "review_drafted",
-      "owes": "author",
-      "pending_author": true,
-      "waiting_since": "2026-12-24T05:55:25Z",
-      "has_artifact": true,
-      "agent_status": "review",
-      "proposed_open": 1,
-      "primary_action": {
-        "type": "post_review",
-        "label": "Post the remaining deletion-boundary review comment"
-      },
-      "needs_revalidation": false,
       "id": "pr-49276",
       "kind": "pr",
       "number": 49276,
       "url": "https://github.com/microsoft/PowerToys/pull/49276",
-      "title": "[Keyboard Manager] Per-keyboard remap profiles (auto-switch + cycle hotkey)",
       "author": "MasaYan24",
       "state": "open",
-      "is_draft": false,
       "is_community": true,
       "mine": false,
       "is_cmdpal": false,
+      "assignees": [],
+      "created_at": "2026-07-11T21:23:17Z",
+      "comments": 62,
+      "track": "review",
+      "stage": "review_in_progress",
+      "owes": "us",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": true,
+      "agent_status": "review",
+      "title": "[Keyboard Manager] Per-keyboard remap profiles (auto-switch + cycle hotkey)",
+      "updated_at": "2026-12-25T08:02:58Z",
+      "is_draft": false,
       "labels": [
         "Product-Keyboard Manager",
         "Ready for review"
       ],
-      "assignees": [],
-      "created_at": "2026-07-11T21:23:17Z",
-      "updated_at": "2026-12-25T08:02:52Z",
-      "comments": 62,
+      "proposed_open": 0,
+      "primary_action": null,
       "assessment": {
         "policy": "pr-readiness-v1",
         "decision": "needs_revalidation"
-      }
+      },
+      "needs_revalidation": true
     },
     {
       "track": "review",
@@ -386051,16 +386049,7 @@ window.BOARD_INDEX = {
       }
     },
     {
-      "track": null,
-      "stage": null,
-      "owes": "us",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": false,
-      "agent_status": "none",
       "issue_type": null,
-      "proposed_open": 0,
-      "primary_action": null,
       "priority": null,
       "review_decision": null,
       "ci_state": null,
@@ -386069,22 +386058,34 @@ window.BOARD_INDEX = {
       "kind": "pr",
       "number": 53114,
       "url": "https://github.com/microsoft/PowerToys/pull/53114",
-      "title": "[Mouse Without Borders] Resolve canonical paths in named-pipe peer verification",
       "author": "LegendaryBlair",
       "state": "open",
-      "is_draft": false,
       "is_community": false,
       "mine": false,
       "is_cmdpal": false,
+      "assignees": [],
+      "created_at": "2026-12-24T17:26:42Z",
+      "comments": 0,
+      "track": "review",
+      "stage": "review_ready",
+      "owes": "maintainer",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": true,
+      "agent_status": "review",
+      "title": "[Mouse Without Borders] Resolve canonical paths in named-pipe peer verification",
+      "updated_at": "2026-12-25T07:45:15Z",
+      "is_draft": false,
       "labels": [
         "Product-Settings",
         "Product-Mouse Without Borders",
         "Ready for review"
       ],
-      "assignees": [],
-      "created_at": "2026-12-24T17:26:42Z",
-      "updated_at": "2026-12-25T07:45:15Z",
-      "comments": 0,
+      "proposed_open": 0,
+      "primary_action": {
+        "type": "approve",
+        "label": "Approve PR"
+      },
       "assessment": {
         "policy": "pr-readiness-v3",
         "phase": "preflight",
@@ -386099,7 +386100,8 @@ window.BOARD_INDEX = {
           "volume": null
         },
         "eligibility_scope": "standard"
-      }
+      },
+      "needs_revalidation": false
     },
     {
       "issue_type": null,
