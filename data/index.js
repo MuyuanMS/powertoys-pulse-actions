@@ -386086,22 +386086,22 @@ window.BOARD_INDEX = {
         "type": "approve",
         "label": "Approve PR"
       },
+      "needs_revalidation": false,
       "assessment": {
         "policy": "pr-readiness-v3",
-        "phase": "preflight",
-        "decision": "awaiting_review",
+        "phase": "post_review",
+        "decision": "nothing_to_post",
         "head_sha": "c2cd94560b50aeb6f481e538536d09342f3480dc",
-        "assessed_at": "2026-12-25T08:06:43.0477728+00:00",
+        "assessed_at": "2026-12-25T08:44:52.4241888+00:00",
         "source_updated_at": "2026-12-25T07:45:15Z",
         "scores": {
           "feature_behavior": 5,
           "architecture": 4,
           "completeness": 4,
-          "volume": null
+          "volume": 5
         },
         "eligibility_scope": "standard"
-      },
-      "needs_revalidation": false
+      }
     },
     {
       "issue_type": null,
