@@ -386727,16 +386727,16 @@ window.BOARD_INDEX = {
       "comments": 1,
       "assessment": {
         "policy": "pr-readiness-v3",
-        "phase": "preflight",
-        "decision": "awaiting_review",
+        "phase": "post_review",
+        "decision": "nothing_to_post",
         "head_sha": "fd55a154a32f8ef0ebe6343f9278fca7c4a882ce",
-        "assessed_at": "2026-12-27T01:09:32.2534108+00:00",
+        "assessed_at": "2026-12-27T02:26:07.5672172+00:00",
         "source_updated_at": "2026-12-26T22:00:03Z",
         "scores": {
           "feature_behavior": 4,
           "architecture": 4,
           "completeness": 4,
-          "volume": null
+          "volume": 5
         },
         "eligibility_scope": "standard"
       }
@@ -386780,16 +386780,16 @@ window.BOARD_INDEX = {
       "comments": 2,
       "assessment": {
         "policy": "pr-readiness-v3",
-        "phase": "preflight",
-        "decision": "awaiting_review",
+        "phase": "post_review",
+        "decision": "nothing_to_post",
         "head_sha": "0cb7caeea4b9ea4f4599aac5d7e733edc64bae73",
-        "assessed_at": "2026-12-27T01:08:14.4617260+00:00",
+        "assessed_at": "2026-12-27T02:26:57.6019154+00:00",
         "source_updated_at": "2026-12-26T21:07:58Z",
         "scores": {
           "feature_behavior": 5,
           "architecture": 5,
           "completeness": 4,
-          "volume": null
+          "volume": 5
         },
         "eligibility_scope": "standard"
       }
@@ -387048,6 +387048,7 @@ window.BOARD_INDEX = {
     53004,
     53007
   ],
+  "pr_inventory_updated_at": "2026-12-27T02:24:15.4031414+00:00",
   "assessment_numbers": [
     52977,
     52951,
@@ -387183,6 +387184,5 @@ window.BOARD_INDEX = {
     53166,
     53164,
     53163
-  ],
-  "pr_inventory_updated_at": "2026-12-27T02:24:15.4031414+00:00"
+  ]
 };
