@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "policy": "pr-readiness-v3",
+  "phase": "preflight",
+  "head_sha": "fd55a154a32f8ef0ebe6343f9278fca7c4a882ce",
+  "assessed_at": "2026-12-27T01:09:32.2534108+00:00",
+  "source_updated_at": "2026-12-26T22:00:03Z",
+  "decision": "awaiting_review",
+  "maintainer_summary": null,
+  "dimensions": {
+    "feature_behavior": {
+      "score": 4,
+      "rationale": "Restores the established Edit-dialog keyboard navigation path described in issue #42363. The existing Edit button, context menu, Save/Cancel handlers and editor exit path remain; the change removes pre-dialog ClearFocus and scopes Escape release handling to the matching unhandled press. Delete-confirmation focus fallback and suppression during dialog/editor handoff are bounded corrections within the same navigation contract, not a materially new feature requiring fresh agreement. Timing and input-routing correctness remain review details, not certified behavior.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/issues/42363",
+        "https://github.com/microsoft/PowerToys/blob/bc4e1883ba70751c937d0da3dc10166436ded72b/src/modules/fancyzones/editor/FancyZonesEditor/MainWindow.xaml.cs#L333-L363",
+        "https://github.com/microsoft/PowerToys/blob/fd55a154a32f8ef0ebe6343f9278fca7c4a882ce/src/modules/fancyzones/editor/FancyZonesEditor/MainWindow.xaml.cs#L121-L172",
+        "https://github.com/microsoft/PowerToys/blob/fd55a154a32f8ef0ebe6343f9278fca7c4a882ce/src/modules/fancyzones/editor/FancyZonesEditor/MainWindow.xaml.cs#L375-L441"
+      ],
+      "needed": null
+    },
+    "architecture": {
+      "score": 4,
+      "rationale": "Keeps the existing WPF MainWindow, ModernWpf ContentDialog, layout models and event-handler ownership. DialogFocusHelper and EscapeKeyTracker are internal editor-local helpers integrated into existing handlers; no renderer, process, persistence ownership or runtime dependency replacement is introduced. Shared-dialog close-animation bookkeeping, ancestry traversal and focus fallback choices are bounded implementation review within accepted component boundaries, not an unresolved architectural contract.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/blob/fd55a154a32f8ef0ebe6343f9278fca7c4a882ce/src/modules/fancyzones/editor/FancyZonesEditor/FancyZonesEditor.csproj#L1-L47",
+        "https://github.com/microsoft/PowerToys/blob/fd55a154a32f8ef0ebe6343f9278fca7c4a882ce/src/modules/fancyzones/editor/FancyZonesEditor/DialogFocusHelper.cs#L16-L41",
+        "https://github.com/microsoft/PowerToys/blob/fd55a154a32f8ef0ebe6343f9278fca7c4a882ce/src/modules/fancyzones/editor/FancyZonesEditor/EscapeKeyTracker.cs#L5-L66",
+        "https://github.com/microsoft/PowerToys/blob/fd55a154a32f8ef0ebe6343f9278fca7c4a882ce/src/modules/fancyzones/editor/FancyZonesEditor/MainWindow.xaml.cs#L360-L441",
+        "https://github.com/microsoft/PowerToys/blob/fd55a154a32f8ef0ebe6343f9278fca7c4a882ce/src/modules/fancyzones/editor/FancyZonesEditor/MainWindow.xaml.cs#L538-L656"
+      ],
+      "needed": null
+    },
+    "completeness": {
+      "score": 4,
+      "rationale": "Core implementation and integration are present: trigger capture precedes ShowAsync, restoration is guarded against live external focus and dialog/editor handoffs, Delete cancellation/removal has focus targets, and Escape key state is wired through preview/down/up/deactivation. The existing test project enables WPF and adds 21 STA dialog/focus tests plus 10 tracker tests, including real ContentDialog, in-tree reuse, UIA invoke, ComboBox Escape and replacement-dialog cases. Helper-oriented tests do not independently certify full MainWindow/Runner or Narrator integration; those are localized validation gaps, not missing substantial foundations. Author-reported builds/tests were not independently run here.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/blob/fd55a154a32f8ef0ebe6343f9278fca7c4a882ce/src/modules/fancyzones/editor/FancyZonesEditor/DialogFocusHelper.cs#L161-L284",
+        "https://github.com/microsoft/PowerToys/blob/fd55a154a32f8ef0ebe6343f9278fca7c4a882ce/src/modules/fancyzones/editor/FancyZonesEditor/MainWindow.xaml.cs#L375-L441",
+        "https://github.com/microsoft/PowerToys/blob/fd55a154a32f8ef0ebe6343f9278fca7c4a882ce/src/modules/fancyzones/editor/FancyZonesEditor/MainWindow.xaml.cs#L538-L640",
+        "https://github.com/microsoft/PowerToys/blob/fd55a154a32f8ef0ebe6343f9278fca7c4a882ce/src/modules/fancyzones/FancyZonesEditor.UnitTests/FancyZonesEditor.UnitTests.csproj#L5-L31",
+        "https://github.com/microsoft/PowerToys/blob/fd55a154a32f8ef0ebe6343f9278fca7c4a882ce/src/modules/fancyzones/FancyZonesEditor.UnitTests/DialogFocusHelperTests.cs#L26-L428",
+        "https://github.com/microsoft/PowerToys/blob/fd55a154a32f8ef0ebe6343f9278fca7c4a882ce/src/modules/fancyzones/FancyZonesEditor.UnitTests/DialogFocusHelperTests.cs#L662-L822",
+        "https://github.com/microsoft/PowerToys/blob/fd55a154a32f8ef0ebe6343f9278fca7c4a882ce/src/modules/fancyzones/FancyZonesEditor.UnitTests/EscapeKeyTrackerTests.cs#L8-L151"
+      ],
+      "needed": null
+    },
+    "volume": {
+      "score": null,
+      "rationale": "Pending the actual matching-head final review payload, proposal digest and full proposal/root deduplication audit. The complete live discussion currently has no review threads, submitted reviews or inline roots; its single Azure Pipelines notice is not a finding. This cannot establish final proposal count or a volume score.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/pull/53167",
+        "https://github.com/microsoft/PowerToys/pull/53167#issuecomment-8104286647"
+      ],
+      "needed": null
+    }
+  },
+  "agreements": [],
+  "volume": null,
+  "number": 53167,
+  "kind": "pr_assessment"
+}
