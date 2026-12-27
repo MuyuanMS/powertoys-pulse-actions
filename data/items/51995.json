@@ -7,78 +7,13 @@
   "stage": "review_in_progress",
   "owes": "us",
   "pending_author": false,
-  "generated_at": "2026-12-24T03:36:31.4764604+00:00",
-  "evaluated_at": "2026-12-24T03:36:31.4764604+00:00",
-  "source_updated_at": "2026-12-24T03:19:31Z",
-  "head_sha": "a3d8a6b5c7fe26b4157de3ee08dda195778932ce",
-  "proposed_comments": [
-    {
-      "id": "composition-registration-diagnostics",
-      "kind": "inline",
-      "title": "Optional: distinguish window-class registration failures",
-      "severity": "low",
-      "path": "src/common/WindowBorder/CompositionBorder.cpp",
-      "line": 264,
-      "side": "RIGHT",
-      "in_diff": true,
-      "body": "### Optional: distinguish window-class registration failures\n\n`CompositionBorder::Create` ignores the result of `RegisterClassExW`. The subsequent `CreateWindowExW` failure is already handled, so this is not a missing-fallback defect; the optional improvement is to distinguish class-registration errors from later creation failures.\n\nCould you capture the registration result and its error immediately, tolerate `ERROR_CLASS_ALREADY_EXISTS`, and report other registration failures through an appropriate diagnostic path before returning `nullptr`? Preserve the existing cleanup and legacy-renderer fallback. Check both repeated registration and a forced registration error other than `ERROR_CLASS_ALREADY_EXISTS`; accepting an existing class is not a class-definition compatibility check.",
-      "confidence": {
-        "score": 93,
-        "rationale": "Low and nonblocking observability improvement; no crash, new fallback bug, or class collision claimed."
-      }
-    },
-    {
-      "id": "composition-border-only-ordering",
-      "kind": "inline",
-      "title": "Optional: keep border initialization from repositioning the tracked window",
-      "severity": "low",
-      "path": "src/modules/alwaysontop/AlwaysOnTop/WindowBorder.cpp",
-      "line": 124,
-      "side": "RIGHT",
-      "in_diff": true,
-      "body": "### Optional: keep border initialization from repositioning the tracked window\n\nThe Composition initialization branch repositions `m_trackingWindow`, then immediately calls `UpdateCompositionBorder(true)`, which positions the border relative to the tracked window. The final border ordering is therefore not the persistent border-above-app problem suggested by looking at the first call alone.\n\nAs a nonblocking cleanup, please consider limiting this initialization to border-HWND positioning rather than repositioning the tracked application as well. If the initial tracked-window operation is intentionally needed, document that invariant instead. The legacy branch uses the same pattern, so this is not a claimed new regression. Before changing it, compare pinned windows' relative order and foreground when re-enabling borders and restoring an existing pin.",
-      "confidence": {
-        "score": 88,
-        "rationale": "Low and nonblocking clarity/ownership improvement; inherited behavior and correct final adjacency prevent promotion to a new persistent ordering defect."
-      }
-    },
-    {
-      "id": "composition-apartment-startup-diagnostics",
-      "kind": "inline",
-      "title": "Optional: log the WinRT initialization failure before falling back",
-      "severity": "low",
-      "path": "src/modules/GrabAndMove/GrabAndMove/main.cpp",
-      "line": 3511,
-      "side": "RIGHT",
-      "in_diff": true,
-      "body": "### Optional: log the WinRT initialization failure before falling back\n\nThe `winrt::init_apartment` failure path has an empty `catch (...)`. Keeping Composition optional and preserving the GDI+/region renderer is appropriate; the missing information is why apartment initialization failed.\n\nCould you add an HRESULT-bearing diagnostic for `winrt::hresult_error` at this startup boundary, while retaining a final catch-all and the existing fallback behavior? Keep this out of paint/refresh loops. A focused failure-path check should confirm that initialization still continues safely and that the diagnostic contains the failing HRESULT. This is a nonblocking observability request, not a claim that the current fallback crashes.",
-      "confidence": {
-        "score": 95,
-        "rationale": "Low, nonblocking field-diagnostics improvement; intentional graceful degradation is acknowledged."
-      }
-    }
-  ],
-  "actions": [
-    {
-      "id": "review-composition-border",
-      "type": "post_review",
-      "label": "Review three optional border improvements",
-      "note": "Draft comments for selection and approval.",
-      "primary": true,
-      "review": {
-        "event": "COMMENT",
-        "head_sha": "a3d8a6b5c7fe26b4157de3ee08dda195778932ce",
-        "repository": "microsoft/PowerToys",
-        "pr": 51995,
-        "comment_ids": [
-          "composition-registration-diagnostics",
-          "composition-border-only-ordering",
-          "composition-apartment-startup-diagnostics"
-        ]
-      }
-    }
-  ],
+  "generated_at": "2026-12-27T01:11:36.747632+00:00",
+  "evaluated_at": "2026-12-27T01:11:36.747669+00:00",
+  "source_updated_at": "2026-12-26T05:16:26Z",
+  "head_sha": "4c4b9ff26877458175fa518f0f2c0bac8fa686c2",
+  "proposed_comments": [],
+  "actions": [],
   "freshness": {
-    "checkpoint_at": "2026-12-24T03:36:31.4764604+00:00"
+    "checkpoint_at": "2026-12-27T01:11:36.747632+00:00"
   }
 }
