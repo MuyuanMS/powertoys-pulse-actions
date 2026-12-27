@@ -386553,16 +386553,16 @@ window.BOARD_INDEX = {
       "comments": 1,
       "assessment": {
         "policy": "pr-readiness-v3",
-        "phase": "preflight",
-        "decision": "awaiting_review",
+        "phase": "post_review",
+        "decision": "eligible",
         "head_sha": "910af836a49ae03423dc39c999e2e372cc3a8460",
-        "assessed_at": "2026-12-27T01:26:02.8590608+00:00",
+        "assessed_at": "2026-12-27T02:34:50.3401199+00:00",
         "source_updated_at": "2026-12-26T16:47:39Z",
         "scores": {
           "feature_behavior": 4,
           "architecture": 4,
           "completeness": 4,
-          "volume": null
+          "volume": 5
         },
         "eligibility_scope": "standard"
       }
@@ -386606,16 +386606,16 @@ window.BOARD_INDEX = {
       "comments": 5,
       "assessment": {
         "policy": "pr-readiness-v3",
-        "phase": "preflight",
-        "decision": "awaiting_review",
+        "phase": "post_review",
+        "decision": "nothing_to_post",
         "head_sha": "2b5d796aa3f663145657a300e9ba528f39a57563",
-        "assessed_at": "2026-12-27T01:24:46.8351907+00:00",
+        "assessed_at": "2026-12-27T02:33:34.5001285+00:00",
         "source_updated_at": "2026-12-26T16:58:47Z",
         "scores": {
           "feature_behavior": 5,
           "architecture": 5,
           "completeness": 4,
-          "volume": null
+          "volume": 5
         },
         "eligibility_scope": "standard"
       }
@@ -386833,16 +386833,16 @@ window.BOARD_INDEX = {
       "comments": 0,
       "assessment": {
         "policy": "pr-readiness-v3",
-        "phase": "preflight",
-        "decision": "awaiting_review",
+        "phase": "post_review",
+        "decision": "nothing_to_post",
         "head_sha": "f08ecc0864af899e069856d9e6123f3f5e4d8c7f",
-        "assessed_at": "2026-12-27T01:15:36.6342051+00:00",
+        "assessed_at": "2026-12-27T02:29:46.1266496+00:00",
         "source_updated_at": "2026-12-26T17:03:59Z",
         "scores": {
           "feature_behavior": 4,
           "architecture": 4,
           "completeness": 4,
-          "volume": null
+          "volume": 5
         },
         "eligibility_scope": "standard"
       }
@@ -386885,16 +386885,16 @@ window.BOARD_INDEX = {
       "comments": 1,
       "assessment": {
         "policy": "pr-readiness-v3",
-        "phase": "preflight",
-        "decision": "awaiting_review",
+        "phase": "post_review",
+        "decision": "nothing_to_post",
         "head_sha": "ce5d427562e632d41f21cab1d875148331e44f70",
-        "assessed_at": "2026-12-27T01:16:25.7518205+00:00",
+        "assessed_at": "2026-12-27T02:30:28.7926363+00:00",
         "source_updated_at": "2026-12-26T17:55:18Z",
         "scores": {
           "feature_behavior": 4,
           "architecture": 4,
           "completeness": 4,
-          "volume": null
+          "volume": 5
         },
         "eligibility_scope": "standard"
       }
