@@ -10423,18 +10423,6 @@ window.BOARD_INDEX = {
       "review_decision": "REVIEW_REQUIRED",
       "ci_state": null,
       "merge_state": "DIRTY",
-      "id": "pr-49647",
-      "kind": "pr",
-      "number": 49647,
-      "url": "https://github.com/microsoft/PowerToys/pull/49647",
-      "author": "massimomazzariol",
-      "state": "open",
-      "is_community": true,
-      "mine": false,
-      "is_cmdpal": false,
-      "assignees": [],
-      "created_at": "2026-08-03T22:37:46Z",
-      "comments": 25,
       "track": "review",
       "stage": "review_in_progress",
       "owes": "maintainer",
@@ -10442,21 +10430,33 @@ window.BOARD_INDEX = {
       "waiting_since": null,
       "has_artifact": true,
       "agent_status": "review",
+      "proposed_open": 0,
+      "primary_action": null,
+      "needs_revalidation": true,
+      "id": "pr-49647",
+      "kind": "pr",
+      "number": 49647,
+      "url": "https://github.com/microsoft/PowerToys/pull/49647",
       "title": "[Advanced Paste] Add single-line paste formatting",
-      "updated_at": "2026-12-26T03:43:16Z",
+      "author": "massimomazzariol",
+      "state": "open",
       "is_draft": false,
+      "is_community": true,
+      "mine": false,
+      "is_cmdpal": false,
       "labels": [
         "Product-Shortcut Guide",
         "Product-Advanced Paste",
         "Ready for review"
       ],
-      "proposed_open": 0,
-      "primary_action": null,
+      "assignees": [],
+      "created_at": "2026-08-03T22:37:46Z",
+      "updated_at": "2026-12-26T03:43:16Z",
+      "comments": 25,
       "assessment": {
         "policy": "pr-readiness-v1",
         "decision": "needs_revalidation"
-      },
-      "needs_revalidation": true
+      }
     },
     {
       "issue_type": null,
@@ -386592,6 +386592,20 @@ window.BOARD_INDEX = {
       "comments": 0
     },
     {
+      "track": null,
+      "stage": null,
+      "owes": "us",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": false,
+      "agent_status": "none",
+      "issue_type": null,
+      "proposed_open": 0,
+      "primary_action": null,
+      "priority": null,
+      "review_decision": null,
+      "ci_state": null,
+      "merge_state": null,
       "id": "pr-53167",
       "kind": "pr",
       "number": 53167,
@@ -386603,16 +386617,6 @@ window.BOARD_INDEX = {
       "is_community": true,
       "mine": false,
       "is_cmdpal": false,
-      "track": null,
-      "stage": null,
-      "owes": "us",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": false,
-      "agent_status": "none",
-      "issue_type": null,
-      "proposed_open": 0,
-      "primary_action": null,
       "labels": [
         "Product-FancyZones",
         "Ready for review"
@@ -386621,10 +386625,6 @@ window.BOARD_INDEX = {
       "created_at": "2026-12-26T21:59:38Z",
       "updated_at": "2026-12-26T22:00:03Z",
       "comments": 1,
-      "priority": null,
-      "review_decision": null,
-      "ci_state": null,
-      "merge_state": null,
       "assessment": {
         "policy": "pr-readiness-v3",
         "phase": "preflight",
@@ -386642,6 +386642,20 @@ window.BOARD_INDEX = {
       }
     },
     {
+      "track": null,
+      "stage": null,
+      "owes": "us",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": false,
+      "agent_status": "none",
+      "issue_type": null,
+      "proposed_open": 0,
+      "primary_action": null,
+      "priority": null,
+      "review_decision": null,
+      "ci_state": null,
+      "merge_state": null,
       "id": "pr-53166",
       "kind": "pr",
       "number": 53166,
@@ -386653,16 +386667,6 @@ window.BOARD_INDEX = {
       "is_community": true,
       "mine": false,
       "is_cmdpal": false,
-      "track": null,
-      "stage": null,
-      "owes": "us",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": false,
-      "agent_status": "none",
-      "issue_type": null,
-      "proposed_open": 0,
-      "primary_action": null,
       "labels": [
         "Needs-Author-Feedback",
         "Product-Settings"
@@ -386671,10 +386675,6 @@ window.BOARD_INDEX = {
       "created_at": "2026-12-26T21:07:34Z",
       "updated_at": "2026-12-26T21:07:58Z",
       "comments": 2,
-      "priority": null,
-      "review_decision": null,
-      "ci_state": null,
-      "merge_state": null,
       "assessment": {
         "policy": "pr-readiness-v3",
         "phase": "preflight",
@@ -386692,6 +386692,20 @@ window.BOARD_INDEX = {
       }
     },
     {
+      "track": null,
+      "stage": null,
+      "owes": "us",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": false,
+      "agent_status": "none",
+      "issue_type": null,
+      "proposed_open": 0,
+      "primary_action": null,
+      "priority": null,
+      "review_decision": null,
+      "ci_state": null,
+      "merge_state": null,
       "id": "pr-53164",
       "kind": "pr",
       "number": 53164,
@@ -386703,6 +386717,16 @@ window.BOARD_INDEX = {
       "is_community": false,
       "mine": false,
       "is_cmdpal": false,
+      "labels": [
+        "Product-Mouse Without Borders",
+        "Ready for review"
+      ],
+      "assignees": [],
+      "created_at": "2026-12-26T16:26:16Z",
+      "updated_at": "2026-12-26T17:03:59Z",
+      "comments": 0
+    },
+    {
       "track": null,
       "stage": null,
       "owes": "us",
@@ -386713,20 +386737,10 @@ window.BOARD_INDEX = {
       "issue_type": null,
       "proposed_open": 0,
       "primary_action": null,
-      "labels": [
-        "Product-Mouse Without Borders",
-        "Ready for review"
-      ],
-      "assignees": [],
-      "created_at": "2026-12-26T16:26:16Z",
-      "updated_at": "2026-12-26T17:03:59Z",
-      "comments": 0,
       "priority": null,
       "review_decision": null,
       "ci_state": null,
-      "merge_state": null
-    },
-    {
+      "merge_state": null,
       "id": "pr-53163",
       "kind": "pr",
       "number": 53163,
@@ -386738,6 +386752,15 @@ window.BOARD_INDEX = {
       "is_community": false,
       "mine": false,
       "is_cmdpal": false,
+      "labels": [
+        "Ready for review"
+      ],
+      "assignees": [],
+      "created_at": "2026-12-26T16:25:35Z",
+      "updated_at": "2026-12-26T17:55:18Z",
+      "comments": 1
+    },
+    {
       "track": null,
       "stage": null,
       "owes": "us",
@@ -386748,19 +386771,10 @@ window.BOARD_INDEX = {
       "issue_type": null,
       "proposed_open": 0,
       "primary_action": null,
-      "labels": [
-        "Ready for review"
-      ],
-      "assignees": [],
-      "created_at": "2026-12-26T16:25:35Z",
-      "updated_at": "2026-12-26T17:55:18Z",
-      "comments": 1,
       "priority": null,
       "review_decision": null,
       "ci_state": null,
-      "merge_state": null
-    },
-    {
+      "merge_state": null,
       "id": "pr-53156",
       "kind": "pr",
       "number": 53156,
@@ -386772,6 +386786,15 @@ window.BOARD_INDEX = {
       "is_community": true,
       "mine": false,
       "is_cmdpal": false,
+      "labels": [
+        "Product-Keyboard Manager"
+      ],
+      "assignees": [],
+      "created_at": "2026-12-26T00:26:57Z",
+      "updated_at": "2026-12-26T00:27:22Z",
+      "comments": 1
+    },
+    {
       "track": null,
       "stage": null,
       "owes": "us",
@@ -386782,19 +386805,10 @@ window.BOARD_INDEX = {
       "issue_type": null,
       "proposed_open": 0,
       "primary_action": null,
-      "labels": [
-        "Product-Keyboard Manager"
-      ],
-      "assignees": [],
-      "created_at": "2026-12-26T00:26:57Z",
-      "updated_at": "2026-12-26T00:27:22Z",
-      "comments": 1,
       "priority": null,
       "review_decision": null,
       "ci_state": null,
-      "merge_state": null
-    },
-    {
+      "merge_state": null,
       "id": "pr-53154",
       "kind": "pr",
       "number": 53154,
@@ -386806,6 +386820,16 @@ window.BOARD_INDEX = {
       "is_community": true,
       "mine": false,
       "is_cmdpal": true,
+      "labels": [
+        "Product-Command Palette",
+        "Ready for review"
+      ],
+      "assignees": [],
+      "created_at": "2026-12-25T22:31:34Z",
+      "updated_at": "2026-12-25T23:15:51Z",
+      "comments": 1
+    },
+    {
       "track": null,
       "stage": null,
       "owes": "us",
@@ -386816,20 +386840,10 @@ window.BOARD_INDEX = {
       "issue_type": null,
       "proposed_open": 0,
       "primary_action": null,
-      "labels": [
-        "Product-Command Palette",
-        "Ready for review"
-      ],
-      "assignees": [],
-      "created_at": "2026-12-25T22:31:34Z",
-      "updated_at": "2026-12-25T23:15:51Z",
-      "comments": 1,
       "priority": null,
       "review_decision": null,
       "ci_state": null,
-      "merge_state": null
-    },
-    {
+      "merge_state": null,
       "id": "pr-53151",
       "kind": "pr",
       "number": 53151,
@@ -386841,6 +386855,16 @@ window.BOARD_INDEX = {
       "is_community": false,
       "mine": false,
       "is_cmdpal": true,
+      "labels": [
+        "Product-Command Palette",
+        "Ready for review"
+      ],
+      "assignees": [],
+      "created_at": "2026-12-25T18:32:28Z",
+      "updated_at": "2026-12-25T18:38:20Z",
+      "comments": 0
+    },
+    {
       "track": null,
       "stage": null,
       "owes": "us",
@@ -386851,20 +386875,10 @@ window.BOARD_INDEX = {
       "issue_type": null,
       "proposed_open": 0,
       "primary_action": null,
-      "labels": [
-        "Product-Command Palette",
-        "Ready for review"
-      ],
-      "assignees": [],
-      "created_at": "2026-12-25T18:32:28Z",
-      "updated_at": "2026-12-25T18:38:20Z",
-      "comments": 0,
       "priority": null,
       "review_decision": null,
       "ci_state": null,
-      "merge_state": null
-    },
-    {
+      "merge_state": null,
       "id": "pr-53150",
       "kind": "pr",
       "number": 53150,
@@ -386876,27 +386890,13 @@ window.BOARD_INDEX = {
       "is_community": true,
       "mine": false,
       "is_cmdpal": true,
-      "track": null,
-      "stage": null,
-      "owes": "us",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": false,
-      "agent_status": "none",
-      "issue_type": null,
-      "proposed_open": 0,
-      "primary_action": null,
       "labels": [
         "Product-Command Palette"
       ],
       "assignees": [],
       "created_at": "2026-12-25T14:01:28Z",
       "updated_at": "2026-12-25T14:01:54Z",
-      "comments": 1,
-      "priority": null,
-      "review_decision": null,
-      "ci_state": null,
-      "merge_state": null
+      "comments": 1
     }
   ],
   "investigation_numbers": [
@@ -386909,7 +386909,6 @@ window.BOARD_INDEX = {
     53004,
     53007
   ],
-  "pr_inventory_updated_at": "2026-12-27T01:11:28.8637538+00:00",
   "assessment_numbers": [
     52977,
     52951,
@@ -387040,7 +387039,8 @@ window.BOARD_INDEX = {
     53123,
     53142,
     53147,
-    53166,
-    53167
-  ]
+    53167,
+    53166
+  ],
+  "pr_inventory_updated_at": "2026-12-27T01:19:27.8513680+00:00"
 };
