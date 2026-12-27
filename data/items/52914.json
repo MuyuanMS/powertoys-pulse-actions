@@ -6,15 +6,63 @@
   "title": "Add unix timestamp",
   "url": "https://github.com/microsoft/PowerToys/pull/52914",
   "track": "review",
-  "stage": "review_in_progress",
+  "stage": "review_findings",
   "owes": "us",
   "pending_author": false,
-  "generated_at": "2026-12-27T02:37:50.3992722+00:00",
-  "evaluated_at": "2026-12-27T02:37:50.3992722+00:00",
+  "generated_at": "2026-12-27T02:55:47.8280640+00:00",
+  "evaluated_at": "2026-12-27T02:55:47.8280640+00:00",
   "source_updated_at": "2026-12-25T13:59:10Z",
   "head_sha": "0accc827b693eb1e46e5e61c123097d81187f77f",
   "needs_revalidation": true,
-  "proposed_comments": [],
-  "actions": [],
+  "proposed_comments": [
+    {
+      "id": "make-utc-availability-explicit",
+      "kind": "inline",
+      "title": "Make omitted UTC input explicit",
+      "severity": "low",
+      "path": "src/modules/powerrename/lib/PowerRenameInterfaces.h",
+      "line": 70,
+      "side": "RIGHT",
+      "in_diff": true,
+      "body": "### Make omitted UTC input explicit\n\n**Severity:** `low`\n\nNonblocking: `utcFileTime = {}` makes an omitted UTC value indistinguishable from a real 1601 timestamp, and the regex layer forwards that value as present. The production `DoRename` caller already supplies the original UTC value, while the existing one-argument tests use local-date tokens, so this is not a demonstrated current rename failure.\n\nConsider requiring the UTC argument and updating the remaining test callers, or representing UTC availability separately while preserving the existing local-token behavior. Add a regression for the chosen omitted-input contract so a future `$TS` caller cannot silently use a fabricated UTC instant.",
+      "confidence": {
+        "score": 92,
+        "rationale": "The default zero FILETIME is a real timestamp, not absence. Production supplies UTC explicitly; this is a defensive contract improvement, not an observed production failure."
+      }
+    },
+    {
+      "id": "optional-test-original-file-time-pipeline",
+      "kind": "inline",
+      "title": "Cover original file-time propagation in a companion test",
+      "severity": "low",
+      "path": "src/modules/powerrename/unittests/PowerRenameRegExTests.cpp",
+      "line": 185,
+      "side": "RIGHT",
+      "in_diff": true,
+      "body": "### Cover the original file-time pipeline\n\n**Severity:** `low`\n\nNonblocking: the new repeated-hour test correctly checks that `PutFileTime` distinguishes the same local fields with different UTC values, but supplies those UTC values directly. Consider a companion test through `CPowerRenameItem::GetTime` and `DoRename`, so a future regression that drops the original file time before the regex layer is also caught. The current pipeline does preserve it; this is additional coverage, not a remaining UTC defect.",
+      "confidence": {
+        "score": 92,
+        "rationale": "The changed repeated-hour test injects FILETIME at PutFileTime; it does not exercise GetTime and DoRename propagation. The current production pipeline visibly preserves UTC."
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "post-review-52914-optional",
+      "type": "post_review",
+      "label": "Post two nonblocking API and test-coverage suggestions",
+      "primary": true,
+      "review": {
+        "event": "COMMENT",
+        "head_sha": "0accc827b693eb1e46e5e61c123097d81187f77f",
+        "repository": "microsoft/PowerToys",
+        "pr": 52914,
+        "comment_ids": [
+          "make-utc-availability-explicit",
+          "optional-test-original-file-time-pipeline"
+        ]
+      }
+    }
+  ],
   "author_wait_evidence": []
 }

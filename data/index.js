@@ -982,7 +982,7 @@ window.BOARD_INDEX = {
       "created_at": "2026-12-17T04:55:58Z",
       "comments": 11,
       "track": "review",
-      "stage": "review_in_progress",
+      "stage": "review_findings",
       "owes": "us",
       "pending_author": false,
       "waiting_since": null,
@@ -995,7 +995,7 @@ window.BOARD_INDEX = {
         "Product-PowerRename",
         "Ready for review"
       ],
-      "proposed_open": 0,
+      "proposed_open": 2,
       "primary_action": null,
       "assessment": {
         "policy": "pr-readiness-v3",
