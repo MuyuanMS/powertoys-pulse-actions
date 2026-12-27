@@ -2,52 +2,58 @@
   "schema_version": 1,
   "policy": "pr-readiness-v3",
   "phase": "preflight",
-  "head_sha": "89e876182eead26184412965749a5b2a34cf2857",
-  "assessed_at": "2026-12-25T09:30:51.6682362+00:00",
-  "source_updated_at": "2026-12-25T08:22:55Z",
+  "head_sha": "0accc827b693eb1e46e5e61c123097d81187f77f",
+  "assessed_at": "2026-12-27T02:08:45.0887748+00:00",
+  "source_updated_at": "2026-12-25T13:59:10Z",
   "decision": "awaiting_review",
   "maintainer_summary": null,
   "dimensions": {
     "feature_behavior": {
       "score": 4,
-      "rationale": "Epoch seconds/milliseconds are a bounded extension of established file-time tokens, directly matching issue #51302 and the scoped maintainer preference to accept the feature. Fresh review 6505891297 requests accurate UTC timestamps while explicitly preserving existing local date/time behavior. This is a concrete implementation correction within the accepted scope, not a material unanswered product-direction decision. The earlier empty approval is not implementation proof; the later changes-requested body is substantive and controls the current discussion.",
+      "rationale": "Epoch seconds/milliseconds extend established file-time replacement tokens and match issue #51302. The scoped maintainer preference to accept this small feature, conditioned on preserving existing behavior, supersedes the earlier feature-acceptance concern. Current source addresses the UTC/DST review by preserving the original UTC instant while retaining local date/time fields. Negative-epoch rounding and adjacent-token handling remain bounded implementation review details, not material unanswered product decisions. Source is the baseline; approval and author reports do not establish correctness.",
       "evidence": [
         "https://github.com/microsoft/PowerToys/issues/51302",
         "https://github.com/microsoft/PowerToys/pull/52914#issuecomment-7828941000",
-        "https://github.com/microsoft/PowerToys/blob/89e876182eead26184412965749a5b2a34cf2857/src/modules/powerrename/lib/Helpers.cpp#L507-L520",
-        "https://github.com/microsoft/PowerToys/pull/52914#pullrequestreview-6505891297"
+        "https://github.com/microsoft/PowerToys/blob/0accc827b693eb1e46e5e61c123097d81187f77f/src/modules/powerrename/lib/Helpers.cpp#L393-L520",
+        "https://github.com/microsoft/PowerToys/pull/52914#pullrequestreview-6505891297",
+        "https://github.com/microsoft/PowerToys/pull/52914#issuecomment-8067164308"
       ],
       "needed": null
     },
     "architecture": {
       "score": 4,
-      "rationale": "Exact pinned source still obtains UTC FILETIME, converts to local SYSTEMTIME in the item, and passes only those local fields through GetTime/PutFileTime before converting back for the new tokens. The new review correctly describes lost repeated-hour information and requests use of the original UTC instant. Preserving that information across the existing item/replacement pipeline is a bounded coordinated integration detail, not a new renderer, ownership boundary or unagreed redesign. No unanswered material architectural decision is established; this score does not resolve the defect or the review.",
+      "rationale": "The existing item/regex/replacement pipeline now carries original UTC FILETIME alongside the established local SYSTEMTIME. GetTime caches both, DoRename passes both, PutFileTime compares UTC as well as local values and ResetFileTime resets both, and GetDatedFileName uses UTC for epoch tokens only. This is a coordinated bounded correction inside established module ownership, not a new architectural boundary or unagreed redesign. No material unresolved ownership/contract decision is evidenced. Passing this dimension does not certify interface compatibility, compilation or native regression behavior.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/blob/89e876182eead26184412965749a5b2a34cf2857/src/modules/powerrename/lib/PowerRenameItem.cpp#L96-L134",
-        "https://github.com/microsoft/PowerToys/blob/89e876182eead26184412965749a5b2a34cf2857/src/modules/powerrename/lib/PowerRenameInterfaces.h#L70-L83",
-        "https://github.com/microsoft/PowerToys/blob/89e876182eead26184412965749a5b2a34cf2857/src/modules/powerrename/lib/Renaming.cpp#L126-L132",
-        "https://github.com/microsoft/PowerToys/pull/52914#pullrequestreview-6505891297"
+        "https://github.com/microsoft/PowerToys/blob/0accc827b693eb1e46e5e61c123097d81187f77f/src/modules/powerrename/lib/PowerRenameItem.cpp#L59-L136",
+        "https://github.com/microsoft/PowerToys/blob/0accc827b693eb1e46e5e61c123097d81187f77f/src/modules/powerrename/lib/PowerRenameInterfaces.h#L67-L83",
+        "https://github.com/microsoft/PowerToys/blob/0accc827b693eb1e46e5e61c123097d81187f77f/src/modules/powerrename/lib/Renaming.cpp#L126-L132",
+        "https://github.com/microsoft/PowerToys/blob/0accc827b693eb1e46e5e61c123097d81187f77f/src/modules/powerrename/lib/PowerRenameRegEx.cpp#L349-L376",
+        "https://github.com/microsoft/PowerToys/pull/52914#pullrequestreview-6505891297",
+        "https://github.com/microsoft/PowerToys/pull/52914#issuecomment-8067164308"
       ],
       "needed": null
     },
     "completeness": {
       "score": 4,
-      "rationale": "The complete five-file diff provides epoch conversion/substitution, UI cheat-sheet entries, localizable resources, spell-check integration and four focused tests. Existing file-time detection already recognizes $T; the unchanged pipeline supplies file time. The ordinary-path preview/on-disk report supports integration but not repeated-hour edge cases. The later review requests a localized DST regression and correction, not missing core foundations. Source still contains the UTC round trip, signed seconds division and consuming-prefix token passes; passing CI is recorded separately and does not prove their boundary behavior correct.",
+      "rationale": "The complete current diff integrates conversion and token substitution, original UTC transport/cache/reset, UI cheat-sheet entries, localizable resources and spell-check support. Existing $T detection loads file time; four focused helper tests and an added repeated-local-hour regex regression exercise the core outcome. The author acknowledges the UTC request and source supplies the requested distinction without changing legacy local tokens. Adjacent-token/negative-boundary corrections and additional test coverage are localized reviewable gaps, not absent core foundations. Tests, screenshots and native suggestions were not executed or compiled in this assessment; no source compiler failure is asserted.",
       "evidence": [
         "https://github.com/microsoft/PowerToys/pull/52914/files",
-        "https://github.com/microsoft/PowerToys/blob/89e876182eead26184412965749a5b2a34cf2857/src/modules/powerrename/lib/Helpers.cpp#L296-L319",
-        "https://github.com/microsoft/PowerToys/blob/89e876182eead26184412965749a5b2a34cf2857/src/modules/powerrename/unittests/HelpersTests.cpp#L833-L886",
-        "https://github.com/microsoft/PowerToys/pull/52914#issuecomment-7833587850",
-        "https://github.com/microsoft/PowerToys/pull/52914#pullrequestreview-6505891297"
+        "https://github.com/microsoft/PowerToys/blob/0accc827b693eb1e46e5e61c123097d81187f77f/src/modules/powerrename/lib/Helpers.cpp#L296-L319",
+        "https://github.com/microsoft/PowerToys/blob/0accc827b693eb1e46e5e61c123097d81187f77f/src/modules/powerrename/unittests/HelpersTests.cpp#L833-L885",
+        "https://github.com/microsoft/PowerToys/blob/0accc827b693eb1e46e5e61c123097d81187f77f/src/modules/powerrename/unittests/PowerRenameRegExTests.cpp#L185-L209",
+        "https://github.com/microsoft/PowerToys/pull/52914#issuecomment-8067164308",
+        "https://github.com/microsoft/PowerToys/pull/52914#issuecomment-8068105388"
       ],
       "needed": null
     },
     "volume": {
       "score": null,
-      "rationale": "Pending a qualified complete final current-head review bundle. The current availability-only artifact retains the posted UTC/DST obligation and has no active public proposals, but two corrections remain privately pending exact native validation; an incomplete review cannot establish zero final feedback. The complete retained discussion audit contains nine issue comments, two reviews, no inline comments or threads; composition provenance for the standalone UTC/DST review remains unknown. Historical unsupported validation exceptions were withdrawn, not converted into proof.",
+      "rationale": "Pending a genuine complete supported final review proposal payload matching this head/context. The public review is explicitly pending metadata with no executable proposals; private references retain two findings and three uncompiled native blocks, including a complete two-block atomic group, and are not final-volume proof. Complete discussion has eleven issue comments, two submitted reviews, zero inline comments and zero review threads. The old-head standalone UTC/DST request is source-addressed and acknowledged, not a new proposal or inferred thread resolution; its composition provenance remains unestablished. Neither empty public proposals nor retained reference counts prove final zero or final feedback volume.",
       "evidence": [
         "https://github.com/microsoft/PowerToys/pull/52914#pullrequestreview-6505891297",
-        "https://github.com/microsoft/PowerToys/pull/52914#pullrequestreview-6505851317"
+        "https://github.com/microsoft/PowerToys/pull/52914#issuecomment-8067164308",
+        "https://github.com/microsoft/PowerToys/pull/52914#pullrequestreview-6505851317",
+        "https://github.com/microsoft/PowerToys/pull/52914/files"
       ],
       "needed": null
     }
@@ -59,7 +65,7 @@
       "scope": [
         "behavior"
       ],
-      "evidence": "Explicit preference to accept this small feature for its real value, coupled with an expectation of no other behavior breakage. This is scoped feature acceptance, not approval of implementation, architecture, findings, or merge; a separate comment says review will follow later."
+      "evidence": "Explicit preference to accept the small feature for its real value with the expectation of no other behavior breakage. Scoped feature acceptance only, not implementation, architectural redesign, validation or merge approval."
     }
   ],
   "volume": null,

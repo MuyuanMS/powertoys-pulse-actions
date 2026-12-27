@@ -2,43 +2,42 @@
   "schema_version": 1,
   "policy": "pr-readiness-v3",
   "phase": "preflight",
-  "head_sha": "5cfe3979cffc64ef262bf72fadd87a86f436d370",
-  "assessed_at": "2026-12-25T08:48:54.2676366+00:00",
-  "source_updated_at": "2026-12-25T07:35:06Z",
+  "head_sha": "c24aac4f3e3699baa2c8d15f3803ac2fb44c6031",
+  "assessed_at": "2026-12-27T01:54:20.6812530+00:00",
+  "source_updated_at": "2026-12-26T05:07:36Z",
   "decision": "awaiting_review",
   "maintainer_summary": null,
   "dimensions": {
     "feature_behavior": {
       "score": 4,
-      "rationale": "The actual new-head delta moves activation-shortcut parsing into SettingsAPI while preserving the established Settings IsEmpty and Screen Ruler binding contracts. A nonzero valid key preserves the configured chord; all-false/code-zero returns no binding; missing, malformed, fractional/out-of-range and modifier-only values use the caller default. The module maps absence to an empty Hotkey without disabling itself. Scoped prior review establishes intended clearing/default behavior. The unchanged trace-setup and layout-dependent test obligations remain concrete bounded test details, not a material product-policy decision; they are not disposed by score 4.",
+      "rationale": "A bounded correction honors the established Settings IsEmpty representation: all modifiers false and code zero removes only the shortcut, not module enablement. The production parser preserves configured keys and caller-default fallback for missing, malformed and modifier-only values. Existing get_hotkeys already omits a zero key. Full discussion requests these existing-contract corrections, not a new behavior policy. The linked merged Color Picker/Text Extractor correction is corroborating scope, not invented scoped maintainer agreement; template checkboxes and self-reported builds are not relied on.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/blob/5cfe3979cffc64ef262bf72fadd87a86f436d370/src/settings-ui/Settings.UI.Library/HotkeySettings.cs#L236-L239",
-        "https://github.com/microsoft/PowerToys/blob/5cfe3979cffc64ef262bf72fadd87a86f436d370/src/common/SettingsAPI/settings_objects.cpp#L363-L402",
-        "https://github.com/microsoft/PowerToys/blob/5cfe3979cffc64ef262bf72fadd87a86f436d370/src/modules/MeasureTool/MeasureToolModuleInterface/dllmain.cpp#L34-L73",
-        "https://github.com/microsoft/PowerToys/pull/53012#pullrequestreview-6491008147",
-        "https://github.com/microsoft/PowerToys/pull/53012#pullrequestreview-6504856676"
+        "https://github.com/microsoft/PowerToys/blob/c24aac4f3e3699baa2c8d15f3803ac2fb44c6031/src/settings-ui/Settings.UI.Library/HotkeySettings.cs#L226-L239",
+        "https://github.com/microsoft/PowerToys/blob/c24aac4f3e3699baa2c8d15f3803ac2fb44c6031/src/common/SettingsAPI/settings_objects.cpp#L363-L405",
+        "https://github.com/microsoft/PowerToys/blob/c24aac4f3e3699baa2c8d15f3803ac2fb44c6031/src/modules/MeasureTool/MeasureToolModuleInterface/dllmain.cpp#L259-L274",
+        "https://github.com/microsoft/PowerToys/pull/53012#pullrequestreview-6491008147"
       ],
       "needed": null
     },
     "architecture": {
       "score": 4,
-      "rationale": "The delta adds a typed optional activation-shortcut accessor to the existing PowerToyValues settings abstraction and removes the module-local helper. Its documented direct-properties JSON shape and caller-supplied default keep settings interpretation in SettingsAPI and leave module Hotkey registration/ownership unchanged. The module now calls the actual shared parser exercised by CommonLib tests, resolving the earlier split-production/test-path concern. This is a bounded reuse/refactor inside the existing settings/module architecture, not a process, privilege, dependency or ownership redesign needing a new material decision. No maintainer architectural agreement or compiler pass is invented.",
+      "rationale": "The existing module interface consumes an additive, const PowerToyValues resolver with a caller-supplied default. The native tests invoke that same resolver, addressing the former test/production split. Registration, process ownership, Settings serialization and named-event activation boundaries remain intact. Moving parsing into existing SettingsAPI and local harness synchronization/cleanup choices are bounded implementation review, not a material unresolved architectural contract or a substantial replacement. No fresh architectural approval is inferred.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/blob/5cfe3979cffc64ef262bf72fadd87a86f436d370/src/common/SettingsAPI/settings_objects.h#L69-L107",
-        "https://github.com/microsoft/PowerToys/blob/5cfe3979cffc64ef262bf72fadd87a86f436d370/src/common/SettingsAPI/settings_objects.cpp#L363-L405",
-        "https://github.com/microsoft/PowerToys/blob/5cfe3979cffc64ef262bf72fadd87a86f436d370/src/modules/MeasureTool/MeasureToolModuleInterface/dllmain.cpp#L57-L73",
+        "https://github.com/microsoft/PowerToys/blob/c24aac4f3e3699baa2c8d15f3803ac2fb44c6031/src/common/SettingsAPI/settings_objects.h#L69-L109",
+        "https://github.com/microsoft/PowerToys/blob/c24aac4f3e3699baa2c8d15f3803ac2fb44c6031/src/common/SettingsAPI/settings_objects.cpp#L363-L405",
+        "https://github.com/microsoft/PowerToys/blob/c24aac4f3e3699baa2c8d15f3803ac2fb44c6031/src/modules/MeasureTool/MeasureToolModuleInterface/dllmain.cpp#L35-L76",
         "https://github.com/microsoft/PowerToys/pull/53012#discussion_r5052123880"
       ],
       "needed": null
     },
     "completeness": {
       "score": 4,
-      "rationale": "The production path is integrated through the shared SettingsAPI accessor. Removed module-local tests are replaced in the already-included CommonLib Settings.Tests.cpp with cases for explicit clear, custom/max-byte, missing caller-default/nullopt, each modifier-only input and malformed JSON values. These test the parser now used by the DLL, rather than retaining duplicate resolution logic. The existing enabled-module clear/restart/persistence/named-event UI regression is byte-identical. Its trace-level setup and default-key/layout obligations remain unfixed localized test robustness/conditional defects, not evidence that the core outcome or integration is absent. No executable/compiler result is claimed, and missing current-head cloud analysis does not change this independent source assessment.",
+      "rationale": "The production path and integrated existing native test suite implement cleared, configured, missing, modifier-only and malformed shortcut handling. The enabled UI regression includes a default-key positive control, immediate and restarted negative controls, persisted/UI clear assertions and a named-event positive control. Current setup snapshots trace logging before session startup, normal teardown restores snapshots, and the restart case uses fixed virtual-key chords without reading localized HelpText. The two latest posted obligations have corresponding source changes. Initialization-failure restoration remains an unverified local cleanup concern, not evidence of missing core foundations or a material direction decision. This score does not certify compilation, setup-failure execution, runtime success or merge readiness.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/blob/5cfe3979cffc64ef262bf72fadd87a86f436d370/src/common/UnitTests-CommonLib/Settings.Tests.cpp#L265-L337",
-        "https://github.com/microsoft/PowerToys/blob/5cfe3979cffc64ef262bf72fadd87a86f436d370/src/common/UnitTests-CommonLib/UnitTests-CommonLib.vcxproj#L40-L47",
-        "https://github.com/microsoft/PowerToys/blob/5cfe3979cffc64ef262bf72fadd87a86f436d370/src/modules/MeasureTool/Tests/ScreenRuler.UITests/TestShortcutActivation.cs#L125-L186",
-        "https://github.com/microsoft/PowerToys/blob/5cfe3979cffc64ef262bf72fadd87a86f436d370/src/modules/MeasureTool/Tests/ScreenRuler.UITests/TestHelper.cs#L207-L226",
+        "https://github.com/microsoft/PowerToys/blob/c24aac4f3e3699baa2c8d15f3803ac2fb44c6031/src/common/UnitTests-CommonLib/Settings.Tests.cpp#L265-L338",
+        "https://github.com/microsoft/PowerToys/blob/c24aac4f3e3699baa2c8d15f3803ac2fb44c6031/src/modules/MeasureTool/Tests/ScreenRuler.UITests/TestShortcutActivation.cs#L37-L95",
+        "https://github.com/microsoft/PowerToys/blob/c24aac4f3e3699baa2c8d15f3803ac2fb44c6031/src/modules/MeasureTool/Tests/ScreenRuler.UITests/TestShortcutActivation.cs#L143-L214",
+        "https://github.com/microsoft/PowerToys/blob/c24aac4f3e3699baa2c8d15f3803ac2fb44c6031/src/modules/MeasureTool/Tests/ScreenRuler.UITests/TestHelper.cs#L67-L89",
         "https://github.com/microsoft/PowerToys/pull/53012#discussion_r5053030113",
         "https://github.com/microsoft/PowerToys/pull/53012#discussion_r5053030117"
       ],
@@ -46,11 +45,10 @@
     },
     "volume": {
       "score": null,
-      "rationale": "The genuine matching new-head/current-context source-grounded awaiting-author bundle has zero new proposals or atomic groups and retains the two already-posted unfixed test obligations. Actual readiness proposal digest and strict review receipt are bound privately. Complete fresh discussion contains seven roots: two resolved and five physically unresolved. Automatic/manual provenance remains unestablished; neither source fixes nor outdated flags resolve old roots. Automatic-root count, combined volume and numerical final volume remain null. The third-request cap and absent matching current-head native analysis are private review-lane facts, not product findings or a direction-score gate.",
+      "rationale": "Pending a supported, final matching-head review proposal payload and complete duplicate/atomic-group binding. The current review is explicitly incomplete and contains neutral empty metadata, not a finalized zero-proposal review. An unverified cleanup reference is not an executable proposal. Complete discussion contains five physically unresolved roots whose automatic provenance is not established; source-addressed or outdated does not mean resolved. Final new and combined counts therefore remain unknown.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/pull/53012#pullrequestreview-6504856676",
-        "https://github.com/microsoft/PowerToys/pull/53012#discussion_r5053030113",
-        "https://github.com/microsoft/PowerToys/pull/53012#discussion_r5053030117"
+        "https://github.com/microsoft/PowerToys/pull/53012",
+        "https://github.com/microsoft/PowerToys/pull/53012#pullrequestreview-6504856676"
       ],
       "needed": null
     }
