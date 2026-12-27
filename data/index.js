@@ -997,12 +997,13 @@ window.BOARD_INDEX = {
       ],
       "proposed_open": 2,
       "primary_action": null,
+      "needs_revalidation": true,
       "assessment": {
         "policy": "pr-readiness-v3",
         "phase": "preflight",
         "decision": "awaiting_review",
         "head_sha": "0accc827b693eb1e46e5e61c123097d81187f77f",
-        "assessed_at": "2026-12-27T02:08:45.0887748+00:00",
+        "assessed_at": "2026-12-27T03:06:13.4275639+00:00",
         "source_updated_at": "2026-12-25T13:59:10Z",
         "scores": {
           "feature_behavior": 4,
@@ -1011,8 +1012,7 @@ window.BOARD_INDEX = {
           "volume": null
         },
         "eligibility_scope": "standard"
-      },
-      "needs_revalidation": true
+      }
     },
     {
       "issue_type": null,
