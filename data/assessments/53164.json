@@ -3,52 +3,55 @@
   "policy": "pr-readiness-v3",
   "phase": "post_review",
   "head_sha": "f08ecc0864af899e069856d9e6123f3f5e4d8c7f",
-  "assessed_at": "2026-12-27T02:29:46.1266496+00:00",
-  "source_updated_at": "2026-12-26T17:03:59Z",
+  "assessed_at": "2026-12-28T01:09:04.8237345+00:00",
+  "source_updated_at": "2026-12-27T09:14:37Z",
   "decision": "nothing_to_post",
   "proposal_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
   "maintainer_summary": null,
   "dimensions": {
     "feature_behavior": {
       "score": 4,
-      "rationale": "Within the established service-mode contract: LocalSystem launches the helper as the current session user, while ordinary users retain direct launch. SID classification replaces locale-dependent account-name matching, consistent with the existing clipboard server user-SID restriction and settings IPC identity logic. The reporter later corrected that the service was stopped, so this scoped correction is not proof that every symptom in issue 53065 is resolved; that diagnostic limitation does not introduce an unsettled product policy.",
+      "rationale": "The scoped correction stays within established behavior: identify LocalSystem by process-primary SID, launch its clipboard helper as the application session user, and keep ordinary-user direct launch. The current description adds author-supplied Settings/New key/Refresh connections media, not a new supported behavior policy or independent proof that the complete clipboard incident is solved. The reporter explicitly corrected the service to stopped; that counterevidence remains unresolved incident context rather than a reason to invent a product-direction hold.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/blob/f08ecc0864af899e069856d9e6123f3f5e4d8c7f/src/modules/MouseWithoutBorders/App/Core/Launch.cs#L138-L194",
-        "https://github.com/microsoft/PowerToys/blob/f08ecc0864af899e069856d9e6123f3f5e4d8c7f/src/modules/MouseWithoutBorders/App/Class/IClipboardHelper.cs#L188-L216",
-        "https://github.com/microsoft/PowerToys/blob/f08ecc0864af899e069856d9e6123f3f5e4d8c7f/src/modules/MouseWithoutBorders/App/Class/Program.cs#L565-L614",
-        "https://github.com/microsoft/PowerToys/issues/53065#issuecomment-8089996084"
+        "https://github.com/microsoft/PowerToys/blob/f08ecc0864af899e069856d9e6123f3f5e4d8c7f/src/modules/MouseWithoutBorders/App/Core/Launch.cs#L138-L215",
+        "https://github.com/microsoft/PowerToys/blob/f08ecc0864af899e069856d9e6123f3f5e4d8c7f/src/modules/MouseWithoutBorders/App/Core/Helper.cs#L449-L529",
+        "https://github.com/microsoft/PowerToys/issues/53065#issuecomment-8089996084",
+        "https://github.com/microsoft/PowerToys/pull/53164"
       ],
       "needed": null
     },
     "architecture": {
       "score": 4,
-      "rationale": "Uses the established Launch, Helper and NativeMethods boundaries, existing process-primary-token/SID patterns, and the existing WTS current-session token plus CreateProcessAsUser path. Unicode marshaling, explicit return checks, show-window flags, environment handling and native-resource cleanup are bounded interop implementation choices within the accepted process/session ownership, not a new shared ownership or privilege architecture. Fresh approval is not required to establish this baseline; no independent architectural agreement is invented.",
+      "rationale": "Retains the existing Launch/Helper/NativeMethods and service-to-application session ownership. Worker launches the application with a primary token from winlogon in the target session, including an explicitly requested alternate session; the application then calls Launch using its own session. The session-0 objection does not describe this call chain. SID routing, Unicode interop, return handling and resource cleanup are bounded implementation review details within that contract, not a materially unagreed redesign. No fresh architectural agreement is invented.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/blob/f08ecc0864af899e069856d9e6123f3f5e4d8c7f/src/modules/MouseWithoutBorders/App/Core/Launch.cs#L140-L338",
-        "https://github.com/microsoft/PowerToys/blob/f08ecc0864af899e069856d9e6123f3f5e4d8c7f/src/modules/MouseWithoutBorders/App/Class/NativeMethods.cs#L230-L275",
-        "https://github.com/microsoft/PowerToys/blob/f08ecc0864af899e069856d9e6123f3f5e4d8c7f/src/modules/MouseWithoutBorders/App/Class/Program.cs#L527-L539",
-        "https://github.com/microsoft/PowerToys/pull/53164/files"
+        "https://github.com/microsoft/PowerToys/blob/f08ecc0864af899e069856d9e6123f3f5e4d8c7f/src/modules/MouseWithoutBorders/App/Service/Worker.cs#L53-L97",
+        "https://github.com/microsoft/PowerToys/blob/f08ecc0864af899e069856d9e6123f3f5e4d8c7f/src/modules/MouseWithoutBorders/App/Service/NativeMethods.cs#L259-L349",
+        "https://github.com/microsoft/PowerToys/blob/f08ecc0864af899e069856d9e6123f3f5e4d8c7f/src/modules/MouseWithoutBorders/App/Core/Helper.cs#L310-L318",
+        "https://github.com/microsoft/PowerToys/blob/f08ecc0864af899e069856d9e6123f3f5e4d8c7f/src/modules/MouseWithoutBorders/App/Core/Launch.cs#L138-L338"
       ],
       "needed": null
     },
     "completeness": {
       "score": 4,
-      "rationale": "The core correction is wired into production startup classification, helper process launch and username resolution; native declarations and cleanup are implemented, not scaffold. The existing helper caller remains connected to Launch. Added MSTest cases cover process-primary SID, SYSTEM/non-SYSTEM dispatch, localized fallback names and empty username lookup within the existing integrated unit-test project. Actual service/desktop native execution and full resolution of the corrected non-service report remain unverified; these localized validation/diagnostic questions are not evidence that the core scoped implementation or essential integration is missing. Author-reported builds and private review rounds are not independent validation.",
+      "rationale": "Core production integration is present in startup identity, helper routing and username resolution, with updated native declarations/cleanup and integrated focused identity tests. It is not scaffold or missing essential implementation. The current media captions and author build/test/private-review claims are not independent validation and do not establish service-mode, localized-Windows or multi-PC runtime success, nor full resolution of the corrected non-service report. These bounded validation/diagnostic limitations do not establish missing core foundations or justify promoting source-scoped completeness to full runtime certification.",
       "evidence": [
         "https://github.com/microsoft/PowerToys/blob/f08ecc0864af899e069856d9e6123f3f5e4d8c7f/src/modules/MouseWithoutBorders/App/Class/Program.cs#L75-L79",
         "https://github.com/microsoft/PowerToys/blob/f08ecc0864af899e069856d9e6123f3f5e4d8c7f/src/modules/MouseWithoutBorders/App/Core/Helper.cs#L310-L318",
         "https://github.com/microsoft/PowerToys/blob/f08ecc0864af899e069856d9e6123f3f5e4d8c7f/src/modules/MouseWithoutBorders/App/Core/Helper.cs#L449-L529",
         "https://github.com/microsoft/PowerToys/blob/f08ecc0864af899e069856d9e6123f3f5e4d8c7f/src/modules/MouseWithoutBorders/MouseWithoutBorders.UnitTests/Core/LaunchIdentityTests.cs#L14-L159",
-        "https://github.com/microsoft/PowerToys/blob/f08ecc0864af899e069856d9e6123f3f5e4d8c7f/src/modules/MouseWithoutBorders/MouseWithoutBorders.UnitTests/MouseWithoutBorders.UnitTests.csproj#L1-L36",
-        "https://github.com/microsoft/PowerToys/issues/53065#issuecomment-8089996084"
+        "https://github.com/microsoft/PowerToys/issues/53065#issuecomment-8089996084",
+        "https://github.com/microsoft/PowerToys/pull/53164"
       ],
       "needed": null
     },
     "volume": {
       "score": 5,
-      "rationale": "The actual complete matching-head review has zero proposed inline or standalone findings. All pages of current upstream issue comments, submitted reviews, inline comments and review threads contain zero entries, so there are zero existing unresolved automatic roots and a combined volume of zero. The fork cloud review originally returned one finding that was conclusively counterevidenced and its fork thread resolved; it is not an upstream root or a retained proposal. This volume assessment does not certify runtime behavior or resolution of the separately corrected non-service report.",
+      "rationale": "Fresh current-context adjudication of the actual complete matching-head proposal payload retains zero inline or standalone findings. Newly paginated upstream issue comments, submitted reviews, inline comments and review threads all have zero entries, so there are zero existing unresolved automatic roots and combined count zero. The earlier cloud session-0 finding remains source-counterevidenced and its fork-only thread is resolved; linked-issue automated triage is not a PR root. This count is scoped feedback metadata, not a claim that the cloud originally returned zero findings, that UI/runtime behavior is certified, or that the whole incident is resolved.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/pull/53164"
+        "https://github.com/microsoft/PowerToys/pull/53164",
+        "https://github.com/microsoft/PowerToys/blob/f08ecc0864af899e069856d9e6123f3f5e4d8c7f/src/modules/MouseWithoutBorders/App/Service/Worker.cs#L53-L97",
+        "https://github.com/microsoft/PowerToys/blob/f08ecc0864af899e069856d9e6123f3f5e4d8c7f/src/modules/MouseWithoutBorders/App/Service/NativeMethods.cs#L259-L349",
+        "https://github.com/microsoft/PowerToys/issues/53065#issuecomment-7987053382"
       ],
       "needed": null
     }

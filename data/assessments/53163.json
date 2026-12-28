@@ -1,67 +1,62 @@
 {
   "schema_version": 1,
   "policy": "pr-readiness-v3",
-  "phase": "post_review",
-  "head_sha": "ce5d427562e632d41f21cab1d875148331e44f70",
-  "assessed_at": "2026-12-27T02:30:28.7926363+00:00",
-  "source_updated_at": "2026-12-26T17:55:18Z",
-  "decision": "nothing_to_post",
-  "proposal_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+  "phase": "preflight",
+  "head_sha": "09ad1c8dee9170c18047bf9b80ec1a6d5d3ee6fd",
+  "assessed_at": "2026-12-28T01:19:55.8189530+00:00",
+  "source_updated_at": "2026-12-27T15:47:58Z",
+  "decision": "awaiting_review",
+  "proposal_digest": null,
   "maintainer_summary": null,
   "dimensions": {
     "feature_behavior": {
       "score": 4,
-      "rationale": "Extends verification of the existing Light Switch module, not its shipped product behavior. The checklist covers established enablement, scheduling, theme targets, CLI, and integration paths; lifecycle reads retain the existing Boolean-or-explicit-error contract while bounding empty/malformed reads. Remaining observer, retry, and restoration correctness questions are localized review details, not a material unresolved product direction. No new maintainer agreement is inferred.",
+      "rationale": "Current source adds verification of established Light Switch enablement, scheduling, theme targets, shortcuts, CLI and notifications; it does not change shipped product behavior. The changed disable expectation now matches the existing 1500 ms wait/TerminateProcess implementation rather than imposing graceful shutdown. Lifecycle observation preserves Boolean-or-explicit-error semantics with bounded transient parse retries. Checklist narrowing changes coverage, not the supported product contract. Ordinary observer/cleanup defects remain review details; no new scoped maintainer agreement is inferred.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/blob/ce5d427562e632d41f21cab1d875148331e44f70/.github/skills/powertoys-verification/references/release-checklist/light-switch.md#L29-L207",
-        "https://github.com/microsoft/PowerToys/blob/ce5d427562e632d41f21cab1d875148331e44f70/.github/skills/powertoys-verification/scripts/pt-module-lifecycle.ps1#L203-L233",
-        "https://github.com/microsoft/PowerToys/blob/bc4e1883ba70751c937d0da3dc10166436ded72b/.github/skills/powertoys-verification/scripts/pt-module-lifecycle.ps1#L203-L210"
+        "https://github.com/microsoft/PowerToys/blob/09ad1c8dee9170c18047bf9b80ec1a6d5d3ee6fd/.github/skills/powertoys-verification/references/release-checklist/light-switch.md#L29-L158",
+        "https://github.com/microsoft/PowerToys/blob/09ad1c8dee9170c18047bf9b80ec1a6d5d3ee6fd/src/modules/LightSwitch/LightSwitchModuleInterface/dllmain.cpp#L344-L370",
+        "https://github.com/microsoft/PowerToys/blob/09ad1c8dee9170c18047bf9b80ec1a6d5d3ee6fd/.github/skills/powertoys-verification/scripts/pt-module-lifecycle.ps1#L203-L233",
+        "https://github.com/microsoft/PowerToys/blob/bc4e1883ba70751c937d0da3dc10166436ded72b/.github/skills/powertoys-verification/scripts/pt-module-lifecycle.ps1#L203-L210",
+        "https://github.com/microsoft/PowerToys/pull/53163#discussion_r5065469416"
       ],
       "needed": null
     },
     "architecture": {
       "score": 4,
-      "rationale": "Follows the existing module-profile/checklist catalogs and shared resource-plan, cleanup-plan, and lifecycle helpers. The template adds Light Switch to the same aligned-run gate used by existing modules, and retries stay inside the existing settings observer rather than changing process, credential, or service ownership. Conditional recovery plans and host-specific blocks are bounded implementation review within that architecture, not evidence that a new architectural contract is unsettled.",
+      "rationale": "Follows the existing module-profile/catalog and frozen-checklist template architecture. Light Switch joins the established ResourcePlan/CleanupPlan gate; the complete Resident lifecycle declaration uses existing helper ownership and event contracts. Retry logic stays in the settings observer with immediate file/schema failures, not a new process or privilege boundary. Simplified PowerDisplay recovery is delegated to the existing companion profile; unsupported fixtures retain explicit blocks. Cleanup adequacy and precise recovery wording remain bounded implementation review, not a material unresolved architectural redesign.",
       "evidence": [
+        "https://github.com/microsoft/PowerToys/blob/09ad1c8dee9170c18047bf9b80ec1a6d5d3ee6fd/.github/skills/powertoys-verification/templates/verification-run.ps1#L49-L70",
         "https://github.com/microsoft/PowerToys/blob/bc4e1883ba70751c937d0da3dc10166436ded72b/.github/skills/powertoys-verification/templates/verification-run.ps1#L49-L70",
-        "https://github.com/microsoft/PowerToys/blob/ce5d427562e632d41f21cab1d875148331e44f70/.github/skills/powertoys-verification/templates/verification-run.ps1#L49-L70",
-        "https://github.com/microsoft/PowerToys/blob/ce5d427562e632d41f21cab1d875148331e44f70/.github/skills/powertoys-verification/references/modules/light-switch.md#L133-L178",
-        "https://github.com/microsoft/PowerToys/blob/ce5d427562e632d41f21cab1d875148331e44f70/.github/skills/powertoys-verification/references/guides/session-safety.md#L15-L25"
+        "https://github.com/microsoft/PowerToys/blob/09ad1c8dee9170c18047bf9b80ec1a6d5d3ee6fd/.github/skills/powertoys-verification/references/modules/light-switch.md#L96-L162",
+        "https://github.com/microsoft/PowerToys/blob/09ad1c8dee9170c18047bf9b80ec1a6d5d3ee6fd/.github/skills/powertoys-verification/references/guides/session-safety.md#L15-L25"
       ],
       "needed": null
     },
     "completeness": {
       "score": 4,
-      "rationale": "Core documentation and integration are present: an eight-section module profile, 18 scenarios with 47 required child assertions, catalog/index entries, aligned template registration, executable bounded retry logic, and corresponding lifecycle documentation. The final source addresses the discussion topics with explicit observation/restoration requirements and scoped unsupported-fixture blocks. Missing independently repeated live verification and focused retry tests are validation limits, not proof of missing foundations; this assessment does not certify runtime correctness or all historical fixes.",
+      "rationale": "Core current outcome is integrated: eight-section module profile, 12 scenarios/32 child assertions, matching index/catalog entries, mandatory template wiring, and executable/documented five-attempt retry. Independently inspected the three-commit delta from the old head: six newly introduced cases and 15 child assertions were pruned, and PowerDisplay coverage is now notification-only rather than hardware-application proof. This does not remove baseline existing discovered tests or make the core mostly scaffold, but narrower crash/permission/OS/hardware coverage and restoration details are localized gaps, not certified complete coverage. The observed historical held review on crash prevention/UI restoration remains for exact-head review; its unspecific prose is not evidence of missing substantial foundations. No runtime or original-override recovery pass is claimed.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/blob/ce5d427562e632d41f21cab1d875148331e44f70/.github/skills/powertoys-verification/references/modules/light-switch.md#L1-L202",
+        "https://github.com/microsoft/PowerToys/blob/09ad1c8dee9170c18047bf9b80ec1a6d5d3ee6fd/.github/skills/powertoys-verification/references/modules/light-switch.md#L1-L198",
+        "https://github.com/microsoft/PowerToys/blob/09ad1c8dee9170c18047bf9b80ec1a6d5d3ee6fd/.github/skills/powertoys-verification/references/release-checklist/light-switch.md#L26-L158",
+        "https://github.com/microsoft/PowerToys/blob/09ad1c8dee9170c18047bf9b80ec1a6d5d3ee6fd/.github/skills/powertoys-verification/references/release-checklist/index.md#L19-L24",
+        "https://github.com/microsoft/PowerToys/blob/09ad1c8dee9170c18047bf9b80ec1a6d5d3ee6fd/.github/skills/powertoys-verification/references/guides/module-lifecycle.md#L30-L43",
         "https://github.com/microsoft/PowerToys/blob/ce5d427562e632d41f21cab1d875148331e44f70/.github/skills/powertoys-verification/references/release-checklist/light-switch.md#L29-L207",
-        "https://github.com/microsoft/PowerToys/blob/ce5d427562e632d41f21cab1d875148331e44f70/.github/skills/powertoys-verification/references/release-checklist/index.md#L19-L24",
-        "https://github.com/microsoft/PowerToys/blob/ce5d427562e632d41f21cab1d875148331e44f70/.github/skills/powertoys-verification/references/guides/module-lifecycle.md#L30-L43",
-        "https://github.com/microsoft/PowerToys/pull/53163#discussion_r5062004225"
+        "https://github.com/microsoft/PowerToys/pull/53163#pullrequestreview-6520412862"
       ],
       "needed": null
     },
     "volume": {
-      "score": 5,
-      "rationale": "Actual complete matching-head strict review has zero active proposed comments and no independent overall-body finding. Fully paginated live upstream discussion contains 42 automatic roots, 42 explicitly resolved, and 0 unresolved. Historical automated overviews repeat those roots; author replies and intake notices add no independent findings. Combined final volume is 0, not an inferred clean-review count.",
+      "score": null,
+      "rationale": "Pending the complete actual matching-head proposal bundle and binding digest. Fresh fully paginated discussion has 43 roots/86 comments, 43 explicitly resolved and 0 unresolved automatic roots. The historical top-level needs-a-closer-look block on crash-prevention coverage and UI restoration is retained for adjudication, not treated as clean approval. Current review lane remains incomplete; old approval/digest cannot transfer. Null is not zero proposed feedback.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/pull/53163#pullrequestreview-6516169855",
-        "https://github.com/microsoft/PowerToys/pull/53163#discussion_r5062004123",
-        "https://github.com/microsoft/PowerToys/pull/53163#discussion_r5062004225"
+        "https://github.com/microsoft/PowerToys/pull/53163#pullrequestreview-6520412862",
+        "https://github.com/microsoft/PowerToys/pull/53163#discussion_r5065469416"
       ],
       "needed": null
     }
   },
   "agreements": [],
-  "volume": {
-    "raw_proposed": 0,
-    "distinct_new": 0,
-    "existing_unresolved_automatic": 0,
-    "combined": 0,
-    "proposals": [],
-    "existing_comments": []
-  },
+  "volume": null,
   "number": 53163,
   "kind": "pr_assessment"
 }
