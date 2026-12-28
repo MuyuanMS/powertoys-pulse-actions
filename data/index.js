@@ -3818,8 +3818,19 @@ window.BOARD_INDEX = {
       "updated_at": "2026-12-28T01:15:57Z",
       "comments": 5,
       "assessment": {
-        "policy": "pr-readiness-v1",
-        "decision": "needs_revalidation"
+        "policy": "pr-readiness-v3",
+        "phase": "preflight",
+        "decision": "awaiting_review",
+        "head_sha": "8a6146bd7b4262d689e61a1e95cec4bfde6e5111",
+        "assessed_at": "2026-12-28T01:37:39.762077+00:00",
+        "source_updated_at": "2026-12-28T01:15:57Z",
+        "scores": {
+          "feature_behavior": 4,
+          "architecture": 5,
+          "completeness": 4,
+          "volume": null
+        },
+        "eligibility_scope": "standard"
       }
     },
     {
@@ -6879,8 +6890,19 @@ window.BOARD_INDEX = {
       "updated_at": "2026-12-27T19:41:52Z",
       "comments": 6,
       "assessment": {
-        "policy": "pr-readiness-v1",
-        "decision": "needs_revalidation"
+        "policy": "pr-readiness-v3",
+        "phase": "preflight",
+        "decision": "awaiting_review",
+        "head_sha": "c1eacf3219c645e9544721cda2eb8ba47d0f74c2",
+        "assessed_at": "2026-12-28T01:47:56.2644237+00:00",
+        "source_updated_at": "2026-12-27T19:41:52Z",
+        "scores": {
+          "feature_behavior": 5,
+          "architecture": 4,
+          "completeness": 4,
+          "volume": null
+        },
+        "eligibility_scope": "standard"
       }
     },
     {
@@ -8478,8 +8500,19 @@ window.BOARD_INDEX = {
       "updated_at": "2026-12-27T18:48:20Z",
       "comments": 5,
       "assessment": {
-        "policy": "pr-readiness-v1",
-        "decision": "needs_revalidation"
+        "policy": "pr-readiness-v3",
+        "phase": "post_review",
+        "decision": "eligible",
+        "head_sha": "6caf3c7bc1caf9aae6b2015119c10374b28f723b",
+        "assessed_at": "2026-12-28T01:47:53.0456090+00:00",
+        "source_updated_at": "2026-12-27T18:48:20Z",
+        "scores": {
+          "feature_behavior": 5,
+          "architecture": 4,
+          "completeness": 4,
+          "volume": 5
+        },
+        "eligibility_scope": "standard"
       }
     },
     {
@@ -386832,6 +386865,7 @@ window.BOARD_INDEX = {
     53004,
     53007
   ],
+  "pr_inventory_updated_at": "2026-12-28T01:40:58.0586859+00:00",
   "assessment_numbers": [
     52951,
     52935,
@@ -386961,6 +386995,5 @@ window.BOARD_INDEX = {
     53164,
     53163,
     53178
-  ],
-  "pr_inventory_updated_at": "2026-12-28T01:40:58.0586859+00:00"
+  ]
 };

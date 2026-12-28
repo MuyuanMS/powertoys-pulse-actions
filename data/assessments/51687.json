@@ -1,71 +1,62 @@
 {
   "schema_version": 1,
   "policy": "pr-readiness-v3",
-  "phase": "post_review",
-  "head_sha": "a1878b7bd5432f397853b70ee6e19b243c209b7a",
-  "assessed_at": "2026-12-18T03:57:26.0640148+00:00",
-  "source_updated_at": "2026-12-17T14:31:55Z",
-  "decision": "nothing_to_post",
-  "proposal_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-  "maintainer_summary": null,
+  "phase": "preflight",
+  "head_sha": "c1eacf3219c645e9544721cda2eb8ba47d0f74c2",
+  "assessed_at": "2026-12-28T01:47:56.2644237+00:00",
+  "source_updated_at": "2026-12-27T19:41:52Z",
+  "decision": "awaiting_review",
+  "maintainer_summary": "Both previously posted corrections are addressed in current source; this is not a clean approval or a completed no-action review. Three optional references and incomplete current-head review/native validation remain. The inline thread is still unresolved, but the author has replied and implemented its correction.",
   "dimensions": {
     "feature_behavior": {
       "score": 5,
-      "rationale": "Preserving valid autorun task delay and history corrects repeated recreation while retaining the existing startup configuration purpose.",
+      "rationale": "Restores established per-user autorun behavior: retain a valid scheduled task and its customized delay/history instead of unconditional recreation, as documented in #51463. Executable/run-level/logon-trigger/trust checks bound retention; trusted replacement carries the delay and new or untrusted replacements retain the existing default. Explicit disabling and startup Group Policy paths remain present. Optional trigger restrictions are not an established requirement to remove user customizations. No new behavior agreement is inferred from checklist, silence or CI commands.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/pull/51687",
-        "https://github.com/microsoft/PowerToys/pull/51687/files"
+        "https://github.com/microsoft/PowerToys/issues/51463",
+        "https://github.com/microsoft/PowerToys/blob/c1eacf3219c645e9544721cda2eb8ba47d0f74c2/src/runner/general_settings.cpp#L510-L561",
+        "https://github.com/microsoft/PowerToys/blob/c1eacf3219c645e9544721cda2eb8ba47d0f74c2/src/runner/auto_start_helper.cpp#L203-L242",
+        "https://github.com/microsoft/PowerToys/blob/c1eacf3219c645e9544721cda2eb8ba47d0f74c2/src/runner/auto_start_helper.cpp#L290-L292"
       ],
       "needed": null
     },
     "architecture": {
       "score": 4,
-      "rationale": "Existing Task Scheduler COM registration is reused after executable, run-level, trigger and trustee checks; no new startup mechanism is introduced.",
+      "rationale": "Keeps the existing runner-owned Task Scheduler COM and per-user registration architecture. The local header factors configuration/trust classification without changing scheduler, process ownership or privilege boundaries. Inherited allowed trustees now participate in the same intentional subset policy; unsupported ACEs fail closed. COM lookup reuse and diagnostic splitting remain bounded optional implementation feedback, not unresolved architectural decisions or proof of correctness.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/pull/51687",
-        "https://github.com/microsoft/PowerToys/pull/51687/files"
+        "https://github.com/microsoft/PowerToys/blob/c1eacf3219c645e9544721cda2eb8ba47d0f74c2/src/runner/auto_start_task.h#L12-L78",
+        "https://github.com/microsoft/PowerToys/blob/c1eacf3219c645e9544721cda2eb8ba47d0f74c2/src/runner/auto_start_helper.cpp#L76-L133",
+        "https://github.com/microsoft/PowerToys/blob/c1eacf3219c645e9544721cda2eb8ba47d0f74c2/src/runner/auto_start_helper.cpp#L203-L242",
+        "https://github.com/microsoft/PowerToys/pull/51687#issuecomment-8128850401"
       ],
       "needed": null
     },
     "completeness": {
       "score": 4,
-      "rationale": "Task reading/retention/recreation, settings call sites, project entries and regression test source are present. Inherited trustee and failed-deletion handling are localized reviewable gaps.",
+      "rationale": "Core retention/recreation, settings call-site integration, runner/header and test-project entries, and focused regression-test source are present. Current source addresses both posted corrections: inherited trustee inclusion and immediate logged cleanup on failed deletion. No substantial foundation is shown missing. Native compilation and test/runtime execution are not established here; author-reported runs are not independent validation. Remaining optional refinements and validation gaps do not by themselves prove an incomplete core outcome.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/pull/51687",
-        "https://github.com/microsoft/PowerToys/pull/51687/files"
+        "https://github.com/microsoft/PowerToys/blob/c1eacf3219c645e9544721cda2eb8ba47d0f74c2/src/runner/auto_start_helper.cpp#L203-L242",
+        "https://github.com/microsoft/PowerToys/blob/c1eacf3219c645e9544721cda2eb8ba47d0f74c2/src/runner/UnitTests/AutoStartTaskTests.cpp#L24-L125",
+        "https://github.com/microsoft/PowerToys/blob/c1eacf3219c645e9544721cda2eb8ba47d0f74c2/src/runner/UnitTests/UnitTests-Runner.vcxproj#L52-L71",
+        "https://github.com/microsoft/PowerToys/blob/c1eacf3219c645e9544721cda2eb8ba47d0f74c2/src/runner/runner.vcxproj#L80-L87",
+        "https://github.com/microsoft/PowerToys/pull/51687#discussion_r5068130106"
       ],
       "needed": null
     },
     "volume": {
-      "score": 5,
-      "rationale": "The actual matching-head neutral review has zero active proposals: both saved findings are already posted. Complete live discussion establishes two unresolved automatic roots: one standalone review finding and one inline thread root, each with explicit exact-head markers and canonical body matches. Combined volume is 0 new + 2 existing = 2, not zero. CI notices, trigger commands and the empty review wrapper add no findings.",
+      "score": null,
+      "rationale": "Final volume is pending, not zero. Complete live discussion contains one still-unresolved automatic inline root despite the applied correction, and a separately posted automatic standalone correction now addressed in source and author discussion. Three optional historical references (COM lookup reuse, baseline delay spelling and diagnostic detail) remain retained for current-head adjudication, not discarded to meet the budget. Neither a substantive matching-head cloud review nor a completed local review pass is established; the native test-data candidate is uncompiled. A complete validated proposal bundle and final duplicate/root inventory are required before assigning volume or declaring nothing to post.",
       "evidence": [
+        "https://github.com/microsoft/PowerToys/pull/51687#discussion_r4963740226",
         "https://github.com/microsoft/PowerToys/pull/51687#pullrequestreview-6345962183",
-        "https://github.com/microsoft/PowerToys/pull/51687#discussion_r4963740226"
+        "https://github.com/microsoft/PowerToys/pull/51687#issuecomment-8128850401",
+        "https://github.com/microsoft/PowerToys/blob/c1eacf3219c645e9544721cda2eb8ba47d0f74c2/src/runner/UnitTests/AutoStartTaskTests.cpp#L16-L19",
+        "https://github.com/microsoft/PowerToys/blob/c1eacf3219c645e9544721cda2eb8ba47d0f74c2/src/runner/auto_start_helper.cpp#L203-L242"
       ],
       "needed": null
     }
   },
   "agreements": [],
-  "volume": {
-    "raw_proposed": 0,
-    "distinct_new": 0,
-    "existing_unresolved_automatic": 2,
-    "combined": 2,
-    "proposals": [],
-    "existing_comments": [
-      {
-        "url": "https://github.com/microsoft/PowerToys/pull/51687#pullrequestreview-6345962183",
-        "is_resolved": false,
-        "automation_evidence": "Exact current-head powertoys-pulse finding marker and full canonical body match establish automatic provenance despite a human account. Independent standalone review finding; no author response, dismissal or resolving disposition in the complete discussion. Counted once outside reviewThreads."
-      },
-      {
-        "url": "https://github.com/microsoft/PowerToys/pull/51687#discussion_r4963740226",
-        "is_resolved": false,
-        "automation_evidence": "Exact current-head powertoys-pulse finding marker and full canonical body/anchor match establish automatic provenance despite a human account. Root (not reply) in live GraphQL thread with isResolved=false; counted once, independent of outdatedness."
-      }
-    ]
-  },
+  "volume": null,
   "number": 51687,
   "kind": "pr_assessment"
 }
