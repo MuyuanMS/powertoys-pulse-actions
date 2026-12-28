@@ -6,15 +6,14 @@
   "title": "Runner: stop recreating the autorun task on every launch",
   "url": "https://github.com/microsoft/PowerToys/pull/51687",
   "track": "review",
-  "stage": "awaiting_author",
-  "owes": "author",
-  "pending_author": true,
-  "waiting_since": "2026-12-17T14:31:52Z",
-  "generated_at": "2026-10-29T15:41:01.4321575+08:00",
+  "stage": "review_in_progress",
+  "owes": "reviewer",
+  "pending_author": false,
+  "generated_at": "2026-12-28T01:13:10.1094894+00:00",
   "evaluated_at": "2026-10-29T15:41:01.4322094+08:00",
-  "source_updated_at": "2026-12-17T14:31:55Z",
-  "head_sha": "a1878b7bd5432f397853b70ee6e19b243c209b7a",
-  "needs_revalidation": false,
+  "source_updated_at": "2026-12-27T19:41:52Z",
+  "head_sha": "c1eacf3219c645e9544721cda2eb8ba47d0f74c2",
+  "needs_revalidation": true,
   "proposed_comments": [
     {
       "id": "inherited-trustee-validation",
@@ -25,6 +24,7 @@
       "out_of_diff_reason": "Coordinated header and test change; presented as one implementation-ready general PR comment rather than cross-file suggestions.",
       "body": "### Include inherited allow ACEs in trustee validation\r\n\r\n**Severity:** `medium`\r\n\r\n**Affected code:** `src/runner/auto_start_task.h:get_explicit_trustees` and `grants_access_only_to`, their caller in `src/runner/auto_start_helper.cpp`, and `src/runner/UnitTests/AutoStartTaskTests.cpp:InheritedAcesAreIgnored`.\r\n\r\n**Problem:** The `INHERITED_ACE` branch skips an ACE before checking its trustee. The existing inherited-ACE test therefore accepts full access granted to `OtherUserSid`, even though that principal is absent from the expected descriptor. Inherited allow ACEs still grant access; excluding them makes this helper's \"only these trustees\" result incomplete.\r\n\r\n**Why it matters:** If left unchanged, an ACL with an unexpected inherited trustee can be classified as trusted, so the reuse path can retain a task that does not satisfy its intended trustee allow-list. This is a trust-classification edge case, not a demonstrated privilege-escalation scenario.\r\n\r\n**Suggested change:**\r\n1. Remove the inherited-ACE skip and include inherited allow trustees in the existing membership check. Preserve the intentional subset comparison; set equality is not required.\r\n2. Update the inherited-ACE unit case to reject an unexpected inherited trustee, while retaining acceptance for inherited SYSTEM, Administrators and the expected user already covered by the registered descriptor.\r\n3. Keep malformed/unsupported ACE handling conservative, and update the helper/test naming if it now misleadingly promises explicit ACEs only.\r\n\r\n**Verification:** Run `AutoStartTaskTests`, checking both the ordinary registered descriptor and an unexpected inherited full-access trustee. The latter must be rejected; the normal registered descriptor must remain trusted.",
       "disposition": "posted",
+      "reason": "Previously posted; author addressed inherited trustee validation and related tests in eabc41887387406e3d783dd30e0161fe92abf7d7. Retained as posting history, not a current proposal.",
       "url": "https://github.com/microsoft/PowerToys/pull/51687#pullrequestreview-6345962183",
       "confidence": {
         "score": 93,
@@ -42,6 +42,7 @@
       "in_diff": true,
       "body": "### Stop when deleting a mismatched task fails\r\n\r\n**Severity:** `medium`\r\n\r\nWhen `DeleteTask` fails, execution still reaches the second `GetTask` and `put_Enabled` calls. Those calls can overwrite the failed HRESULT with success, enabling the same task that the preceding checks rejected and returning success instead of reporting the failed replacement. If left unfixed, this failure path can retain an outdated or untrusted task while appearing successful. Exit through the existing logged cleanup path immediately after the failed deletion:\r\n\r\n```suggestion\r\n                hr = pTaskFolder->DeleteTask(_bstr_t(wstrTaskName.c_str()), 0);\r\n                ExitOnFailure(hr, \"Cannot delete mismatched autorun task: {:x}\", hr);\r\n```",
       "disposition": "posted",
+      "reason": "Previously posted; author applied the immediate DeleteTask failure guard in c1eacf3219c645e9544721cda2eb8ba47d0f74c2. Retained as posting history; the existing discussion thread is still unresolved.",
       "url": "https://github.com/microsoft/PowerToys/pull/51687#discussion_r4963740226",
       "confidence": {
         "score": 96,
