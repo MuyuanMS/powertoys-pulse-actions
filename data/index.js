@@ -386794,6 +386794,7 @@ window.BOARD_INDEX = {
       ],
       "proposed_open": 0,
       "primary_action": null,
+      "needs_revalidation": true,
       "assessment": {
         "policy": "pr-readiness-v3",
         "phase": "preflight",
@@ -386808,8 +386809,7 @@ window.BOARD_INDEX = {
           "volume": null
         },
         "eligibility_scope": "standard"
-      },
-      "needs_revalidation": true
+      }
     },
     {
       "id": "pr-53217",
