@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "policy": "pr-readiness-v3",
+  "phase": "preflight",
+  "head_sha": "b2b849a97ca817fc59b49c7381a71a10c3a52399",
+  "assessed_at": "2026-12-29T01:27:05.8015661+00:00",
+  "source_updated_at": "2026-12-29T00:56:15Z",
+  "decision": "awaiting_review",
+  "maintainer_summary": null,
+  "dimensions": {
+    "feature_behavior": {
+      "score": 5,
+      "rationale": "The startup disable check remains at the same integration point and reads the same Awake and all-utilities policy names. The replacement retains the established machine-before-user and individual-before-global rules in gpo.h. OS-build text remains diagnostic logging, not a supported behavior-policy change. Malformed-value edge cases remain ordinary parity review details, not a material unresolved product decision.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/blob/b2b849a97ca817fc59b49c7381a71a10c3a52399/src/modules/awake/Awake/Core/GroupPolicy.cs#L22-L76",
+        "https://github.com/microsoft/PowerToys/blob/b2b849a97ca817fc59b49c7381a71a10c3a52399/src/common/utils/gpo.h#L171-L225",
+        "https://github.com/microsoft/PowerToys/blob/b2b849a97ca817fc59b49c7381a71a10c3a52399/src/common/utils/gpo.h#L273-L304",
+        "https://github.com/microsoft/PowerToys/blob/b2b849a97ca817fc59b49c7381a71a10c3a52399/src/modules/awake/Awake/Program.cs#L109-L133"
+      ],
+      "needed": null
+    },
+    "architecture": {
+      "score": 4,
+      "rationale": "Awake already uses local lightweight implementations and an unsafe LibraryImport bridge to avoid loading shared libraries at startup. The scoped change extends that accepted source pattern to two registry policies, removes only Awake's GPOWrapper projection reference, and keeps the shared registry-policy contract and process ownership unchanged. Its local reader/delegate and interop details are bounded review questions; the larger unmerged vNext proposal is not treated as maintainer approval.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/blob/c90dd04fca4c88b424732b5b7cd5dd2dbd763638/src/modules/awake/README.md#L80-L87",
+        "https://github.com/microsoft/PowerToys/blob/b2b849a97ca817fc59b49c7381a71a10c3a52399/src/modules/awake/Awake/Core/Native/Bridge.cs#L264-L276",
+        "https://github.com/microsoft/PowerToys/blob/b2b849a97ca817fc59b49c7381a71a10c3a52399/src/modules/awake/Awake/Awake.csproj#L1-L45",
+        "https://github.com/microsoft/PowerToys/pull/53205"
+      ],
+      "needed": null
+    },
+    "completeness": {
+      "score": 4,
+      "rationale": "The core replacement is implemented and wired into startup: policy reader, native declarations, constants and enumeration are present, the removed projection dependency has a direct replacement, and OS-build logging uses the native bridge. The existing test project discovers the added fake-registry policy tests covering precedence, missing keys, errors and malformed values; both module and developer documentation are updated. Native parity edge cases and runtime/build validation remain localized review work, not missing core foundations. No compilation, performance or desktop verification is claimed.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/blob/b2b849a97ca817fc59b49c7381a71a10c3a52399/src/modules/awake/Awake/Core/GroupPolicy.cs#L33-L109",
+        "https://github.com/microsoft/PowerToys/blob/b2b849a97ca817fc59b49c7381a71a10c3a52399/src/modules/awake/Awake.UnitTests/GroupPolicyTests.cs#L43-L205",
+        "https://github.com/microsoft/PowerToys/blob/b2b849a97ca817fc59b49c7381a71a10c3a52399/src/modules/awake/Awake.UnitTests/Awake.UnitTests.csproj",
+        "https://github.com/microsoft/PowerToys/blob/b2b849a97ca817fc59b49c7381a71a10c3a52399/src/modules/awake/Awake/Program.cs#L525-L558",
+        "https://github.com/microsoft/PowerToys/blob/b2b849a97ca817fc59b49c7381a71a10c3a52399/doc/devdocs/modules/awake.md#L48-L55"
+      ],
+      "needed": null
+    },
+    "volume": {
+      "score": null,
+      "rationale": "Pending the genuine current-head review proposal bundle. Complete live discussion currently contains one automated intake notice, no submitted reviews and no inline roots; the intake notice is not a code finding. That observed inventory cannot establish final new-proposal volume or a proposal digest, and no synthetic empty review is used.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/pull/53221#issuecomment-8169767897",
+        "https://github.com/microsoft/PowerToys/pull/53221"
+      ],
+      "needed": null
+    }
+  },
+  "agreements": [],
+  "volume": null,
+  "number": 53221,
+  "kind": "pr_assessment"
+}
