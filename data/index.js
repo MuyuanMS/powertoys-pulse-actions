@@ -385601,7 +385601,7 @@ window.BOARD_INDEX = {
       ],
       "assignees": [],
       "created_at": "2026-12-25T07:10:53Z",
-      "updated_at": "2026-12-28T05:46:27Z",
+      "updated_at": "2026-12-29T07:37:35Z",
       "comments": 0
     },
     {
@@ -385635,7 +385635,7 @@ window.BOARD_INDEX = {
       ],
       "assignees": [],
       "created_at": "2026-12-25T07:05:25Z",
-      "updated_at": "2026-12-28T05:52:05Z",
+      "updated_at": "2026-12-29T06:47:33Z",
       "comments": 0
     },
     {
@@ -386387,18 +386387,6 @@ window.BOARD_INDEX = {
       "review_decision": null,
       "ci_state": null,
       "merge_state": null,
-      "id": "pr-53220",
-      "kind": "pr",
-      "number": 53220,
-      "url": "https://github.com/microsoft/PowerToys/pull/53220",
-      "author": "dend",
-      "state": "open",
-      "is_community": false,
-      "mine": false,
-      "is_cmdpal": false,
-      "assignees": [],
-      "created_at": "2026-12-28T23:50:24Z",
-      "comments": 2,
       "track": "review",
       "stage": "review_in_progress",
       "owes": "us",
@@ -386406,15 +386394,27 @@ window.BOARD_INDEX = {
       "waiting_since": null,
       "has_artifact": true,
       "agent_status": "review",
+      "proposed_open": 0,
+      "primary_action": null,
+      "id": "pr-53220",
+      "kind": "pr",
+      "number": 53220,
+      "url": "https://github.com/microsoft/PowerToys/pull/53220",
       "title": "[Awake] Parse the usual command lines without System.CommandLine",
-      "updated_at": "2026-12-29T06:01:59Z",
+      "author": "dend",
+      "state": "open",
       "is_draft": false,
+      "is_community": false,
+      "mine": false,
+      "is_cmdpal": false,
       "labels": [
         "Product-Awake",
         "Ready for review"
       ],
-      "proposed_open": 0,
-      "primary_action": null,
+      "assignees": [],
+      "created_at": "2026-12-28T23:50:24Z",
+      "updated_at": "2026-12-29T06:01:59Z",
+      "comments": 2,
       "assessment": {
         "policy": "pr-readiness-v3",
         "phase": "preflight",
@@ -387118,17 +387118,18 @@ window.BOARD_INDEX = {
       "title": "Peek and Preview Pane: Insert the Monaco Base64 payload last",
       "author": "vanzue",
       "state": "open",
-      "is_draft": true,
+      "is_draft": false,
       "is_community": false,
       "mine": false,
       "is_cmdpal": false,
       "labels": [
         "Product-File Explorer",
-        "Product-Peek"
+        "Product-Peek",
+        "Ready for review"
       ],
       "assignees": [],
       "created_at": "2026-12-28T14:01:59Z",
-      "updated_at": "2026-12-28T14:11:26Z",
+      "updated_at": "2026-12-29T07:17:04Z",
       "comments": 0
     },
     {
@@ -387313,7 +387314,6 @@ window.BOARD_INDEX = {
     53004,
     53007
   ],
-  "pr_inventory_updated_at": "2026-12-29T06:18:35.5087075+00:00",
   "assessment_numbers": [
     52951,
     52935,
@@ -387449,5 +387449,6 @@ window.BOARD_INDEX = {
     53204,
     53190,
     53189
-  ]
+  ],
+  "pr_inventory_updated_at": "2026-12-29T07:43:57.5474199+00:00"
 };
