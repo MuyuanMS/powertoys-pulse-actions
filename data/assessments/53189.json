@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "policy": "pr-readiness-v3",
+  "phase": "preflight",
+  "head_sha": "0f7ea848b0c487a45607f7af4d6dd7f0d77bb927",
+  "assessed_at": "2026-12-29T03:47:50.7628566+00:00",
+  "source_updated_at": "2026-12-28T06:42:21Z",
+  "decision": "awaiting_review",
+  "maintainer_summary": null,
+  "dimensions": {
+    "feature_behavior": {
+      "score": 4,
+      "rationale": "The scoped crash fix restores progress for settings get when reflection cannot locate a requested property. The existing caller already omits null values and continues other properties/modules. Returning Plugins values is not implemented, but that pre-existing representation limitation does not require a new behavior decision for this narrowly stated crash fix. The linked maintainer invitation supports fixing the failure, not approval of this particular patch.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/blob/0f7ea848b0c487a45607f7af4d6dd7f0d77bb927/src/settings-ui/Settings.UI.Library/Utilities/CommandLineUtils.cs#L51-L61",
+        "https://github.com/microsoft/PowerToys/blob/0f7ea848b0c487a45607f7af4d6dd7f0d77bb927/src/settings-ui/Settings.UI.Library/Utilities/GetSettingCommandLineCommand.cs#L78-L92",
+        "https://github.com/microsoft/PowerToys/issues/52782#issuecomment-7829854281",
+        "https://github.com/microsoft/PowerToys/pull/53189"
+      ],
+      "needed": null
+    },
+    "architecture": {
+      "score": 5,
+      "rationale": "The complete diff adds only a missing-PropertyInfo guard inside the established reflection utility. Existing lookup, caller null handling, serialization and separate set-property lookup remain in place; there is no new component, ownership boundary or dependency. Additional-property retrieval is a separate possible enhancement, not a material redesign decision introduced here.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/blob/0f7ea848b0c487a45607f7af4d6dd7f0d77bb927/src/settings-ui/Settings.UI.Library/Utilities/CommandLineUtils.cs#L51-L95",
+        "https://github.com/microsoft/PowerToys/blob/0f7ea848b0c487a45607f7af4d6dd7f0d77bb927/src/settings-ui/Settings.UI.Library/Utilities/GetSettingCommandLineCommand.cs#L78-L92",
+        "https://github.com/microsoft/PowerToys/pull/53189/files"
+      ],
+      "needed": null
+    },
+    "completeness": {
+      "score": 4,
+      "rationale": "The guard is integrated directly at the reported dereference and the existing get caller skips its null result while retaining normal values and subsequent modules. This implements the stated no-dereference outcome rather than scaffold. Dedicated new regression tests and runtime confirmation are absent; full Plugins serialization and other unchanged lookup failures are outside this localized crash-fix outcome, not missing core foundations. Source inspection is not a claim that tests or builds passed.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/blob/0f7ea848b0c487a45607f7af4d6dd7f0d77bb927/src/settings-ui/Settings.UI.Library/Utilities/CommandLineUtils.cs#L51-L61",
+        "https://github.com/microsoft/PowerToys/blob/0f7ea848b0c487a45607f7af4d6dd7f0d77bb927/src/settings-ui/Settings.UI.Library/Utilities/GetSettingCommandLineCommand.cs#L78-L96",
+        "https://github.com/microsoft/PowerToys/issues/52782",
+        "https://github.com/microsoft/PowerToys/pull/53189/files"
+      ],
+      "needed": null
+    },
+    "volume": {
+      "score": null,
+      "rationale": "Final feedback volume remains pending: the current review is incomplete and requires revalidation. Complete live discussion contains no review threads or submitted reviews, but an empty pending proposal list does not establish a completed zero-finding review or final zero volume.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/pull/53189"
+      ],
+      "needed": null
+    }
+  },
+  "agreements": [
+    {
+      "maintainer": "moooyo",
+      "url": "https://github.com/microsoft/PowerToys/issues/52782#issuecomment-7829854281",
+      "scope": [
+        "behavior"
+      ],
+      "evidence": "A MEMBER invited a fix for the reported get failure and offered review. This is a scoped invitation to fix the crash, not patch approval, architectural redesign agreement or merge authorization."
+    }
+  ],
+  "volume": null,
+  "number": 53189,
+  "kind": "pr_assessment"
+}
