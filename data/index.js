@@ -7425,6 +7425,20 @@ window.BOARD_INDEX = {
       "review_decision": "REVIEW_REQUIRED",
       "ci_state": null,
       "merge_state": "BLOCKED",
+      "id": "pr-51392",
+      "kind": "pr",
+      "number": 51392,
+      "url": "https://github.com/microsoft/PowerToys/pull/51392",
+      "author": "wandugu",
+      "state": "open",
+      "is_community": true,
+      "mine": false,
+      "is_cmdpal": false,
+      "assignees": [
+        "LegendaryBlair"
+      ],
+      "created_at": "2026-10-18T17:29:28Z",
+      "comments": 13,
       "track": "review",
       "stage": "awaiting_approval",
       "owes": "us",
@@ -7432,37 +7446,23 @@ window.BOARD_INDEX = {
       "waiting_since": null,
       "has_artifact": true,
       "agent_status": "review",
+      "title": "[MouseWithoutBorders] Fix InputInjector startup probe and fall back to SendInput on COMException",
+      "updated_at": "2026-12-29T02:57:46Z",
+      "is_draft": false,
+      "labels": [
+        "Product-Mouse Without Borders",
+        "Ready for review"
+      ],
       "proposed_open": 2,
       "primary_action": {
         "type": "post_review",
         "label": "Review optional, nonblocking improvements"
       },
-      "needs_revalidation": false,
-      "id": "pr-51392",
-      "kind": "pr",
-      "number": 51392,
-      "url": "https://github.com/microsoft/PowerToys/pull/51392",
-      "title": "[MouseWithoutBorders] Fix InputInjector startup probe and fall back to SendInput on COMException",
-      "author": "wandugu",
-      "state": "open",
-      "is_draft": false,
-      "is_community": true,
-      "mine": false,
-      "is_cmdpal": false,
-      "labels": [
-        "Product-Mouse Without Borders",
-        "Ready for review"
-      ],
-      "assignees": [
-        "LegendaryBlair"
-      ],
-      "created_at": "2026-10-18T17:29:28Z",
-      "updated_at": "2026-12-29T02:57:46Z",
-      "comments": 13,
       "assessment": {
         "policy": "pr-readiness-v1",
         "decision": "needs_revalidation"
-      }
+      },
+      "needs_revalidation": false
     },
     {
       "issue_type": null,
