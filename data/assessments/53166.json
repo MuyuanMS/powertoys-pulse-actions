@@ -2,57 +2,59 @@
   "schema_version": 1,
   "policy": "pr-readiness-v3",
   "phase": "post_review",
-  "head_sha": "0cb7caeea4b9ea4f4599aac5d7e733edc64bae73",
-  "assessed_at": "2026-12-28T02:45:25.1014116+00:00",
-  "source_updated_at": "2026-12-28T02:16:10Z",
+  "head_sha": "d2c54d571f0d97e1660fae7c449885d3fea1ea5f",
+  "assessed_at": "2026-12-29T04:11:09.5878247+00:00",
+  "source_updated_at": "2026-12-28T15:09:27Z",
   "decision": "nothing_to_post",
   "proposal_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
   "maintainer_summary": null,
   "dimensions": {
     "feature_behavior": {
       "score": 5,
-      "rationale": "Restores the established keyboard-focus expectation reported in #42258: the language restart banner now participates in tab navigation only when its existing LanguageChanged visibility condition is true. The same page already uses this pairing for its four other conditional InfoBars. This is a bounded accessibility correction, not a new behavior policy requiring fresh direction approval. Current collaborator feedback calls the XAML good and obvious; the test-size question does not change this existing behavior contract.",
+      "rationale": "Restores the established keyboard-focus expectation in #42258: LanguageRestartInfo participates in tab navigation only when LanguageChanged also opens it. The same page already pairs IsTabStop with IsOpen for its four other conditional InfoBars. This is a bounded accessibility correction, not a new behavior policy needing fresh direction approval. Collaborator feedback calls the XAML good and obvious; no conflicting behavior decision appears in the complete current discussion.",
       "evidence": [
         "https://github.com/microsoft/PowerToys/issues/42258",
-        "https://github.com/microsoft/PowerToys/blob/0cb7caeea4b9ea4f4599aac5d7e733edc64bae73/src/settings-ui/Settings.UI/SettingsXAML/Views/GeneralPage.xaml#L180-L203",
-        "https://github.com/microsoft/PowerToys/blob/0cb7caeea4b9ea4f4599aac5d7e733edc64bae73/src/settings-ui/Settings.UI/SettingsXAML/Views/GeneralPage.xaml#L61-L67",
-        "https://github.com/microsoft/PowerToys/blob/0cb7caeea4b9ea4f4599aac5d7e733edc64bae73/src/settings-ui/Settings.UI/SettingsXAML/Views/GeneralPage.xaml#L416-L434",
+        "https://github.com/microsoft/PowerToys/blob/d2c54d571f0d97e1660fae7c449885d3fea1ea5f/src/settings-ui/Settings.UI/SettingsXAML/Views/GeneralPage.xaml#L180-L203",
+        "https://github.com/microsoft/PowerToys/blob/d2c54d571f0d97e1660fae7c449885d3fea1ea5f/src/settings-ui/Settings.UI/SettingsXAML/Views/GeneralPage.xaml#L61-L67",
+        "https://github.com/microsoft/PowerToys/blob/d2c54d571f0d97e1660fae7c449885d3fea1ea5f/src/settings-ui/Settings.UI/SettingsXAML/Views/GeneralPage.xaml#L416-L434",
         "https://github.com/microsoft/PowerToys/pull/53166#issuecomment-8136492533"
       ],
       "needed": null
     },
     "architecture": {
       "score": 5,
-      "rationale": "Uses the existing OneWay x:Bind, GeneralViewModel.LanguageChanged property, notification flow and InfoBar pattern; introduces no production component, dependency or ownership boundary. Added XML-binding normalization helpers are confined to the existing test class and remain ordinary test implementation details, not a material architectural redesign. The current collaborator question about why the other change is large concerns these test-only helpers; it remains unanswered but does not identify a material production contract or ownership decision. No fresh redesign approval is required, and this score does not declare the question resolved.",
+      "rationale": "Retains the existing OneWay x:Bind, GeneralViewModel.LanguageChanged property and notification ownership, without new production components, dependencies or ownership boundaries. Current source replaces the oversized test-only parser with two direct tests in the existing General test class. The collaborator size question and author simplification concern bounded test implementation, not a material redesign. The reply is not treated as later collaborator approval.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/blob/0cb7caeea4b9ea4f4599aac5d7e733edc64bae73/src/settings-ui/Settings.UI/SettingsXAML/Views/GeneralPage.xaml#L194-L203",
-        "https://github.com/microsoft/PowerToys/blob/0cb7caeea4b9ea4f4599aac5d7e733edc64bae73/src/settings-ui/Settings.UI/ViewModels/GeneralViewModel.cs#L998-L1039",
-        "https://github.com/microsoft/PowerToys/blob/0cb7caeea4b9ea4f4599aac5d7e733edc64bae73/src/settings-ui/Settings.UI.UnitTests/ViewModelTests/General.cs#L637-L1030",
-        "https://github.com/microsoft/PowerToys/pull/53166#issuecomment-8136492533"
+        "https://github.com/microsoft/PowerToys/blob/d2c54d571f0d97e1660fae7c449885d3fea1ea5f/src/settings-ui/Settings.UI/SettingsXAML/Views/GeneralPage.xaml#L194-L203",
+        "https://github.com/microsoft/PowerToys/blob/d2c54d571f0d97e1660fae7c449885d3fea1ea5f/src/settings-ui/Settings.UI/ViewModels/GeneralViewModel.cs#L998-L1039",
+        "https://github.com/microsoft/PowerToys/blob/d2c54d571f0d97e1660fae7c449885d3fea1ea5f/src/settings-ui/Settings.UI.UnitTests/ViewModelTests/General.cs#L637-L719",
+        "https://github.com/microsoft/PowerToys/pull/53166#issuecomment-8136492533",
+        "https://github.com/microsoft/PowerToys/pull/53166#issuecomment-8154643324"
       ],
       "needed": null
     },
     "completeness": {
       "score": 4,
-      "rationale": "The production binding change and integration with existing language-change state are present. The existing MSTest project gains checks of conditional InfoBar bindings and language-change/revert notifications. Test-source lookup and parser robustness remain bounded review details. The author explicitly reports no live keyboard/Narrator walkthrough, and automated intake requests visual evidence; these are validation/context gaps, not missing core implementation or evidence of a material direction decision. Reported builds and test counts are author evidence, not independently verified passes. The current test-size question may motivate localized simplification but does not remove the implemented binding or regression integration; it is not a foundational completeness hold.",
+      "rationale": "The production binding, existing language-change state integration and two regression tests are present: direct XAML assertions check all InfoBars and the named restart banner; the transition test covers changing language and reverting, notifications and outgoing messages. Repository-root source lookup and exact-string test assertions are localized review details, not missing foundations. The author supplied before/after media and reports builds, tests and keyboard walkthroughs; those reports are not independently verified passes. Narrator audio remains explicitly untested. Missing independent compiler, MSTest and live accessibility coverage does not establish a missing core implementation.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/blob/0cb7caeea4b9ea4f4599aac5d7e733edc64bae73/src/settings-ui/Settings.UI/SettingsXAML/Views/GeneralPage.xaml#L194-L203",
-        "https://github.com/microsoft/PowerToys/blob/0cb7caeea4b9ea4f4599aac5d7e733edc64bae73/src/settings-ui/Settings.UI.UnitTests/ViewModelTests/General.cs#L637-L785",
-        "https://github.com/microsoft/PowerToys/blob/0cb7caeea4b9ea4f4599aac5d7e733edc64bae73/src/settings-ui/Settings.UI/ViewModels/GeneralViewModel.cs#L998-L1039",
+        "https://github.com/microsoft/PowerToys/blob/d2c54d571f0d97e1660fae7c449885d3fea1ea5f/src/settings-ui/Settings.UI/SettingsXAML/Views/GeneralPage.xaml#L194-L203",
+        "https://github.com/microsoft/PowerToys/blob/d2c54d571f0d97e1660fae7c449885d3fea1ea5f/src/settings-ui/Settings.UI.UnitTests/ViewModelTests/General.cs#L637-L719",
+        "https://github.com/microsoft/PowerToys/blob/d2c54d571f0d97e1660fae7c449885d3fea1ea5f/src/settings-ui/Settings.UI/ViewModels/GeneralViewModel.cs#L998-L1039",
         "https://github.com/microsoft/PowerToys/pull/53166",
-        "https://github.com/microsoft/PowerToys/pull/53166#issuecomment-8103304597",
-        "https://github.com/microsoft/PowerToys/pull/53166#issuecomment-8136492533"
+        "https://github.com/microsoft/PowerToys/pull/53166#issuecomment-8154643324",
+        "https://github.com/microsoft/PowerToys/pull/53166#issuecomment-8103304597"
       ],
       "needed": null
     },
     "volume": {
       "score": 5,
-      "rationale": "The actual matching-head substantive review contains zero proposals. Complete current pagination finds three issue comments, zero submitted reviews, zero inline comments and zero threads: two automated CI/intake notices and one collaborator question about test size. None is an unresolved automatic independent finding, so zero new proposals plus zero automatic roots gives combined volume zero. The collaborator question and intake obligation remain unaddressed, not resolved.",
+      "rationale": "The actual sanitized current-head canonical item and finalized completed local-review candidate both contain zero proposals and actions, supported by completed exact-head local coverage; this is not inferred from a pending empty review or old-head cloud result. Complete current pagination finds four issue comments, zero submitted reviews, zero inline comments and zero review threads. The two automatic comments are CI/intake notices; the collaborator question and author reply are ordinary scoped discussion, not automatic independent roots. Distinct new proposals plus unresolved automatic findings is therefore zero. No merge approval or compiler/runtime pass is implied.",
       "evidence": [
         "https://github.com/microsoft/PowerToys/pull/53166",
         "https://github.com/microsoft/PowerToys/pull/53166#issuecomment-8103300180",
         "https://github.com/microsoft/PowerToys/pull/53166#issuecomment-8103304597",
-        "https://github.com/microsoft/PowerToys/pull/53166#issuecomment-8136492533"
+        "https://github.com/microsoft/PowerToys/pull/53166#issuecomment-8136492533",
+        "https://github.com/microsoft/PowerToys/pull/53166#issuecomment-8154643324"
       ],
       "needed": null
     }
