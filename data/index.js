@@ -387313,6 +387313,7 @@ window.BOARD_INDEX = {
     53004,
     53007
   ],
+  "pr_inventory_updated_at": "2026-12-29T06:18:35.5087075+00:00",
   "assessment_numbers": [
     52951,
     52935,
@@ -387448,6 +387449,5 @@ window.BOARD_INDEX = {
     53204,
     53190,
     53189
-  ],
-  "pr_inventory_updated_at": "2026-12-29T06:18:35.5087075+00:00"
+  ]
 };
