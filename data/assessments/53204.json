@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "policy": "pr-readiness-v3",
+  "phase": "preflight",
+  "head_sha": "701f5e733d26405a2ad98b675844f9d246ab303a",
+  "assessed_at": "2026-12-29T03:26:35.7264441+00:00",
+  "source_updated_at": "2026-12-28T20:19:54Z",
+  "decision": "awaiting_review",
+  "maintainer_summary": null,
+  "dimensions": {
+    "feature_behavior": {
+      "score": 4,
+      "rationale": "The established outcome is correct substitution of existing date, enumeration, metadata and capture expressions regardless of token order. The linked issue reproduces lost counters, and the maintainer explicitly deferred a parallel fix to this rewrite. Original-input tokenization and independent expansion implement that outcome. Dollar escaping, malformed braces and engine-specific capture handling are bounded compatibility review details within PowerRename, not evidence of an unsettled product direction; this score does not certify every edge case.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/issues/28428#issuecomment-1760029599",
+        "https://github.com/microsoft/PowerToys/issues/52886#issuecomment-8085072023",
+        "https://github.com/microsoft/PowerToys/blob/701f5e733d26405a2ad98b675844f9d246ab303a/src/modules/powerrename/lib/Helpers.cpp#L578-L700",
+        "https://github.com/microsoft/PowerToys/blob/701f5e733d26405a2ad98b675844f9d246ab303a/src/modules/powerrename/lib/PowerRenameRegEx.cpp#L539-L671"
+      ],
+      "needed": null
+    },
+    "architecture": {
+      "score": 4,
+      "rationale": "The rewrite replaces internal multi-pass offset bookkeeping with typed tokens inside the existing PowerRename library. The existing COM engine, flags, std/Boost search engines and per-item DoRename ownership remain the integration boundary; only capture segments are handed to engine formatting. Parser caching, locking and formatting choices are bounded implementation questions, not a new process, privilege or dependency boundary. The maintainer supported the scoped rewrite, but no detailed architectural sign-off is inferred.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/blob/701f5e733d26405a2ad98b675844f9d246ab303a/src/modules/powerrename/lib/Helpers.h#L11-L39",
+        "https://github.com/microsoft/PowerToys/blob/701f5e733d26405a2ad98b675844f9d246ab303a/src/modules/powerrename/lib/PowerRenameRegEx.cpp#L450-L537",
+        "https://github.com/microsoft/PowerToys/blob/701f5e733d26405a2ad98b675844f9d246ab303a/src/modules/powerrename/lib/Renaming.cpp#L60-L100",
+        "https://github.com/microsoft/PowerToys/pull/53204"
+      ],
+      "needed": null
+    },
+    "completeness": {
+      "score": 4,
+      "rationale": "Core token parsing, independent per-file expansion, date/metadata detection and existing rename integration are implemented, not scaffold. Shared engine fixtures cover mixed token categories and generated-text isolation, and an integrated filename-only preview test exercises the reported date-before-counter failure on both engines. Deferred pre-existing DoRename buffers and regex caching are bounded follow-ups rather than missing foundations. Author-reported test results and benchmarks are not independent execution evidence; this assessment performs no build or runtime verification.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/blob/701f5e733d26405a2ad98b675844f9d246ab303a/src/modules/powerrename/lib/PowerRenameRegEx.cpp#L539-L671",
+        "https://github.com/microsoft/PowerToys/blob/701f5e733d26405a2ad98b675844f9d246ab303a/src/modules/powerrename/unittests/CommonRegExTests.h#L977-L1123",
+        "https://github.com/microsoft/PowerToys/blob/701f5e733d26405a2ad98b675844f9d246ab303a/src/modules/powerrename/unittests/PowerRenamePlanningTests.cpp#L777-L819",
+        "https://github.com/microsoft/PowerToys/pull/53204"
+      ],
+      "needed": null
+    },
+    "volume": {
+      "score": null,
+      "rationale": "Final proposal volume remains pending: the current public review is incomplete and its empty proposal array is not a final zero-finding bundle. A source-only review exists, but no substantive matching-head cloud analysis or final publishable proposal scope is established. The complete current upstream discussion contains no review roots.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/pull/53204"
+      ],
+      "needed": null
+    }
+  },
+  "agreements": [
+    {
+      "maintainer": "moooyo",
+      "url": "https://github.com/microsoft/PowerToys/issues/52886#issuecomment-8085072023",
+      "scope": [
+        "behavior"
+      ],
+      "evidence": "After the author described rewriting the token replacement routine to fix the existing bug and improve performance, the maintainer said they would close their own PR and wait for this one. This supports the scoped fix/rewrite, not every grammar edge case or architectural implementation detail."
+    }
+  ],
+  "volume": null,
+  "number": 53204,
+  "kind": "pr_assessment"
+}
