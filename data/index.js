@@ -386317,18 +386317,6 @@ window.BOARD_INDEX = {
       "review_decision": null,
       "ci_state": null,
       "merge_state": null,
-      "id": "pr-53223",
-      "kind": "pr",
-      "number": 53223,
-      "url": "https://github.com/microsoft/PowerToys/pull/53223",
-      "author": "dend",
-      "state": "open",
-      "is_community": false,
-      "mine": false,
-      "is_cmdpal": false,
-      "assignees": [],
-      "created_at": "2026-12-28T23:50:38Z",
-      "comments": 1,
       "track": "review",
       "stage": "review_in_progress",
       "owes": "us",
@@ -386336,15 +386324,27 @@ window.BOARD_INDEX = {
       "waiting_since": null,
       "has_artifact": true,
       "agent_status": "review",
+      "proposed_open": 0,
+      "primary_action": null,
+      "id": "pr-53223",
+      "kind": "pr",
+      "number": 53223,
+      "url": "https://github.com/microsoft/PowerToys/pull/53223",
       "title": "[Awake] Ship as Native AOT",
-      "updated_at": "2026-12-29T04:23:16Z",
+      "author": "dend",
+      "state": "open",
       "is_draft": false,
+      "is_community": false,
+      "mine": false,
+      "is_cmdpal": false,
       "labels": [
         "Product-Awake",
         "Ready for review"
       ],
-      "proposed_open": 0,
-      "primary_action": null,
+      "assignees": [],
+      "created_at": "2026-12-28T23:50:38Z",
+      "updated_at": "2026-12-29T04:23:16Z",
+      "comments": 3,
       "assessment": {
         "policy": "pr-readiness-v3",
         "phase": "preflight",
@@ -387352,17 +387352,6 @@ window.BOARD_INDEX = {
       "comments": 1
     },
     {
-      "id": "pr-53228",
-      "kind": "pr",
-      "number": 53228,
-      "url": "https://github.com/microsoft/PowerToys/pull/53228",
-      "title": "CmdPal: Fix list initialization after a failed first fetch",
-      "author": "jiripolasek",
-      "state": "open",
-      "is_draft": true,
-      "is_community": false,
-      "mine": false,
-      "is_cmdpal": true,
       "track": null,
       "stage": null,
       "owes": "us",
@@ -387373,17 +387362,29 @@ window.BOARD_INDEX = {
       "issue_type": null,
       "proposed_open": 0,
       "primary_action": null,
-      "labels": [
-        "Product-Command Palette"
-      ],
-      "assignees": [],
-      "created_at": "2026-12-29T04:14:17Z",
-      "updated_at": "2026-12-29T04:16:19Z",
-      "comments": 0,
       "priority": null,
       "review_decision": null,
       "ci_state": null,
-      "merge_state": null
+      "merge_state": null,
+      "id": "pr-53228",
+      "kind": "pr",
+      "number": 53228,
+      "url": "https://github.com/microsoft/PowerToys/pull/53228",
+      "title": "CmdPal: Fix list initialization after a failed first fetch",
+      "author": "jiripolasek",
+      "state": "open",
+      "is_draft": false,
+      "is_community": false,
+      "mine": false,
+      "is_cmdpal": true,
+      "labels": [
+        "Product-Command Palette",
+        "Ready for review"
+      ],
+      "assignees": [],
+      "created_at": "2026-12-29T04:14:17Z",
+      "updated_at": "2026-12-29T04:22:27Z",
+      "comments": 0
     }
   ],
   "investigation_numbers": [
@@ -387396,7 +387397,6 @@ window.BOARD_INDEX = {
     53004,
     53007
   ],
-  "pr_inventory_updated_at": "2026-12-29T04:21:47.9061320+00:00",
   "assessment_numbers": [
     52951,
     52935,
@@ -387533,5 +387533,6 @@ window.BOARD_INDEX = {
     53204,
     53190,
     53189
-  ]
+  ],
+  "pr_inventory_updated_at": "2026-12-29T04:52:33.3836476+00:00"
 };
