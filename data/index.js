@@ -89,7 +89,7 @@ window.BOARD_INDEX = {
     "open_prs": 295,
     "open_issues": 11322,
     "community": 10463,
-    "artifacts": 491,
+    "artifacts": 492,
     "assessments": 128
   },
   "impact": {
@@ -590,7 +590,8 @@ window.BOARD_INDEX = {
     53213,
     53214,
     53211,
-    53212
+    53212,
+    53215
   ],
   "items": [
     {
@@ -386885,35 +386886,36 @@ window.BOARD_INDEX = {
       "kind": "pr",
       "number": 53215,
       "url": "https://github.com/microsoft/PowerToys/pull/53215",
-      "title": "[Awake] Act on a tray choice before writing the settings file",
       "author": "dend",
       "state": "open",
-      "is_draft": false,
       "is_community": false,
       "mine": false,
       "is_cmdpal": false,
-      "track": null,
-      "stage": null,
-      "owes": "us",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": false,
-      "agent_status": "none",
       "issue_type": null,
-      "proposed_open": 0,
-      "primary_action": null,
-      "labels": [
-        "Product-Awake",
-        "Ready for review"
-      ],
       "assignees": [],
       "created_at": "2026-12-28T23:50:00Z",
-      "updated_at": "2026-12-29T00:55:58Z",
       "comments": 2,
       "priority": null,
       "review_decision": null,
       "ci_state": null,
-      "merge_state": null
+      "merge_state": null,
+      "track": "review",
+      "stage": "review_in_progress",
+      "owes": "us",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": true,
+      "agent_status": "review",
+      "title": "[Awake] Act on a tray choice before writing the settings file",
+      "updated_at": "2026-12-29T00:55:58Z",
+      "is_draft": false,
+      "labels": [
+        "Product-Awake",
+        "Ready for review"
+      ],
+      "proposed_open": 0,
+      "primary_action": null,
+      "needs_revalidation": true
     },
     {
       "id": "pr-53214",
