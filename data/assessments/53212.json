@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "policy": "pr-readiness-v3",
+  "phase": "post_review",
+  "head_sha": "33c92500ef62744d3b213b92ebf744b6f26fe931",
+  "assessed_at": "2026-12-29T02:56:53.7433896+00:00",
+  "source_updated_at": "2026-12-29T00:55:46Z",
+  "decision": "eligible",
+  "proposal_digest": "eb6b928907d6c6e30d5c68a40c76975c59307c29e864dfe0de3ada6e2effa024",
+  "maintainer_summary": null,
+  "dimensions": {
+    "feature_behavior": {
+      "score": 4,
+      "rationale": "The pinned base already supports passive, indefinite, timed, expirable and process-bound keep-awake, display-on and lock policy, without changing the power plan. This delta retains those entry points and computes the same system/display intent, adding a localized reason from existing mode strings to the replacement Windows request. Active transitions, session/power reapplication and passive/exit release remain wired. This is a bounded implementation of established Awake behavior, not approval of the broader parent AOT/menu redesign. Native platform limits and error-path tests remain normal review/validation questions, not evidence of a material removed user path; the reported VM result is author evidence, not independently executed verification.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/blob/56effe2c4e63eb442c21aaef0f8bb6005db22929/src/modules/awake/Awake/Core/AwakeStateCalculator.cs#L8-L20",
+        "https://github.com/microsoft/PowerToys/blob/33c92500ef62744d3b213b92ebf744b6f26fe931/src/modules/awake/Awake/Core/AwakeStateCalculator.cs#L9-L20",
+        "https://github.com/microsoft/PowerToys/blob/33c92500ef62744d3b213b92ebf744b6f26fe931/src/modules/awake/Awake/Core/Manager.cs#L98-L170",
+        "https://github.com/microsoft/PowerToys/blob/33c92500ef62744d3b213b92ebf744b6f26fe931/src/modules/awake/Awake/Program.cs#L340-L489",
+        "https://github.com/microsoft/PowerToys/pull/53212"
+      ],
+      "needed": null
+    },
+    "architecture": {
+      "score": 4,
+      "rationale": "The exact base uses a process-local Manager StateLock and a dedicated thread because SetThreadExecutionState is thread-affine. The new request owner remains inside that same Awake process and interop boundary; Manager serializes all mutations, Create establishes the replacement before Release, partial failure closes the new handle, and None clears/closes the previous handle. Removing the monitor transfers foreground lifetime to the already-initialized tray message-loop thread rather than introducing a shared host, credential owner, renderer, dependency or privilege boundary. The power API/handle helper and lifetime-thread choices are bounded within existing ownership contracts. No scoped maintainer redesign approval is inferred from author checkboxes, the parent PR or bot intake, and cleanup correctness is not certified by these direction scores.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/blob/56effe2c4e63eb442c21aaef0f8bb6005db22929/src/modules/awake/Awake/Core/Manager.cs#L63-L179",
+        "https://github.com/microsoft/PowerToys/blob/33c92500ef62744d3b213b92ebf744b6f26fe931/src/modules/awake/Awake/Core/Manager.cs#L62-L79",
+        "https://github.com/microsoft/PowerToys/blob/33c92500ef62744d3b213b92ebf744b6f26fe931/src/modules/awake/Awake/Core/PowerRequest.cs#L28-L127",
+        "https://github.com/microsoft/PowerToys/blob/33c92500ef62744d3b213b92ebf744b6f26fe931/src/modules/awake/Awake/Core/Native/Bridge.cs#L17-L62",
+        "https://github.com/microsoft/PowerToys/blob/33c92500ef62744d3b213b92ebf744b6f26fe931/src/modules/awake/Awake/Core/TrayHelper.cs#L98-L187",
+        "https://github.com/microsoft/PowerToys/blob/33c92500ef62744d3b213b92ebf744b6f26fe931/src/modules/awake/Awake/Core/Threading/SingleThreadSynchronizationContext.cs#L10-L72"
+      ],
+      "needed": null
+    },
+    "completeness": {
+      "score": 4,
+      "rationale": "The complete 18-path diff contains the core descriptive request owner, native constants/REASON_CONTEXT/imports, every existing Manager mode and cancellation caller, failure-to-passive handling, power/session reapplication, and foreground lifetime after removing StartMonitor. Program still integrates CLI/settings and runner exit; CompleteExit releases the request before tray shutdown, and the unchanged module interface retains launch/disable integration. SDK source inclusion and existing unsafe-enabled Awake project integrate new sources; the unit project now enables unsafe layout tests and retains its Awake project reference. Updated flag tests, ABI tests and documentation/checklist accompany the implementation; existing UI tests cover successful transitions and release. The optional deterministic lifetime-test gap is localized, not missing core foundations. No product build, test execution or runtime behavior was verified in this assessment.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/blob/33c92500ef62744d3b213b92ebf744b6f26fe931/src/modules/awake/Awake/Core/Manager.cs#L266-L441",
+        "https://github.com/microsoft/PowerToys/blob/33c92500ef62744d3b213b92ebf744b6f26fe931/src/modules/awake/Awake/Core/Manager.cs#L449-L473",
+        "https://github.com/microsoft/PowerToys/blob/33c92500ef62744d3b213b92ebf744b6f26fe931/src/modules/awake/Awake/Core/Manager.cs#L515-L631",
+        "https://github.com/microsoft/PowerToys/blob/33c92500ef62744d3b213b92ebf744b6f26fe931/src/modules/awake/Awake/Core/TrayHelper.cs#L393-L402",
+        "https://github.com/microsoft/PowerToys/blob/33c92500ef62744d3b213b92ebf744b6f26fe931/src/modules/awake/Awake/Awake.csproj#L1-L18",
+        "https://github.com/microsoft/PowerToys/blob/33c92500ef62744d3b213b92ebf744b6f26fe931/src/modules/awake/Awake.UnitTests/Awake.UnitTests.csproj#L5-L28",
+        "https://github.com/microsoft/PowerToys/blob/33c92500ef62744d3b213b92ebf744b6f26fe931/src/modules/awake/Awake.UnitTests/NativeLayoutTests.cs#L19-L35",
+        "https://github.com/microsoft/PowerToys/blob/33c92500ef62744d3b213b92ebf744b6f26fe931/src/modules/awake/Awake.UITests/AwakeSettingsTests.cs#L76-L95",
+        "https://github.com/microsoft/PowerToys/blob/33c92500ef62744d3b213b92ebf744b6f26fe931/src/modules/awake/AwakeModuleInterface/dllmain.cpp#L135-L177"
+      ],
+      "needed": null
+    },
+    "volume": {
+      "score": 5,
+      "rationale": "The complete current canonical review contains one distinct new optional lifetime-test comment, with no atomic group split. All upstream thread/review/inline pages are exhausted and contain no review roots; the sole bot issue comment is an intake notice, not a finding. The matching native review is an explicit startup failure with no substantive analysis or inline roots. The retained complete one-pass local inventory accounts for all 18 paths and exactly this proposal; no unverified native suggestion group is present in the current or archived review evidence. Combined feedback volume is 1, not a zero inferred from absent public findings. This score does not certify product execution or authorize posting.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/pull/53212",
+        "https://github.com/microsoft/PowerToys/pull/53212#issuecomment-8169757345",
+        "https://github.com/microsoft/PowerToys/blob/33c92500ef62744d3b213b92ebf744b6f26fe931/src/modules/awake/Awake/Core/PowerRequest.cs#L38-L127",
+        "https://github.com/microsoft/PowerToys/blob/33c92500ef62744d3b213b92ebf744b6f26fe931/src/modules/awake/Awake.UnitTests/NativeLayoutTests.cs#L19-L35"
+      ],
+      "needed": null
+    }
+  },
+  "agreements": [],
+  "volume": {
+    "raw_proposed": 1,
+    "distinct_new": 1,
+    "existing_unresolved_automatic": 0,
+    "combined": 1,
+    "proposals": [
+      {
+        "id": "pr53212-power-request-lifetime-tests",
+        "decision": "new",
+        "reason": "One nonblocking lifetime-path test request; no upstream inline roots or substantive reviews duplicate it, and intake/CI notices are not independent findings.",
+        "duplicate_of": null
+      }
+    ],
+    "existing_comments": []
+  },
+  "number": 53212,
+  "kind": "pr_assessment"
+}

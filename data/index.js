@@ -90,7 +90,7 @@ window.BOARD_INDEX = {
     "open_issues": 11322,
     "community": 10463,
     "artifacts": 497,
-    "assessments": 131
+    "assessments": 133
   },
   "impact": {
     "as_of": "2026-12-21T12:31:50.9820146+08:00",
@@ -386956,7 +386956,22 @@ window.BOARD_INDEX = {
         "type": "post_review",
         "label": "Post nonblocking regression-test feedback"
       },
-      "needs_revalidation": false
+      "needs_revalidation": false,
+      "assessment": {
+        "policy": "pr-readiness-v3",
+        "phase": "post_review",
+        "decision": "eligible",
+        "head_sha": "8e84c7937eb60b2f6735e86c7f24beeaabb879dd",
+        "assessed_at": "2026-12-29T02:56:41.4921515+00:00",
+        "source_updated_at": "2026-12-29T00:55:58Z",
+        "scores": {
+          "feature_behavior": 4,
+          "architecture": 4,
+          "completeness": 4,
+          "volume": 5
+        },
+        "eligibility_scope": "standard"
+      }
     },
     {
       "id": "pr-53214",
@@ -387087,7 +387102,22 @@ window.BOARD_INDEX = {
         "type": "post_review",
         "label": "Review optional lifetime-test feedback"
       },
-      "needs_revalidation": false
+      "needs_revalidation": false,
+      "assessment": {
+        "policy": "pr-readiness-v3",
+        "phase": "post_review",
+        "decision": "eligible",
+        "head_sha": "33c92500ef62744d3b213b92ebf744b6f26fe931",
+        "assessed_at": "2026-12-29T02:56:53.7433896+00:00",
+        "source_updated_at": "2026-12-29T00:55:46Z",
+        "scores": {
+          "feature_behavior": 4,
+          "architecture": 4,
+          "completeness": 4,
+          "volume": 5
+        },
+        "eligibility_scope": "standard"
+      }
     },
     {
       "id": "pr-53211",
@@ -387588,6 +387618,8 @@ window.BOARD_INDEX = {
     53219,
     53216,
     53217,
-    53214
+    53214,
+    53212,
+    53215
   ]
 };
