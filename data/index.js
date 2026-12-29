@@ -387030,7 +387030,7 @@ window.BOARD_INDEX = {
       "ci_state": null,
       "merge_state": null,
       "track": "review",
-      "stage": "review_in_progress",
+      "stage": "review_proposed",
       "owes": "us",
       "pending_author": false,
       "waiting_since": null,
@@ -387043,9 +387043,12 @@ window.BOARD_INDEX = {
         "Product-Awake",
         "Ready for review"
       ],
-      "proposed_open": 0,
-      "primary_action": null,
-      "needs_revalidation": true
+      "proposed_open": 1,
+      "primary_action": {
+        "type": "post_review",
+        "label": "Post optional expiry test note"
+      },
+      "needs_revalidation": false
     },
     {
       "id": "pr-53212",
