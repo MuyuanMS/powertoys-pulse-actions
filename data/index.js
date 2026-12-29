@@ -89,7 +89,7 @@ window.BOARD_INDEX = {
     "open_prs": 295,
     "open_issues": 11322,
     "community": 10463,
-    "artifacts": 489,
+    "artifacts": 491,
     "assessments": 128
   },
   "impact": {
@@ -588,7 +588,9 @@ window.BOARD_INDEX = {
     53218,
     53219,
     53213,
-    53214
+    53214,
+    53211,
+    53212
   ],
   "items": [
     {
@@ -386990,70 +386992,72 @@ window.BOARD_INDEX = {
       "kind": "pr",
       "number": 53212,
       "url": "https://github.com/microsoft/PowerToys/pull/53212",
-      "title": "[Awake] Keep awake with a power request that says why",
       "author": "dend",
       "state": "open",
-      "is_draft": false,
       "is_community": false,
       "mine": false,
       "is_cmdpal": false,
-      "track": null,
-      "stage": null,
-      "owes": "us",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": false,
-      "agent_status": "none",
       "issue_type": null,
-      "proposed_open": 0,
-      "primary_action": null,
-      "labels": [
-        "Product-Awake",
-        "Ready for review"
-      ],
       "assignees": [],
       "created_at": "2026-12-28T23:49:46Z",
-      "updated_at": "2026-12-29T00:55:46Z",
       "comments": 1,
       "priority": null,
       "review_decision": null,
       "ci_state": null,
-      "merge_state": null
+      "merge_state": null,
+      "track": "review",
+      "stage": "review_in_progress",
+      "owes": "maintainer",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": true,
+      "agent_status": "review",
+      "title": "[Awake] Keep awake with a power request that says why",
+      "updated_at": "2026-12-29T00:55:46Z",
+      "is_draft": false,
+      "labels": [
+        "Product-Awake",
+        "Ready for review"
+      ],
+      "proposed_open": 0,
+      "primary_action": null,
+      "needs_revalidation": true
     },
     {
       "id": "pr-53211",
       "kind": "pr",
       "number": 53211,
       "url": "https://github.com/microsoft/PowerToys/pull/53211",
-      "title": "[Awake] Group native Windows types by library",
       "author": "dend",
       "state": "open",
-      "is_draft": false,
       "is_community": false,
       "mine": false,
       "is_cmdpal": false,
-      "track": null,
-      "stage": null,
-      "owes": "us",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": false,
-      "agent_status": "none",
       "issue_type": null,
-      "proposed_open": 0,
-      "primary_action": null,
-      "labels": [
-        "Product-Awake",
-        "Ready for review"
-      ],
       "assignees": [],
       "created_at": "2026-12-28T23:49:41Z",
-      "updated_at": "2026-12-29T00:55:44Z",
       "comments": 1,
       "priority": null,
       "review_decision": null,
       "ci_state": null,
-      "merge_state": null
+      "merge_state": null,
+      "track": "review",
+      "stage": "review_in_progress",
+      "owes": "us",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": true,
+      "agent_status": "review",
+      "title": "[Awake] Group native Windows types by library",
+      "updated_at": "2026-12-29T00:55:44Z",
+      "is_draft": false,
+      "labels": [
+        "Product-Awake",
+        "Ready for review"
+      ],
+      "proposed_open": 0,
+      "primary_action": null,
+      "needs_revalidation": true
     },
     {
       "id": "pr-53210",
@@ -387142,7 +387146,7 @@ window.BOARD_INDEX = {
       "ci_state": null,
       "merge_state": null,
       "track": "review",
-      "stage": "review_in_progress",
+      "stage": "review_proposed",
       "owes": "us",
       "pending_author": false,
       "waiting_since": null,
@@ -387154,9 +387158,12 @@ window.BOARD_INDEX = {
       "labels": [
         "Ready for review"
       ],
-      "proposed_open": 0,
-      "primary_action": null,
-      "needs_revalidation": true
+      "proposed_open": 1,
+      "primary_action": {
+        "type": "post_review",
+        "label": "Post optional cleanup documentation suggestion"
+      },
+      "needs_revalidation": false
     },
     {
       "id": "pr-53204",

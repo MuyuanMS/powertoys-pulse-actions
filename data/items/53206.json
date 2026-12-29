@@ -6,14 +6,71 @@
   "title": "[CI][Mouse Without Borders] Harden Win11 Sandbox client first-launch setup timeouts and idle-stub cleanup",
   "url": "https://github.com/microsoft/PowerToys/pull/53206",
   "track": "review",
-  "stage": "review_in_progress",
+  "stage": "review_proposed",
   "owes": "us",
   "pending_author": false,
-  "generated_at": "2026-12-29T01:48:53.8233155+00:00",
-  "evaluated_at": "2026-12-29T01:48:53.8233155+00:00",
+  "generated_at": "2026-12-29T02:00:39.6201035+00:00",
+  "evaluated_at": "2026-12-29T02:00:39.6201035+00:00",
   "source_updated_at": "2026-12-28T20:43:33Z",
   "head_sha": "a0cdef00155ff7da38dbf641067821aaadbea647",
-  "needs_revalidation": true,
-  "proposed_comments": [],
-  "actions": []
+  "needs_revalidation": false,
+  "proposed_comments": [
+    {
+      "id": "mwb-document-no-guest-quiet-cleanup",
+      "kind": "inline",
+      "title": "Document the no-guest cleanup path",
+      "severity": "low",
+      "path": ".pipelines/winapp-cli/README.md",
+      "line": 162,
+      "side": "RIGHT",
+      "in_diff": true,
+      "body": "### Document the no-guest cleanup path\r\n\r\n**Severity:** `low`\r\n\r\nOptional: document the no-guest cleanup path alongside these budgets. `Complete-MwbClientFirstLaunch` can now return `Passed` with `GuestObserved=false` when `Ready` enables the quiet-settle path, but this README only describes guest-acknowledged cleanup. Calling out its 60-second settle window, reset conditions and final inventory check would make successful setup reports easier to interpret without weakening the documented ownership rules.\r\n\r\n```suggestion\r\nWhen current-user setup is `Ready`, an inbox launcher that exits or remains idle\r\nwithout guest startup may also complete cleanup after a 60-second quiet settle\r\nwindow. Other Sandbox desktops or a nonempty/failed provider probe reset that\r\nwindow. Only the directly spawned launcher may be stopped on this path, and\r\nsuccess still requires a final empty global desktop/provider check. This path\r\nreports `Cleanup.GuestObserved=false`; descendant ownership checks are unchanged.\r\n\r\nInstallation polling is bounded to 540 seconds, registration to 120 seconds,\r\n```",
+      "disposition": "proposed",
+      "confidence": {
+        "score": 97,
+        "rationale": "The Ready-only quiet-settle call and explicit Passed/GuestObserved=false return are present on the pinned head; the README contains no explanation of this new successful path. This is optional documentation, not a functional defect."
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "post-review-53206-quiet-cleanup-docs",
+      "type": "post_review",
+      "label": "Post optional cleanup documentation suggestion",
+      "primary": true,
+      "review": {
+        "event": "COMMENT",
+        "head_sha": "a0cdef00155ff7da38dbf641067821aaadbea647",
+        "repository": "microsoft/PowerToys",
+        "pr": 53206,
+        "comment_ids": [
+          "mwb-document-no-guest-quiet-cleanup"
+        ]
+      }
+    }
+  ],
+  "validation": {
+    "suggestion_patch": {
+      "head_sha": "a0cdef00155ff7da38dbf641067821aaadbea647",
+      "result": "passed",
+      "minimal_ranges_reviewed": true,
+      "applied_comment_ids": [
+        "mwb-document-no-guest-quiet-cleanup"
+      ]
+    },
+    "line_ending_safety": {
+      "head_sha": "a0cdef00155ff7da38dbf641067821aaadbea647",
+      "result": "passed",
+      "checked_comment_ids": [
+        "mwb-document-no-guest-quiet-cleanup"
+      ],
+      "files": [
+        {
+          "path": ".pipelines/winapp-cli/README.md",
+          "result": "passed",
+          "line_endings": "lf"
+        }
+      ]
+    }
+  }
 }
