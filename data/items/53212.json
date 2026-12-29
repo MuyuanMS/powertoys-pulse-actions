@@ -5,15 +5,49 @@
   "title": "[Awake] Keep awake with a power request that says why",
   "url": "https://github.com/microsoft/PowerToys/pull/53212",
   "track": "review",
-  "stage": "review_in_progress",
+  "stage": "review_with_findings",
   "owes": "maintainer",
   "pending_author": false,
-  "generated_at": "2026-12-29T02:01:45.0743331+00:00",
-  "evaluated_at": "2026-12-29T02:01:45.0743331+00:00",
+  "generated_at": "2026-12-29T02:30:55.5703694+00:00",
+  "evaluated_at": "2026-12-29T02:30:55.5703694+00:00",
   "source_updated_at": "2026-12-29T00:55:46Z",
   "head_sha": "33c92500ef62744d3b213b92ebf744b6f26fe931",
-  "confidence": "low",
-  "needs_revalidation": true,
-  "proposed_comments": [],
-  "actions": []
+  "confidence": "medium",
+  "needs_revalidation": false,
+  "proposed_comments": [
+    {
+      "id": "pr53212-power-request-lifetime-tests",
+      "kind": "inline",
+      "title": "Optional lifetime-path tests",
+      "severity": "low",
+      "path": "src/modules/awake/Awake/Core/PowerRequest.cs",
+      "line": 53,
+      "side": "RIGHT",
+      "in_diff": true,
+      "body": "### Optional: test the new power-request lifetime paths\r\n\r\nThe tests added here cover the requested flags and `REASON_CONTEXT` layout, but not the new handle owner's replacement and failure paths. Could we add a small injectable native-call boundary and focused tests for `PowerRequest.Set`/`Create`/`Release`?\r\n\r\n- A failed replacement leaves the previous request intact.\r\n- If setting the display request fails after the system request succeeds, the new handle is closed.\r\n- Switching to `None` clears the active request types and closes the previous handle.\r\n\r\nThe existing UI tests cover successful system/display transitions; deterministic failure-path tests would protect the cleanup behavior without changing the test machine's sleep settings. This is nonblocking test-coverage feedback, not a claim that the current cleanup is broken.",
+      "disposition": "proposed",
+      "confidence": {
+        "score": 91,
+        "rationale": "The new owner contains replacement and partial-failure cleanup, while the complete unit-test inventory contains calculator, session-state and layout tests only. Existing UI happy-path coverage is explicitly acknowledged."
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "pr53212-post-optional-review",
+      "type": "post_review",
+      "label": "Review optional lifetime-test feedback",
+      "note": "Post one nonblocking inline comment after reviewing its wording.",
+      "primary": true,
+      "review": {
+        "event": "COMMENT",
+        "head_sha": "33c92500ef62744d3b213b92ebf744b6f26fe931",
+        "repository": "microsoft/PowerToys",
+        "pr": 53212,
+        "comment_ids": [
+          "pr53212-power-request-lifetime-tests"
+        ]
+      }
+    }
+  ]
 }

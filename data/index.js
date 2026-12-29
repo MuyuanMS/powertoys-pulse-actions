@@ -89,7 +89,7 @@ window.BOARD_INDEX = {
     "open_prs": 295,
     "open_issues": 11322,
     "community": 10463,
-    "artifacts": 494,
+    "artifacts": 496,
     "assessments": 130
   },
   "impact": {
@@ -593,7 +593,9 @@ window.BOARD_INDEX = {
     53212,
     53215,
     53220,
-    53221
+    53221,
+    53216,
+    53217
   ],
   "items": [
     {
@@ -386819,35 +386821,35 @@ window.BOARD_INDEX = {
       "kind": "pr",
       "number": 53217,
       "url": "https://github.com/microsoft/PowerToys/pull/53217",
-      "title": "[Awake] Modernize the tray menu",
       "author": "dend",
       "state": "open",
-      "is_draft": false,
       "is_community": false,
       "mine": false,
       "is_cmdpal": false,
-      "track": null,
-      "stage": null,
-      "owes": "us",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": false,
-      "agent_status": "none",
       "issue_type": null,
-      "proposed_open": 0,
-      "primary_action": null,
-      "labels": [
-        "Product-Awake",
-        "Ready for review"
-      ],
       "assignees": [],
       "created_at": "2026-12-28T23:50:09Z",
-      "updated_at": "2026-12-29T00:56:06Z",
       "comments": 1,
       "priority": null,
       "review_decision": null,
       "ci_state": null,
       "merge_state": null,
+      "track": "review",
+      "stage": "review_in_progress",
+      "owes": "us",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": true,
+      "agent_status": "review",
+      "title": "[Awake] Modernize the tray menu",
+      "updated_at": "2026-12-29T00:56:06Z",
+      "is_draft": false,
+      "labels": [
+        "Product-Awake",
+        "Ready for review"
+      ],
+      "proposed_open": 0,
+      "primary_action": null,
       "assessment": {
         "policy": "pr-readiness-v3",
         "phase": "preflight",
@@ -386862,42 +386864,43 @@ window.BOARD_INDEX = {
           "volume": null
         },
         "eligibility_scope": "standard"
-      }
+      },
+      "needs_revalidation": true
     },
     {
       "id": "pr-53216",
       "kind": "pr",
       "number": 53216,
       "url": "https://github.com/microsoft/PowerToys/pull/53216",
-      "title": "[Awake] Modernize the tray icon",
       "author": "dend",
       "state": "open",
-      "is_draft": false,
       "is_community": false,
       "mine": false,
       "is_cmdpal": false,
-      "track": null,
-      "stage": null,
-      "owes": "us",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": false,
-      "agent_status": "none",
       "issue_type": null,
-      "proposed_open": 0,
-      "primary_action": null,
-      "labels": [
-        "Product-Awake",
-        "Ready for review"
-      ],
       "assignees": [],
       "created_at": "2026-12-28T23:50:05Z",
-      "updated_at": "2026-12-29T00:56:02Z",
       "comments": 1,
       "priority": null,
       "review_decision": null,
       "ci_state": null,
       "merge_state": null,
+      "track": "review",
+      "stage": "review_in_progress",
+      "owes": "us",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": true,
+      "agent_status": "review",
+      "title": "[Awake] Modernize the tray icon",
+      "updated_at": "2026-12-29T00:56:02Z",
+      "is_draft": false,
+      "labels": [
+        "Product-Awake",
+        "Ready for review"
+      ],
+      "proposed_open": 0,
+      "primary_action": null,
       "assessment": {
         "policy": "pr-readiness-v3",
         "phase": "preflight",
@@ -386912,7 +386915,8 @@ window.BOARD_INDEX = {
           "volume": null
         },
         "eligibility_scope": "standard"
-      }
+      },
+      "needs_revalidation": true
     },
     {
       "id": "pr-53215",
@@ -386933,7 +386937,7 @@ window.BOARD_INDEX = {
       "ci_state": null,
       "merge_state": null,
       "track": "review",
-      "stage": "review_in_progress",
+      "stage": "awaiting_review_approval",
       "owes": "us",
       "pending_author": false,
       "waiting_since": null,
@@ -386946,9 +386950,12 @@ window.BOARD_INDEX = {
         "Product-Awake",
         "Ready for review"
       ],
-      "proposed_open": 0,
-      "primary_action": null,
-      "needs_revalidation": true
+      "proposed_open": 1,
+      "primary_action": {
+        "type": "post_review",
+        "label": "Post nonblocking regression-test feedback"
+      },
+      "needs_revalidation": false
     },
     {
       "id": "pr-53214",
@@ -387041,7 +387048,7 @@ window.BOARD_INDEX = {
       "ci_state": null,
       "merge_state": null,
       "track": "review",
-      "stage": "review_in_progress",
+      "stage": "review_with_findings",
       "owes": "maintainer",
       "pending_author": false,
       "waiting_since": null,
@@ -387054,9 +387061,12 @@ window.BOARD_INDEX = {
         "Product-Awake",
         "Ready for review"
       ],
-      "proposed_open": 0,
-      "primary_action": null,
-      "needs_revalidation": true
+      "proposed_open": 1,
+      "primary_action": {
+        "type": "post_review",
+        "label": "Review optional lifetime-test feedback"
+      },
+      "needs_revalidation": false
     },
     {
       "id": "pr-53211",
