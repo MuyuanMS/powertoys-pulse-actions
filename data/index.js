@@ -386713,16 +386713,16 @@ window.BOARD_INDEX = {
       },
       "assessment": {
         "policy": "pr-readiness-v3",
-        "phase": "preflight",
-        "decision": "awaiting_review",
+        "phase": "post_review",
+        "decision": "eligible",
         "head_sha": "362ca70fbeff888318f6619fa234e53a670efab9",
-        "assessed_at": "2026-12-29T02:18:11.9198046+00:00",
+        "assessed_at": "2026-12-29T03:49:43.1243333+00:00",
         "source_updated_at": "2026-12-29T00:56:02Z",
         "scores": {
           "feature_behavior": 4,
           "architecture": 4,
           "completeness": 4,
-          "volume": null
+          "volume": 5
         },
         "eligibility_scope": "standard"
       }
