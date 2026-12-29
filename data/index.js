@@ -89,7 +89,7 @@ window.BOARD_INDEX = {
     "open_prs": 295,
     "open_issues": 11322,
     "community": 10463,
-    "artifacts": 480,
+    "artifacts": 481,
     "assessments": 126
   },
   "impact": {
@@ -579,7 +579,8 @@ window.BOARD_INDEX = {
     53167,
     53178,
     53185,
-    53222
+    53222,
+    53187
   ],
   "items": [
     {
@@ -386460,16 +386461,7 @@ window.BOARD_INDEX = {
       "needs_revalidation": true
     },
     {
-      "track": null,
-      "stage": null,
-      "owes": "us",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": false,
-      "agent_status": "none",
       "issue_type": null,
-      "proposed_open": 0,
-      "primary_action": null,
       "priority": null,
       "review_decision": null,
       "ci_state": null,
@@ -386478,20 +386470,33 @@ window.BOARD_INDEX = {
       "kind": "pr",
       "number": 53187,
       "url": "https://github.com/microsoft/PowerToys/pull/53187",
-      "title": "docs(skills): add File Explorer Add-ons verification profile, checklist, and helper",
       "author": "LegendaryBlair",
       "state": "open",
-      "is_draft": false,
       "is_community": false,
       "mine": false,
       "is_cmdpal": false,
+      "assignees": [],
+      "created_at": "2026-12-28T04:28:58Z",
+      "comments": 1,
+      "track": "review",
+      "stage": "review_proposed",
+      "owes": "reviewer",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": true,
+      "agent_status": "review",
+      "title": "docs(skills): add File Explorer Add-ons verification profile, checklist, and helper",
+      "updated_at": "2026-12-28T09:45:10Z",
+      "is_draft": false,
       "labels": [
         "Ready for review"
       ],
-      "assignees": [],
-      "created_at": "2026-12-28T04:28:58Z",
-      "updated_at": "2026-12-28T09:45:10Z",
-      "comments": 1
+      "proposed_open": 1,
+      "primary_action": {
+        "type": "post_review",
+        "label": "Post general review comment"
+      },
+      "needs_revalidation": false
     },
     {
       "id": "pr-53223",

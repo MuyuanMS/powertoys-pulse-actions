@@ -1,0 +1,50 @@
+{
+  "schema_version": 2,
+  "number": 53187,
+  "kind": "pr",
+  "repository": "microsoft/PowerToys",
+  "title": "docs(skills): add File Explorer Add-ons verification profile, checklist, and helper",
+  "url": "https://github.com/microsoft/PowerToys/pull/53187",
+  "track": "review",
+  "stage": "review_proposed",
+  "owes": "reviewer",
+  "generated_at": "2026-12-29T01:30:10.9932514+00:00",
+  "evaluated_at": "2026-12-29T01:30:10.9932514+00:00",
+  "source_updated_at": "2026-12-28T09:45:10Z",
+  "head_sha": "1c0ccbbd9e28ba06975074eae5e86a7dd2a80551",
+  "needs_revalidation": false,
+  "proposed_comments": [
+    {
+      "id": "53187-registry-footprint",
+      "kind": "companion",
+      "title": "Preserve all associations changed by handler toggles",
+      "severity": "high",
+      "in_diff": false,
+      "out_of_diff_reason": "The correction requires a shared installed-handler footprint across snapshot, restore, equality, and the module resource plan; a single replacement line would not implement the preservation contract.",
+      "body": "**Affected code:** `.github/skills/powertoys-verification/scripts/pt-file-explorer-addons.ps1:Get-PtFileExplorerShellexSnapshot` and the registry resource inventory in `.github/skills/powertoys-verification/references/modules/file-explorer-addons.md`.\r\n\r\n**Problem:** The current preservation plan snapshots only the fixture extensions, but toggling Markdown modifies all eight extensions in `NonLocalizable::ExtMarkdown`; Monaco similarly uses the installed `Assets\\Monaco\\monaco_languages.json` extension list. For example, a pre-existing third-party `.markdown` preview association is outside the default snapshot even though the Markdown toggle changes it.\r\n\r\n**Why it matters:** Restoring the Settings toggle re-applies PowerToys' registration, not the original third-party association. The final `Test-PtFileExplorerShellexEqual` checks only captured entries, so the run can report successful restoration while leaving the user's `.markdown` preview association changed.\r\n\r\n**Suggested change:**\r\n- Derive and capture the full association footprint of every handler being toggled before the first mutation: all Markdown extensions, the installed Monaco extension set with the same exclusions, and the `regfile` override.\r\n- Use that same frozen footprint for restoration and final equality checks, and update the resource inventory to require it rather than just the fixture-extension list. If the installed footprint cannot be established, refuse those toggle scenarios before changing user state.\r\n\r\n**Verification:** In authorized isolated testing, seed a third-party `.markdown` association and a Monaco association outside `.cpp`, run the enable/disable and cleanup sequence, and verify both original values and kinds are restored. The present source shows neither association is included by the default fixture-only capture; this is not a claim that the installed-product sequence has been executed.",
+      "disposition": "proposed",
+      "confidence": {
+        "score": 95,
+        "rationale": "Exact-head registration tables, default capture list, and entry-only equality establish the omission; prior fix is absent from the current head."
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "53187-post-review",
+      "type": "post_review",
+      "label": "Post general review comment",
+      "note": "Posts one separate general PR comment; no inline replacement.",
+      "primary": true,
+      "review": {
+        "event": "COMMENT",
+        "head_sha": "1c0ccbbd9e28ba06975074eae5e86a7dd2a80551",
+        "repository": "microsoft/PowerToys",
+        "pr": 53187,
+        "comment_ids": [
+          "53187-registry-footprint"
+        ]
+      }
+    }
+  ]
+}
