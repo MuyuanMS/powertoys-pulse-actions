@@ -904,6 +904,18 @@ window.BOARD_INDEX = {
       "review_decision": "REVIEW_REQUIRED",
       "ci_state": null,
       "merge_state": "BLOCKED",
+      "id": "pr-52914",
+      "kind": "pr",
+      "number": 52914,
+      "url": "https://github.com/microsoft/PowerToys/pull/52914",
+      "author": "class-Avirup",
+      "state": "open",
+      "is_community": true,
+      "mine": false,
+      "is_cmdpal": false,
+      "assignees": [],
+      "created_at": "2026-12-17T04:55:58Z",
+      "comments": 13,
       "track": "review",
       "stage": "awaiting_review_approval",
       "owes": "us",
@@ -911,35 +923,23 @@ window.BOARD_INDEX = {
       "waiting_since": null,
       "has_artifact": true,
       "agent_status": "review",
+      "title": "Add unix timestamp",
+      "updated_at": "2026-12-28T10:01:44Z",
+      "is_draft": false,
+      "labels": [
+        "Product-PowerRename",
+        "Ready for review"
+      ],
       "proposed_open": 2,
       "primary_action": {
         "type": "post_review",
         "label": "Post two nonblocking API and test-coverage suggestions"
       },
-      "needs_revalidation": false,
-      "id": "pr-52914",
-      "kind": "pr",
-      "number": 52914,
-      "url": "https://github.com/microsoft/PowerToys/pull/52914",
-      "title": "Add unix timestamp",
-      "author": "class-Avirup",
-      "state": "open",
-      "is_draft": false,
-      "is_community": true,
-      "mine": false,
-      "is_cmdpal": false,
-      "labels": [
-        "Product-PowerRename",
-        "Ready for review"
-      ],
-      "assignees": [],
-      "created_at": "2026-12-17T04:55:58Z",
-      "updated_at": "2026-12-28T10:01:44Z",
-      "comments": 13,
       "assessment": {
         "policy": "pr-readiness-v1",
         "decision": "needs_revalidation"
-      }
+      },
+      "needs_revalidation": false
     },
     {
       "issue_type": null,
