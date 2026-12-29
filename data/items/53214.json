@@ -6,12 +6,67 @@
   "title": "[Awake] Hear exit requests while starting, hand over on restart",
   "url": "https://github.com/microsoft/PowerToys/pull/53214",
   "track": "review",
-  "stage": "review_in_progress",
-  "generated_at": "2026-12-29T01:59:00Z",
-  "evaluated_at": "2026-12-29T01:59:00Z",
+  "stage": "awaiting_review_approval",
+  "generated_at": "2026-12-29T10:35:38.6685784+08:00",
+  "evaluated_at": "2026-12-29T10:35:38.6685784+08:00",
   "source_updated_at": "2026-12-29T00:55:55Z",
   "head_sha": "b57128e5ba14fe972d5677b146e711135d120749",
-  "needs_revalidation": true,
-  "proposed_comments": [],
-  "actions": []
+  "proposed_comments": [
+    {
+      "id": "awake-handover-doc-timeout",
+      "kind": "inline",
+      "title": "Qualify the bounded restart handover",
+      "severity": "low",
+      "path": "src/modules/awake/README.md",
+      "line": 93,
+      "side": "RIGHT",
+      "in_diff": true,
+      "body": "Optional: please qualify the restart guarantee. `AcquireInstanceMutex` waits for only 250 ms; if the previous instance still owns the mutex when that expires, the new instance follows the existing already-running exit path. Describing that fallback makes this paragraph match the bounded handover rather than promise that every off/on restart succeeds.\n\n```suggestion\n5. **Clean Exit and Restart** - Awake exits on the runner's exit event, when the process it is bound to ends, on `WM_CLOSE` and when the session ends. It releases the session mutex before clearing its power request and closing the tray window. On restart, a new Awake waits up to 250 ms for that mutex; it takes over if the previous instance releases it within that window, otherwise it exits because another instance is still running.\n```",
+      "confidence": {
+        "score": 90,
+        "rationale": "The pinned 250 ms mutex wait and false-acquisition exit path directly establish the documentation mismatch; the independently applicable documentation literal is exact-input validated."
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "review-53214",
+      "type": "post_review",
+      "label": "Post optional documentation correction",
+      "primary": true,
+      "review": {
+        "event": "COMMENT",
+        "head_sha": "b57128e5ba14fe972d5677b146e711135d120749",
+        "repository": "microsoft/PowerToys",
+        "pr": 53214,
+        "comment_ids": [
+          "awake-handover-doc-timeout"
+        ]
+      }
+    }
+  ],
+  "validation": {
+    "suggestion_patch": {
+      "head_sha": "b57128e5ba14fe972d5677b146e711135d120749",
+      "result": "passed",
+      "minimal_ranges_reviewed": true,
+      "applied_comment_ids": [
+        "awake-handover-doc-timeout"
+      ]
+    },
+    "line_ending_safety": {
+      "head_sha": "b57128e5ba14fe972d5677b146e711135d120749",
+      "result": "passed",
+      "checked_comment_ids": [
+        "awake-handover-doc-timeout"
+      ],
+      "files": [
+        {
+          "path": "src/modules/awake/README.md",
+          "result": "passed",
+          "line_endings": "lf"
+        }
+      ]
+    }
+  }
 }
