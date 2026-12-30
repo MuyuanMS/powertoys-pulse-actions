@@ -1,59 +1,81 @@
 {
   "schema_version": 1,
   "policy": "pr-readiness-v3",
-  "phase": "preflight",
-  "head_sha": "7a4ce5c09ffd9ab8fbd8dcd71ef7a94f3c1a9f6d",
-  "assessed_at": "2026-12-29T03:24:55.6470002+00:00",
-  "source_updated_at": "2026-12-28T09:14:06Z",
-  "decision": "awaiting_review",
+  "phase": "post_review",
+  "head_sha": "508133a5deec0212e71d075a9854daca6e14a6ea",
+  "assessed_at": "2026-12-30T03:35:13.8125537+00:00",
+  "source_updated_at": "2026-12-29T10:50:50Z",
+  "decision": "nothing_to_post",
+  "proposal_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
   "maintainer_summary": null,
   "dimensions": {
     "feature_behavior": {
       "score": 4,
-      "rationale": "Aligns machine-wide application-folder permissions with the existing machine PATH-folder policy while retaining accepted custom and previous destinations and leaving per-user installs unchanged. Existing destinations are preserved by default; exact opt-in permits changing differing permissions, with an explicit warning about inherited contents. The historical unconditional-change concern was addressed in the current source. This is bounded installer behavior, not a requirement to redesign destination selection; lifecycle execution remains unverified.",
+      "rationale": "The current machine-wide folder policy follows the established application-folder/PATH-folder permission pattern while keeping per-user storage and accepted custom/previous destination selection. The historical discussion limits destination redesign and records explicit force opt-in for differing existing folders; current source implements that policy and logs non-blocking warnings. Conditional repair-descendant and pre-upgrade preservation concerns are bounded corrections to that contract, not a new unresolved product-direction decision. Source inspection is not a claim that MSI repair/upgrade behavior passed runtime validation.",
       "evidence": [
         "https://github.com/microsoft/PowerToys/pull/53190#discussion_r5071679604",
         "https://github.com/microsoft/PowerToys/pull/53190#discussion_r5072198769",
-        "https://github.com/microsoft/PowerToys/blob/7a4ce5c09ffd9ab8fbd8dcd71ef7a94f3c1a9f6d/installer/PowerToysSetupVNext/Common.wxi#L57-L76",
-        "https://github.com/microsoft/PowerToys/blob/7a4ce5c09ffd9ab8fbd8dcd71ef7a94f3c1a9f6d/installer/PowerToysSetupCustomActionsVNext/InstallFolderState.h#L117-L120"
+        "https://github.com/microsoft/PowerToys/blob/508133a5deec0212e71d075a9854daca6e14a6ea/installer/PowerToysSetupCustomActionsVNext/InstallFolderState.h#L117-L120",
+        "https://github.com/microsoft/PowerToys/blob/508133a5deec0212e71d075a9854daca6e14a6ea/installer/PowerToysSetupCustomActionsVNext/CustomAction.cpp#L1423-L1471"
       ],
       "needed": null
     },
     "architecture": {
       "score": 4,
-      "rationale": "Uses the established WiX machine/per-user split, native custom-action export and project, resolved INSTALLFOLDER path, and existing bootstrapper-to-MSI property bridge. A read-only detector controls the conditional folder component before InstallInitialize; it does not introduce a new host, credential owner or destination-migration boundary. ACL comparison and warning/sequence details are bounded review questions within this installer architecture, not missing architectural approval.",
+      "rationale": "Uses the existing WiX machine/per-user split, native custom-action DLL/project/export, resolved INSTALLFOLDER and bundle-to-MSI property bridge. The read-only detector and conditional folder component stay inside the installer boundary. Detection timing and descendant coverage require localized lifecycle corrections within this architecture; neither introduces unsettled shared ownership, privilege-host migration or an unagreed redesign. Historical destination-selection rebuttal supports retaining scope, not proof that these implementation details are correct.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/blob/7a4ce5c09ffd9ab8fbd8dcd71ef7a94f3c1a9f6d/installer/PowerToysSetupVNext/Core.wxs#L120-L134",
-        "https://github.com/microsoft/PowerToys/blob/7a4ce5c09ffd9ab8fbd8dcd71ef7a94f3c1a9f6d/installer/PowerToysSetupVNext/Product.wxs#L118-L125",
-        "https://github.com/microsoft/PowerToys/blob/7a4ce5c09ffd9ab8fbd8dcd71ef7a94f3c1a9f6d/installer/PowerToysSetupVNext/PowerToys.wxs#L61-L69",
+        "https://github.com/microsoft/PowerToys/blob/508133a5deec0212e71d075a9854daca6e14a6ea/installer/PowerToysSetupVNext/Core.wxs#L120-L144",
+        "https://github.com/microsoft/PowerToys/blob/508133a5deec0212e71d075a9854daca6e14a6ea/installer/PowerToysSetupVNext/Product.wxs#L108-L120",
+        "https://github.com/microsoft/PowerToys/blob/508133a5deec0212e71d075a9854daca6e14a6ea/installer/PowerToysSetupVNext/PowerToys.wxs#L61-L69",
         "https://github.com/microsoft/PowerToys/pull/53190#discussion_r5071679604"
       ],
       "needed": null
     },
     "completeness": {
       "score": 4,
-      "rationale": "The core outcome and integration are present: folder-state and ACL comparison, exact opt-in, conditional permission authoring, non-blocking warnings, machine-only bundle property propagation, custom-action export/project inclusion, and focused regression coverage. Current source preserves existing destinations without opt-in and excludes per-user policy changes. Reported test/build results are author evidence, not independently executed certification; pending full MSI install/upgrade/repair and warning validation does not alone show missing foundations.",
+      "rationale": "The core policy outcome and integration are present: owner/DACL comparison, exact force opt-in, machine-only folder authoring, MSI/bundle property propagation, custom-action registration and non-blocking logging. The 354-line fixture includes compiled authoring/state/action probes and scoped ACL checks, but its .NET inheritance fixture is not an actual MSI repair/upgrade proof. Two conditional lifecycle findings remain ordinary reviewable gaps rather than absent core foundations. Missing broad MSI/build execution alone does not downgrade completeness or certify a runtime pass.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/blob/7a4ce5c09ffd9ab8fbd8dcd71ef7a94f3c1a9f6d/installer/PowerToysSetupCustomActionsVNext/CustomAction.cpp#L1423-L1463",
-        "https://github.com/microsoft/PowerToys/blob/7a4ce5c09ffd9ab8fbd8dcd71ef7a94f3c1a9f6d/installer/PowerToysSetupVNext/Product.wxs#L83-L94",
-        "https://github.com/microsoft/PowerToys/blob/7a4ce5c09ffd9ab8fbd8dcd71ef7a94f3c1a9f6d/.pipelines/tests/installerDirectoryPolicy.Tests.ps1#L1-L337",
-        "https://github.com/microsoft/PowerToys/pull/53190#discussion_r5072198769",
-        "https://github.com/microsoft/PowerToys/pull/53190"
+        "https://github.com/microsoft/PowerToys/blob/508133a5deec0212e71d075a9854daca6e14a6ea/installer/PowerToysSetupCustomActionsVNext/CustomAction.cpp#L1423-L1471",
+        "https://github.com/microsoft/PowerToys/blob/508133a5deec0212e71d075a9854daca6e14a6ea/installer/PowerToysSetupVNext/Product.wxs#L33-L38",
+        "https://github.com/microsoft/PowerToys/blob/508133a5deec0212e71d075a9854daca6e14a6ea/.pipelines/tests/installerDirectoryPolicy.Tests.ps1#L1-L354",
+        "https://github.com/microsoft/PowerToys/pull/53190#discussion_r5084863157",
+        "https://github.com/microsoft/PowerToys/pull/53190#discussion_r5084863189"
       ],
       "needed": null
     },
     "volume": {
-      "score": null,
-      "rationale": "Final proposal scope has not been established. The current in-progress review has no public proposals, but an empty pending list does not establish zero final feedback. Complete discussion shows one resolved automatic root, no unresolved automatic roots, and an intake notice rather than an independent finding. Retain pending volume until an actual final proposal bundle exists.",
+      "score": 5,
+      "rationale": "The actual current public review retains two already-posted automatic roots as non-executable references and no executable proposals or actions. Current fully paginated discussion and thread-resolution inventories confirm roots 5084863157 and 5084863189 remain unresolved; the resolved historical root, overview repetitions, contributor replies and automated intake add no independent obligations. Raw executable proposals 0, distinct new 0, unresolved automatic roots 2, combined 2. The earlier two duplicate drafts were withdrawn from the executable bundle, not newly posted or resolved. This is a feedback-count/signature backfill only, not correctness, approval, posting permission or runtime certification.",
       "evidence": [
+        "https://github.com/microsoft/PowerToys/pull/53190#discussion_r5084863157",
+        "https://github.com/microsoft/PowerToys/pull/53190#discussion_r5084863189",
         "https://github.com/microsoft/PowerToys/pull/53190#discussion_r5071398658",
-        "https://github.com/microsoft/PowerToys/pull/53190#pullrequestreview-6527254666"
+        "https://github.com/microsoft/PowerToys/pull/53190#pullrequestreview-6543689785",
+        "https://github.com/microsoft/PowerToys/pull/53190#issuecomment-8142835442"
       ],
       "needed": null
     }
   },
   "agreements": [],
-  "volume": null,
+  "volume": {
+    "raw_proposed": 0,
+    "distinct_new": 0,
+    "existing_unresolved_automatic": 2,
+    "combined": 2,
+    "proposals": [],
+    "existing_comments": [
+      {
+        "url": "https://github.com/microsoft/PowerToys/pull/53190#discussion_r5084863157",
+        "is_resolved": false,
+        "automation_evidence": "GraphQL login=copilot-pull-request-reviewer; REST type=Bot; submitted review=6543689785, login=copilot-pull-request-reviewer[bot]."
+      },
+      {
+        "url": "https://github.com/microsoft/PowerToys/pull/53190#discussion_r5084863189",
+        "is_resolved": false,
+        "automation_evidence": "GraphQL login=copilot-pull-request-reviewer; REST type=Bot; submitted review=6543689785, login=copilot-pull-request-reviewer[bot]."
+      }
+    ]
+  },
   "number": 53190,
   "kind": "pr_assessment"
 }
