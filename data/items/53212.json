@@ -8,10 +8,10 @@
   "stage": "review_with_findings",
   "owes": "maintainer",
   "pending_author": false,
-  "generated_at": "2026-12-29T02:30:55.5703694+00:00",
-  "evaluated_at": "2026-12-29T02:30:55.5703694+00:00",
-  "source_updated_at": "2026-12-29T00:55:46Z",
-  "head_sha": "33c92500ef62744d3b213b92ebf744b6f26fe931",
+  "generated_at": "2026-12-30T01:13:16.2596553+00:00",
+  "evaluated_at": "2026-12-30T01:13:16.2596553+00:00",
+  "source_updated_at": "2026-12-29T14:17:17Z",
+  "head_sha": "6adb4c6b43c4914a432ad3f6e5bbbf6f587b2d9f",
   "confidence": "medium",
   "needs_revalidation": false,
   "proposed_comments": [
@@ -21,14 +21,14 @@
       "title": "Optional lifetime-path tests",
       "severity": "low",
       "path": "src/modules/awake/Awake/Core/PowerRequest.cs",
-      "line": 53,
+      "line": 35,
       "side": "RIGHT",
       "in_diff": true,
-      "body": "### Optional: test the new power-request lifetime paths\r\n\r\nThe tests added here cover the requested flags and `REASON_CONTEXT` layout, but not the new handle owner's replacement and failure paths. Could we add a small injectable native-call boundary and focused tests for `PowerRequest.Set`/`Create`/`Release`?\r\n\r\n- A failed replacement leaves the previous request intact.\r\n- If setting the display request fails after the system request succeeds, the new handle is closed.\r\n- Switching to `None` clears the active request types and closes the previous handle.\r\n\r\nThe existing UI tests cover successful system/display transitions; deterministic failure-path tests would protect the cleanup behavior without changing the test machine's sleep settings. This is nonblocking test-coverage feedback, not a claim that the current cleanup is broken.",
+      "body": "### Optional: test the power-request lifetime and refusal paths\r\n\r\nThe new `ManagerTests` cover display-selection policy and `NativeLayoutTests` cover the native structure sizes, but neither exercises the request owner's replacement and cleanup paths. Could we add a small injectable native-call boundary and focused tests for `PowerRequest.Set`/`Clear` and `Manager.ReapplyAwakeState`?\r\n\r\n- Replacing a successful request closes the previous handle only after the new request has been set.\r\n- If setting the display request fails after the system request succeeds, the manager falls back to passive and closes the new handle.\r\n- Switching to passive closes the active handle; clearing again does not close it twice.\r\n\r\nThe existing UI tests cover successful system/display transitions. Deterministic refusal-path tests would protect cleanup without changing the test machine's sleep settings. This is nonblocking test-coverage feedback, not a claim that the current cleanup is broken.",
       "disposition": "proposed",
       "confidence": {
         "score": 91,
-        "rationale": "The new owner contains replacement and partial-failure cleanup, while the complete unit-test inventory contains calculator, session-state and layout tests only. Existing UI happy-path coverage is explicitly acknowledged."
+        "rationale": "Complete current unit-test inventory contains Manager display-policy, session-state and native-size tests, not request ownership tests. Existing UI happy-path coverage and Manager refusal cleanup are acknowledged."
       }
     }
   ],
@@ -41,7 +41,7 @@
       "primary": true,
       "review": {
         "event": "COMMENT",
-        "head_sha": "33c92500ef62744d3b213b92ebf744b6f26fe931",
+        "head_sha": "6adb4c6b43c4914a432ad3f6e5bbbf6f587b2d9f",
         "repository": "microsoft/PowerToys",
         "pr": 53212,
         "comment_ids": [
