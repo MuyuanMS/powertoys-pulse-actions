@@ -2,51 +2,54 @@
   "schema_version": 1,
   "policy": "pr-readiness-v3",
   "phase": "post_review",
-  "head_sha": "8e84c7937eb60b2f6735e86c7f24beeaabb879dd",
-  "assessed_at": "2026-12-29T02:56:41.4921515+00:00",
-  "source_updated_at": "2026-12-29T00:55:58Z",
-  "decision": "eligible",
-  "proposal_digest": "c5b3c6a1f2f96683e9e0a07e7f5c715497ba8fa406a2189fe579c270522d1eeb",
+  "head_sha": "3fd675f5d3a5417a7fced265ada7ebacea0ad00a",
+  "assessed_at": "2026-12-30T02:52:38.9461608+00:00",
+  "source_updated_at": "2026-12-29T14:17:16Z",
+  "decision": "nothing_to_post",
+  "proposal_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
   "maintainer_summary": null,
   "dimensions": {
     "feature_behavior": {
       "score": 4,
-      "rationale": "The pinned baseline already supports settings-file-driven passive, indefinite, timed and expirable modes. Applying a tray choice before persistence and preserving the countdown on display-only toggles stay within that established contract. File-write/retry details are bounded review questions; no material new user-policy decision is evidenced. No maintainer approval is inferred.",
+      "rationale": "The pinned baseline already supports config-driven passive, indefinite, timed and expirable modes. The current change applies a tray choice before writing its existing settings file and retains a running timed deadline on screen-only updates; it does not add a mode or remove an established supported path. Restart-on-later-settings-save is an explicit scoped file-contract detail. These remain bounded behavior review choices, not a material unresolved product decision. No maintainer agreement is inferred.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/blob/b57128e5ba14fe972d5677b146e711135d120749/src/modules/awake/Awake/Program.cs#L721-L775",
-        "https://github.com/microsoft/PowerToys/blob/8e84c7937eb60b2f6735e86c7f24beeaabb879dd/src/modules/awake/Awake/Core/Settings/SettingsController.cs#L249-L375",
-        "https://github.com/microsoft/PowerToys/blob/8e84c7937eb60b2f6735e86c7f24beeaabb879dd/src/modules/awake/Awake/Core/Manager.cs#L202-L215"
+        "https://github.com/microsoft/PowerToys/blob/54fa1f946aa9cf18ee974645bc27eed8db3def75/src/modules/awake/Awake/Core/Manager.cs",
+        "https://github.com/microsoft/PowerToys/blob/3fd675f5d3a5417a7fced265ada7ebacea0ad00a/src/modules/awake/Awake/Core/Manager.cs#L90-L170",
+        "https://github.com/microsoft/PowerToys/blob/3fd675f5d3a5417a7fced265ada7ebacea0ad00a/src/modules/awake/Awake/Core/Manager.cs#L292-L317",
+        "https://github.com/microsoft/PowerToys/blob/3fd675f5d3a5417a7fced265ada7ebacea0ad00a/src/modules/awake/Awake/Core/SettingsFile.cs#L60-L80"
       ],
       "needed": null
     },
     "architecture": {
       "score": 4,
-      "rationale": "SettingsController centralizes the existing Awake settings-file connection while retaining AwakeSettings JSON, Manager power/mode ownership and main-window message dispatch. The native directory watch and apply-before-save ordering are localized within that boundary, not a new process/credential owner or renderer replacement. Retry and deduplication choices remain reviewable implementation details, not score-3 direction gaps.",
+      "rationale": "Current Manager retains mode, deadline and power ownership while SettingsFile encapsulates the existing AwakeSettings JSON channel. Its native directory watch joins the existing single-thread message-loop handle callbacks. Consolidating settings state and changing local persistence order do not create a new cross-process authority, privilege boundary or substantial shared-host redesign. Retry/deduplication and menu dispatch details are ordinary scoped review questions. The linked vNext description is author context, not architectural maintainer approval.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/blob/b57128e5ba14fe972d5677b146e711135d120749/src/modules/awake/Awake/Program.cs#L670-L715",
-        "https://github.com/microsoft/PowerToys/blob/8e84c7937eb60b2f6735e86c7f24beeaabb879dd/src/modules/awake/Awake/Core/Settings/SettingsController.cs#L18-L32",
-        "https://github.com/microsoft/PowerToys/blob/8e84c7937eb60b2f6735e86c7f24beeaabb879dd/src/modules/awake/Awake/Core/Native/NativeWait.cs#L11-L21",
-        "https://github.com/microsoft/PowerToys/blob/8e84c7937eb60b2f6735e86c7f24beeaabb879dd/src/modules/awake/Awake/Core/Settings/SettingsSerializer.cs#L20-L50"
+        "https://github.com/microsoft/PowerToys/blob/54fa1f946aa9cf18ee974645bc27eed8db3def75/src/modules/awake/Awake/Core/MessageLoop.cs",
+        "https://github.com/microsoft/PowerToys/blob/3fd675f5d3a5417a7fced265ada7ebacea0ad00a/src/modules/awake/Awake/Core/MessageLoop.cs#L58-L119",
+        "https://github.com/microsoft/PowerToys/blob/3fd675f5d3a5417a7fced265ada7ebacea0ad00a/src/modules/awake/Awake/Core/SettingsFile.cs#L17-L55",
+        "https://github.com/microsoft/PowerToys/blob/3fd675f5d3a5417a7fced265ada7ebacea0ad00a/src/modules/awake/Awake/Core/Manager.cs#L90-L170",
+        "https://github.com/microsoft/PowerToys/pull/53205"
       ],
       "needed": null
     },
     "completeness": {
       "score": 4,
-      "rationale": "The exact diff integrates initialization, tray choices, external-file watching, read/save recovery and all existing Manager modes. ConstantsTests checks settings path compatibility. The genuine final proposal requests one nonblocking countdown-toggle regression test; that localized coverage gap does not make core implementation or integration missing. Builds/runtime were not performed and are not certified.",
+      "rationale": "The current source integrates config startup, standalone CLI dispatch, tray choices, external-file notification/read, settings persistence and expiry with the existing Manager modes. The integrated timer UI test now starts elapsed measurement before a delayed display toggle and imposes a less-than-70-second expiry bound, so the predecessor optional countdown-test request is withdrawn rather than counted as missing foundations. Core implementation and integration are present; source assessment does not certify builds, runtime behavior or cloud approval.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/blob/8e84c7937eb60b2f6735e86c7f24beeaabb879dd/src/modules/awake/Awake/Program.cs#L490-L510",
-        "https://github.com/microsoft/PowerToys/blob/8e84c7937eb60b2f6735e86c7f24beeaabb879dd/src/modules/awake/Awake/Core/Settings/SettingsController.cs#L110-L230",
-        "https://github.com/microsoft/PowerToys/blob/8e84c7937eb60b2f6735e86c7f24beeaabb879dd/src/modules/awake/Awake/Core/Settings/SettingsController.cs#L570-L690",
-        "https://github.com/microsoft/PowerToys/blob/8e84c7937eb60b2f6735e86c7f24beeaabb879dd/src/modules/awake/Awake.UnitTests/ConstantsTests.cs#L19-L35"
+        "https://github.com/microsoft/PowerToys/blob/3fd675f5d3a5417a7fced265ada7ebacea0ad00a/src/modules/awake/Awake/Program.cs",
+        "https://github.com/microsoft/PowerToys/blob/3fd675f5d3a5417a7fced265ada7ebacea0ad00a/src/modules/awake/Awake/Core/Manager.cs#L255-L344",
+        "https://github.com/microsoft/PowerToys/blob/3fd675f5d3a5417a7fced265ada7ebacea0ad00a/src/modules/awake/Awake/Core/SettingsFile.cs#L29-L119",
+        "https://github.com/microsoft/PowerToys/blob/3fd675f5d3a5417a7fced265ada7ebacea0ad00a/src/modules/awake/Awake.UITests/AwakeSettingsTests.cs#L119-L138",
+        "https://github.com/microsoft/PowerToys/blob/3fd675f5d3a5417a7fced265ada7ebacea0ad00a/src/modules/awake/README.md"
       ],
       "needed": null
     },
     "volume": {
       "score": 5,
-      "rationale": "The complete genuine final proposal bundle contains one distinct new, nonblocking countdown regression-test request. Complete live upstream inventory has no review threads, inline roots or submitted-review findings; two automated intake/telemetry-process notices are not code findings. Combined volume is one. The separate native startup-failure review supplies no analysis and is not counted as an upstream root. This is not inferred from the older pending empty public artifact.",
+      "rationale": "The actual current public proposal bundle has zero proposals and no action-body findings. A hash-verified completed current-head local source pass explicitly withdrew the obsolete optional countdown-test request. Entire paginated live upstream scope has zero submitted reviews, inline roots or review threads and two automatic intake/telemetry-process notices, neither an independent code finding. Combined current proposal/automatic-root volume is zero. This is final only for this known local proposal scope, not proof of completed matching cloud review, clean approval or waived revalidation.",
       "evidence": [
         "https://github.com/microsoft/PowerToys/pull/53215",
-        "https://github.com/microsoft/PowerToys/blob/8e84c7937eb60b2f6735e86c7f24beeaabb879dd/src/modules/awake/Awake/Core/Settings/SettingsController.cs#L357-L375",
+        "https://github.com/microsoft/PowerToys/blob/3fd675f5d3a5417a7fced265ada7ebacea0ad00a/src/modules/awake/Awake.UITests/AwakeSettingsTests.cs#L119-L138",
         "https://github.com/microsoft/PowerToys/pull/53215#issuecomment-8169760637",
         "https://github.com/microsoft/PowerToys/pull/53215#issuecomment-8169761715"
       ],
@@ -55,18 +58,11 @@
   },
   "agreements": [],
   "volume": {
-    "raw_proposed": 1,
-    "distinct_new": 1,
+    "raw_proposed": 0,
+    "distinct_new": 0,
     "existing_unresolved_automatic": 0,
-    "combined": 1,
-    "proposals": [
-      {
-        "id": "53215-countdown-toggle-regression-test",
-        "decision": "new",
-        "reason": "One optional countdown regression-test request. No upstream inline roots, review-body findings or substantive discussion duplicates exist; the two automatic notices concern intake and telemetry process, not timed display toggles.",
-        "duplicate_of": null
-      }
-    ],
+    "combined": 0,
+    "proposals": [],
     "existing_comments": []
   },
   "number": 53215,

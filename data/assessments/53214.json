@@ -1,59 +1,80 @@
 {
   "schema_version": 1,
   "policy": "pr-readiness-v3",
-  "phase": "preflight",
-  "head_sha": "b57128e5ba14fe972d5677b146e711135d120749",
-  "assessed_at": "2026-12-29T02:42:17.6030427+00:00",
-  "source_updated_at": "2026-12-29T00:55:55Z",
-  "decision": "awaiting_review",
+  "phase": "post_review",
+  "head_sha": "54fa1f946aa9cf18ee974645bc27eed8db3def75",
+  "assessed_at": "2026-12-30T02:58:45.9136347+00:00",
+  "source_updated_at": "2026-12-29T14:17:21Z",
+  "decision": "eligible",
+  "proposal_digest": "6480ab1d00ee32847da93215ea726587fb149767dcaa2606bdf082e855f71d49",
   "maintainer_summary": null,
   "dimensions": {
     "feature_behavior": {
       "score": 4,
-      "rationale": "The exact base already supports one Awake per session and runner-triggered exit. This delta arms the same event earlier and waits a bounded 250 ms for an exiting owner, retaining contention timeout and argument-only exits. Those choices refine existing launch/exit behavior rather than create a new product direction; timing guarantees and documentation precision remain localized review details, not verified runtime success.",
+      "rationale": "Against the current stacked base 19ad43c08eb923423702d068b1613d9b735e30d7, Awake already has one named session mutex, a runner exit event and a main-thread message/wait loop. The new head preserves those supported paths while adding a 250 ms ownership wait, keeping the module exit event signaled during a 1500 ms process wait, and routing confirmed close-app end-session messages to existing shutdown. These are bounded restart/exit reliability changes, not a new keep-awake policy. The author reports hearing 20 of 20 startup exits, but that is not independent runtime proof or maintainer agreement. Timeout, abandoned-owner and privilege-error branches remain ordinary implementation review details; no material product-contract choice remains unexplained.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/blob/34386f790064f05a910b67f681de301aea9eee8a/src/modules/awake/Awake/Program.cs#L90-L140",
-        "https://github.com/microsoft/PowerToys/blob/b57128e5ba14fe972d5677b146e711135d120749/src/modules/awake/Awake/Program.cs#L90-L133",
-        "https://github.com/microsoft/PowerToys/blob/b57128e5ba14fe972d5677b146e711135d120749/src/modules/awake/Awake/Program.cs#L434-L505",
-        "https://github.com/microsoft/PowerToys/blob/b57128e5ba14fe972d5677b146e711135d120749/src/modules/awake/AwakeModuleInterface/dllmain.cpp#L131-L169"
+        "https://github.com/microsoft/PowerToys/blob/19ad43c08eb923423702d068b1613d9b735e30d7/src/modules/awake/Awake/Program.cs#L74-L130",
+        "https://github.com/microsoft/PowerToys/blob/54fa1f946aa9cf18ee974645bc27eed8db3def75/src/modules/awake/Awake/Program.cs#L75-L156",
+        "https://github.com/microsoft/PowerToys/blob/54fa1f946aa9cf18ee974645bc27eed8db3def75/src/modules/awake/AwakeModuleInterface/dllmain.cpp#L135-L169",
+        "https://github.com/microsoft/PowerToys/blob/54fa1f946aa9cf18ee974645bc27eed8db3def75/src/modules/awake/Awake/Core/MessageLoop.cs#L188-L193",
+        "https://github.com/microsoft/PowerToys/pull/53214"
       ],
       "needed": null
     },
     "architecture": {
       "score": 4,
-      "rationale": "Compared with the pinned base, ownership remains session-mutex based and notifications remain native threadpool callbacks posting authenticated messages to the existing hidden window/main-thread cleanup. The early slot, warm-up wait and ownership-aware release are bounded implementation changes within those contracts. This assessment does not approve the broader parent redesign, infer agreement from intake status, or certify the concurrency/error paths.",
+      "rationale": "The current base already uses managed EventWaitHandle and MessageLoop.WaitFor; the prior-head native threadpool/early-slot architecture is not this delta and is not reused as evidence. Current head confines instance ownership to Main using a managed Mutex, retains the same native module-to-managed-process exit event, and adds close-app dispatch in the existing hidden-window loop. The module closes both process/thread handles after the existing disable path. No new process, service, renderer, dependency, privilege boundary or settings contract is introduced. Ownership-disposal and termination races are bounded implementation questions within established boundaries, not grounds for requiring approval of the broader parent AOT/tray redesign.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/blob/34386f790064f05a910b67f681de301aea9eee8a/src/modules/awake/Awake/Core/Native/NativeWait.cs",
-        "https://github.com/microsoft/PowerToys/blob/b57128e5ba14fe972d5677b146e711135d120749/src/modules/awake/Awake/Core/Native/NativeWait.cs#L22-L127",
-        "https://github.com/microsoft/PowerToys/blob/b57128e5ba14fe972d5677b146e711135d120749/src/modules/awake/Awake/Core/TrayHelper.cs#L97-L130",
-        "https://github.com/microsoft/PowerToys/blob/b57128e5ba14fe972d5677b146e711135d120749/src/modules/awake/Awake/Core/Manager.cs#L460-L488"
+        "https://github.com/microsoft/PowerToys/blob/19ad43c08eb923423702d068b1613d9b735e30d7/src/modules/awake/Awake/Core/MessageLoop.cs#L56-L118",
+        "https://github.com/microsoft/PowerToys/blob/54fa1f946aa9cf18ee974645bc27eed8db3def75/src/modules/awake/Awake/Program.cs#L75-L156",
+        "https://github.com/microsoft/PowerToys/blob/54fa1f946aa9cf18ee974645bc27eed8db3def75/src/modules/awake/Awake/Program.cs#L350-L359",
+        "https://github.com/microsoft/PowerToys/blob/54fa1f946aa9cf18ee974645bc27eed8db3def75/src/modules/awake/AwakeModuleInterface/dllmain.cpp#L140-L167",
+        "https://github.com/microsoft/PowerToys/blob/54fa1f946aa9cf18ee974645bc27eed8db3def75/src/modules/awake/Awake/Core/MessageLoop.cs#L85-L118"
       ],
       "needed": null
     },
     "completeness": {
       "score": 4,
-      "rationale": "The core path is integrated: successful startup acquires ownership and arms the exit event; pre-window notification is replayed after window creation; the existing application-message exit path releases ownership before power/tray cleanup. Native declarations, wait constants and restart documentation are present in existing compiled sources without new project/dependency requirements. Remaining bounded timing, diagnostics and documentation issues are reviewable; no product build or native/runtime tests were executed for this assessment.",
+      "rationale": "The current five-file delta implements the promised core and its integration: Main acquires or times out ownership before starting the existing window/run path; the existing event waiter observes the manual-reset exit request; module disable signals, waits at most 1500 ms and requests termination on noncompletion; confirmed close-app end-session messages reuse Stop and Main still invokes Manager.Stop after the loop. Required message constants and restart documentation are present in existing compiled files, with no new project/package/installer foundation needed. The README overstates completion and is covered by the one retained optional correction. Removed AcquireInstanceMutex/CreateMutexW diagnostics are not current omissions. No build, tests or desktop validation were run for scoring; their absence alone does not demonstrate a missing core implementation.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/blob/b57128e5ba14fe972d5677b146e711135d120749/src/modules/awake/Awake/Program.cs#L308-L350",
-        "https://github.com/microsoft/PowerToys/blob/b57128e5ba14fe972d5677b146e711135d120749/src/modules/awake/Awake/Program.cs#L434-L505",
-        "https://github.com/microsoft/PowerToys/blob/b57128e5ba14fe972d5677b146e711135d120749/src/modules/awake/Awake/Core/Native/Bridge.cs#L64-L103",
-        "https://github.com/microsoft/PowerToys/blob/b57128e5ba14fe972d5677b146e711135d120749/src/modules/awake/Awake/Core/Manager.cs#L460-L488",
-        "https://github.com/microsoft/PowerToys/blob/b57128e5ba14fe972d5677b146e711135d120749/src/modules/awake/Awake/Awake.csproj",
-        "https://github.com/microsoft/PowerToys/blob/b57128e5ba14fe972d5677b146e711135d120749/src/modules/awake/README.md#L93"
+        "https://github.com/microsoft/PowerToys/blob/54fa1f946aa9cf18ee974645bc27eed8db3def75/src/modules/awake/Awake/Program.cs#L119-L156",
+        "https://github.com/microsoft/PowerToys/blob/54fa1f946aa9cf18ee974645bc27eed8db3def75/src/modules/awake/Awake/Program.cs#L350-L359",
+        "https://github.com/microsoft/PowerToys/blob/54fa1f946aa9cf18ee974645bc27eed8db3def75/src/modules/awake/Awake/Core/MessageLoop.cs#L65-L94",
+        "https://github.com/microsoft/PowerToys/blob/54fa1f946aa9cf18ee974645bc27eed8db3def75/src/modules/awake/Awake/Core/MessageLoop.cs#L188-L193",
+        "https://github.com/microsoft/PowerToys/blob/54fa1f946aa9cf18ee974645bc27eed8db3def75/src/modules/awake/Awake/Core/Native/Constants.cs#L13-L34",
+        "https://github.com/microsoft/PowerToys/blob/54fa1f946aa9cf18ee974645bc27eed8db3def75/src/modules/awake/AwakeModuleInterface/dllmain.cpp#L135-L169",
+        "https://github.com/microsoft/PowerToys/blob/54fa1f946aa9cf18ee974645bc27eed8db3def75/src/modules/awake/Awake/Awake.csproj",
+        "https://github.com/microsoft/PowerToys/blob/54fa1f946aa9cf18ee974645bc27eed8db3def75/src/modules/awake/README.md#L93"
       ],
       "needed": null
     },
     "volume": {
-      "score": null,
-      "rationale": "Complete current upstream discussion contains no review roots, but the current review record is still incomplete. Final volume awaits the actual complete current review proposal bundle; the absence of public findings does not establish zero proposed feedback.",
+      "score": 5,
+      "rationale": "Final volume is bound to Get-PrReadinessProposalDigest of the actual current canonical public review, which retains exactly one optional documentation suggestion. All live submitted-review, inline-comment, issue-comment and resolved-thread pages were read, including linked parent context. No upstream review roots or standalone findings exist; the single GitHub Actions intake notice is proven automatic but excluded as process intake. The one proposal is distinct and new, has no atomic group, and is not dropped or combined to evade the budget. The removed managed native-diagnostic literal remains withdrawn. Thus raw proposals=1, distinct new=1, existing unresolved automatic roots=0 and combined=1. Final feedback scope does not imply clean cloud review, build/runtime correctness, posting permission or human approval.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/pull/53214"
+        "https://github.com/microsoft/PowerToys/pull/53214",
+        "https://github.com/microsoft/PowerToys/pull/53214#issuecomment-8169760681",
+        "https://github.com/microsoft/PowerToys/blob/54fa1f946aa9cf18ee974645bc27eed8db3def75/src/modules/awake/README.md#L93"
       ],
       "needed": null
     }
   },
   "agreements": [],
-  "volume": null,
+  "volume": {
+    "raw_proposed": 1,
+    "distinct_new": 1,
+    "existing_unresolved_automatic": 0,
+    "combined": 1,
+    "proposals": [
+      {
+        "id": "awake-restart-doc-bounds",
+        "decision": "new",
+        "reason": "The actual public review retains one optional bounded-restart documentation correction. Complete current upstream discussion contains no independent findings, and there is no competing proposal. It does not resurrect the removed CreateMutexW diagnostic or obsolete unconditional takeover wording.",
+        "duplicate_of": null
+      }
+    ],
+    "existing_comments": []
+  },
   "number": 53214,
   "kind": "pr_assessment"
 }
