@@ -2,54 +2,64 @@
   "schema_version": 1,
   "policy": "pr-readiness-v3",
   "phase": "post_review",
-  "head_sha": "0e21c2e323c9d58c8bb2a02b8f0f9be161c26824",
-  "assessed_at": "2026-12-29T03:39:43.0123328+00:00",
-  "source_updated_at": "2026-12-29T00:56:06Z",
+  "head_sha": "861452e8142fbba4e8ee2db149ea5f5360a28bdc",
+  "assessed_at": "2026-12-30T02:40:04.9969196+00:00",
+  "source_updated_at": "2026-12-29T19:26:04Z",
   "decision": "eligible",
-  "proposal_digest": "42edc9ca2e473e2f0d6e2c7806c88aa972a9923048f38a3b47ca5caa6e88c627",
+  "proposal_digest": "984a5856c211a3b3a9eb80c82474e325a0ca8c1dcc0b7e9999d63becf772bdde",
   "maintainer_summary": null,
   "dimensions": {
     "feature_behavior": {
       "score": 4,
-      "rationale": "Modernizes an existing native tray menu without changing its available modes, interval values, display policies or settings-file contract. The actual stacked base already supports the same commands and standalone/configuration gating. Appearance, placement, keyboard focus and acting on displayed choices are bounded refinements within that supported path; no scoped maintainer agreement or reproduced benchmark is claimed.",
+      "rationale": "Modernizes the existing Awake native popup within its established user path: the actual stacked base already offers passive, indefinite and timed modes, display toggles, disabled expiration selection and standalone-only Exit. Current Manager.Choices preserves those policies, adds radio/check state for the current interval, and routes the same commands through Manager.OnTrayCommand. Theme, alignment and grouping are bounded presentation refinements; rounding a started minute was already the tray-command persistence policy and now also resides in SetTimedKeepAwake. The cross-linked 50914 request to enable expiration or use an interim dialog is a separate proposed extension: this delta neither removes an existing supported expiration-menu path nor claims to solve it. Its unanswered interim/future-design question does not unsettle the preserved native-menu contract. No new supported mode or settings schema is introduced; the unchecked communication box and author benchmark are not agreement or independent validation.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/blob/362ca70fbeff888318f6619fa234e53a670efab9/src/modules/awake/Awake/Core/TrayHelper.cs#L427-L680",
-        "https://github.com/microsoft/PowerToys/blob/0e21c2e323c9d58c8bb2a02b8f0f9be161c26824/src/modules/awake/Awake/Core/TrayHelper.cs#L461-L695",
-        "https://github.com/microsoft/PowerToys/blob/0e21c2e323c9d58c8bb2a02b8f0f9be161c26824/src/modules/awake/Awake/Core/Settings/SettingsController.cs#L297-L406",
-        "https://github.com/microsoft/PowerToys/pull/53217"
+        "https://github.com/microsoft/PowerToys/blob/b66623e30473356f8e47f90a34cb894795d4159c/src/modules/awake/Awake/Core/TrayHelper.cs#L82-L138",
+        "https://github.com/microsoft/PowerToys/blob/861452e8142fbba4e8ee2db149ea5f5360a28bdc/src/modules/awake/Awake/Core/Manager.cs#L57-L87",
+        "https://github.com/microsoft/PowerToys/blob/861452e8142fbba4e8ee2db149ea5f5360a28bdc/src/modules/awake/Awake/Core/Manager.cs#L134-L183",
+        "https://github.com/microsoft/PowerToys/blob/861452e8142fbba4e8ee2db149ea5f5360a28bdc/src/modules/awake/Awake/Core/TrayMenu.cs#L27-L101",
+        "https://github.com/microsoft/PowerToys/pull/53217",
+        "https://github.com/microsoft/PowerToys/pull/50914#issuecomment-8189632545"
       ],
       "needed": null
     },
     "architecture": {
       "score": 4,
-      "rationale": "The head remains in the existing Awake HWND/main-thread Win32 popup architecture. Menu preparation/cache, returned command dispatch, icon exclusion and guarded process-local theme activation are integrated through TrayHelper and Native.Bridge; state changes still belong to SettingsController. The broader vNext redesign is not this exact base-to-head delta. API compatibility, cleanup and reentrancy details require normal review, not a new architectural ownership decision.",
+      "rationale": "The current base already owns the hidden HWND, native popup, Manager settings/power state and single-thread message loop. This delta replaces the menu-specific TrayHelper with TrayMenu and a small Choice value model; TrayIcon still enters the popup and WM_COMMAND still dispatches to Manager. Menu creation/destruction is local to Show, and theme ordinals remain process-local native calls with an explicit fallback. No new process, shared-state ownership, renderer dependency or privilege boundary is proposed. The 50914 discussion questions future WinUI flyout hosting and a classic expiration dialog; neither dependency/dialog is introduced here, and future cohesive-design discussion is not approval or an explicit prohibition on this bounded native-menu refinement. API failure/reentrancy/focus details remain ordinary implementation review. The wider closed vNext umbrella is not architectural approval and its already-stacked redesign is not attributed to this delta.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/blob/362ca70fbeff888318f6619fa234e53a670efab9/src/modules/awake/Awake/Core/TrayHelper.cs#L527-L600",
-        "https://github.com/microsoft/PowerToys/blob/0e21c2e323c9d58c8bb2a02b8f0f9be161c26824/src/modules/awake/Awake/Core/TrayHelper.cs#L618-L780",
-        "https://github.com/microsoft/PowerToys/blob/0e21c2e323c9d58c8bb2a02b8f0f9be161c26824/src/modules/awake/Awake/Core/Native/MenuTheme.cs#L15-L68",
-        "https://github.com/microsoft/PowerToys/blob/0e21c2e323c9d58c8bb2a02b8f0f9be161c26824/src/modules/awake/Awake/Program.cs#L115-L157"
+        "https://github.com/microsoft/PowerToys/blob/b66623e30473356f8e47f90a34cb894795d4159c/src/modules/awake/Awake/Core/MessageLoop.cs#L128-L156",
+        "https://github.com/microsoft/PowerToys/blob/b66623e30473356f8e47f90a34cb894795d4159c/src/modules/awake/Awake/Core/TrayHelper.cs#L29-L70",
+        "https://github.com/microsoft/PowerToys/blob/861452e8142fbba4e8ee2db149ea5f5360a28bdc/src/modules/awake/Awake/Core/MessageLoop.cs#L128-L169",
+        "https://github.com/microsoft/PowerToys/blob/861452e8142fbba4e8ee2db149ea5f5360a28bdc/src/modules/awake/Awake/Core/TrayIcon.cs#L128-L136",
+        "https://github.com/microsoft/PowerToys/blob/861452e8142fbba4e8ee2db149ea5f5360a28bdc/src/modules/awake/Awake/Core/TrayMenu.cs#L18-L101",
+        "https://github.com/microsoft/PowerToys/blob/861452e8142fbba4e8ee2db149ea5f5360a28bdc/src/modules/awake/Awake/Core/Models/Choice.cs#L7-L16",
+        "https://github.com/microsoft/PowerToys/pull/53205",
+        "https://github.com/microsoft/PowerToys/pull/50914#issuecomment-6630598538",
+        "https://github.com/microsoft/PowerToys/pull/50914#issuecomment-8170765249"
       ],
       "needed": null
     },
     "completeness": {
       "score": 4,
-      "rationale": "Core menu creation, hover/click entry paths, theme refresh, icon placement, focus hand-back and command-to-settings integration are present. Existing command consumers are updated, Win32 interop structures and imports are included, and NativeLayoutTests extends the already integrated MSTest project; README documents the behavior. Missing independent build/UI/performance checks and localized failure-path questions do not show missing foundations. This static assessment does not certify runtime correctness.",
+      "rationale": "The full current 14-file delta includes grouped choice construction, native popup/submenus and state flags, tray notification entry, existing WM_COMMAND consumption, menu lifetime, theme calls/fallback, native imports/constants, IME configuration, localization cleanup and README/source-map integration. Program/project/SettingsFile remain integrated on the exact head; the SDK project includes the new C# files and no new binary or test project is introduced. The old assessment references deleted MenuTheme, SettingsController and historical tests, so they are not reused as evidence for this implementation. Core outcome and integration are present; the optional README fallback qualification is a localized gap, not missing foundations. Existing strict documentation/EOL proof does not certify native/runtime behavior, benchmark claims or merge readiness; no build or UI verification is claimed.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/blob/0e21c2e323c9d58c8bb2a02b8f0f9be161c26824/src/modules/awake/Awake/Core/TrayHelper.cs#L461-L1009",
-        "https://github.com/microsoft/PowerToys/blob/0e21c2e323c9d58c8bb2a02b8f0f9be161c26824/src/modules/awake/Awake/Core/Settings/SettingsController.cs#L297-L406",
-        "https://github.com/microsoft/PowerToys/blob/0e21c2e323c9d58c8bb2a02b8f0f9be161c26824/src/modules/awake/Awake.UnitTests/NativeLayoutTests.cs#L20-L120",
-        "https://github.com/microsoft/PowerToys/blob/0e21c2e323c9d58c8bb2a02b8f0f9be161c26824/src/modules/awake/Awake.UnitTests/Awake.UnitTests.csproj",
-        "https://github.com/microsoft/PowerToys/blob/0e21c2e323c9d58c8bb2a02b8f0f9be161c26824/src/modules/awake/README.md#L80-L115"
+        "https://github.com/microsoft/PowerToys/blob/861452e8142fbba4e8ee2db149ea5f5360a28bdc/src/modules/awake/Awake/Core/TrayMenu.cs#L18-L103",
+        "https://github.com/microsoft/PowerToys/blob/861452e8142fbba4e8ee2db149ea5f5360a28bdc/src/modules/awake/Awake/Core/Manager.cs#L57-L87",
+        "https://github.com/microsoft/PowerToys/blob/861452e8142fbba4e8ee2db149ea5f5360a28bdc/src/modules/awake/Awake/Core/MessageLoop.cs#L128-L169",
+        "https://github.com/microsoft/PowerToys/blob/861452e8142fbba4e8ee2db149ea5f5360a28bdc/src/modules/awake/Awake/Core/Native/Bridge.cs#L133-L182",
+        "https://github.com/microsoft/PowerToys/blob/861452e8142fbba4e8ee2db149ea5f5360a28bdc/src/modules/awake/Awake/Awake.csproj",
+        "https://github.com/microsoft/PowerToys/blob/861452e8142fbba4e8ee2db149ea5f5360a28bdc/src/modules/awake/Awake/Program.cs",
+        "https://github.com/microsoft/PowerToys/blob/861452e8142fbba4e8ee2db149ea5f5360a28bdc/src/modules/awake/README.md#L80-L106"
       ],
       "needed": null
     },
     "volume": {
       "score": 5,
-      "rationale": "The complete finalized supported proposal bundle contains one distinct new, nonblocking README clarification and no duplicate proposals or atomic groups. Current fully paginated discussion has no submitted reviews, inline roots or review threads; the sole GitHub Actions intake notice is not a product finding. Combined feedback volume is one. This count certifies neither runtime behavior nor merge approval.",
+      "rationale": "The actual sanitized canonical public review contains one distinct new nonblocking README clarification, no duplicates, no atomic groups and no additional standalone overall-body findings. All current issue-comment, submitted-review, inline-comment and review-thread pages were collected: no submitted reviews, inline roots or threads exist. The sole GitHub Actions intake/closing-keyword notice has explicit bot/app provenance and is not an independent finding. Therefore the combined feedback volume is one (one new proposal plus zero unresolved automatic roots), bound to the actual public proposal digest. This is assessment eligibility metadata, not posting authority, native-runtime signoff or approval.",
       "evidence": [
         "https://github.com/microsoft/PowerToys/pull/53217",
         "https://github.com/microsoft/PowerToys/pull/53217#issuecomment-8169764690",
-        "https://github.com/microsoft/PowerToys/blob/0e21c2e323c9d58c8bb2a02b8f0f9be161c26824/src/modules/awake/README.md#L83"
+        "https://github.com/microsoft/PowerToys/blob/861452e8142fbba4e8ee2db149ea5f5360a28bdc/src/modules/awake/README.md#L83",
+        "https://github.com/microsoft/PowerToys/blob/861452e8142fbba4e8ee2db149ea5f5360a28bdc/src/modules/awake/Awake/Core/TrayMenu.cs#L87-L101"
       ],
       "needed": null
     }
@@ -64,7 +74,7 @@
       {
         "id": "readme-theme-fallback",
         "decision": "new",
-        "reason": "Optional README fallback clarification does not duplicate the sole intake notice; no submitted reviews, inline roots or review threads exist.",
+        "reason": "Optional qualification of the existing light fallback in the overview; no semantic overlap with the sole intake notice, and no existing submitted review finding or inline root.",
         "duplicate_of": null
       }
     ],
