@@ -9,11 +9,43 @@
   "stage": "review_in_progress",
   "owes": "maintainer",
   "pending_author": false,
-  "generated_at": "2026-12-29T02:19:47.2609990+00:00",
-  "evaluated_at": "2026-12-29T02:19:47.2609990+00:00",
-  "source_updated_at": "2026-12-29T00:56:13Z",
-  "head_sha": "04bc206dcd0abe59228edf40a0aeedfa0676626d",
-  "needs_revalidation": true,
-  "proposed_comments": [],
-  "actions": []
+  "generated_at": "2026-12-30T01:23:06.9575063+00:00",
+  "evaluated_at": "2026-12-30T01:23:06.9575063+00:00",
+  "source_updated_at": "2026-12-30T00:53:43Z",
+  "head_sha": "1412f886b9a69eb0f4f1be0093cc41df50c7b1e3",
+  "needs_revalidation": false,
+  "proposed_comments": [
+    {
+      "id": "keep-cleanup-enumeration-nonfatal",
+      "kind": "inline",
+      "title": "Keep old-log enumeration nonfatal",
+      "severity": "medium",
+      "path": "src/modules/awake/Awake/Core/Logger.cs",
+      "line": 35,
+      "side": "RIGHT",
+      "in_diff": true,
+      "body": "Please keep log-directory enumeration nonfatal too. `Folder.Parent!.GetDirectories()` runs outside the per-folder `try`, and an `IOException` or `UnauthorizedAccessException` there escapes `DeleteOldLogs`. `Main` now calls this synchronously before `MessageLoop.CreateWindow()` and before applying the requested keep-awake mode, so a cleanup enumeration failure can prevent Awake from starting. The previous shared logger caught failures around enumeration as well as deletion. Please catch those failures around the enumeration/iteration and continue startup; add a focused check that an enumeration failure does not stop mode setup.",
+      "confidence": {
+        "score": 91,
+        "rationale": "Current synchronous call and missing enumeration catch are source-proven; condition is explicit, not a claimed observed crash."
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "review-53219-1412f886",
+      "type": "post_review",
+      "label": "Review cleanup failure handling",
+      "primary": true,
+      "review": {
+        "event": "COMMENT",
+        "head_sha": "1412f886b9a69eb0f4f1be0093cc41df50c7b1e3",
+        "repository": "microsoft/PowerToys",
+        "pr": 53219,
+        "comment_ids": [
+          "keep-cleanup-enumeration-nonfatal"
+        ]
+      }
+    }
+  ]
 }
