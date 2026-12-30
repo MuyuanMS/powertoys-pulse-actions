@@ -1,60 +1,78 @@
 {
   "schema_version": 1,
   "policy": "pr-readiness-v3",
-  "phase": "preflight",
-  "head_sha": "04bc206dcd0abe59228edf40a0aeedfa0676626d",
-  "assessed_at": "2026-12-29T01:39:13.6966855+00:00",
-  "source_updated_at": "2026-12-29T00:56:13Z",
-  "decision": "awaiting_review",
+  "phase": "post_review",
+  "head_sha": "1412f886b9a69eb0f4f1be0093cc41df50c7b1e3",
+  "assessed_at": "2026-12-30T02:29:40.5856499+00:00",
+  "source_updated_at": "2026-12-30T00:53:43Z",
+  "decision": "eligible",
+  "proposal_digest": "4fb5ade115742544f10afef2ccded8d47ceca2758c0cf476eed1f2f87e3d2b8c",
   "maintainer_summary": null,
   "dimensions": {
     "feature_behavior": {
       "score": 4,
-      "rationale": "The established Awake contract keeps the computer awake without changing its power plan and writes diagnostic logs in the shared PowerToys location and entry format. This scoped change retains the modes, settings and runner exit path while implementing buffered logging, immediate error writes and nonblocking console output. Flushes are integrated at startup completion, message completion, CLI returns and clean exit. Log timing, file sharing and console edge cases remain bounded implementation-review details, not evidence of an unresolved product direction. The author's performance table is not independently verified.",
+      "rationale": "The established keep-awake modes, power-plan behavior, settings location and runner exit event remain. The replacement logger retains the established daily file location and entry shape; LoadLanguage reads the same language.json property and falls back on failure. This head is a small synchronous append logger, not the prior buffered/native console design. Cleanup enumeration failure is a concrete localized review gap within the established nonfatal diagnostics contract, not a new product-policy decision. Author performance claims and runtime behavior are not independently certified.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/blob/f6921b664e2a1cf56b8810b38a7c986669e163a2/src/common/ManagedCommon/Logger.cs#L44-L83",
-        "https://github.com/microsoft/PowerToys/blob/04bc206dcd0abe59228edf40a0aeedfa0676626d/src/modules/awake/Awake/Core/Logger.cs#L16-L35",
-        "https://github.com/microsoft/PowerToys/blob/04bc206dcd0abe59228edf40a0aeedfa0676626d/src/modules/awake/Awake/Program.cs#L141-L158",
-        "https://github.com/microsoft/PowerToys/pull/53219"
+        "https://github.com/microsoft/PowerToys/blob/1412f886b9a69eb0f4f1be0093cc41df50c7b1e3/src/modules/awake/Awake/Program.cs#L82-L106",
+        "https://github.com/microsoft/PowerToys/blob/1412f886b9a69eb0f4f1be0093cc41df50c7b1e3/src/modules/awake/Awake/Program.cs#L114-L137",
+        "https://github.com/microsoft/PowerToys/blob/1412f886b9a69eb0f4f1be0093cc41df50c7b1e3/src/modules/awake/Awake/Program.cs#L338-L359",
+        "https://github.com/microsoft/PowerToys/blob/1412f886b9a69eb0f4f1be0093cc41df50c7b1e3/src/modules/awake/Awake/Core/Logger.cs#L19-L69",
+        "https://github.com/microsoft/PowerToys/blob/1412f886b9a69eb0f4f1be0093cc41df50c7b1e3/src/common/ManagedCommon/LanguageHelper.cs#L24-L60"
       ],
       "needed": null
     },
     "architecture": {
       "score": 4,
-      "rationale": "The pinned baseline already uses an Awake-owned native message loop, kernel waits and module-local implementations checked against shared libraries. The new logger remains inside Awake.Core; it does not replace the shared logger for other modules or change runner/settings ownership. It adds direct Win32 file output and a bounded Windows thread-pool console writer while replacing the old shared logger's asynchronous cleanup with the existing window timer mechanism. Production references retain GPO and explicitly retain telemetry; shared logger and interop references move to compatibility tests. This is a scoped internal substitution within existing boundaries, not an unsettled shared-host or privilege redesign. No maintainer architectural approval is inferred from silence, intake, or the closed umbrella PR.",
+      "rationale": "Awake already owns its native message loop and module state. Removing its direct shared logger/interop references while retaining GPO and telemetry is an internal dependency substitution, not a new host, privilege or shared ownership boundary. Logger remains Awake.Core; language loading and the runner event preserve existing external contracts, with the event checked against the shared constant in the existing test project. Synchronous cleanup timing is a bounded integration detail. Neither the closed umbrella PR nor automated intake supplies architectural approval; no material redesign decision requiring new agreement is established.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/blob/f6921b664e2a1cf56b8810b38a7c986669e163a2/doc/devdocs/modules/awake.md#L26-L35",
-        "https://github.com/microsoft/PowerToys/blob/04bc206dcd0abe59228edf40a0aeedfa0676626d/src/modules/awake/Awake/Core/Logger.cs#L349-L456",
-        "https://github.com/microsoft/PowerToys/blob/04bc206dcd0abe59228edf40a0aeedfa0676626d/src/modules/awake/Awake/Awake.csproj#L46-L49",
-        "https://github.com/microsoft/PowerToys/blob/04bc206dcd0abe59228edf40a0aeedfa0676626d/src/modules/awake/Awake/Program.cs#L760-L845",
+        "https://github.com/microsoft/PowerToys/blob/1412f886b9a69eb0f4f1be0093cc41df50c7b1e3/src/modules/awake/Awake/Awake.csproj#L40-L52",
+        "https://github.com/microsoft/PowerToys/blob/1412f886b9a69eb0f4f1be0093cc41df50c7b1e3/src/modules/awake/Awake/Core/MessageLoop.cs#L18-L29",
+        "https://github.com/microsoft/PowerToys/blob/1412f886b9a69eb0f4f1be0093cc41df50c7b1e3/src/modules/awake/Awake/Core/Constants.cs#L25-L36",
+        "https://github.com/microsoft/PowerToys/blob/1412f886b9a69eb0f4f1be0093cc41df50c7b1e3/src/modules/awake/Awake.UnitTests/ConstantsTests.cs#L9-L17",
         "https://github.com/microsoft/PowerToys/pull/53205"
       ],
       "needed": null
     },
     "completeness": {
       "score": 4,
-      "rationale": "The core implementation is present, not scaffold: entry buffering and formatting, append-file output with sharing fallback, bounded asynchronous console delivery, release/flush integration, old-version cleanup and runner-event compatibility are implemented. The production and test project references and developer documentation are updated. LoggerTests compare format and directory against ManagedCommon.Logger and exercise time/message/backlog edges; ConstantsTests compare the runner exit event. File-I/O, console lifecycle and cleanup behavior still need the independent review and runtime validation lane; source inspection neither certifies those paths nor claims tests passed. Those localized validation gaps do not establish missing core foundations.",
+      "rationale": "The scoped outcome has real integrated implementation: all existing logger consumers resolve to the new logger, append and exception output exist, startup invokes cleanup, language loading replaces the removed helper, and runner-event compatibility has an integrated test. Project references and module documentation reflect the substitution. The current head does not contain the old buffering/flush implementation or LoggerTests; those are not reused as evidence. The supported enumeration failure is localized and reviewable, not missing core foundations. No build, test pass, performance or desktop correctness is claimed; lack of broad runtime coverage alone is not a completeness hold.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/blob/04bc206dcd0abe59228edf40a0aeedfa0676626d/src/modules/awake/Awake/Core/Logger.cs#L175-L220",
-        "https://github.com/microsoft/PowerToys/blob/04bc206dcd0abe59228edf40a0aeedfa0676626d/src/modules/awake/Awake/Core/Manager.cs#L337-L366",
-        "https://github.com/microsoft/PowerToys/blob/04bc206dcd0abe59228edf40a0aeedfa0676626d/src/modules/awake/Awake.UnitTests/LoggerTests.cs#L29-L174",
-        "https://github.com/microsoft/PowerToys/blob/04bc206dcd0abe59228edf40a0aeedfa0676626d/src/modules/awake/Awake.UnitTests/ConstantsTests.cs#L29-L34",
-        "https://github.com/microsoft/PowerToys/blob/04bc206dcd0abe59228edf40a0aeedfa0676626d/doc/devdocs/modules/awake.md#L46-L54"
+        "https://github.com/microsoft/PowerToys/blob/1412f886b9a69eb0f4f1be0093cc41df50c7b1e3/src/modules/awake/Awake/Core/Logger.cs#L19-L69",
+        "https://github.com/microsoft/PowerToys/blob/1412f886b9a69eb0f4f1be0093cc41df50c7b1e3/src/modules/awake/Awake/Program.cs#L92-L106",
+        "https://github.com/microsoft/PowerToys/blob/1412f886b9a69eb0f4f1be0093cc41df50c7b1e3/src/modules/awake/Awake/Program.cs#L114-L137",
+        "https://github.com/microsoft/PowerToys/blob/1412f886b9a69eb0f4f1be0093cc41df50c7b1e3/src/modules/awake/Awake.UnitTests/Awake.UnitTests.csproj#L20-L25",
+        "https://github.com/microsoft/PowerToys/blob/1412f886b9a69eb0f4f1be0093cc41df50c7b1e3/src/modules/awake/Awake.UnitTests/ConstantsTests.cs#L9-L17",
+        "https://github.com/microsoft/PowerToys/blob/1412f886b9a69eb0f4f1be0093cc41df50c7b1e3/src/modules/awake/README.md#L140-L153"
       ],
       "needed": null
     },
     "volume": {
-      "score": null,
-      "rationale": "Pending a genuine matching-current-head review proposal bundle and its complete duplicate/atomic-group audit. The fully paginated current discussion has one automated intake notice, no submitted reviews, no inline comments and no review threads; the intake notice is not a finding. The absence of current roots is not proof of zero future review proposals, and no final combined count or proposal digest is inferred.",
+      "score": 5,
+      "rationale": "The actual canonical public payload contains one distinct new ungrouped cleanup-enumeration finding. Fully paginated live submitted reviews, inline comments and review threads are empty; the sole automated intake notice is not a review finding. There are zero unresolved automatic root obligations, so combined volume is one. The two withdrawn native groups are not active proposals and have not been replaced with same-group prose.",
       "evidence": [
+        "https://github.com/microsoft/PowerToys/pull/53219/files",
         "https://github.com/microsoft/PowerToys/pull/53219#issuecomment-8169767398",
-        "https://github.com/microsoft/PowerToys/pull/53219/files"
+        "https://github.com/microsoft/PowerToys/blob/1412f886b9a69eb0f4f1be0093cc41df50c7b1e3/src/modules/awake/Awake/Core/Logger.cs#L33-L51"
       ],
       "needed": null
     }
   },
   "agreements": [],
-  "volume": null,
+  "volume": {
+    "raw_proposed": 1,
+    "distinct_new": 1,
+    "existing_unresolved_automatic": 0,
+    "combined": 1,
+    "proposals": [
+      {
+        "id": "keep-cleanup-enumeration-nonfatal",
+        "decision": "new",
+        "reason": "Only active proposal: directory-enumeration failure escapes synchronous startup cleanup. No submitted review, inline root, thread or substantive issue finding duplicates it. Intake recommendations are unrelated.",
+        "duplicate_of": null
+      }
+    ],
+    "existing_comments": []
+  },
   "number": 53219,
   "kind": "pr_assessment"
 }

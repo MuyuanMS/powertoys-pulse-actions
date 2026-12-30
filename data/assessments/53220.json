@@ -2,56 +2,61 @@
   "schema_version": 1,
   "policy": "pr-readiness-v3",
   "phase": "preflight",
-  "head_sha": "c90dd04fca4c88b424732b5b7cd5dd2dbd763638",
-  "assessed_at": "2026-12-29T06:12:42.7725183+00:00",
-  "source_updated_at": "2026-12-29T06:01:59Z",
+  "head_sha": "813f99d0cdea362e859e153955376dbfcafdbbb3",
+  "assessed_at": "2026-12-30T02:29:39.2129230+00:00",
+  "source_updated_at": "2026-12-30T00:53:22Z",
   "decision": "awaiting_review",
   "maintainer_summary": null,
   "dimensions": {
     "feature_behavior": {
       "score": 4,
-      "rationale": "The baseline supports six command-line options, their aliases, help, errors and alternate argument forms. This change optimizes only plain, nonrepeated forms and retains System.CommandLine for everything the fast parser declines. Program still applies configuration before process binding and date-based before timed modes. Compatibility of particular tokens and error paths is bounded review within the existing command-line contract, not an unresolved product-policy decision. The reported speed measurements are author evidence, not independently verified results. The new discussion questions failed-command telemetry for particular help/version error inputs. This is a bounded correctness detail within the existing CLI contract, not a new supported behavior-policy decision; its correctness remains for focused review.",
+      "rationale": "Reassessed the rewritten single-parser head, not the former fast-path/fallback design. The baseline already supplies timed, dated, display and process-bound CLI modes; this change retains those entry points, adds duration shorthand and --until, and rejects explicit past dates before starting the resident loop, addressing issue 46349. Settings remain the keep-awake policy priority, followed by process binding, expiry and duration. Duration-zero precedence, time-only offset/DST conversion and invalid terminal handles raised in current discussion are concrete local correctness questions within that CLI contract, not an unsettled product-policy replacement. Additive syntax and ordinary defects do not alone create a direction hold; this score does not declare those concerns fixed or verify their runtime outcomes.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/blob/04bc206dcd0abe59228edf40a0aeedfa0676626d/src/modules/awake/Awake/Program.cs#L157-L264",
-        "https://github.com/microsoft/PowerToys/blob/c90dd04fca4c88b424732b5b7cd5dd2dbd763638/src/modules/awake/Awake/Core/FastArgumentParser.cs#L41-L183",
-        "https://github.com/microsoft/PowerToys/blob/c90dd04fca4c88b424732b5b7cd5dd2dbd763638/src/modules/awake/Awake/Core/CommandLineFallback.cs#L29-L75",
-        "https://github.com/microsoft/PowerToys/blob/c90dd04fca4c88b424732b5b7cd5dd2dbd763638/src/modules/awake/Awake/Program.cs#L400-L485",
-        "https://github.com/microsoft/PowerToys/pull/53220#issuecomment-8176169271"
+        "https://github.com/microsoft/PowerToys/blob/1412f886b9a69eb0f4f1be0093cc41df50c7b1e3/src/modules/awake/Awake/Program.cs",
+        "https://github.com/microsoft/PowerToys/blob/813f99d0cdea362e859e153955376dbfcafdbbb3/src/modules/awake/Awake/CommandLine.cs#L25-L150",
+        "https://github.com/microsoft/PowerToys/blob/813f99d0cdea362e859e153955376dbfcafdbbb3/src/modules/awake/Awake/Program.cs#L176-L197",
+        "https://github.com/microsoft/PowerToys/issues/46349",
+        "https://github.com/microsoft/PowerToys/pull/53220#issuecomment-8191224623"
       ],
       "needed": null
     },
     "architecture": {
       "score": 4,
-      "rationale": "The pinned baseline already uses module-local lighter implementations checked against shared libraries. This PR extends that pattern with an internal launch-options value, a conservative fast parser, and an out-of-line fallback retaining the existing System.CommandLine dependency. It does not introduce a new process, privilege boundary, external dependency or ownership model. Parser partitioning and lazy-loading details are localized architectural review, not a material redesign requiring a new direction decision. The broader vNext proposal is context, not maintainer approval of this scope.",
+      "rationale": "The changed head uses one existing System.CommandLine dependency through a module-local CommandLine class and typed ParseResult values; the old two-parser split is no longer the current design. Program still owns singleton acquisition, GPO gating, process binding, the named exit event, message loop and Manager cleanup. Console attachment preserves redirected output locally through the existing native bridge. These are bounded separations inside established Awake ownership, not a new process, privilege, shared-host or dependency boundary. The broader vNext PR and contributor preference for a cleaner parser are context, not scoped maintainer architectural approval. No material unresolved ownership decision was found; native-handle checks and exception details remain independent review concerns.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/blob/04bc206dcd0abe59228edf40a0aeedfa0676626d/src/modules/awake/README.md#L80-L90",
-        "https://github.com/microsoft/PowerToys/blob/c90dd04fca4c88b424732b5b7cd5dd2dbd763638/src/modules/awake/Awake/Program.cs#L65-L84",
-        "https://github.com/microsoft/PowerToys/blob/c90dd04fca4c88b424732b5b7cd5dd2dbd763638/src/modules/awake/Awake/Program.cs#L149-L154",
-        "https://github.com/microsoft/PowerToys/blob/c90dd04fca4c88b424732b5b7cd5dd2dbd763638/src/modules/awake/Awake/Core/CommandLineFallback.cs#L77-L180",
-        "https://github.com/microsoft/PowerToys/pull/53205"
+        "https://github.com/microsoft/PowerToys/blob/1412f886b9a69eb0f4f1be0093cc41df50c7b1e3/src/modules/awake/Awake/Program.cs",
+        "https://github.com/microsoft/PowerToys/blob/813f99d0cdea362e859e153955376dbfcafdbbb3/src/modules/awake/Awake/CommandLine.cs#L70-L80",
+        "https://github.com/microsoft/PowerToys/blob/813f99d0cdea362e859e153955376dbfcafdbbb3/src/modules/awake/Awake/Program.cs#L90-L150",
+        "https://github.com/microsoft/PowerToys/blob/813f99d0cdea362e859e153955376dbfcafdbbb3/src/modules/awake/Awake/Program.cs#L217-L244",
+        "https://github.com/microsoft/PowerToys/blob/813f99d0cdea362e859e153955376dbfcafdbbb3/src/modules/awake/Awake/Awake.csproj",
+        "https://github.com/microsoft/PowerToys/pull/53205",
+        "https://github.com/microsoft/PowerToys/pull/53220#issuecomment-8191224623"
       ],
       "needed": null
     },
     "completeness": {
       "score": 4,
-      "rationale": "All seven changed files were inspected. The implementation includes the parser, retained help/error fallback, launch-option model, startup and keep-awake integration, deterministic cases and randomized differential tests, and module/developer documentation. Existing SDK projects include these source files and expose internals to the existing test project; System.CommandLine remains referenced. Core implementation and integration are present. Token edge cases and differential-test adequacy remain normal review details. No compiler, tests, performance benchmark or desktop validation was run for this independent assessment, so this score does not certify those checks. The new feedback identifies fallback-only test coverage and telemetry handling details. They do not remove the implemented parser/fallback integration or demonstrate missing core foundations, so completeness remains 4 rather than a manufactured direction hold.",
+      "rationale": "The sixteen-file rewrite contains the integrated parser and startup action, duration and expiry validation, localized help/resources, redirect-preserving terminal integration, keep-awake mode selection, direct CommandLine unit tests, updated UI tests and usage/checklist documentation. Existing SDK projects include the new sources and expose internals to the unit-test project. Core behavior and integration are present rather than scaffold. Current feedback on zero precedence, offsets/DST and invalid handles identifies localized correctness and regression-coverage work, not absent foundational integration. The former optional fallback-test literal is obsolete and withdrawn, not an outstanding new proposal. Source inspection and verified input hashes are not evidence that compilation, product tests, benchmarks or desktop scenarios passed.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/blob/c90dd04fca4c88b424732b5b7cd5dd2dbd763638/src/modules/awake/Awake.UnitTests/FastArgumentParserTests.cs#L58-L195",
-        "https://github.com/microsoft/PowerToys/blob/c90dd04fca4c88b424732b5b7cd5dd2dbd763638/src/modules/awake/Awake/Awake.csproj",
-        "https://github.com/microsoft/PowerToys/blob/c90dd04fca4c88b424732b5b7cd5dd2dbd763638/src/modules/awake/Awake.UnitTests/Awake.UnitTests.csproj",
-        "https://github.com/microsoft/PowerToys/blob/c90dd04fca4c88b424732b5b7cd5dd2dbd763638/doc/devdocs/modules/awake.md#L48-L55",
-        "https://github.com/microsoft/PowerToys/pull/53220/files",
-        "https://github.com/microsoft/PowerToys/pull/53220#issuecomment-8176169271"
+        "https://github.com/microsoft/PowerToys/blob/813f99d0cdea362e859e153955376dbfcafdbbb3/src/modules/awake/Awake.UnitTests/CommandLineTests.cs#L15-L137",
+        "https://github.com/microsoft/PowerToys/blob/813f99d0cdea362e859e153955376dbfcafdbbb3/src/modules/awake/Awake.UITests/AwakeCliTests.cs#L82-L106",
+        "https://github.com/microsoft/PowerToys/blob/813f99d0cdea362e859e153955376dbfcafdbbb3/src/modules/awake/Awake/Program.cs#L90-L197",
+        "https://github.com/microsoft/PowerToys/blob/813f99d0cdea362e859e153955376dbfcafdbbb3/src/modules/awake/Awake/Properties/Resources.resx",
+        "https://github.com/microsoft/PowerToys/blob/813f99d0cdea362e859e153955376dbfcafdbbb3/src/modules/awake/README.md#L41-L80",
+        "https://github.com/microsoft/PowerToys/blob/813f99d0cdea362e859e153955376dbfcafdbbb3/src/modules/awake/Awake.UnitTests/Awake.UnitTests.csproj",
+        "https://github.com/microsoft/PowerToys/pull/53220#issuecomment-8191224623"
       ],
       "needed": null
     },
     "volume": {
       "score": null,
-      "rationale": "The complete current discussion has two issue comments, no submitted reviews and no inline review threads. One comment is automated intake guidance; the new contributor comment raises localized fallback telemetry and regression-test details, not an established automatic review root. No independently finalized matching-head public proposal bundle is available to bind and deduplicate against that feedback. Final combined volume remains null/pending; empty pending review actions do not establish zero findings.",
+      "rationale": "All current discussion pages contain four issue comments, no submitted reviews and no inline review threads. Two bot comments are intake/telemetry-process notices, not independent review findings. The contributor comments contain already-posted corrections; their automation provenance is not established by a User account alone. The actual sanitized matching-head canonical item has no active proposals but remains review_in_progress; its empty proposal digest is not a finalized clean-review result. The completed source-only pass and withdrawn historical literal do not certify final zero feedback. Final combined volume therefore remains null/pending until a supported final public proposal scope and any unresolved automatic obligations can be established; no further review or build is requested for scoring.",
       "evidence": [
         "https://github.com/microsoft/PowerToys/pull/53220",
         "https://github.com/microsoft/PowerToys/pull/53220#issuecomment-8169767638",
-        "https://github.com/microsoft/PowerToys/pull/53220#issuecomment-8176169271"
+        "https://github.com/microsoft/PowerToys/pull/53220#issuecomment-8176169271",
+        "https://github.com/microsoft/PowerToys/pull/53220#issuecomment-8179642232",
+        "https://github.com/microsoft/PowerToys/pull/53220#issuecomment-8191224623"
       ],
       "needed": null
     }

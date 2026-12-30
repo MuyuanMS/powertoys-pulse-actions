@@ -386413,8 +386413,19 @@ window.BOARD_INDEX = {
       "proposed_open": 0,
       "primary_action": null,
       "assessment": {
-        "policy": "pr-readiness-v1",
-        "decision": "needs_revalidation"
+        "policy": "pr-readiness-v3",
+        "phase": "preflight",
+        "decision": "awaiting_review",
+        "head_sha": "813f99d0cdea362e859e153955376dbfcafdbbb3",
+        "assessed_at": "2026-12-30T02:29:39.2129230+00:00",
+        "source_updated_at": "2026-12-30T00:53:22Z",
+        "scores": {
+          "feature_behavior": 4,
+          "architecture": 4,
+          "completeness": 4,
+          "volume": null
+        },
+        "eligibility_scope": "standard"
       }
     },
     {
@@ -386454,11 +386465,22 @@ window.BOARD_INDEX = {
         "type": "post_review",
         "label": "Review cleanup failure handling"
       },
+      "needs_revalidation": false,
       "assessment": {
-        "policy": "pr-readiness-v1",
-        "decision": "needs_revalidation"
-      },
-      "needs_revalidation": false
+        "policy": "pr-readiness-v3",
+        "phase": "post_review",
+        "decision": "eligible",
+        "head_sha": "1412f886b9a69eb0f4f1be0093cc41df50c7b1e3",
+        "assessed_at": "2026-12-30T02:29:40.5856499+00:00",
+        "source_updated_at": "2026-12-30T00:53:43Z",
+        "scores": {
+          "feature_behavior": 4,
+          "architecture": 4,
+          "completeness": 4,
+          "volume": 5
+        },
+        "eligibility_scope": "standard"
+      }
     },
     {
       "issue_type": null,
@@ -388267,16 +388289,16 @@ window.BOARD_INDEX = {
       },
       "assessment": {
         "policy": "pr-readiness-v3",
-        "phase": "preflight",
-        "decision": "awaiting_review",
+        "phase": "post_review",
+        "decision": "eligible",
         "head_sha": "64b834d1c9c0f265ca19511148a11312b9715ac9",
-        "assessed_at": "2026-12-30T01:35:31.4907223+00:00",
+        "assessed_at": "2026-12-30T02:22:09.1946334+00:00",
         "source_updated_at": "2026-12-30T00:53:21Z",
         "scores": {
           "feature_behavior": 4,
           "architecture": 4,
           "completeness": 4,
-          "volume": null
+          "volume": 5
         },
         "eligibility_scope": "standard"
       }
