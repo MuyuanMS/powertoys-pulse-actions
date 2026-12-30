@@ -1,64 +1,84 @@
 {
   "schema_version": 1,
   "policy": "pr-readiness-v3",
-  "phase": "preflight",
-  "head_sha": "882f2eab65e081568f76f35adf81277e2abb2b79",
-  "assessed_at": "2026-12-29T01:43:47.6645298+00:00",
-  "source_updated_at": "2026-12-29T00:56:20Z",
-  "decision": "awaiting_review",
+  "phase": "post_review",
+  "head_sha": "77a22a0fc58a5880fe8703dd8ca8066018aa9256",
+  "assessed_at": "2026-12-30T02:03:50.1026290+00:00",
+  "source_updated_at": "2026-12-30T00:53:45Z",
+  "decision": "eligible",
+  "proposal_digest": "800e5eb76a5d1edd12077e7521a512097888fd00b374fcf8e3593fcf21f566c3",
   "maintainer_summary": null,
   "dimensions": {
     "feature_behavior": {
       "score": 4,
-      "rationale": "Within Awake's established intent: apply the requested keep-awake mode and then show the tray icon. The exact-base entrypoint already supports configuration, PID/parent binding, timed/expirable/indefinite modes and runner exit; the current entrypoint retains these paths while deferring logging, telemetry and standalone-console setup. Startup ordering, NLS date handling and delayed session tracking require ordinary focused regression review, not a material new product-policy decision. No scoped maintainer agreement is inferred from the author's performance table or the automated intake.",
+      "rationale": "Within established Awake intent: apply the requested keep-awake mode and announce it before optional system diagnostics. The exact-base entrypoint already supports PowerToys configuration, PID/parent binding, timed, expirable and indefinite modes; current source preserves those choices and exit listening. Windows NLS and conditional ETW setup are bounded startup optimizations, not a new supported user path or product-policy decision. The OS-registry failure regression remains localized review feedback. The author performance table, unchecked communication box and automated intake are not maintainer agreement or measured validation.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/blob/b2b849a97ca817fc59b49c7381a71a10c3a52399/src/modules/awake/Awake/Program.cs#L65-L143",
-        "https://github.com/microsoft/PowerToys/blob/882f2eab65e081568f76f35adf81277e2abb2b79/src/modules/awake/Awake/Program.cs#L89-L170",
-        "https://github.com/microsoft/PowerToys/blob/882f2eab65e081568f76f35adf81277e2abb2b79/src/modules/awake/Awake/Program.cs#L565-L648",
-        "https://github.com/microsoft/PowerToys/blob/882f2eab65e081568f76f35adf81277e2abb2b79/src/modules/awake/Awake/Awake.csproj#L29-L43"
+        "https://github.com/microsoft/PowerToys/blob/5fe7ffbb16c4eb2e0e02fff3a83d7bd83ec000ee/src/modules/awake/Awake/Program.cs#L90-L170",
+        "https://github.com/microsoft/PowerToys/blob/77a22a0fc58a5880fe8703dd8ca8066018aa9256/src/modules/awake/Awake/Program.cs#L90-L142",
+        "https://github.com/microsoft/PowerToys/blob/77a22a0fc58a5880fe8703dd8ca8066018aa9256/src/modules/awake/Awake/Program.cs#L175-L198",
+        "https://github.com/microsoft/PowerToys/blob/77a22a0fc58a5880fe8703dd8ca8066018aa9256/src/modules/awake/Awake/Awake.csproj#L29-L33",
+        "https://github.com/microsoft/PowerToys/pull/53222"
       ],
       "needed": null
     },
     "architecture": {
       "score": 4,
-      "rationale": "The exact-base module already owns one main-thread message loop and converts native waits into keyed window messages. The new DeferredStartupMessage uses that same boundary; Manager and SettingsController still own power state and configuration. TelemetryWriter preserves shared event types and shared emission, with the same diagnostic-consent registry contract, rather than replacing ownership or introducing a host/service. Native marshalling/search-path options and staged cleanup are bounded implementation choices inside the existing executable. No material unresolved ownership, privilege or architectural replacement decision was found.",
+      "rationale": "The existing executable retains its one-thread MessageLoop, Manager power/settings ownership and shared ManagedTelemetry dependency. Moving diagnostic collection into a Program helper does not change host, privilege or state ownership. Main gates ETWTrace with the shared fail-closed diagnostics setting; ETWTrace already uses global consent plus viewing consent. The removed local registry catch is an exception-boundary detail within this accepted structure, not a material unresolved architectural redesign. Complete current and linked discussion contains no substantive maintainer architectural objection or scoped approval.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/blob/b2b849a97ca817fc59b49c7381a71a10c3a52399/src/modules/awake/Awake/Core/Native/NativeWait.cs#L11-L21",
-        "https://github.com/microsoft/PowerToys/blob/882f2eab65e081568f76f35adf81277e2abb2b79/src/modules/awake/Awake/Program.cs#L340-L369",
-        "https://github.com/microsoft/PowerToys/blob/882f2eab65e081568f76f35adf81277e2abb2b79/src/modules/awake/Awake/Program.cs#L419-L478",
-        "https://github.com/microsoft/PowerToys/blob/882f2eab65e081568f76f35adf81277e2abb2b79/src/modules/awake/Awake/Telemetry/TelemetryWriter.cs#L109-L169",
-        "https://github.com/microsoft/PowerToys/blob/882f2eab65e081568f76f35adf81277e2abb2b79/src/common/ManagedTelemetry/Telemetry/DataDiagnosticsSettings.cs#L10-L32",
-        "https://github.com/microsoft/PowerToys/blob/882f2eab65e081568f76f35adf81277e2abb2b79/src/modules/awake/Awake/Core/Native/Bridge.cs#L15-L38"
+        "https://github.com/microsoft/PowerToys/blob/77a22a0fc58a5880fe8703dd8ca8066018aa9256/src/modules/awake/Awake/Program.cs#L33-L64",
+        "https://github.com/microsoft/PowerToys/blob/77a22a0fc58a5880fe8703dd8ca8066018aa9256/src/modules/awake/Awake/Program.cs#L126-L142",
+        "https://github.com/microsoft/PowerToys/blob/77a22a0fc58a5880fe8703dd8ca8066018aa9256/src/modules/awake/Awake/Program.cs#L276-L285",
+        "https://github.com/microsoft/PowerToys/blob/77a22a0fc58a5880fe8703dd8ca8066018aa9256/src/modules/awake/Awake/Core/MessageLoop.cs#L18-L28",
+        "https://github.com/microsoft/PowerToys/blob/77a22a0fc58a5880fe8703dd8ca8066018aa9256/src/common/ManagedTelemetry/Telemetry/DataDiagnosticsSettings.cs#L17-L33",
+        "https://github.com/microsoft/PowerToys/blob/77a22a0fc58a5880fe8703dd8ca8066018aa9256/src/common/ManagedTelemetry/Telemetry/EtwTrace.cs#L27-L29",
+        "https://github.com/microsoft/PowerToys/blob/77a22a0fc58a5880fe8703dd8ca8066018aa9256/src/common/ManagedTelemetry/Telemetry/EtwTrace.cs#L64-L82"
       ],
       "needed": null
     },
     "completeness": {
       "score": 4,
-      "rationale": "The core startup outcome and integration are present: argument/policy checks and exit listening, launch preparation, window creation, mode application, tray announcement, process/settings waits and message-loop entry are wired in the executable. Deferred steps connect logger release, diagnostics, telemetry, session tracking and cleanup; exit flushes deferred telemetry/logging. Existing Awake.UnitTests reference the executable and retain parser, logger, settings, native-layout and session tests. No new startup-specific regression tests are added, and runtime/build validation is not claimed; these are localized validation gaps, not missing core foundations.",
+      "rationale": "The current four-file diff implements the core ordering directly: exit wait and process binding, window creation, KeepAwake, console reporting, diagnostics/log cleanup, message-loop entry and finally Manager.Stop are integrated. Manager still applies power state and tray updates, and Stop releases the power request. Runtime-host NLS configuration and shared ETW integration are present in the project/entrypoint. The existing test project still references Awake; no startup-specific regression tests are added. The conditional diagnostics exception gap is reviewable locally, not missing core foundations. No product build, runtime reproduction or benchmark verification is claimed.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/blob/882f2eab65e081568f76f35adf81277e2abb2b79/src/modules/awake/Awake/Program.cs#L89-L170",
-        "https://github.com/microsoft/PowerToys/blob/882f2eab65e081568f76f35adf81277e2abb2b79/src/modules/awake/Awake/Program.cs#L303-L315",
-        "https://github.com/microsoft/PowerToys/blob/882f2eab65e081568f76f35adf81277e2abb2b79/src/modules/awake/Awake/Program.cs#L419-L482",
-        "https://github.com/microsoft/PowerToys/blob/882f2eab65e081568f76f35adf81277e2abb2b79/src/modules/awake/Awake/Core/Manager.cs#L345-L376",
-        "https://github.com/microsoft/PowerToys/blob/882f2eab65e081568f76f35adf81277e2abb2b79/src/modules/awake/Awake/Core/TrayHelper.cs#L212-L242",
-        "https://github.com/microsoft/PowerToys/blob/882f2eab65e081568f76f35adf81277e2abb2b79/src/modules/awake/Awake.UnitTests/Awake.UnitTests.csproj#L21-L37",
-        "https://github.com/microsoft/PowerToys/blob/882f2eab65e081568f76f35adf81277e2abb2b79/src/modules/awake/README.md#L84-L88"
+        "https://github.com/microsoft/PowerToys/blob/77a22a0fc58a5880fe8703dd8ca8066018aa9256/src/modules/awake/Awake/Program.cs#L90-L142",
+        "https://github.com/microsoft/PowerToys/blob/77a22a0fc58a5880fe8703dd8ca8066018aa9256/src/modules/awake/Awake/Program.cs#L175-L198",
+        "https://github.com/microsoft/PowerToys/blob/77a22a0fc58a5880fe8703dd8ca8066018aa9256/src/modules/awake/Awake/Core/Manager.cs#L189-L215",
+        "https://github.com/microsoft/PowerToys/blob/77a22a0fc58a5880fe8703dd8ca8066018aa9256/src/modules/awake/Awake/Core/Manager.cs#L248-L260",
+        "https://github.com/microsoft/PowerToys/blob/77a22a0fc58a5880fe8703dd8ca8066018aa9256/src/modules/awake/Awake/Core/PowerRequest.cs#L22-L46",
+        "https://github.com/microsoft/PowerToys/blob/77a22a0fc58a5880fe8703dd8ca8066018aa9256/src/modules/awake/Awake/Awake.csproj#L29-L46",
+        "https://github.com/microsoft/PowerToys/blob/77a22a0fc58a5880fe8703dd8ca8066018aa9256/src/modules/awake/Awake.UnitTests/Awake.UnitTests.csproj#L22-L25"
       ],
       "needed": null
     },
     "volume": {
-      "score": null,
-      "rationale": "The complete current discussion has two automated process/intake notices and no submitted reviews, inline comments or unresolved automatic roots. The current private review bundle nevertheless retains one optional native diagnostic-timing proposal with UNVERIFIED compiler/focused-case validation, while its public projection has zero executable comments/actions. Final validated proposal coverage is not established; retain volume null rather than infer zero from that pending public projection.",
+      "score": 5,
+      "rationale": "The actual matching-head sanitized canonical review contains one active standalone general diagnostics proposal and an empty overall review body. It is distinct and new: complete live issue comments contain only two automation-marked telemetry/intake notices, with zero submitted reviews, inline comments or review threads. Thus there are zero existing unresolved automatic finding roots and the combined total is one. The notices are not source findings; no proposed or unresolved root has been silently discarded.",
       "evidence": [
         "https://github.com/microsoft/PowerToys/pull/53222",
         "https://github.com/microsoft/PowerToys/pull/53222#issuecomment-8169769318",
-        "https://github.com/microsoft/PowerToys/pull/53222#issuecomment-8169769650"
+        "https://github.com/microsoft/PowerToys/pull/53222#issuecomment-8169769650",
+        "https://github.com/microsoft/PowerToys/blob/77a22a0fc58a5880fe8703dd8ca8066018aa9256/src/modules/awake/Awake/Program.cs#L126-L142",
+        "https://github.com/microsoft/PowerToys/blob/77a22a0fc58a5880fe8703dd8ca8066018aa9256/src/modules/awake/Awake/Program.cs#L276-L285",
+        "https://github.com/microsoft/PowerToys/blob/5fe7ffbb16c4eb2e0e02fff3a83d7bd83ec000ee/src/modules/awake/Awake/Core/Manager.cs#L402-L426"
       ],
       "needed": null
     }
   },
   "agreements": [],
-  "volume": null,
+  "volume": {
+    "raw_proposed": 1,
+    "distinct_new": 1,
+    "existing_unresolved_automatic": 0,
+    "combined": 1,
+    "proposals": [
+      {
+        "id": "awake-best-effort-os-diagnostics",
+        "decision": "new",
+        "reason": "Only active canonical general proposal; no other proposal, live source-finding comment or submitted-review finding duplicates its best-effort diagnostic exception boundary.",
+        "duplicate_of": null
+      }
+    ],
+    "existing_comments": []
+  },
   "number": 53222,
   "kind": "pr_assessment"
 }
