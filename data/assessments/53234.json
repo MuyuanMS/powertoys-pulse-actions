@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "policy": "pr-readiness-v3",
+  "phase": "preflight",
+  "head_sha": "64b834d1c9c0f265ca19511148a11312b9715ac9",
+  "assessed_at": "2026-12-30T01:35:31.4907223+00:00",
+  "source_updated_at": "2026-12-30T00:53:21Z",
+  "decision": "awaiting_review",
+  "maintainer_summary": null,
+  "dimensions": {
+    "feature_behavior": {
+      "score": 4,
+      "rationale": "The existing standalone path already opens a console, and process-bound operation remains in the background. The new view exposes the same Manager.Choices and commands as the tray, plus live state and a bound-process confirmation. The prior issue discussion explicitly describes standalone status windows and requests process-bound output. This is a bounded presentation/control improvement within those existing modes, not a new lifetime or power policy. The invalid-PID diagnostic expectation in #46484 still merits ordinary review: Fail logs rather than printing, but this localized gap does not make the overall behavior direction unsettled.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/blob/861452e8142fbba4e8ee2db149ea5f5360a28bdc/src/modules/awake/Awake/Program.cs#L330-L344",
+        "https://github.com/microsoft/PowerToys/blob/64b834d1c9c0f265ca19511148a11312b9715ac9/src/modules/awake/Awake/Program.cs#L279-L291",
+        "https://github.com/microsoft/PowerToys/blob/64b834d1c9c0f265ca19511148a11312b9715ac9/src/modules/awake/Awake/Core/ConsoleView.cs#L86-L125",
+        "https://github.com/microsoft/PowerToys/issues/46281#issuecomment-4091571623",
+        "https://github.com/microsoft/PowerToys/issues/46484"
+      ],
+      "needed": null
+    },
+    "architecture": {
+      "score": 4,
+      "rationale": "The console registers its input handle with the existing single-thread MessageLoop.WaitFor, dispatches selections through Manager.OnTrayCommand, and draws from Manager.State and Manager.Choices. The tray uses that same choices model, and console close signals the established WM_CLOSE cleanup path. Existing ownership of settings, power requests and process lifetime stays in Program/Manager/MessageLoop. Console-handle setup and rendering/error handling are bounded implementation questions; no material new ownership, dependency or architectural contract decision is evidenced by the complete current PR discussion.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/blob/64b834d1c9c0f265ca19511148a11312b9715ac9/src/modules/awake/Awake/Core/ConsoleView.cs#L36-L60",
+        "https://github.com/microsoft/PowerToys/blob/64b834d1c9c0f265ca19511148a11312b9715ac9/src/modules/awake/Awake/Core/ConsoleView.cs#L176-L217",
+        "https://github.com/microsoft/PowerToys/blob/64b834d1c9c0f265ca19511148a11312b9715ac9/src/modules/awake/Awake/Core/MessageLoop.cs#L63-L67",
+        "https://github.com/microsoft/PowerToys/blob/64b834d1c9c0f265ca19511148a11312b9715ac9/src/modules/awake/Awake/Core/MessageLoop.cs#L201-L204",
+        "https://github.com/microsoft/PowerToys/blob/64b834d1c9c0f265ca19511148a11312b9715ac9/src/modules/awake/Awake/Core/Manager.cs#L60-L83",
+        "https://github.com/microsoft/PowerToys/blob/64b834d1c9c0f265ca19511148a11312b9715ac9/src/modules/awake/Awake/Core/TrayMenu.cs",
+        "https://github.com/microsoft/PowerToys/pull/53234/files"
+      ],
+      "needed": null
+    },
+    "completeness": {
+      "score": 4,
+      "rationale": "The core view, startup integration, live state/remaining-time refresh, keyboard command dispatch, close routing, localization resource/accessor, module documentation and a focused console verification checklist are present in the complete 15-file diff. Successful process-bound CLI startup prints the existing tray state. Local diagnostic and console edge cases remain reviewable within the implemented core; the missing invalid-PID shell diagnostic is not absence of the central console implementation. No build or runtime/UI checks were performed, and checklist additions are not evidence that those checks passed.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/blob/64b834d1c9c0f265ca19511148a11312b9715ac9/src/modules/awake/Awake/Core/ConsoleView.cs#L36-L217",
+        "https://github.com/microsoft/PowerToys/blob/64b834d1c9c0f265ca19511148a11312b9715ac9/src/modules/awake/Awake/Program.cs#L113-L120",
+        "https://github.com/microsoft/PowerToys/blob/64b834d1c9c0f265ca19511148a11312b9715ac9/src/modules/awake/Awake/Core/Manager.cs#L229-L249",
+        "https://github.com/microsoft/PowerToys/blob/64b834d1c9c0f265ca19511148a11312b9715ac9/src/modules/awake/Awake/Properties/Resources.resx#L157-L160",
+        "https://github.com/microsoft/PowerToys/blob/64b834d1c9c0f265ca19511148a11312b9715ac9/.github/skills/powertoys-verification/references/release-checklist/awake.md#L124-L134",
+        "https://github.com/microsoft/PowerToys/blob/64b834d1c9c0f265ca19511148a11312b9715ac9/src/modules/awake/README.md",
+        "https://github.com/microsoft/PowerToys/pull/53234/files"
+      ],
+      "needed": null
+    },
+    "volume": {
+      "score": null,
+      "rationale": "Pending an actual current finalized review and complete proposal bundle. Fully paginated current issue comments, submitted reviews, review comments and review threads contain no entries, but that observation does not establish final proposed-feedback volume. No current finalized review artifact was recovered; an empty discussion or pending signature cannot be treated as final zero.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/pull/53234"
+      ],
+      "needed": null
+    }
+  },
+  "agreements": [],
+  "volume": null,
+  "number": 53234,
+  "kind": "pr_assessment"
+}
