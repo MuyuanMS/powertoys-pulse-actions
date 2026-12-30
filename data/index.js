@@ -386422,8 +386422,19 @@ window.BOARD_INDEX = {
       "proposed_open": 0,
       "primary_action": null,
       "assessment": {
-        "policy": "pr-readiness-v1",
-        "decision": "needs_revalidation"
+        "policy": "pr-readiness-v3",
+        "phase": "preflight",
+        "decision": "awaiting_review",
+        "head_sha": "5fe7ffbb16c4eb2e0e02fff3a83d7bd83ec000ee",
+        "assessed_at": "2026-12-30T04:13:54.1590315+00:00",
+        "source_updated_at": "2026-12-30T03:25:51Z",
+        "scores": {
+          "feature_behavior": 4,
+          "architecture": 4,
+          "completeness": 4,
+          "volume": null
+        },
+        "eligibility_scope": "standard"
       }
     },
     {
@@ -386513,11 +386524,22 @@ window.BOARD_INDEX = {
         "type": "post_review",
         "label": "Review cleanup failure handling"
       },
+      "needs_revalidation": false,
       "assessment": {
-        "policy": "pr-readiness-v1",
-        "decision": "needs_revalidation"
-      },
-      "needs_revalidation": false
+        "policy": "pr-readiness-v3",
+        "phase": "post_review",
+        "decision": "eligible",
+        "head_sha": "1412f886b9a69eb0f4f1be0093cc41df50c7b1e3",
+        "assessed_at": "2026-12-30T04:14:27.7067066+00:00",
+        "source_updated_at": "2026-12-30T03:25:48Z",
+        "scores": {
+          "feature_behavior": 4,
+          "architecture": 4,
+          "completeness": 4,
+          "volume": 5
+        },
+        "eligibility_scope": "standard"
+      }
     },
     {
       "issue_type": null,
