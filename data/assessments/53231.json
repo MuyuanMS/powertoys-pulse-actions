@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "policy": "pr-readiness-v3",
+  "phase": "preflight",
+  "head_sha": "ca2aede8e21cac5446aa6348ebf1d7fbeffae62d",
+  "assessed_at": "2026-12-30T01:48:05.6429842+00:00",
+  "source_updated_at": "2026-12-29T07:52:08Z",
+  "decision": "awaiting_review",
+  "maintainer_summary": null,
+  "dimensions": {
+    "feature_behavior": {
+      "score": 5,
+      "rationale": "Restores the established five-attempt IOException retry contract: the base already retries but its nonthrowing write API swallows failures. The existing throwing API writes the same snapshot via the same core writer; no settings format or supported user-path change is introduced.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/blob/2497df127931d6b9a668f0107304669b0e257580/src/modules/MouseWithoutBorders/App/Class/Setting.cs#L177-L245",
+        "https://github.com/microsoft/PowerToys/blob/ca2aede8e21cac5446aa6348ebf1d7fbeffae62d/src/modules/MouseWithoutBorders/App/Class/Setting.cs#L171-L248",
+        "https://github.com/microsoft/PowerToys/blob/ca2aede8e21cac5446aa6348ebf1d7fbeffae62d/src/settings-ui/Settings.UI.Library/SettingsUtils.cs#L246-L291"
+      ],
+      "needed": null
+    },
+    "architecture": {
+      "score": 5,
+      "rationale": "Uses the established SettingsUtils throwing API and shared SaveSettingsCore while retaining the task scheduler, loading lock and sequence-order ownership. This is an existing-component correction, not a persistence redesign or unresolved architectural boundary.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/blob/ca2aede8e21cac5446aa6348ebf1d7fbeffae62d/src/modules/MouseWithoutBorders/App/Class/Setting.cs#L171-L248",
+        "https://github.com/microsoft/PowerToys/blob/ca2aede8e21cac5446aa6348ebf1d7fbeffae62d/src/settings-ui/Settings.UI.Library/SettingsUtils.cs#L246-L291",
+        "https://github.com/microsoft/PowerToys/blob/ca2aede8e21cac5446aa6348ebf1d7fbeffae62d/src/modules/MouseWithoutBorders/MouseWithoutBorders.UnitTests/SettingsPersistenceTests.cs#L277-L391"
+      ],
+      "needed": null
+    },
+    "completeness": {
+      "score": 4,
+      "rationale": "The production retry call, matching recording/isolated test writers and transient-failure persistence regression are present in the existing test project; stale-retry and snapshot/order coverage remain. Synthetic rather than real contention and localized error-path/test refinements are bounded review details, not missing core foundations. Source inspection does not claim executed tests.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/blob/ca2aede8e21cac5446aa6348ebf1d7fbeffae62d/src/modules/MouseWithoutBorders/MouseWithoutBorders.UnitTests/SettingsPersistenceTests.cs#L90-L144",
+        "https://github.com/microsoft/PowerToys/blob/ca2aede8e21cac5446aa6348ebf1d7fbeffae62d/src/modules/MouseWithoutBorders/MouseWithoutBorders.UnitTests/SettingsPersistenceTests.cs#L277-L391",
+        "https://github.com/microsoft/PowerToys/blob/ca2aede8e21cac5446aa6348ebf1d7fbeffae62d/src/modules/MouseWithoutBorders/MouseWithoutBorders.UnitTests/MouseWithoutBorders.UnitTests.csproj#L1-L28"
+      ],
+      "needed": null
+    },
+    "volume": {
+      "score": null,
+      "rationale": "Pending the actual current finalized review and complete proposal digest. The complete live discussion currently contains only four CI/intake/CLA notices and no review threads; absence of roots does not establish zero final proposals.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/pull/53231"
+      ],
+      "needed": null
+    }
+  },
+  "agreements": [],
+  "volume": null,
+  "number": 53231,
+  "kind": "pr_assessment"
+}
