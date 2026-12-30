@@ -89,7 +89,7 @@ window.BOARD_INDEX = {
     "open_prs": 320,
     "open_issues": 11322,
     "community": 10462,
-    "artifacts": 495,
+    "artifacts": 497,
     "assessments": 141
   },
   "impact": {
@@ -594,7 +594,9 @@ window.BOARD_INDEX = {
     53237,
     53243,
     53253,
-    53234
+    53234,
+    53136,
+    53137
   ],
   "items": [
     {
@@ -385558,16 +385560,7 @@ window.BOARD_INDEX = {
       "comments": 0
     },
     {
-      "track": null,
-      "stage": null,
-      "owes": "us",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": false,
-      "agent_status": "none",
       "issue_type": null,
-      "proposed_open": 0,
-      "primary_action": null,
       "priority": null,
       "review_decision": null,
       "ci_state": null,
@@ -385576,33 +385569,37 @@ window.BOARD_INDEX = {
       "kind": "pr",
       "number": 53137,
       "url": "https://github.com/microsoft/PowerToys/pull/53137",
-      "title": "[Workspaces] Layer regression coverage and reduce desktop UI/checklist scope",
       "author": "yeelam-gordon",
       "state": "open",
-      "is_draft": false,
       "is_community": false,
       "mine": false,
       "is_cmdpal": false,
+      "assignees": [],
+      "created_at": "2026-12-25T07:10:53Z",
+      "comments": 1,
+      "track": "review",
+      "stage": "review_ready",
+      "owes": "maintainer",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": true,
+      "agent_status": "review",
+      "title": "[Workspaces] Layer regression coverage and reduce desktop UI/checklist scope",
+      "updated_at": "2026-12-29T08:53:37Z",
+      "is_draft": false,
       "labels": [
         "Product-Workspaces",
         "Ready for review"
       ],
-      "assignees": [],
-      "created_at": "2026-12-25T07:10:53Z",
-      "updated_at": "2026-12-29T08:53:37Z",
-      "comments": 1
+      "proposed_open": 0,
+      "primary_action": {
+        "type": "approve",
+        "label": "Approve the scoped coverage migration"
+      },
+      "needs_revalidation": false
     },
     {
-      "track": null,
-      "stage": null,
-      "owes": "us",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": false,
-      "agent_status": "none",
       "issue_type": null,
-      "proposed_open": 0,
-      "primary_action": null,
       "priority": null,
       "review_decision": null,
       "ci_state": null,
@@ -385611,21 +385608,31 @@ window.BOARD_INDEX = {
       "kind": "pr",
       "number": 53136,
       "url": "https://github.com/microsoft/PowerToys/pull/53136",
-      "title": "Consolidate Peek desktop coverage into five tests",
       "author": "yeelam-gordon",
       "state": "open",
-      "is_draft": false,
       "is_community": false,
       "mine": false,
       "is_cmdpal": false,
+      "assignees": [],
+      "created_at": "2026-12-25T07:05:25Z",
+      "comments": 1,
+      "track": "review",
+      "stage": "awaiting_author",
+      "owes": "author",
+      "pending_author": true,
+      "waiting_since": null,
+      "has_artifact": true,
+      "agent_status": "review",
+      "title": "Consolidate Peek desktop coverage into five tests",
+      "updated_at": "2026-12-29T11:21:00Z",
+      "is_draft": false,
       "labels": [
         "Needs-Author-Feedback",
         "Product-Peek"
       ],
-      "assignees": [],
-      "created_at": "2026-12-25T07:05:25Z",
-      "updated_at": "2026-12-29T11:21:00Z",
-      "comments": 1
+      "proposed_open": 0,
+      "primary_action": null,
+      "needs_revalidation": false
     },
     {
       "issue_type": null,
