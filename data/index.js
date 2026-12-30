@@ -9808,6 +9808,20 @@ window.BOARD_INDEX = {
       "review_decision": "CHANGES_REQUESTED",
       "ci_state": null,
       "merge_state": "BLOCKED",
+      "id": "pr-49412",
+      "kind": "pr",
+      "number": 49412,
+      "url": "https://github.com/microsoft/PowerToys/pull/49412",
+      "author": "class-Avirup",
+      "state": "open",
+      "is_community": true,
+      "mine": false,
+      "is_cmdpal": false,
+      "assignees": [
+        "MuyuanMS"
+      ],
+      "created_at": "2026-07-20T05:00:23Z",
+      "comments": 14,
       "track": "review",
       "stage": "awaiting_author",
       "owes": "maintainer",
@@ -9815,35 +9829,21 @@ window.BOARD_INDEX = {
       "waiting_since": "2026-12-07T22:25:32Z",
       "has_artifact": true,
       "agent_status": "review",
-      "proposed_open": 0,
-      "primary_action": null,
-      "needs_revalidation": false,
-      "id": "pr-49412",
-      "kind": "pr",
-      "number": 49412,
-      "url": "https://github.com/microsoft/PowerToys/pull/49412",
       "title": "Add audio feedback using custom .wav files",
-      "author": "class-Avirup",
-      "state": "open",
+      "updated_at": "2026-12-29T13:16:10Z",
       "is_draft": false,
-      "is_community": true,
-      "mine": false,
-      "is_cmdpal": false,
       "labels": [
         "Product-PowerToys Run",
         "Product-Settings",
         "Ready for review"
       ],
-      "assignees": [
-        "MuyuanMS"
-      ],
-      "created_at": "2026-07-20T05:00:23Z",
-      "updated_at": "2026-12-29T13:16:10Z",
-      "comments": 14,
+      "proposed_open": 0,
+      "primary_action": null,
       "assessment": {
         "policy": "pr-readiness-v1",
         "decision": "needs_revalidation"
-      }
+      },
+      "needs_revalidation": false
     },
     {
       "issue_type": null,
