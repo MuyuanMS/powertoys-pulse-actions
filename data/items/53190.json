@@ -6,13 +6,64 @@
   "title": "Align machine-wide installation folder behavior",
   "url": "https://github.com/microsoft/PowerToys/pull/53190",
   "track": "review",
-  "stage": "review_in_progress",
+  "stage": "awaiting_review_approval",
   "owes": "reviewer",
-  "generated_at": "2026-12-29T02:02:47.6539194+00:00",
-  "evaluated_at": "2026-12-29T02:02:47.6539194+00:00",
-  "source_updated_at": "2026-12-28T09:14:06Z",
-  "head_sha": "7a4ce5c09ffd9ab8fbd8dcd71ef7a94f3c1a9f6d",
-  "needs_revalidation": true,
-  "proposed_comments": [],
-  "actions": []
+  "generated_at": "2026-12-30T01:16:07.0899327+00:00",
+  "evaluated_at": "2026-12-30T01:16:07.0899327+00:00",
+  "source_updated_at": "2026-12-29T10:50:50Z",
+  "head_sha": "508133a5deec0212e71d075a9854daca6e14a6ea",
+  "needs_revalidation": false,
+  "proposed_comments": [
+    {
+      "id": "cloud-5084863157",
+      "kind": "inline",
+      "title": "Cover existing descendants during forced repair",
+      "severity": "medium",
+      "path": "installer/PowerToysSetupVNext/Core.wxs",
+      "line": 127,
+      "side": "RIGHT",
+      "in_diff": true,
+      "body": "Please cover existing installer-owned descendants when applying the folder policy during forced repair. This `PermissionEx` row secures only `INSTALLFOLDER`; [Windows Installer documents that applying inheritable permissions after children already exist does not propagate them to those children](https://learn.microsoft.com/en-us/windows/win32/msi/securing-resources-). A successful root update therefore does not establish that existing application subdirectories have the intended permissions.\r\n\r\nApply or explicitly verify the policy on installer-owned descendants, without recursively modifying unrelated contents. Add an actual MSI repair fixture with an existing writable application subdirectory and check its effective ACL after `ForceFolderPermissions=1 /repair`. The current `SetAccessControl` fixture exercises .NET inheritance behavior, not that MSI repair path.",
+      "disposition": "proposed",
+      "confidence": {
+        "score": 87,
+        "rationale": "Root-only PermissionEx authoring and documented MSI inheritance semantics support this conditional validation request. No claim of reproduced writable binaries or MSI repair success."
+      }
+    },
+    {
+      "id": "cloud-5084863189",
+      "kind": "inline",
+      "title": "Preserve the pre-upgrade folder policy decision",
+      "severity": "medium",
+      "path": "installer/PowerToysSetupVNext/Product.wxs",
+      "line": 118,
+      "side": "RIGHT",
+      "in_diff": true,
+      "body": "Please preserve the destination's pre-upgrade state when deciding whether folder permissions may change. `MajorUpgrade` omits `Schedule`, whose [default removes the old product after `InstallValidate`](https://docs.firegiant.com/wix/schema/wxs/majorupgrade/), while this detector runs immediately before `InstallInitialize`. If the old uninstall empties and removes `INSTALLFOLDER`, detection sees `Missing`, and `ShouldApplyInstallFolderPolicy` enables the policy even with `FORCEFOLDERPERMISSIONS=0`.\r\n\r\nCapture the resolved destination's existence and owner/DACL before old-product removal, preserve the no-opt-in decision and intended permissions across directory recreation, and cover that case in a major-upgrade regression test with force both disabled and enabled. Merely moving detection earlier would not preserve the old descriptor. This concern is specifically about a destination removed by the old uninstall, not a nonempty shared folder.",
+      "disposition": "proposed",
+      "confidence": {
+        "score": 88,
+        "rationale": "Default major-upgrade schedule, pre-InstallInitialize detector, empty-folder removal and Missing-state policy branch support the expressly conditional ordering concern. Old-product deletion is a stated precondition, not a claimed observed result."
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "post-retained-feedback",
+      "type": "post_review",
+      "label": "Review two source-grounded findings",
+      "note": "These concerns are already present in the current review discussion; avoid duplicate posting unless the clarification is useful.",
+      "primary": true,
+      "review": {
+        "event": "COMMENT",
+        "head_sha": "508133a5deec0212e71d075a9854daca6e14a6ea",
+        "repository": "microsoft/PowerToys",
+        "pr": 53190,
+        "comment_ids": [
+          "cloud-5084863157",
+          "cloud-5084863189"
+        ]
+      }
+    }
+  ]
 }
