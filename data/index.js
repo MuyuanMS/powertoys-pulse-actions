@@ -89,7 +89,7 @@ window.BOARD_INDEX = {
     "open_prs": 320,
     "open_issues": 11322,
     "community": 10462,
-    "artifacts": 497,
+    "artifacts": 498,
     "assessments": 141
   },
   "impact": {
@@ -596,7 +596,8 @@ window.BOARD_INDEX = {
     53253,
     53234,
     53136,
-    53137
+    53137,
+    53231
   ],
   "items": [
     {
@@ -388336,35 +388337,35 @@ window.BOARD_INDEX = {
       "kind": "pr",
       "number": 53231,
       "url": "https://github.com/microsoft/PowerToys/pull/53231",
-      "title": "Fix Mouse Without Borders settings save retries never running on write conflicts",
       "author": "tang-tao",
       "state": "open",
-      "is_draft": false,
       "is_community": true,
       "mine": false,
       "is_cmdpal": false,
-      "track": null,
-      "stage": null,
-      "owes": "us",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": false,
-      "agent_status": "none",
       "issue_type": null,
-      "proposed_open": 0,
-      "primary_action": null,
-      "labels": [
-        "Product-Mouse Without Borders",
-        "Ready for review"
-      ],
       "assignees": [],
       "created_at": "2026-12-29T07:51:32Z",
-      "updated_at": "2026-12-29T07:52:08Z",
       "comments": 4,
       "priority": null,
       "review_decision": null,
       "ci_state": null,
       "merge_state": null,
+      "track": "review",
+      "stage": "review_in_progress",
+      "owes": "us",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": true,
+      "agent_status": "review",
+      "title": "Fix Mouse Without Borders settings save retries never running on write conflicts",
+      "updated_at": "2026-12-29T07:52:08Z",
+      "is_draft": false,
+      "labels": [
+        "Product-Mouse Without Borders",
+        "Ready for review"
+      ],
+      "proposed_open": 0,
+      "primary_action": null,
       "assessment": {
         "policy": "pr-readiness-v3",
         "phase": "preflight",
