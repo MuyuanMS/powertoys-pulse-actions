@@ -386319,16 +386319,16 @@ window.BOARD_INDEX = {
       "primary_action": null,
       "assessment": {
         "policy": "pr-readiness-v3",
-        "phase": "preflight",
-        "decision": "awaiting_review",
+        "phase": "post_review",
+        "decision": "nothing_to_post",
         "head_sha": "a470c01dc2103c90cab2effbff871b446b06bba2",
-        "assessed_at": "2026-12-30T03:49:36.4072394+00:00",
+        "assessed_at": "2026-12-30T04:10:35.7592858+00:00",
         "source_updated_at": "2026-12-30T03:25:59Z",
         "scores": {
           "feature_behavior": 5,
           "architecture": 4,
           "completeness": 4,
-          "volume": null
+          "volume": 5
         },
         "eligibility_scope": "standard"
       }
@@ -386370,11 +386370,22 @@ window.BOARD_INDEX = {
         "type": "post_review",
         "label": "Post general OS-diagnostic feedback"
       },
+      "needs_revalidation": false,
       "assessment": {
-        "policy": "pr-readiness-v1",
-        "decision": "needs_revalidation"
-      },
-      "needs_revalidation": false
+        "policy": "pr-readiness-v3",
+        "phase": "post_review",
+        "decision": "eligible",
+        "head_sha": "77a22a0fc58a5880fe8703dd8ca8066018aa9256",
+        "assessed_at": "2026-12-30T04:10:00.1738119+00:00",
+        "source_updated_at": "2026-12-30T03:25:56Z",
+        "scores": {
+          "feature_behavior": 4,
+          "architecture": 4,
+          "completeness": 4,
+          "volume": 5
+        },
+        "eligibility_scope": "standard"
+      }
     },
     {
       "issue_type": null,
