@@ -86,11 +86,11 @@ window.BOARD_INDEX = {
   },
   "counts": {
     "investigations": 8,
-    "open_prs": 330,
+    "open_prs": 329,
     "open_issues": 11322,
     "community": 10463,
-    "artifacts": 504,
-    "assessments": 149
+    "artifacts": 503,
+    "assessments": 148
   },
   "impact": {
     "as_of": "2026-12-21T12:31:50.9820146+08:00",
@@ -590,7 +590,6 @@ window.BOARD_INDEX = {
     53217,
     53223,
     53233,
-    53237,
     53243,
     53253,
     53234,
@@ -385090,18 +385089,6 @@ window.BOARD_INDEX = {
       "review_decision": null,
       "ci_state": null,
       "merge_state": null,
-      "id": "pr-53108",
-      "kind": "pr",
-      "number": 53108,
-      "url": "https://github.com/microsoft/PowerToys/pull/53108",
-      "author": "mikehall-ms",
-      "state": "open",
-      "is_community": false,
-      "mine": false,
-      "is_cmdpal": false,
-      "assignees": [],
-      "created_at": "2026-12-24T14:01:03Z",
-      "comments": 0,
       "track": "review",
       "stage": "awaiting_author",
       "owes": "author",
@@ -385109,15 +385096,28 @@ window.BOARD_INDEX = {
       "waiting_since": "2026-12-31T03:21:24Z",
       "has_artifact": true,
       "agent_status": "review",
+      "proposed_open": 0,
+      "primary_action": null,
+      "needs_revalidation": false,
+      "id": "pr-53108",
+      "kind": "pr",
+      "number": 53108,
+      "url": "https://github.com/microsoft/PowerToys/pull/53108",
       "title": "[WSL Path] Add Copy as WSL path context menu module",
-      "updated_at": "2026-12-31T03:21:24Z",
+      "author": "mikehall-ms",
+      "state": "open",
       "is_draft": false,
+      "is_community": false,
+      "mine": false,
+      "is_cmdpal": false,
       "labels": [
         "Product-General",
         "Ready for review"
       ],
-      "proposed_open": 0,
-      "primary_action": null,
+      "assignees": [],
+      "created_at": "2026-12-24T14:01:03Z",
+      "updated_at": "2026-12-31T03:21:24Z",
+      "comments": 1,
       "assessment": {
         "policy": "pr-readiness-v3",
         "phase": "preflight",
@@ -385132,8 +385132,7 @@ window.BOARD_INDEX = {
           "volume": null
         },
         "eligibility_scope": "standard"
-      },
-      "needs_revalidation": false
+      }
     },
     {
       "issue_type": null,
@@ -385361,8 +385360,8 @@ window.BOARD_INDEX = {
       ],
       "assignees": [],
       "created_at": "2026-12-25T05:42:42Z",
-      "updated_at": "2026-12-25T08:31:20Z",
-      "comments": 0
+      "updated_at": "2026-12-31T03:41:23Z",
+      "comments": 1
     },
     {
       "track": null,
@@ -388272,56 +388271,6 @@ window.BOARD_INDEX = {
       "ci_state": null,
       "merge_state": null,
       "track": "review",
-      "stage": "review_in_progress",
-      "owes": "maintainer",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": true,
-      "agent_status": "review",
-      "proposed_open": 0,
-      "primary_action": null,
-      "needs_revalidation": true,
-      "id": "pr-53237",
-      "kind": "pr",
-      "number": 53237,
-      "url": "https://github.com/microsoft/PowerToys/pull/53237",
-      "title": "docs(skills): add Window Hopper verification profile, checklist, and helper",
-      "author": "LegendaryBlair",
-      "state": "open",
-      "is_draft": false,
-      "is_community": false,
-      "mine": false,
-      "is_cmdpal": false,
-      "labels": [
-        "Ready for review"
-      ],
-      "assignees": [],
-      "created_at": "2026-12-29T10:03:18Z",
-      "updated_at": "2026-12-30T08:23:03Z",
-      "comments": 1,
-      "assessment": {
-        "policy": "pr-readiness-v3",
-        "phase": "post_review",
-        "decision": "nothing_to_post",
-        "head_sha": "ce4cce28cdb1ca5aa3894eb473dc46a8aea8e329",
-        "assessed_at": "2026-12-31T01:29:44.4362935+00:00",
-        "source_updated_at": "2026-12-30T08:23:03Z",
-        "scores": {
-          "feature_behavior": 4,
-          "architecture": 4,
-          "completeness": 4,
-          "volume": 5
-        },
-        "eligibility_scope": "standard"
-      }
-    },
-    {
-      "issue_type": null,
-      "priority": null,
-      "review_decision": null,
-      "ci_state": null,
-      "merge_state": null,
-      "track": "review",
       "stage": "awaiting_review_approval",
       "owes": "reviewer",
       "pending_author": false,
@@ -388941,22 +388890,11 @@ window.BOARD_INDEX = {
       ],
       "assignees": [],
       "created_at": "2026-12-30T05:29:53Z",
-      "updated_at": "2026-12-31T02:31:54Z",
+      "updated_at": "2026-12-31T04:11:48Z",
       "comments": 2,
       "assessment": {
-        "policy": "pr-readiness-v3",
-        "phase": "preflight",
-        "decision": "awaiting_review",
-        "head_sha": "c94b4401626cf1024b0b57235e7cafb9e1bf6f08",
-        "assessed_at": "2026-12-31T03:04:16.2104142+00:00",
-        "source_updated_at": "2026-12-31T02:31:54Z",
-        "scores": {
-          "feature_behavior": 4,
-          "architecture": 4,
-          "completeness": 4,
-          "volume": null
-        },
-        "eligibility_scope": "standard"
+        "policy": "pr-readiness-v1",
+        "decision": "needs_revalidation"
       }
     },
     {
@@ -389005,7 +388943,6 @@ window.BOARD_INDEX = {
     53004,
     53007
   ],
-  "pr_inventory_updated_at": "2026-12-31T03:16:14.7471452+00:00",
   "assessment_numbers": [
     52951,
     52935,
@@ -389147,7 +389084,6 @@ window.BOARD_INDEX = {
     53253,
     53245,
     53243,
-    53237,
     53234,
     53233,
     53231,
@@ -389156,5 +389092,6 @@ window.BOARD_INDEX = {
     53301,
     53293,
     53288
-  ]
+  ],
+  "pr_inventory_updated_at": "2026-12-31T04:12:24.9369509+00:00"
 };
