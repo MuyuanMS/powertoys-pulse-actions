@@ -2,18 +2,19 @@
   "schema_version": 1,
   "policy": "pr-readiness-v3",
   "phase": "preflight",
-  "head_sha": "eb53c213fe4e8e20c5be0675b812cff02e282796",
-  "assessed_at": "2026-12-31T01:55:38.684578+00:00",
-  "source_updated_at": "2026-12-30T18:48:04Z",
+  "head_sha": "942dc1685ee87356c5184dccc4174745b80cf170",
+  "assessed_at": "2026-12-31T08:20:37.638328+00:00",
+  "source_updated_at": "2026-12-31T05:07:55Z",
   "decision": "awaiting_review",
   "maintainer_summary": null,
   "dimensions": {
     "feature_behavior": {
       "score": 4,
-      "rationale": "Within the established Awake command-line contract: the existing settings/process/expiry/duration modes remain, while positional duration, unit spellings and --until provide bounded ways to request those same modes. The linked expiry issue establishes time-only next-occurrence handling and rejection of past full timestamps. Current parser and startup express those core outcomes. Existing zero-duration precedence and offset/DST feedback remain author review details, not evidence of a new unagreed behavior policy. No maintainer approval is inferred from silence, intake checks or the umbrella PR.",
+      "rationale": "Existing Awake settings, process, expiry and timed/indefinite modes remain the baseline. Positional/unit duration and --until are bounded CLI expressions of those modes. Issue46349 expressly calls for tomorrow's time-only occurrence and rejection of past full dates; current parsing implements ordinary cases before resident startup. Explicit-offset and repeated-hour edge cases retain existing author feedback; they do not require a material new behavior-policy decision. No agreement is inferred from intake success, the author's checklist, silence or the umbrella PR.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/blob/eb53c213fe4e8e20c5be0675b812cff02e282796/src/modules/awake/Awake/CommandLine.cs#L25-L79",
-        "https://github.com/microsoft/PowerToys/blob/eb53c213fe4e8e20c5be0675b812cff02e282796/src/modules/awake/Awake/Program.cs#L176-L197",
+        "https://github.com/microsoft/PowerToys/blob/942dc1685ee87356c5184dccc4174745b80cf170/src/modules/awake/Awake/CommandLine.cs#L25-L79",
+        "https://github.com/microsoft/PowerToys/blob/942dc1685ee87356c5184dccc4174745b80cf170/src/modules/awake/Awake/CommandLine.cs#L110-L151",
+        "https://github.com/microsoft/PowerToys/blob/942dc1685ee87356c5184dccc4174745b80cf170/src/modules/awake/Awake/Program.cs#L167-L194",
         "https://github.com/microsoft/PowerToys/issues/46349",
         "https://github.com/microsoft/PowerToys/pull/53220#issuecomment-8191224623"
       ],
@@ -21,34 +22,37 @@
     },
     "architecture": {
       "score": 4,
-      "rationale": "The current scope places argument definitions and validation in one module-local CommandLine class using the existing System.CommandLine dependency. Program still owns the singleton, GPO check, process binding, exit event and startup; Manager and MessageLoop retain existing mode and cleanup responsibilities. Console attachment is a local native-bridge integration detail, not a shared-process, privilege, renderer or dependency replacement. Native-handle and clock-read corrections are bounded review questions; no material unresolved ownership decision was found. The broader umbrella redesign is not imported as scoped architectural approval.",
+      "rationale": "A single module-local CommandLine class uses the existing System.CommandLine dependency and feeds the established Program resident lifecycle. Program retains singleton/GPO/process/exit-event ownership; Manager and MessageLoop retain mode and cleanup responsibilities. Console-handle and parser validation details stay within existing boundaries. No unresolved shared-host, privilege, renderer, dependency replacement or ownership contract is evidenced. The superseded two-parser design and larger umbrella proposal are not used as current architectural approval.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/blob/eb53c213fe4e8e20c5be0675b812cff02e282796/src/modules/awake/Awake/CommandLine.cs#L71-L79",
-        "https://github.com/microsoft/PowerToys/blob/eb53c213fe4e8e20c5be0675b812cff02e282796/src/modules/awake/Awake/Program.cs#L91-L151",
-        "https://github.com/microsoft/PowerToys/blob/eb53c213fe4e8e20c5be0675b812cff02e282796/src/modules/awake/Awake/Awake.csproj#L39-L47",
+        "https://github.com/microsoft/PowerToys/blob/942dc1685ee87356c5184dccc4174745b80cf170/src/modules/awake/Awake/CommandLine.cs#L71-L79",
+        "https://github.com/microsoft/PowerToys/blob/942dc1685ee87356c5184dccc4174745b80cf170/src/modules/awake/Awake/Program.cs#L91-L151",
+        "https://github.com/microsoft/PowerToys/blob/942dc1685ee87356c5184dccc4174745b80cf170/src/modules/awake/Awake/Program.cs#L216-L242",
+        "https://github.com/microsoft/PowerToys/blob/942dc1685ee87356c5184dccc4174745b80cf170/src/modules/awake/Awake/Awake.csproj#L39-L47",
         "https://github.com/microsoft/PowerToys/pull/53205"
       ],
       "needed": null
     },
     "completeness": {
       "score": 4,
-      "rationale": "Core implementation and integration are present: one parser drives startup and mode selection, help/errors attach to terminal output, resident cleanup remains in finally, and resources, documentation, parser unit cases and UI scenarios accompany the change. The existing test project references Awake and exposes internals to the unit assembly. Current explicit past-expiry validation occurs before resident startup. Existing precedence/handle/timezone corrections are localized reviewable gaps rather than absent foundations. Added tests and UI cases were inspected, not claimed executed; missing execution coverage alone does not lower core completeness.",
+      "rationale": "The core implementation is integrated: parsing/dispatch, pre-resident expiry rejection, mode selection, terminal help/errors and finally cleanup are present, accompanied by resources, docs and parser unit/UI scenarios. Current tests cover duration bounds, zero semantics, expiry, offsets, runner arguments, help and errors. Source-addressed zero/invalid-handle/double-clock concerns and remaining repeated-hour/offset/runtime and telemetry-process obligations are localized gaps, not missing core foundations. Source inspection and retained hashes do not claim any build, runtime, UI or new library-behavior verification.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/blob/eb53c213fe4e8e20c5be0675b812cff02e282796/src/modules/awake/Awake/CommandLine.cs#L134-L149",
-        "https://github.com/microsoft/PowerToys/blob/eb53c213fe4e8e20c5be0675b812cff02e282796/src/modules/awake/Awake/Program.cs#L32-L65",
-        "https://github.com/microsoft/PowerToys/blob/eb53c213fe4e8e20c5be0675b812cff02e282796/src/modules/awake/Awake/Program.cs#L136-L151",
-        "https://github.com/microsoft/PowerToys/blob/eb53c213fe4e8e20c5be0675b812cff02e282796/src/modules/awake/Awake.UnitTests/CommandLineTests.cs#L15-L137",
-        "https://github.com/microsoft/PowerToys/blob/eb53c213fe4e8e20c5be0675b812cff02e282796/src/modules/awake/Awake.UITests/AwakeCliTests.cs#L82-L105"
+        "https://github.com/microsoft/PowerToys/blob/942dc1685ee87356c5184dccc4174745b80cf170/src/modules/awake/Awake/Program.cs#L32-L65",
+        "https://github.com/microsoft/PowerToys/blob/942dc1685ee87356c5184dccc4174745b80cf170/src/modules/awake/Awake/Program.cs#L136-L151",
+        "https://github.com/microsoft/PowerToys/blob/942dc1685ee87356c5184dccc4174745b80cf170/src/modules/awake/Awake/CommandLine.cs#L134-L151",
+        "https://github.com/microsoft/PowerToys/blob/942dc1685ee87356c5184dccc4174745b80cf170/src/modules/awake/Awake.UnitTests/CommandLineTests.cs#L15-L142",
+        "https://github.com/microsoft/PowerToys/blob/942dc1685ee87356c5184dccc4174745b80cf170/src/modules/awake/Awake.UITests/AwakeCliTests.cs#L82-L105",
+        "https://github.com/microsoft/PowerToys/pull/53220#issuecomment-8179642232"
       ],
       "needed": null
     },
     "volume": {
       "score": null,
-      "rationale": "The completed current-head local review has zero active new proposals, no standalone companion finding and a withdrawn historical native group; this is its actual supported proposal scope, not clean-cloud or approval evidence. Complete live pages contain four issue comments and no submitted reviews or inline threads. Two automatic intake/telemetry-process notices are excluded. Both substantive contributor roots lack explicit manual/automatic provenance; a User account without a GitHub app proves neither. Their source changes and overlapping topics are not thread resolution. Combined unresolved-automatic volume therefore remains pending despite known zero new proposals. The separate unavailable-analysis hold and existing author obligations remain unchanged; this assessment requests no new review or build.",
+      "rationale": "The actual current-head artifact, completed local coverage, strict receipt and full proposal bundle jointly establish zero new inline/general proposals and zero active held groups; the historical unverified native group is withdrawn. This is supported local proposal scope, not clean-cloud analysis or approval. Complete current discussion contains four issue comments and no reviews/inline threads. Two explicit automatic process notices are excluded, but the two substantive User-account roots have no explicit manual/automatic attribution. Human names and source-addressed topics do not establish provenance or root resolution. Combined unresolved-automatic count and volume therefore remain null; preserve public author obligations and the independent external no-analysis condition.",
       "evidence": [
+        "https://github.com/microsoft/PowerToys/pull/53220#issuecomment-8169767638",
         "https://github.com/microsoft/PowerToys/pull/53220#issuecomment-8176169271",
-        "https://github.com/microsoft/PowerToys/pull/53220#issuecomment-8191224623",
-        "https://github.com/microsoft/PowerToys/pull/53220#issuecomment-8179642232"
+        "https://github.com/microsoft/PowerToys/pull/53220#issuecomment-8179642232",
+        "https://github.com/microsoft/PowerToys/pull/53220#issuecomment-8191224623"
       ],
       "needed": null
     }
