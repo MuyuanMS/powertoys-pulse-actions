@@ -8,45 +8,12 @@
   "stage": "review_in_progress",
   "owes": "maintainer",
   "pending_author": false,
-  "generated_at": "2026-12-30T03:56:39.7122244+00:00",
-  "evaluated_at": "2026-12-30T03:56:39.7122244+00:00",
-  "source_updated_at": "2026-12-30T03:25:56Z",
-  "head_sha": "77a22a0fc58a5880fe8703dd8ca8066018aa9256",
+  "generated_at": "2026-12-31T01:30:00.6678065+00:00",
+  "evaluated_at": "2026-12-31T01:30:00.6678065+00:00",
+  "source_updated_at": "2026-12-30T18:48:06Z",
+  "head_sha": "1c6a45621a208913457b7e6d7525fb566719cb69",
   "confidence": "high",
-  "needs_revalidation": false,
-  "proposed_comments": [
-    {
-      "id": "awake-best-effort-os-diagnostics",
-      "kind": "companion",
-      "title": "Preserve best-effort OS diagnostics",
-      "severity": "low",
-      "in_diff": false,
-      "out_of_diff_reason": "Standalone exception-boundary finding spanning Program.Run/Main and Manager.Stop/PowerRequest.Clear; no replacement code or unvalidated literal is proposed.",
-      "body": "**Affected code:** `src/modules/awake/Awake/Program.cs`, `LogSystemInformation()` and its `GetBuildValue` helper.\r\n\r\n**Problem:** The former `Manager.GetOperatingSystemBuild()` caught registry-read exceptions and returned an empty diagnostic value. The replacement calls `Registry.GetValue` without that protection. If an OS-build registry read throws, the exception now escapes `Run()`.\r\n\r\n**Why it matters:** This happens after `KeepAwake()` has applied the power request. The `finally` block calls `Manager.Stop()`, which clears that request, and `Main()` returns failure. A failure to read optional OS information can therefore stop Awake rather than merely omit that information.\r\n\r\n**Suggested change:**\r\n- Preserve best-effort handling around the OS-build registry reads: log the read failure and omit those values, then continue to the message loop.\r\n- Keep failure handling local to diagnostic collection; do not suppress failures from applying the actual keep-awake request.\r\n\r\n**Verification:** The exception and cleanup path is visible in the current source; this is not a claim that the registry read failed during a normal launch. Add a focused failure-path check with a throwing diagnostic read and confirm Awake continues, alongside a successful-read case.",
-      "disposition": "proposed",
-      "confidence": {
-        "score": 90,
-        "rationale": "Current caller/finally/cleanup and the removed baseline catch establish the conditional failure path. No normal-launch failure frequency or runtime reproduction is asserted."
-      }
-    }
-  ],
-  "actions": [
-    {
-      "id": "review-53222",
-      "type": "post_review",
-      "label": "Post general OS-diagnostic feedback",
-      "note": "Posts a separate general PR comment; no inline patch.",
-      "primary": true,
-      "review": {
-        "event": "COMMENT",
-        "head_sha": "77a22a0fc58a5880fe8703dd8ca8066018aa9256",
-        "repository": "microsoft/PowerToys",
-        "pr": 53222,
-        "comment_ids": [
-          "awake-best-effort-os-diagnostics"
-        ],
-        "body_prefix": ""
-      }
-    }
-  ]
+  "needs_revalidation": true,
+  "proposed_comments": [],
+  "actions": []
 }
