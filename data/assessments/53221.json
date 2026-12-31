@@ -2,51 +2,51 @@
   "schema_version": 1,
   "policy": "pr-readiness-v3",
   "phase": "preflight",
-  "head_sha": "5fe7ffbb16c4eb2e0e02fff3a83d7bd83ec000ee",
-  "assessed_at": "2026-12-30T04:13:54.1590315+00:00",
-  "source_updated_at": "2026-12-30T03:25:51Z",
+  "head_sha": "cb35991690df130a48000302793cd48c1a94e2fa",
+  "assessed_at": "2026-12-31T01:54:54.9920921+00:00",
+  "source_updated_at": "2026-12-30T18:48:08Z",
   "decision": "awaiting_review",
   "maintainer_summary": null,
   "dimensions": {
     "feature_behavior": {
       "score": 4,
-      "rationale": "The existing startup gate still stops Awake only when its utility policy, or the fallback all-utilities policy, disables it. The current reader retains the established policy names and machine-before-user/utility-before-global intent. Registry error and malformed-value parity are bounded implementation review details under the existing contract, not a material unresolved product-policy decision. No exact parity or performance validation is claimed.",
+      "rationale": "The existing Awake startup policy gate and the native utility-before-global, machine-before-user selection contract establish the baseline. The replacement keeps the policy names and standard 0/1 handling at that gate. Exceptional registry-read fallback and nonstandard representation parity are bounded review questions within this contract, not evidence of a materially unagreed behavior policy. Exact exceptional parity and performance are not certified.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/blob/5fe7ffbb16c4eb2e0e02fff3a83d7bd83ec000ee/src/modules/awake/Awake/Program.cs#L92-L102",
-        "https://github.com/microsoft/PowerToys/blob/5fe7ffbb16c4eb2e0e02fff3a83d7bd83ec000ee/src/modules/awake/Awake/Core/GroupPolicy.cs#L14-L26",
-        "https://github.com/microsoft/PowerToys/blob/813f99d0cdea362e859e153955376dbfcafdbbb3/src/common/utils/gpo.h#L171-L225",
-        "https://github.com/microsoft/PowerToys/blob/813f99d0cdea362e859e153955376dbfcafdbbb3/src/common/utils/gpo.h#L273-L304"
+        "https://github.com/microsoft/PowerToys/blob/cb35991690df130a48000302793cd48c1a94e2fa/src/modules/awake/Awake/Program.cs#L91-L102",
+        "https://github.com/microsoft/PowerToys/blob/cb35991690df130a48000302793cd48c1a94e2fa/src/modules/awake/Awake/Core/GroupPolicy.cs#L14-L26",
+        "https://github.com/microsoft/PowerToys/blob/eb53c213fe4e8e20c5be0675b812cff02e282796/src/common/utils/gpo.h#L171-L225",
+        "https://github.com/microsoft/PowerToys/blob/eb53c213fe4e8e20c5be0675b812cff02e282796/src/common/utils/gpo.h#L273-L304"
       ],
       "needed": null
     },
     "architecture": {
       "score": 4,
-      "rationale": "Awake already owns local lightweight components and a local startup gate. This scoped replacement removes the GPOWrapper projection dependency from Awake and uses the framework Registry API while leaving shared policy ownership, registry scope and process boundaries unchanged. Common.Dotnet.CsWinRT.props already imports Common.Dotnet.props; the project keeps its other integration. Local duplication and compatibility choices are reviewable within established boundaries, not a new shared-host redesign. No new maintainer agreement is inferred from the larger vNext proposal or intake.",
+      "rationale": "The current module-owned startup gate consumes a local Registry reader instead of the GPOWrapper projection; shared policy naming, registry scopes and process ownership remain unchanged. Awake retains its common .NET and self-contained imports and telemetry integration. Existing local lightweight components establish this boundary. The wider closed vNext umbrella is context, not maintainer approval for a redesign; local duplication or error handling remains ordinary review.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/blob/5fe7ffbb16c4eb2e0e02fff3a83d7bd83ec000ee/src/modules/awake/Awake/Awake.csproj#L1-L40",
-        "https://github.com/microsoft/PowerToys/blob/5fe7ffbb16c4eb2e0e02fff3a83d7bd83ec000ee/src/modules/awake/Awake/Core/GroupPolicy.cs#L5-L27",
-        "https://github.com/microsoft/PowerToys/blob/813f99d0cdea362e859e153955376dbfcafdbbb3/src/modules/awake/README.md#L85-L117",
-        "https://github.com/microsoft/PowerToys/blob/813f99d0cdea362e859e153955376dbfcafdbbb3/src/Common.Dotnet.CsWinRT.props#L1-L14",
+        "https://github.com/microsoft/PowerToys/blob/cb35991690df130a48000302793cd48c1a94e2fa/src/modules/awake/Awake/Awake.csproj#L1-L47",
+        "https://github.com/microsoft/PowerToys/blob/cb35991690df130a48000302793cd48c1a94e2fa/src/modules/awake/Awake/Core/GroupPolicy.cs#L5-L26",
+        "https://github.com/microsoft/PowerToys/blob/eb53c213fe4e8e20c5be0675b812cff02e282796/src/modules/awake/README.md#L84-L118",
+        "https://github.com/microsoft/PowerToys/blob/eb53c213fe4e8e20c5be0675b812cff02e282796/src/Common.Dotnet.CsWinRT.props#L1-L14",
         "https://github.com/microsoft/PowerToys/pull/53205"
       ],
       "needed": null
     },
     "completeness": {
       "score": 4,
-      "rationale": "The replacement reader is implemented and invoked at the original startup gate; project projection references are removed and the module documentation lists the new component. The existing SDK/MSTest project references Awake, whose InternalsVisibleTo exposes the reader; added data-driven tests cover absent policies, individual/global disablement, precedence and malformed values using dedicated test registry paths. Coverage of exceptional native parity remains localized review/validation work, not absent core integration. No tests, builds or registry writes were run for this assessment.",
+      "rationale": "The core reader is implemented and called at the existing startup gate, the project no longer requires the GPOWrapper projection, and module documentation names the reader. The existing SDK/MSTest project references Awake with InternalsVisibleTo, and data-driven real-registry tests cover absent policies, disablement, precedence and malformed values in dedicated test paths with cleanup. Exceptional native parity still needs focused verification; this localized gap does not remove core integration. No build, registry execution or UI behavior is certified.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/blob/5fe7ffbb16c4eb2e0e02fff3a83d7bd83ec000ee/src/modules/awake/Awake/Core/GroupPolicy.cs#L12-L27",
-        "https://github.com/microsoft/PowerToys/blob/5fe7ffbb16c4eb2e0e02fff3a83d7bd83ec000ee/src/modules/awake/Awake/Program.cs#L92-L102",
-        "https://github.com/microsoft/PowerToys/blob/5fe7ffbb16c4eb2e0e02fff3a83d7bd83ec000ee/src/modules/awake/Awake.UnitTests/GroupPolicyTests.cs#L10-L46",
-        "https://github.com/microsoft/PowerToys/blob/5fe7ffbb16c4eb2e0e02fff3a83d7bd83ec000ee/src/modules/awake/Awake.UnitTests/Awake.UnitTests.csproj#L1-L28",
-        "https://github.com/microsoft/PowerToys/blob/5fe7ffbb16c4eb2e0e02fff3a83d7bd83ec000ee/src/modules/awake/Awake/Awake.csproj#L77-L85",
-        "https://github.com/microsoft/PowerToys/blob/5fe7ffbb16c4eb2e0e02fff3a83d7bd83ec000ee/src/modules/awake/README.md#L103-L111"
+        "https://github.com/microsoft/PowerToys/blob/cb35991690df130a48000302793cd48c1a94e2fa/src/modules/awake/Awake/Core/GroupPolicy.cs#L12-L26",
+        "https://github.com/microsoft/PowerToys/blob/cb35991690df130a48000302793cd48c1a94e2fa/src/modules/awake/Awake/Program.cs#L91-L102",
+        "https://github.com/microsoft/PowerToys/blob/cb35991690df130a48000302793cd48c1a94e2fa/src/modules/awake/Awake.UnitTests/GroupPolicyTests.cs#L11-L45",
+        "https://github.com/microsoft/PowerToys/blob/cb35991690df130a48000302793cd48c1a94e2fa/src/modules/awake/Awake.UnitTests/Awake.UnitTests.csproj#L1-L26",
+        "https://github.com/microsoft/PowerToys/blob/cb35991690df130a48000302793cd48c1a94e2fa/src/modules/awake/Awake/Awake.csproj#L74-L77",
+        "https://github.com/microsoft/PowerToys/blob/cb35991690df130a48000302793cd48c1a94e2fa/src/modules/awake/README.md#L102-L118"
       ],
       "needed": null
     },
     "volume": {
       "score": null,
-      "rationale": "Actual current public review remains in progress. Its empty digest is not final zero or approval. Two private UNVERIFIED compatibility groups lack isolated/compiler proof and are not public drafts. Already-public automatic roots would be existing feedback, not new drafts; complete current inventory contains none.",
+      "rationale": "Pending complete final feedback disposition: the current review has no active public proposals, but two retained registry-compatibility groups remain unverified and undecided. Complete live discussion contains zero submitted reviews, inline comments or review threads; the single automated intake notice is not a source finding. Zero current automatic roots and an empty public payload do not establish zero final volume.",
       "evidence": [
         "https://github.com/microsoft/PowerToys/pull/53221",
         "https://github.com/microsoft/PowerToys/pull/53221#issuecomment-8169767897"
