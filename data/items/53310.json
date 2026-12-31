@@ -6,37 +6,28 @@
   "title": "fix(skills): scope preview baseline selection by release train and branch",
   "url": "https://github.com/microsoft/PowerToys/pull/53310",
   "track": "review",
-  "stage": "awaiting_author",
-  "pending_author": true,
-  "waiting_since": "2026-12-31T04:46:43Z",
-  "generated_at": "2026-12-31T04:53:48.0205493+00:00",
-  "evaluated_at": "2026-12-31T04:53:48.0205493+00:00",
-  "source_updated_at": "2026-12-31T04:46:43Z",
-  "head_sha": "38598d6205dcd22b0d601468797c21085204cef5",
+  "stage": "review_with_findings",
+  "pending_author": false,
+  "generated_at": "2026-12-31T07:43:43.7826212+00:00",
+  "evaluated_at": "2026-12-31T07:43:43.7826212+00:00",
+  "source_updated_at": "2026-12-31T06:02:55Z",
+  "head_sha": "c1c385d43cffc4b617829ae193519e3f24bd3f1d",
   "needs_revalidation": false,
-  "proposed_comments": [],
-  "actions": [],
-  "author_wait_evidence": [
+  "proposed_comments": [
     {
-      "kind": "review_thread",
-      "created_at": "2026-12-31T04:46:43Z",
-      "url": "https://github.com/microsoft/PowerToys/pull/53310#discussion_r5106131295",
-      "author_reply_found": false,
-      "resolved": false
-    },
-    {
-      "kind": "review_thread",
-      "created_at": "2026-12-31T04:46:43Z",
-      "url": "https://github.com/microsoft/PowerToys/pull/53310#discussion_r5106131327",
-      "author_reply_found": false,
-      "resolved": false
-    },
-    {
-      "kind": "review_thread",
-      "created_at": "2026-12-31T04:46:43Z",
-      "url": "https://github.com/microsoft/PowerToys/pull/53310#discussion_r5106131347",
-      "author_reply_found": false,
-      "resolved": false
+      "id": "preserve-global-rollback-check",
+      "kind": "companion",
+      "title": "Preserve rollback validation when filtering baseline tracks",
+      "severity": "medium",
+      "in_diff": false,
+      "out_of_diff_reason": "The correction spans the baseline selector, delta-validation caller and tests; a safe isolated native replacement is not established.",
+      "body": "### Preserve rollback validation when filtering baseline tracks\n\n**Affected code:** `Select-BaselineCandidate` in `.github/skills/release-note-generation/scripts/get-previous-published-release.ps1`, and the rollback check in `get-preview-release-delta.ps1`.\n\n**Problem:** Selecting an older matching-track preview can bypass the documented rollback check. If an older Dev preview is followed by a Release preview on the same lineage, a main candidate whose commit is between those published commits selects the older Dev preview. The delta then accepts the candidate even though it predates the newer published Release preview.\n\n**Why it matters:** The existing requirement to reject a candidate that rolls back an already published release is no longer enforced against a skipped opposite-track preview.\n\n**Suggested change:**\n- Keep the track-specific baseline for note generation, but separately validate the candidate against the newer published release before allowing publication.\n- Add a regression test where the candidate is an ancestor of the skipped Release preview. If rollback protection is intentionally per-track instead, explicitly document that narrower guarantee and cover it with a test.\n\n**Verification:** A synthetic same-lineage fixture selects the older Dev preview and accepts the candidate; passing the newer published Release preview to the existing delta check rejects the same candidate as a rollback. This is a reproducible edge case, not an observed production rollback.",
+      "confidence": {
+        "score": 91,
+        "rationale": "Exact source fixture demonstrates the documented rollback guarantee is bypassed by intentional track filtering; production occurrence is not claimed."
+      }
     }
-  ]
+  ],
+  "actions": [],
+  "author_wait_evidence": []
 }
