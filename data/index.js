@@ -89,7 +89,7 @@ window.BOARD_INDEX = {
     "open_prs": 329,
     "open_issues": 11322,
     "community": 10463,
-    "artifacts": 497,
+    "artifacts": 500,
     "assessments": 142
   },
   "impact": {
@@ -596,7 +596,10 @@ window.BOARD_INDEX = {
     53234,
     53136,
     53231,
-    53197
+    53197,
+    53245,
+    53288,
+    53301
   ],
   "items": [
     {
@@ -388016,16 +388019,7 @@ window.BOARD_INDEX = {
       "comments": 0
     },
     {
-      "track": null,
-      "stage": null,
-      "owes": "us",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": false,
-      "agent_status": "none",
       "issue_type": null,
-      "proposed_open": 0,
-      "primary_action": null,
       "priority": null,
       "review_decision": null,
       "ci_state": null,
@@ -388034,20 +388028,30 @@ window.BOARD_INDEX = {
       "kind": "pr",
       "number": 53245,
       "url": "https://github.com/microsoft/PowerToys/pull/53245",
-      "title": "Peek and Preview Pane: Decode Monaco preview text without percent-encoding each byte",
       "author": "vanzue",
       "state": "open",
-      "is_draft": false,
       "is_community": false,
       "mine": false,
       "is_cmdpal": false,
+      "assignees": [],
+      "created_at": "2026-12-29T15:52:08Z",
+      "comments": 0,
+      "track": "review",
+      "stage": "review_in_progress",
+      "owes": "maintainer",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": true,
+      "agent_status": "review",
+      "title": "Peek and Preview Pane: Decode Monaco preview text without percent-encoding each byte",
+      "updated_at": "2026-12-30T10:50:24Z",
+      "is_draft": false,
       "labels": [
         "Ready for review"
       ],
-      "assignees": [],
-      "created_at": "2026-12-29T15:52:08Z",
-      "updated_at": "2026-12-30T10:50:24Z",
-      "comments": 0
+      "proposed_open": 0,
+      "primary_action": null,
+      "needs_revalidation": true
     },
     {
       "issue_type": null,
@@ -388561,34 +388565,37 @@ window.BOARD_INDEX = {
       "kind": "pr",
       "number": 53301,
       "url": "https://github.com/microsoft/PowerToys/pull/53301",
-      "title": "Docs: Document the pinned .NET SDK prerequisite",
       "author": "jiripolasek",
       "state": "open",
-      "is_draft": false,
       "is_community": false,
       "mine": false,
       "is_cmdpal": false,
-      "track": null,
-      "stage": null,
-      "owes": "us",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": false,
-      "agent_status": "none",
       "issue_type": null,
-      "proposed_open": 0,
-      "primary_action": null,
-      "labels": [
-        "Ready for review"
-      ],
       "assignees": [],
       "created_at": "2026-12-30T14:54:07Z",
-      "updated_at": "2026-12-30T14:54:47Z",
       "comments": 0,
       "priority": null,
       "review_decision": null,
       "ci_state": null,
-      "merge_state": null
+      "merge_state": null,
+      "track": "review",
+      "stage": "review_with_findings",
+      "owes": "us",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": true,
+      "agent_status": "review",
+      "title": "Docs: Document the pinned .NET SDK prerequisite",
+      "updated_at": "2026-12-30T14:54:47Z",
+      "is_draft": false,
+      "labels": [
+        "Ready for review"
+      ],
+      "proposed_open": 1,
+      "primary_action": {
+        "type": "post_review",
+        "label": "Post optional general review comment"
+      }
     },
     {
       "id": "pr-53293",
@@ -388694,35 +388701,35 @@ window.BOARD_INDEX = {
       "kind": "pr",
       "number": 53288,
       "url": "https://github.com/microsoft/PowerToys/pull/53288",
-      "title": "Peek: Virtualize archive preview rows and preserve folder state",
       "author": "vanzue",
       "state": "open",
-      "is_draft": false,
       "is_community": false,
       "mine": false,
       "is_cmdpal": false,
-      "track": null,
-      "stage": null,
-      "owes": "us",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": false,
-      "agent_status": "none",
       "issue_type": null,
-      "proposed_open": 0,
-      "primary_action": null,
-      "labels": [
-        "Needs-Author-Feedback",
-        "Product-Peek"
-      ],
       "assignees": [],
       "created_at": "2026-12-30T05:29:53Z",
-      "updated_at": "2026-12-30T20:39:11Z",
       "comments": 2,
       "priority": null,
       "review_decision": null,
       "ci_state": null,
-      "merge_state": null
+      "merge_state": null,
+      "track": "review",
+      "stage": "awaiting_author",
+      "owes": "author",
+      "pending_author": true,
+      "waiting_since": "2026-12-30T20:32:46Z",
+      "has_artifact": true,
+      "agent_status": "review",
+      "title": "Peek: Virtualize archive preview rows and preserve folder state",
+      "updated_at": "2026-12-30T20:39:11Z",
+      "is_draft": false,
+      "labels": [
+        "Needs-Author-Feedback",
+        "Product-Peek"
+      ],
+      "proposed_open": 0,
+      "primary_action": null
     }
   ],
   "investigation_numbers": [
