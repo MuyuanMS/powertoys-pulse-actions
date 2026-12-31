@@ -389260,8 +389260,19 @@ window.BOARD_INDEX = {
       "updated_at": "2026-12-31T10:47:12Z",
       "comments": 1,
       "assessment": {
-        "policy": "pr-readiness-v1",
-        "decision": "needs_revalidation"
+        "policy": "pr-readiness-v3",
+        "phase": "preflight",
+        "decision": "hold",
+        "head_sha": "5eb52305ecc9ff3261d28f0f9a257dd06a2b6a61",
+        "assessed_at": "2026-12-31T10:57:44.0342072+00:00",
+        "source_updated_at": "2026-12-31T10:47:12Z",
+        "scores": {
+          "feature_behavior": 2,
+          "architecture": 3,
+          "completeness": 4,
+          "volume": null
+        },
+        "eligibility_scope": "standard"
       }
     },
     {
@@ -389335,8 +389346,19 @@ window.BOARD_INDEX = {
       "updated_at": "2026-12-31T10:46:47Z",
       "comments": 1,
       "assessment": {
-        "policy": "pr-readiness-v1",
-        "decision": "needs_revalidation"
+        "policy": "pr-readiness-v3",
+        "phase": "preflight",
+        "decision": "awaiting_review",
+        "head_sha": "1e141d8219b1e50cefb979ed6278fa20fb7d8036",
+        "assessed_at": "2026-12-31T10:58:15.2273303+00:00",
+        "source_updated_at": "2026-12-31T10:46:47Z",
+        "scores": {
+          "feature_behavior": 4,
+          "architecture": 4,
+          "completeness": 4,
+          "volume": null
+        },
+        "eligibility_scope": "standard"
       }
     },
     {
@@ -389422,6 +389444,7 @@ window.BOARD_INDEX = {
     53004,
     53007
   ],
+  "pr_inventory_updated_at": "2026-12-31T10:57:30.2473591+00:00",
   "assessment_numbers": [
     52951,
     52935,
@@ -389600,6 +389623,5 @@ window.BOARD_INDEX = {
     53316,
     53314,
     53313
-  ],
-  "pr_inventory_updated_at": "2026-12-31T10:57:30.2473591+00:00"
+  ]
 };
