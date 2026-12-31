@@ -389535,7 +389535,7 @@ window.BOARD_INDEX = {
         "policy": "pr-readiness-v1",
         "decision": "needs_revalidation"
       },
-      "needs_revalidation": true
+      "needs_revalidation": false
     },
     {
       "track": null,
