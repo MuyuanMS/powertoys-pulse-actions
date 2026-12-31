@@ -89,8 +89,8 @@ window.BOARD_INDEX = {
     "open_prs": 334,
     "open_issues": 11322,
     "community": 10463,
-    "artifacts": 531,
-    "assessments": 176
+    "artifacts": 530,
+    "assessments": 175
   },
   "impact": {
     "as_of": "2026-12-21T12:31:50.9820146+08:00",
@@ -598,7 +598,6 @@ window.BOARD_INDEX = {
     53197,
     53245,
     53288,
-    53301,
     53293,
     53308,
     52839,
@@ -384931,22 +384930,11 @@ window.BOARD_INDEX = {
       ],
       "assignees": [],
       "created_at": "2026-12-24T08:36:38Z",
-      "updated_at": "2026-12-24T16:38:40Z",
-      "comments": 3,
+      "updated_at": "2026-12-31T09:19:41Z",
+      "comments": 5,
       "assessment": {
-        "policy": "pr-readiness-v3",
-        "phase": "preflight",
-        "decision": "awaiting_review",
-        "head_sha": "4ec34b30e618885f13e59d7c8b2c55c2a31fe7d3",
-        "assessed_at": "2026-12-25T03:47:29.0223068+00:00",
-        "source_updated_at": "2026-12-24T16:38:40Z",
-        "scores": {
-          "feature_behavior": 5,
-          "architecture": 5,
-          "completeness": 5,
-          "volume": null
-        },
-        "eligibility_scope": "standard"
+        "policy": "pr-readiness-v1",
+        "decision": "needs_revalidation"
       }
     },
     {
@@ -384985,22 +384973,11 @@ window.BOARD_INDEX = {
       ],
       "assignees": [],
       "created_at": "2026-12-24T08:36:30Z",
-      "updated_at": "2026-12-24T08:36:52Z",
+      "updated_at": "2026-12-31T09:18:03Z",
       "comments": 2,
       "assessment": {
-        "policy": "pr-readiness-v3",
-        "phase": "post_review",
-        "decision": "nothing_to_post",
-        "head_sha": "8eed17c1ee70b8533bac7fa95337e3da7f1c35fe",
-        "assessed_at": "2026-12-24T09:42:09.8064324+00:00",
-        "source_updated_at": "2026-12-24T08:36:52Z",
-        "scores": {
-          "feature_behavior": 5,
-          "architecture": 5,
-          "completeness": 5,
-          "volume": 5
-        },
-        "eligibility_scope": "standard"
+        "policy": "pr-readiness-v1",
+        "decision": "needs_revalidation"
       }
     },
     {
@@ -385740,22 +385717,11 @@ window.BOARD_INDEX = {
       ],
       "assignees": [],
       "created_at": "2026-12-25T10:10:23Z",
-      "updated_at": "2026-12-26T16:58:47Z",
-      "comments": 5,
+      "updated_at": "2026-12-31T09:17:00Z",
+      "comments": 7,
       "assessment": {
-        "policy": "pr-readiness-v3",
-        "phase": "post_review",
-        "decision": "nothing_to_post",
-        "head_sha": "2b5d796aa3f663145657a300e9ba528f39a57563",
-        "assessed_at": "2026-12-27T02:33:34.5001285+00:00",
-        "source_updated_at": "2026-12-26T16:58:47Z",
-        "scores": {
-          "feature_behavior": 5,
-          "architecture": 5,
-          "completeness": 4,
-          "volume": 5
-        },
-        "eligibility_scope": "standard"
+        "policy": "pr-readiness-v1",
+        "decision": "needs_revalidation"
       }
     },
     {
@@ -387209,18 +387175,6 @@ window.BOARD_INDEX = {
       "review_decision": null,
       "ci_state": null,
       "merge_state": null,
-      "id": "pr-53189",
-      "kind": "pr",
-      "number": 53189,
-      "url": "https://github.com/microsoft/PowerToys/pull/53189",
-      "author": "kevin9327",
-      "state": "open",
-      "is_community": true,
-      "mine": false,
-      "is_cmdpal": false,
-      "assignees": [],
-      "created_at": "2026-12-28T06:41:55Z",
-      "comments": 3,
       "track": "review",
       "stage": "needs_validation",
       "owes": "reviewer",
@@ -387228,15 +387182,28 @@ window.BOARD_INDEX = {
       "waiting_since": null,
       "has_artifact": true,
       "agent_status": "review",
+      "proposed_open": 0,
+      "primary_action": null,
+      "needs_revalidation": true,
+      "id": "pr-53189",
+      "kind": "pr",
+      "number": 53189,
+      "url": "https://github.com/microsoft/PowerToys/pull/53189",
       "title": "Return null when a settings get property cannot be located",
-      "updated_at": "2026-12-31T07:51:10Z",
+      "author": "kevin9327",
+      "state": "open",
       "is_draft": false,
+      "is_community": true,
+      "mine": false,
+      "is_cmdpal": false,
       "labels": [
         "Product-Settings",
         "Ready for review"
       ],
-      "proposed_open": 0,
-      "primary_action": null,
+      "assignees": [],
+      "created_at": "2026-12-28T06:41:55Z",
+      "updated_at": "2026-12-31T07:51:10Z",
+      "comments": 3,
       "assessment": {
         "policy": "pr-readiness-v3",
         "phase": "preflight",
@@ -387251,8 +387218,7 @@ window.BOARD_INDEX = {
           "volume": null
         },
         "eligibility_scope": "standard"
-      },
-      "needs_revalidation": true
+      }
     },
     {
       "track": null,
@@ -388563,22 +388529,11 @@ window.BOARD_INDEX = {
       ],
       "assignees": [],
       "created_at": "2026-12-29T13:43:45Z",
-      "updated_at": "2026-12-29T13:47:02Z",
+      "updated_at": "2026-12-31T09:14:52Z",
       "comments": 2,
       "assessment": {
-        "policy": "pr-readiness-v3",
-        "phase": "preflight",
-        "decision": "awaiting_review",
-        "head_sha": "22cbe2fdce81d89b2c3cabf43a34619e57b9ca12",
-        "assessed_at": "2026-12-30T01:09:37.6760504+00:00",
-        "source_updated_at": "2026-12-29T13:47:02Z",
-        "scores": {
-          "feature_behavior": 5,
-          "architecture": 5,
-          "completeness": 5,
-          "volume": null
-        },
-        "eligibility_scope": "standard"
+        "policy": "pr-readiness-v1",
+        "decision": "needs_revalidation"
       }
     },
     {
@@ -389121,58 +389076,6 @@ window.BOARD_INDEX = {
       "ci_state": null,
       "merge_state": null,
       "track": "review",
-      "stage": "review_with_findings",
-      "owes": "us",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": true,
-      "agent_status": "review",
-      "proposed_open": 1,
-      "primary_action": {
-        "type": "post_review",
-        "label": "Post optional general review comment"
-      },
-      "id": "pr-53301",
-      "kind": "pr",
-      "number": 53301,
-      "url": "https://github.com/microsoft/PowerToys/pull/53301",
-      "title": "Docs: Document the pinned .NET SDK prerequisite",
-      "author": "jiripolasek",
-      "state": "open",
-      "is_draft": false,
-      "is_community": false,
-      "mine": false,
-      "is_cmdpal": false,
-      "labels": [
-        "Ready for review"
-      ],
-      "assignees": [],
-      "created_at": "2026-12-30T14:54:07Z",
-      "updated_at": "2026-12-30T14:54:47Z",
-      "comments": 0,
-      "assessment": {
-        "policy": "pr-readiness-v3",
-        "phase": "post_review",
-        "decision": "eligible",
-        "head_sha": "f29a11d52dd08d58e22d4c4b02f394222d38ccf5",
-        "assessed_at": "2026-12-31T01:17:26.8028684+00:00",
-        "source_updated_at": "2026-12-30T14:54:47Z",
-        "scores": {
-          "feature_behavior": 5,
-          "architecture": 5,
-          "completeness": 4,
-          "volume": 5
-        },
-        "eligibility_scope": "standard"
-      }
-    },
-    {
-      "issue_type": null,
-      "priority": null,
-      "review_decision": null,
-      "ci_state": null,
-      "merge_state": null,
-      "track": "review",
       "stage": "awaiting_author",
       "owes": "author",
       "pending_author": true,
@@ -389238,15 +389141,17 @@ window.BOARD_INDEX = {
       "title": "docs(skills): add Command Not Found verification profile, checklist, and helper",
       "author": "LegendaryBlair",
       "state": "open",
-      "is_draft": true,
+      "is_draft": false,
       "is_community": false,
       "mine": false,
       "is_cmdpal": false,
-      "labels": [],
+      "labels": [
+        "Ready for review"
+      ],
       "assignees": [],
       "created_at": "2026-12-30T07:24:12Z",
-      "updated_at": "2026-12-31T04:29:26Z",
-      "comments": 0
+      "updated_at": "2026-12-31T09:07:49Z",
+      "comments": 1
     },
     {
       "track": null,
@@ -389270,15 +389175,17 @@ window.BOARD_INDEX = {
       "title": "docs: correct winapp keyboard input and foreground guidance",
       "author": "yeelam-gordon",
       "state": "open",
-      "is_draft": true,
+      "is_draft": false,
       "is_community": false,
       "mine": false,
       "is_cmdpal": false,
-      "labels": [],
+      "labels": [
+        "Ready for review"
+      ],
       "assignees": [],
       "created_at": "2026-12-30T06:13:26Z",
-      "updated_at": "2026-12-30T06:15:34Z",
-      "comments": 0
+      "updated_at": "2026-12-31T09:11:18Z",
+      "comments": 1
     },
     {
       "issue_type": null,
@@ -389415,22 +389322,11 @@ window.BOARD_INDEX = {
       ],
       "assignees": [],
       "created_at": "2026-12-31T04:25:09Z",
-      "updated_at": "2026-12-31T06:02:55Z",
+      "updated_at": "2026-12-31T09:04:45Z",
       "comments": 1,
       "assessment": {
-        "policy": "pr-readiness-v3",
-        "phase": "post_review",
-        "decision": "nothing_to_post",
-        "head_sha": "c1c385d43cffc4b617829ae193519e3f24bd3f1d",
-        "assessed_at": "2026-12-31T08:09:40.8268223+00:00",
-        "source_updated_at": "2026-12-31T06:02:55Z",
-        "scores": {
-          "feature_behavior": 4,
-          "architecture": 5,
-          "completeness": 4,
-          "volume": 5
-        },
-        "eligibility_scope": "standard"
+        "policy": "pr-readiness-v1",
+        "decision": "needs_revalidation"
       }
     },
     {
@@ -389517,7 +389413,7 @@ window.BOARD_INDEX = {
       ],
       "assignees": [],
       "created_at": "2026-12-31T07:37:17Z",
-      "updated_at": "2026-12-31T08:00:35Z",
+      "updated_at": "2026-12-31T08:37:41Z",
       "comments": 0
     },
     {
@@ -389526,18 +389422,6 @@ window.BOARD_INDEX = {
       "review_decision": null,
       "ci_state": null,
       "merge_state": null,
-      "id": "pr-53314",
-      "kind": "pr",
-      "number": 53314,
-      "url": "https://github.com/microsoft/PowerToys/pull/53314",
-      "author": "dend",
-      "state": "open",
-      "is_community": false,
-      "mine": false,
-      "is_cmdpal": false,
-      "assignees": [],
-      "created_at": "2026-12-31T07:37:12Z",
-      "comments": 1,
       "track": "review",
       "stage": "review_drafted",
       "owes": "us",
@@ -389545,15 +389429,27 @@ window.BOARD_INDEX = {
       "waiting_since": null,
       "has_artifact": true,
       "agent_status": "review",
+      "proposed_open": 0,
+      "primary_action": null,
+      "id": "pr-53314",
+      "kind": "pr",
+      "number": 53314,
+      "url": "https://github.com/microsoft/PowerToys/pull/53314",
       "title": "[Awake] Keep awake while chosen apps run",
-      "updated_at": "2026-12-31T08:31:01Z",
+      "author": "dend",
+      "state": "open",
       "is_draft": false,
+      "is_community": false,
+      "mine": false,
+      "is_cmdpal": false,
       "labels": [
         "Product-Awake",
         "Ready for review"
       ],
-      "proposed_open": 0,
-      "primary_action": null,
+      "assignees": [],
+      "created_at": "2026-12-31T07:37:12Z",
+      "updated_at": "2026-12-31T08:31:01Z",
+      "comments": 1,
       "assessment": {
         "policy": "pr-readiness-v3",
         "phase": "post_review",
@@ -389576,18 +389472,6 @@ window.BOARD_INDEX = {
       "review_decision": null,
       "ci_state": null,
       "merge_state": null,
-      "id": "pr-53313",
-      "kind": "pr",
-      "number": 53313,
-      "url": "https://github.com/microsoft/PowerToys/pull/53313",
-      "author": "dend",
-      "state": "open",
-      "is_community": false,
-      "mine": false,
-      "is_cmdpal": false,
-      "assignees": [],
-      "created_at": "2026-12-31T07:37:07Z",
-      "comments": 0,
       "track": "review",
       "stage": "review_in_progress",
       "owes": "us",
@@ -389595,15 +389479,28 @@ window.BOARD_INDEX = {
       "waiting_since": null,
       "has_artifact": true,
       "agent_status": "review",
+      "proposed_open": 0,
+      "primary_action": null,
+      "needs_revalidation": true,
+      "id": "pr-53313",
+      "kind": "pr",
+      "number": 53313,
+      "url": "https://github.com/microsoft/PowerToys/pull/53313",
       "title": "[Awake] Keep awake on a schedule",
-      "updated_at": "2026-12-31T08:00:34Z",
+      "author": "dend",
+      "state": "open",
       "is_draft": false,
+      "is_community": false,
+      "mine": false,
+      "is_cmdpal": false,
       "labels": [
         "Product-Awake",
         "Ready for review"
       ],
-      "proposed_open": 0,
-      "primary_action": null,
+      "assignees": [],
+      "created_at": "2026-12-31T07:37:07Z",
+      "updated_at": "2026-12-31T08:00:34Z",
+      "comments": 0,
       "assessment": {
         "policy": "pr-readiness-v3",
         "phase": "preflight",
@@ -389618,8 +389515,39 @@ window.BOARD_INDEX = {
           "volume": null
         },
         "eligibility_scope": "standard"
-      },
-      "needs_revalidation": true
+      }
+    },
+    {
+      "id": "pr-53318",
+      "kind": "pr",
+      "number": 53318,
+      "url": "https://github.com/microsoft/PowerToys/pull/53318",
+      "title": "docs(skills): add PowerToys Run verification profile, checklist, and helper",
+      "author": "LegendaryBlair",
+      "state": "open",
+      "is_draft": true,
+      "is_community": false,
+      "mine": false,
+      "is_cmdpal": false,
+      "track": null,
+      "stage": null,
+      "owes": "us",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": false,
+      "agent_status": "none",
+      "issue_type": null,
+      "proposed_open": 0,
+      "primary_action": null,
+      "labels": [],
+      "assignees": [],
+      "created_at": "2026-12-31T08:57:51Z",
+      "updated_at": "2026-12-31T09:20:42Z",
+      "comments": 0,
+      "priority": null,
+      "review_decision": null,
+      "ci_state": null,
+      "merge_state": null
     }
   ],
   "investigation_numbers": [
@@ -389632,7 +389560,6 @@ window.BOARD_INDEX = {
     53004,
     53007
   ],
-  "pr_inventory_updated_at": "2026-12-31T08:36:47.7931542+00:00",
   "assessment_numbers": [
     52951,
     52935,
@@ -389802,7 +389729,6 @@ window.BOARD_INDEX = {
     53280,
     53308,
     53303,
-    53301,
     53293,
     53288,
     53309,
@@ -389810,5 +389736,6 @@ window.BOARD_INDEX = {
     53316,
     53314,
     53313
-  ]
+  ],
+  "pr_inventory_updated_at": "2026-12-31T09:29:58.4453927+00:00"
 };
