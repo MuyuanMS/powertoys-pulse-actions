@@ -89,7 +89,7 @@ window.BOARD_INDEX = {
     "open_prs": 334,
     "open_issues": 11322,
     "community": 10463,
-    "artifacts": 531,
+    "artifacts": 532,
     "assessments": 177
   },
   "impact": {
@@ -630,7 +630,8 @@ window.BOARD_INDEX = {
     53316,
     53313,
     53314,
-    53289
+    53289,
+    53291
   ],
   "items": [
     {
@@ -389154,16 +389155,7 @@ window.BOARD_INDEX = {
       }
     },
     {
-      "track": null,
-      "stage": null,
-      "owes": "us",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": false,
-      "agent_status": "none",
       "issue_type": null,
-      "proposed_open": 0,
-      "primary_action": null,
       "priority": null,
       "review_decision": null,
       "ci_state": null,
@@ -389172,20 +389164,32 @@ window.BOARD_INDEX = {
       "kind": "pr",
       "number": 53291,
       "url": "https://github.com/microsoft/PowerToys/pull/53291",
-      "title": "docs(skills): add Command Not Found verification profile, checklist, and helper",
       "author": "LegendaryBlair",
       "state": "open",
-      "is_draft": false,
       "is_community": false,
       "mine": false,
       "is_cmdpal": false,
+      "assignees": [],
+      "created_at": "2026-12-30T07:24:12Z",
+      "comments": 1,
+      "track": "review",
+      "stage": "review_with_findings",
+      "owes": "us",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": true,
+      "agent_status": "review",
+      "title": "docs(skills): add Command Not Found verification profile, checklist, and helper",
+      "updated_at": "2026-12-31T09:07:49Z",
+      "is_draft": false,
       "labels": [
         "Ready for review"
       ],
-      "assignees": [],
-      "created_at": "2026-12-30T07:24:12Z",
-      "updated_at": "2026-12-31T09:07:49Z",
-      "comments": 1,
+      "proposed_open": 1,
+      "primary_action": {
+        "type": "post_review",
+        "label": "Post nonblocking documentation note"
+      },
       "assessment": {
         "policy": "pr-readiness-v3",
         "phase": "preflight",
