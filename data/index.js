@@ -386244,22 +386244,11 @@ window.BOARD_INDEX = {
       ],
       "assignees": [],
       "created_at": "2026-12-28T23:50:38Z",
-      "updated_at": "2026-12-30T18:48:06Z",
+      "updated_at": "2026-12-31T05:08:01Z",
       "comments": 3,
       "assessment": {
-        "policy": "pr-readiness-v3",
-        "phase": "post_review",
-        "decision": "nothing_to_post",
-        "head_sha": "1d6a9fe8ccfa22ff84add7577d728c31722d03fb",
-        "assessed_at": "2026-12-31T01:48:27.2897944+00:00",
-        "source_updated_at": "2026-12-30T18:48:06Z",
-        "scores": {
-          "feature_behavior": 5,
-          "architecture": 4,
-          "completeness": 4,
-          "volume": 5
-        },
-        "eligibility_scope": "standard"
+        "policy": "pr-readiness-v1",
+        "decision": "needs_revalidation"
       }
     },
     {
@@ -386295,22 +386284,11 @@ window.BOARD_INDEX = {
       ],
       "assignees": [],
       "created_at": "2026-12-28T23:50:33Z",
-      "updated_at": "2026-12-30T18:48:06Z",
+      "updated_at": "2026-12-31T05:04:49Z",
       "comments": 2,
       "assessment": {
-        "policy": "pr-readiness-v3",
-        "phase": "preflight",
-        "decision": "awaiting_review",
-        "head_sha": "1c6a45621a208913457b7e6d7525fb566719cb69",
-        "assessed_at": "2026-12-31T01:49:20.3794773+00:00",
-        "source_updated_at": "2026-12-30T18:48:06Z",
-        "scores": {
-          "feature_behavior": 4,
-          "architecture": 4,
-          "completeness": 4,
-          "volume": null
-        },
-        "eligibility_scope": "standard"
+        "policy": "pr-readiness-v1",
+        "decision": "needs_revalidation"
       }
     },
     {
@@ -386345,22 +386323,11 @@ window.BOARD_INDEX = {
       ],
       "assignees": [],
       "created_at": "2026-12-28T23:50:28Z",
-      "updated_at": "2026-12-30T18:48:08Z",
+      "updated_at": "2026-12-31T05:04:48Z",
       "comments": 1,
       "assessment": {
-        "policy": "pr-readiness-v3",
-        "phase": "preflight",
-        "decision": "awaiting_review",
-        "head_sha": "cb35991690df130a48000302793cd48c1a94e2fa",
-        "assessed_at": "2026-12-31T01:54:54.9920921+00:00",
-        "source_updated_at": "2026-12-30T18:48:08Z",
-        "scores": {
-          "feature_behavior": 4,
-          "architecture": 4,
-          "completeness": 4,
-          "volume": null
-        },
-        "eligibility_scope": "standard"
+        "policy": "pr-readiness-v1",
+        "decision": "needs_revalidation"
       }
     },
     {
@@ -386395,22 +386362,11 @@ window.BOARD_INDEX = {
       ],
       "assignees": [],
       "created_at": "2026-12-28T23:50:24Z",
-      "updated_at": "2026-12-30T18:48:04Z",
+      "updated_at": "2026-12-31T05:07:55Z",
       "comments": 4,
       "assessment": {
-        "policy": "pr-readiness-v3",
-        "phase": "preflight",
-        "decision": "awaiting_review",
-        "head_sha": "eb53c213fe4e8e20c5be0675b812cff02e282796",
-        "assessed_at": "2026-12-31T01:55:38.684578+00:00",
-        "source_updated_at": "2026-12-30T18:48:04Z",
-        "scores": {
-          "feature_behavior": 4,
-          "architecture": 4,
-          "completeness": 4,
-          "volume": null
-        },
-        "eligibility_scope": "standard"
+        "policy": "pr-readiness-v1",
+        "decision": "needs_revalidation"
       }
     },
     {
@@ -386599,27 +386555,16 @@ window.BOARD_INDEX = {
       "mine": false,
       "is_cmdpal": false,
       "labels": [
-        "Needs-Author-Feedback",
-        "Product-Awake"
+        "Product-Awake",
+        "Ready for review"
       ],
       "assignees": [],
       "created_at": "2026-12-28T23:50:05Z",
-      "updated_at": "2026-12-30T03:25:40Z",
+      "updated_at": "2026-12-31T05:07:49Z",
       "comments": 1,
       "assessment": {
-        "policy": "pr-readiness-v3",
-        "phase": "post_review",
-        "decision": "nothing_to_post",
-        "head_sha": "b66623e30473356f8e47f90a34cb894795d4159c",
-        "assessed_at": "2026-12-30T04:18:26.4923056+00:00",
-        "source_updated_at": "2026-12-30T03:25:40Z",
-        "scores": {
-          "feature_behavior": 4,
-          "architecture": 4,
-          "completeness": 4,
-          "volume": 5
-        },
-        "eligibility_scope": "standard"
+        "policy": "pr-readiness-v1",
+        "decision": "needs_revalidation"
       }
     },
     {
@@ -386816,22 +386761,11 @@ window.BOARD_INDEX = {
       ],
       "assignees": [],
       "created_at": "2026-12-28T23:49:46Z",
-      "updated_at": "2026-12-29T14:17:17Z",
+      "updated_at": "2026-12-31T05:07:27Z",
       "comments": 1,
       "assessment": {
-        "policy": "pr-readiness-v3",
-        "phase": "post_review",
-        "decision": "eligible",
-        "head_sha": "6adb4c6b43c4914a432ad3f6e5bbbf6f587b2d9f",
-        "assessed_at": "2026-12-30T03:09:08.7661488+00:00",
-        "source_updated_at": "2026-12-29T14:17:17Z",
-        "scores": {
-          "feature_behavior": 4,
-          "architecture": 4,
-          "completeness": 4,
-          "volume": 5
-        },
-        "eligibility_scope": "standard"
+        "policy": "pr-readiness-v1",
+        "decision": "needs_revalidation"
       }
     },
     {
@@ -387319,17 +387253,18 @@ window.BOARD_INDEX = {
       "title": "[Awake] Show the choices in the terminal",
       "author": "dend",
       "state": "open",
-      "is_draft": true,
+      "is_draft": false,
       "is_community": false,
       "mine": false,
       "is_cmdpal": false,
       "labels": [
-        "Product-Awake"
+        "Product-Awake",
+        "Ready for review"
       ],
       "assignees": [],
       "created_at": "2026-12-29T19:28:39Z",
-      "updated_at": "2026-12-30T18:48:08Z",
-      "comments": 0
+      "updated_at": "2026-12-31T05:08:34Z",
+      "comments": 1
     },
     {
       "track": null,
@@ -387353,17 +387288,18 @@ window.BOARD_INDEX = {
       "title": "[Awake] Put the command line on the PATH",
       "author": "dend",
       "state": "open",
-      "is_draft": true,
+      "is_draft": false,
       "is_community": false,
       "mine": false,
       "is_cmdpal": false,
       "labels": [
-        "Product-Awake"
+        "Product-Awake",
+        "Ready for review"
       ],
       "assignees": [],
       "created_at": "2026-12-29T19:28:35Z",
-      "updated_at": "2026-12-30T18:48:07Z",
-      "comments": 0
+      "updated_at": "2026-12-31T05:05:22Z",
+      "comments": 1
     },
     {
       "track": null,
@@ -387387,17 +387323,18 @@ window.BOARD_INDEX = {
       "title": "[Awake] Save and reload once per change on the Settings page",
       "author": "dend",
       "state": "open",
-      "is_draft": true,
+      "is_draft": false,
       "is_community": false,
       "mine": false,
       "is_cmdpal": false,
       "labels": [
-        "Product-Settings"
+        "Product-Settings",
+        "Ready for review"
       ],
       "assignees": [],
       "created_at": "2026-12-29T19:28:31Z",
-      "updated_at": "2026-12-30T18:48:07Z",
-      "comments": 0
+      "updated_at": "2026-12-31T05:05:22Z",
+      "comments": 1
     },
     {
       "track": null,
@@ -387421,16 +387358,17 @@ window.BOARD_INDEX = {
       "title": "[Awake] Show the state of Awake on the command line",
       "author": "dend",
       "state": "open",
-      "is_draft": true,
+      "is_draft": false,
       "is_community": false,
       "mine": false,
       "is_cmdpal": false,
       "labels": [
-        "Product-Awake"
+        "Product-Awake",
+        "Ready for review"
       ],
       "assignees": [],
       "created_at": "2026-12-29T19:28:26Z",
-      "updated_at": "2026-12-30T18:48:08Z",
+      "updated_at": "2026-12-31T05:05:21Z",
       "comments": 0
     },
     {
@@ -387455,17 +387393,18 @@ window.BOARD_INDEX = {
       "title": "[Awake] Change the running Awake from the command line",
       "author": "dend",
       "state": "open",
-      "is_draft": true,
+      "is_draft": false,
       "is_community": false,
       "mine": false,
       "is_cmdpal": false,
       "labels": [
-        "Product-Awake"
+        "Product-Awake",
+        "Ready for review"
       ],
       "assignees": [],
       "created_at": "2026-12-29T19:28:22Z",
-      "updated_at": "2026-12-30T18:48:08Z",
-      "comments": 0
+      "updated_at": "2026-12-31T05:08:08Z",
+      "comments": 1
     },
     {
       "track": null,
@@ -387489,17 +387428,18 @@ window.BOARD_INDEX = {
       "title": "[Awake] Offer to sleep, sign out, shut down or restart at the end",
       "author": "dend",
       "state": "open",
-      "is_draft": true,
+      "is_draft": false,
       "is_community": false,
       "mine": false,
       "is_cmdpal": false,
       "labels": [
+        "Needs-Author-Feedback",
         "Product-Awake"
       ],
       "assignees": [],
       "created_at": "2026-12-29T19:28:17Z",
-      "updated_at": "2026-12-30T18:48:08Z",
-      "comments": 0
+      "updated_at": "2026-12-31T05:05:23Z",
+      "comments": 1
     },
     {
       "track": null,
@@ -387520,20 +387460,21 @@ window.BOARD_INDEX = {
       "kind": "pr",
       "number": 53268,
       "url": "https://github.com/microsoft/PowerToys/pull/53268",
-      "title": "[Awake] Offer to pause while on battery power",
+      "title": "[Awake] Offer to allow sleep on battery power",
       "author": "dend",
       "state": "open",
-      "is_draft": true,
+      "is_draft": false,
       "is_community": false,
       "mine": false,
       "is_cmdpal": false,
       "labels": [
+        "Needs-Author-Feedback",
         "Product-Awake"
       ],
       "assignees": [],
       "created_at": "2026-12-29T19:28:12Z",
-      "updated_at": "2026-12-30T18:48:08Z",
-      "comments": 0
+      "updated_at": "2026-12-31T05:05:21Z",
+      "comments": 1
     },
     {
       "track": null,
@@ -387557,17 +387498,18 @@ window.BOARD_INDEX = {
       "title": "[Awake] Offer to turn Awake on and off with a left-click",
       "author": "dend",
       "state": "open",
-      "is_draft": true,
+      "is_draft": false,
       "is_community": false,
       "mine": false,
       "is_cmdpal": false,
       "labels": [
-        "Product-Awake"
+        "Product-Awake",
+        "Ready for review"
       ],
       "assignees": [],
       "created_at": "2026-12-29T19:28:08Z",
-      "updated_at": "2026-12-30T18:48:07Z",
-      "comments": 0
+      "updated_at": "2026-12-31T05:08:32Z",
+      "comments": 1
     },
     {
       "track": null,
@@ -387591,17 +387533,18 @@ window.BOARD_INDEX = {
       "title": "[Awake] Add a setting to hide the tray icon",
       "author": "dend",
       "state": "open",
-      "is_draft": true,
+      "is_draft": false,
       "is_community": false,
       "mine": false,
       "is_cmdpal": false,
       "labels": [
-        "Product-Awake"
+        "Product-Awake",
+        "Ready for review"
       ],
       "assignees": [],
       "created_at": "2026-12-29T19:28:03Z",
-      "updated_at": "2026-12-30T18:48:07Z",
-      "comments": 0
+      "updated_at": "2026-12-31T05:08:41Z",
+      "comments": 1
     },
     {
       "track": null,
@@ -387625,17 +387568,18 @@ window.BOARD_INDEX = {
       "title": "[Awake] Offer to be off after a Windows restart",
       "author": "dend",
       "state": "open",
-      "is_draft": true,
+      "is_draft": false,
       "is_community": false,
       "mine": false,
       "is_cmdpal": false,
       "labels": [
-        "Product-Awake"
+        "Product-Awake",
+        "Ready for review"
       ],
       "assignees": [],
       "created_at": "2026-12-29T19:27:59Z",
-      "updated_at": "2026-12-30T18:48:06Z",
-      "comments": 0
+      "updated_at": "2026-12-31T05:08:35Z",
+      "comments": 1
     },
     {
       "track": null,
@@ -387659,16 +387603,17 @@ window.BOARD_INDEX = {
       "title": "[Awake] Open the settings from the tray menu",
       "author": "dend",
       "state": "open",
-      "is_draft": true,
+      "is_draft": false,
       "is_community": false,
       "mine": false,
       "is_cmdpal": false,
       "labels": [
-        "Product-Awake"
+        "Product-Awake",
+        "Ready for review"
       ],
       "assignees": [],
       "created_at": "2026-12-29T19:27:54Z",
-      "updated_at": "2026-12-30T18:48:07Z",
+      "updated_at": "2026-12-31T05:08:07Z",
       "comments": 0
     },
     {
@@ -387693,17 +387638,18 @@ window.BOARD_INDEX = {
       "title": "[Awake] Offer the intervals from Settings in Command Palette",
       "author": "dend",
       "state": "open",
-      "is_draft": true,
+      "is_draft": false,
       "is_community": false,
       "mine": false,
       "is_cmdpal": true,
       "labels": [
         "Product-Awake",
-        "Product-Command Palette"
+        "Product-Command Palette",
+        "Ready for review"
       ],
       "assignees": [],
       "created_at": "2026-12-29T19:27:50Z",
-      "updated_at": "2026-12-30T18:48:08Z",
+      "updated_at": "2026-12-31T05:08:03Z",
       "comments": 0
     },
     {
@@ -387728,17 +387674,18 @@ window.BOARD_INDEX = {
       "title": "[Awake] Edit the intervals of the tray menu in Settings",
       "author": "dend",
       "state": "open",
-      "is_draft": true,
+      "is_draft": false,
       "is_community": false,
       "mine": false,
       "is_cmdpal": false,
       "labels": [
+        "Needs-Author-Feedback",
         "Product-Awake"
       ],
       "assignees": [],
       "created_at": "2026-12-29T19:27:45Z",
-      "updated_at": "2026-12-30T18:48:08Z",
-      "comments": 0
+      "updated_at": "2026-12-31T05:05:08Z",
+      "comments": 1
     },
     {
       "track": null,
@@ -387762,16 +387709,17 @@ window.BOARD_INDEX = {
       "title": "[Awake] Offer the next hours as an end in the tray menu",
       "author": "dend",
       "state": "open",
-      "is_draft": true,
+      "is_draft": false,
       "is_community": false,
       "mine": false,
       "is_cmdpal": false,
       "labels": [
-        "Product-Awake"
+        "Product-Awake",
+        "Ready for review"
       ],
       "assignees": [],
       "created_at": "2026-12-29T19:27:41Z",
-      "updated_at": "2026-12-30T18:48:07Z",
+      "updated_at": "2026-12-31T05:07:53Z",
       "comments": 0
     },
     {
@@ -387796,16 +387744,17 @@ window.BOARD_INDEX = {
       "title": "[Awake] Go on with the interval after a restart",
       "author": "dend",
       "state": "open",
-      "is_draft": true,
+      "is_draft": false,
       "is_community": false,
       "mine": false,
       "is_cmdpal": false,
       "labels": [
-        "Product-Awake"
+        "Product-Awake",
+        "Ready for review"
       ],
       "assignees": [],
       "created_at": "2026-12-29T19:27:36Z",
-      "updated_at": "2026-12-30T18:48:06Z",
+      "updated_at": "2026-12-31T05:05:06Z",
       "comments": 0
     },
     {
@@ -387830,16 +387779,17 @@ window.BOARD_INDEX = {
       "title": "[Awake] Start from the command line without the console window",
       "author": "dend",
       "state": "open",
-      "is_draft": true,
+      "is_draft": false,
       "is_community": false,
       "mine": false,
       "is_cmdpal": false,
       "labels": [
-        "Product-Awake"
+        "Product-Awake",
+        "Ready for review"
       ],
       "assignees": [],
       "created_at": "2026-12-29T19:27:32Z",
-      "updated_at": "2026-12-30T18:48:07Z",
+      "updated_at": "2026-12-31T05:05:05Z",
       "comments": 0
     },
     {
@@ -387864,16 +387814,17 @@ window.BOARD_INDEX = {
       "title": "[Awake] Stop at a time while bound to a process",
       "author": "dend",
       "state": "open",
-      "is_draft": true,
+      "is_draft": false,
       "is_community": false,
       "mine": false,
       "is_cmdpal": false,
       "labels": [
-        "Product-Awake"
+        "Product-Awake",
+        "Ready for review"
       ],
       "assignees": [],
       "created_at": "2026-12-29T19:27:27Z",
-      "updated_at": "2026-12-30T18:48:06Z",
+      "updated_at": "2026-12-31T05:07:49Z",
       "comments": 0
     },
     {
@@ -387898,16 +387849,17 @@ window.BOARD_INDEX = {
       "title": "[Awake] Show the time that is left in the tray menu",
       "author": "dend",
       "state": "open",
-      "is_draft": true,
+      "is_draft": false,
       "is_community": false,
       "mine": false,
       "is_cmdpal": false,
       "labels": [
-        "Product-Awake"
+        "Product-Awake",
+        "Ready for review"
       ],
       "assignees": [],
       "created_at": "2026-12-29T19:27:23Z",
-      "updated_at": "2026-12-30T18:48:07Z",
+      "updated_at": "2026-12-31T05:07:45Z",
       "comments": 0
     },
     {
@@ -388051,16 +388003,17 @@ window.BOARD_INDEX = {
       "title": "[Awake] Lock the name for translators",
       "author": "dend",
       "state": "open",
-      "is_draft": true,
+      "is_draft": false,
       "is_community": false,
       "mine": false,
       "is_cmdpal": false,
       "labels": [
-        "Product-Settings"
+        "Product-Settings",
+        "Ready for review"
       ],
       "assignees": [],
       "created_at": "2026-12-29T16:50:37Z",
-      "updated_at": "2026-12-29T16:51:02Z",
+      "updated_at": "2026-12-31T05:04:59Z",
       "comments": 0
     },
     {
@@ -388085,17 +388038,18 @@ window.BOARD_INDEX = {
       "title": "[Awake] Show the end time in the clock format of Windows",
       "author": "dend",
       "state": "open",
-      "is_draft": true,
+      "is_draft": false,
       "is_community": false,
       "mine": false,
       "is_cmdpal": false,
       "labels": [
-        "Product-Awake"
+        "Product-Awake",
+        "Ready for review"
       ],
       "assignees": [],
       "created_at": "2026-12-29T16:50:35Z",
-      "updated_at": "2026-12-29T16:50:58Z",
-      "comments": 0
+      "updated_at": "2026-12-31T05:08:10Z",
+      "comments": 1
     },
     {
       "track": null,
@@ -388300,22 +388254,11 @@ window.BOARD_INDEX = {
       ],
       "assignees": [],
       "created_at": "2026-12-29T08:36:08Z",
-      "updated_at": "2026-12-30T18:47:42Z",
+      "updated_at": "2026-12-31T05:07:28Z",
       "comments": 0,
       "assessment": {
-        "policy": "pr-readiness-v3",
-        "phase": "post_review",
-        "decision": "eligible",
-        "head_sha": "5ac9f06da207c20dd8061399811adff21d61acc1",
-        "assessed_at": "2026-12-31T01:43:14.6171052+00:00",
-        "source_updated_at": "2026-12-30T18:47:42Z",
-        "scores": {
-          "feature_behavior": 4,
-          "architecture": 4,
-          "completeness": 4,
-          "volume": 5
-        },
-        "eligibility_scope": "standard"
+        "policy": "pr-readiness-v1",
+        "decision": "needs_revalidation"
       }
     },
     {
@@ -388441,18 +388384,19 @@ window.BOARD_INDEX = {
       "title": "[Awake] Keep awake while an app runs",
       "author": "dend",
       "state": "open",
-      "is_draft": true,
+      "is_draft": false,
       "is_community": false,
       "mine": false,
       "is_cmdpal": true,
       "labels": [
+        "Needs-Author-Feedback",
         "Product-Awake",
         "Product-Command Palette"
       ],
       "assignees": [],
       "created_at": "2026-12-30T01:24:52Z",
-      "updated_at": "2026-12-31T02:00:58Z",
-      "comments": 1
+      "updated_at": "2026-12-31T05:05:31Z",
+      "comments": 3
     },
     {
       "track": null,
@@ -388476,17 +388420,18 @@ window.BOARD_INDEX = {
       "title": "[Awake] Choose any duration or end in the flyout",
       "author": "dend",
       "state": "open",
-      "is_draft": true,
+      "is_draft": false,
       "is_community": false,
       "mine": false,
       "is_cmdpal": false,
       "labels": [
-        "Product-Awake"
+        "Product-Awake",
+        "Ready for review"
       ],
       "assignees": [],
       "created_at": "2026-12-30T01:24:47Z",
-      "updated_at": "2026-12-31T02:00:58Z",
-      "comments": 0
+      "updated_at": "2026-12-31T05:05:30Z",
+      "comments": 1
     },
     {
       "track": null,
@@ -388510,17 +388455,18 @@ window.BOARD_INDEX = {
       "title": "[Awake] Open a flyout with a click on the tray icon",
       "author": "dend",
       "state": "open",
-      "is_draft": true,
+      "is_draft": false,
       "is_community": false,
       "mine": false,
       "is_cmdpal": false,
       "labels": [
-        "Product-Awake"
+        "Product-Awake",
+        "Ready for review"
       ],
       "assignees": [],
       "created_at": "2026-12-30T01:24:43Z",
-      "updated_at": "2026-12-31T02:00:57Z",
-      "comments": 0
+      "updated_at": "2026-12-31T05:05:30Z",
+      "comments": 1
     },
     {
       "track": null,
@@ -388544,17 +388490,18 @@ window.BOARD_INDEX = {
       "title": "[Awake] Draw the tray menu like those of File Explorer",
       "author": "dend",
       "state": "open",
-      "is_draft": true,
+      "is_draft": false,
       "is_community": false,
       "mine": false,
       "is_cmdpal": false,
       "labels": [
-        "Product-Awake"
+        "Product-Awake",
+        "Ready for review"
       ],
       "assignees": [],
       "created_at": "2026-12-30T01:24:38Z",
-      "updated_at": "2026-12-30T23:42:45Z",
-      "comments": 0
+      "updated_at": "2026-12-31T05:05:26Z",
+      "comments": 1
     },
     {
       "track": null,
@@ -388578,17 +388525,18 @@ window.BOARD_INDEX = {
       "title": "[Awake] Take a typed time in the terminal",
       "author": "dend",
       "state": "open",
-      "is_draft": true,
+      "is_draft": false,
       "is_community": false,
       "mine": false,
       "is_cmdpal": false,
       "labels": [
-        "Product-Awake"
+        "Product-Awake",
+        "Ready for review"
       ],
       "assignees": [],
       "created_at": "2026-12-30T01:24:34Z",
-      "updated_at": "2026-12-30T18:48:08Z",
-      "comments": 0
+      "updated_at": "2026-12-31T05:08:35Z",
+      "comments": 1
     },
     {
       "issue_type": null,
@@ -388932,33 +388880,22 @@ window.BOARD_INDEX = {
       "title": "[Awake] Open the flyout with a keyboard shortcut",
       "author": "dend",
       "state": "open",
-      "is_draft": true,
+      "is_draft": false,
       "is_community": false,
       "mine": false,
       "is_cmdpal": false,
       "labels": [
         "Product-Shortcut Guide",
-        "Product-Awake"
+        "Product-Awake",
+        "Ready for review"
       ],
       "assignees": [],
       "created_at": "2026-12-31T02:01:56Z",
-      "updated_at": "2026-12-31T02:02:18Z",
-      "comments": 0
+      "updated_at": "2026-12-31T05:08:44Z",
+      "comments": 1
     },
     {
-      "id": "pr-53310",
-      "kind": "pr",
-      "number": 53310,
-      "url": "https://github.com/microsoft/PowerToys/pull/53310",
-      "author": "LegendaryBlair",
-      "state": "open",
-      "is_community": false,
-      "mine": false,
-      "is_cmdpal": false,
       "issue_type": null,
-      "assignees": [],
-      "created_at": "2026-12-31T04:25:09Z",
-      "comments": 1,
       "priority": null,
       "review_decision": null,
       "ci_state": null,
@@ -388970,15 +388907,27 @@ window.BOARD_INDEX = {
       "waiting_since": "2026-12-31T04:46:43Z",
       "has_artifact": true,
       "agent_status": "review",
-      "title": "fix(skills): scope preview baseline selection by release train and branch",
-      "updated_at": "2026-12-31T04:46:43Z",
-      "is_draft": false,
-      "labels": [
-        "Ready for review"
-      ],
       "proposed_open": 0,
       "primary_action": null,
       "needs_revalidation": false,
+      "id": "pr-53310",
+      "kind": "pr",
+      "number": 53310,
+      "url": "https://github.com/microsoft/PowerToys/pull/53310",
+      "title": "fix(skills): scope preview baseline selection by release train and branch",
+      "author": "LegendaryBlair",
+      "state": "open",
+      "is_draft": false,
+      "is_community": false,
+      "mine": false,
+      "is_cmdpal": false,
+      "labels": [
+        "Ready for review"
+      ],
+      "assignees": [],
+      "created_at": "2026-12-31T04:25:09Z",
+      "updated_at": "2026-12-31T04:46:43Z",
+      "comments": 1,
       "assessment": {
         "policy": "pr-readiness-v3",
         "phase": "post_review",
@@ -389006,7 +388955,6 @@ window.BOARD_INDEX = {
     53004,
     53007
   ],
-  "pr_inventory_updated_at": "2026-12-31T05:00:11.2340220+00:00",
   "assessment_numbers": [
     52951,
     52935,
@@ -389157,5 +389105,6 @@ window.BOARD_INDEX = {
     53293,
     53288,
     53310
-  ]
+  ],
+  "pr_inventory_updated_at": "2026-12-31T05:19:54.3932987+00:00"
 };
