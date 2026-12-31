@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "policy": "pr-readiness-v3",
+  "phase": "preflight",
+  "head_sha": "55daf25870e01d22690b506d8e2cdfea556b5751",
+  "assessed_at": "2026-12-31T01:12:19Z",
+  "source_updated_at": "2026-12-30T23:59:38Z",
+  "decision": "awaiting_review",
+  "maintainer_summary": null,
+  "dimensions": {
+    "feature_behavior": {
+      "score": 4,
+      "rationale": "Restores distinguishable numpad recording within the existing bit-31 key-origin contract: the engine already encodes navigation, Enter and Divide variants, and LayoutMap already provides their numpad labels. Passing the hook's extended flag into that existing encoder and giving operators distinct names addresses the reported wrong-trigger and ambiguous-label behavior. Decimal labeling follows the current layout. The historical concern about hardcoded labels in issue 2197 is relevant counterevidence, but this extends the existing numpad-label pattern rather than introducing a new localization policy or removing a supported mapping path. The PR's broader text-round-trip redesign is explicitly deferred. Remaining key-label and compatibility details are normal review, not a material unresolved product decision.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/issues/53247",
+        "https://github.com/microsoft/PowerToys/issues/21375#issuecomment-1286306030",
+        "https://github.com/microsoft/PowerToys/issues/2197#issuecomment-615538759",
+        "https://github.com/microsoft/PowerToys/blob/55daf25870e01d22690b506d8e2cdfea556b5751/src/modules/keyboardmanager/common/Helpers.cpp#L13-L40",
+        "https://github.com/microsoft/PowerToys/blob/55daf25870e01d22690b506d8e2cdfea556b5751/src/common/interop/keyboard_layout.cpp#L144-L164"
+      ],
+      "needed": null
+    },
+    "architecture": {
+      "score": 4,
+      "rationale": "Uses the established native keyboard hook, managed hook adapter, editor P/Invoke wrapper, existing Helpers encoder and LayoutMap name round trip. The additional event flags field and exported encoder bridge this existing boundary without replacing engine ownership, introducing dependencies or changing the supported privilege boundary. Signed/unsigned normalization preserves the same key bits in the managed representation and existing settings reconciliation. The related AdvancedPaste clone change copies the existing HotkeySettings fields instead of translating through command text, keeping existing model ownership. ABI/caller compatibility, marshalling and label round-trip details still require review, but no material new architecture decision is evidenced. No fresh maintainer agreement is inferred from silence or labels.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/blob/55daf25870e01d22690b506d8e2cdfea556b5751/src/common/interop/KeyboardHook.idl#L3-L13",
+        "https://github.com/microsoft/PowerToys/blob/55daf25870e01d22690b506d8e2cdfea556b5751/src/modules/keyboardmanager/KeyboardManagerEditorUI/Helpers/KeyboardHookHelper.cs#L186-L281",
+        "https://github.com/microsoft/PowerToys/blob/55daf25870e01d22690b506d8e2cdfea556b5751/src/modules/keyboardmanager/KeyboardManagerEditorLibraryWrapper/KeyboardManagerEditorLibraryWrapper.cpp#L694-L723",
+        "https://github.com/microsoft/PowerToys/blob/55daf25870e01d22690b506d8e2cdfea556b5751/src/settings-ui/Settings.UI.Library/AdvancedPasteCustomAction.cs#L136-L161"
+      ],
+      "needed": null
+    },
+    "completeness": {
+      "score": 4,
+      "rationale": "The core implementation is present across native event capture, managed key-down/key-up recording, native encoding export, distinct display names, numeric normalization and persisted shortcut reconciliation. Tests cover name uniqueness and round trips, opposite extended-flag semantics, trigger separation, unsigned/signed reconciliation, bare Divide targets and AdvancedPaste shortcut cloning. This is integrated code rather than scaffolding. The author's manual-test claims were not independently executed; the PR explicitly describes the missing physical-key UI integration test and the environment-dependent decimal-layout test skip. Those validation limits do not establish missing core foundations or require a direction hold, and this assessment does not certify runtime correctness.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/pull/53308",
+        "https://github.com/microsoft/PowerToys/blob/55daf25870e01d22690b506d8e2cdfea556b5751/src/modules/keyboardmanager/KeyboardManagerEditorUI/Settings/SettingsManager.cs#L783-L814",
+        "https://github.com/microsoft/PowerToys/blob/55daf25870e01d22690b506d8e2cdfea556b5751/src/modules/keyboardmanager/KeyboardManagerEditorTest/KeyboardLayoutTests.cpp#L106-L203",
+        "https://github.com/microsoft/PowerToys/blob/55daf25870e01d22690b506d8e2cdfea556b5751/src/modules/keyboardmanager/KeyboardManagerEditorUI.UnitTests/RemappingHelperTests.cs#L392-L454",
+        "https://github.com/microsoft/PowerToys/blob/55daf25870e01d22690b506d8e2cdfea556b5751/src/modules/keyboardmanager/KeyboardManagerEngineTest/SingleKeyRemappingTests.cpp#L932-L995",
+        "https://github.com/microsoft/PowerToys/blob/55daf25870e01d22690b506d8e2cdfea556b5751/src/settings-ui/Settings.UI.UnitTests/ModelsTests/AdvancedPasteCustomActionTests.cs#L12-L50"
+      ],
+      "needed": null
+    },
+    "volume": {
+      "score": null,
+      "rationale": "Pending the independent reviewer's actual final matching-head proposal bundle and digest. The current completely paginated upstream snapshot contains no submitted reviews, issue comments, inline comments or review threads, but that is not evidence of zero future proposals or a completed clean review. Keep final proposal counts and the combined feedback volume unknown until the exact final scope is available and discussion is rechecked.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/pull/53308"
+      ],
+      "needed": null
+    }
+  },
+  "agreements": [],
+  "volume": null,
+  "number": 53308,
+  "kind": "pr_assessment"
+}

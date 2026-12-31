@@ -90,7 +90,7 @@ window.BOARD_INDEX = {
     "open_issues": 11322,
     "community": 10463,
     "artifacts": 500,
-    "assessments": 142
+    "assessments": 145
   },
   "impact": {
     "as_of": "2026-12-21T12:31:50.9820146+08:00",
@@ -388523,7 +388523,22 @@ window.BOARD_INDEX = {
       "priority": null,
       "review_decision": null,
       "ci_state": null,
-      "merge_state": null
+      "merge_state": null,
+      "assessment": {
+        "policy": "pr-readiness-v3",
+        "phase": "preflight",
+        "decision": "awaiting_review",
+        "head_sha": "55daf25870e01d22690b506d8e2cdfea556b5751",
+        "assessed_at": "2026-12-31T01:12:19Z",
+        "source_updated_at": "2026-12-30T23:59:38Z",
+        "scores": {
+          "feature_behavior": 4,
+          "architecture": 4,
+          "completeness": 4,
+          "volume": null
+        },
+        "eligibility_scope": "standard"
+      }
     },
     {
       "id": "pr-53303",
@@ -388558,7 +388573,22 @@ window.BOARD_INDEX = {
       "priority": null,
       "review_decision": null,
       "ci_state": null,
-      "merge_state": null
+      "merge_state": null,
+      "assessment": {
+        "policy": "pr-readiness-v3",
+        "phase": "preflight",
+        "decision": "awaiting_review",
+        "head_sha": "d9ad5d74a570222e032cf8617936b6d833b14b3b",
+        "assessed_at": "2026-12-31T01:10:56.3698972Z",
+        "source_updated_at": "2026-12-30T17:09:10Z",
+        "scores": {
+          "feature_behavior": 5,
+          "architecture": 4,
+          "completeness": 4,
+          "volume": null
+        },
+        "eligibility_scope": "standard"
+      }
     },
     {
       "id": "pr-53301",
@@ -388595,6 +388625,21 @@ window.BOARD_INDEX = {
       "primary_action": {
         "type": "post_review",
         "label": "Post optional general review comment"
+      },
+      "assessment": {
+        "policy": "pr-readiness-v3",
+        "phase": "post_review",
+        "decision": "eligible",
+        "head_sha": "f29a11d52dd08d58e22d4c4b02f394222d38ccf5",
+        "assessed_at": "2026-12-31T01:17:26.8028684+00:00",
+        "source_updated_at": "2026-12-30T14:54:47Z",
+        "scores": {
+          "feature_behavior": 5,
+          "architecture": 5,
+          "completeness": 4,
+          "volume": 5
+        },
+        "eligibility_scope": "standard"
       }
     },
     {
@@ -388742,6 +388787,7 @@ window.BOARD_INDEX = {
     53004,
     53007
   ],
+  "pr_inventory_updated_at": "2026-12-31T01:04:39.5796932+00:00",
   "assessment_numbers": [
     52951,
     52935,
@@ -388884,7 +388930,9 @@ window.BOARD_INDEX = {
     53237,
     53234,
     53233,
-    53231
-  ],
-  "pr_inventory_updated_at": "2026-12-31T01:04:39.5796932+00:00"
+    53231,
+    53301,
+    53303,
+    53308
+  ]
 };

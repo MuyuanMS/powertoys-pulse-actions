@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "policy": "pr-readiness-v3",
+  "phase": "preflight",
+  "head_sha": "d9ad5d74a570222e032cf8617936b6d833b14b3b",
+  "assessed_at": "2026-12-31T01:10:56.3698972Z",
+  "source_updated_at": "2026-12-30T17:09:10Z",
+  "decision": "awaiting_review",
+  "maintainer_summary": null,
+  "dimensions": {
+    "feature_behavior": {
+      "score": 5,
+      "rationale": "Restores the established Light/Dark/System theme setting on the next opening of the resident overlay. The baseline already applies Light and Dark to the XAML root, and the linked issue explicitly expects subsequent openings to honor the saved setting. Applying the same policy in ShowOverlay and clearing an override with ElementTheme.Default fits that contract; no new behavior policy or removed supported path is proposed. This is source-based direction assessment, not independent UI validation.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/issues/52623",
+        "https://github.com/microsoft/PowerToys/blob/997649d1a9a3b01f0bad83d4f06e0de38f2cd53b/src/modules/ShortcutGuide/ShortcutGuide.Ui/ShortcutGuideXAML/OverlayWindow.xaml.cs#L205-L229",
+        "https://github.com/microsoft/PowerToys/blob/d9ad5d74a570222e032cf8617936b6d833b14b3b/src/modules/ShortcutGuide/ShortcutGuide.Ui/ShortcutGuideXAML/OverlayWindow.xaml.cs#L205-L221",
+        "https://github.com/microsoft/PowerToys/blob/d9ad5d74a570222e032cf8617936b6d833b14b3b/src/modules/ShortcutGuide/ShortcutGuide.Ui/ShortcutGuideXAML/OverlayWindow.xaml.cs#L397-L409"
+      ],
+      "needed": null
+    },
+    "architecture": {
+      "score": 4,
+      "rationale": "Keeps the existing resident OverlayWindow, settings repository, UI dispatcher activation path and root RequestedTheme mechanism. ThemePolicy is a local pure mapping helper within the existing UI project, not a new renderer, dependency, ownership boundary or settings contract. Existing activation paths call ShowOverlay, and the existing repository watches settings changes. Helper placement and local implementation choices are bounded review details, not a material unresolved architectural decision requiring fresh approval.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/blob/d9ad5d74a570222e032cf8617936b6d833b14b3b/src/modules/ShortcutGuide/ShortcutGuide.Ui/Helpers/ThemePolicy.cs#L7-L23",
+        "https://github.com/microsoft/PowerToys/blob/d9ad5d74a570222e032cf8617936b6d833b14b3b/src/modules/ShortcutGuide/ShortcutGuide.Ui/ShortcutGuideXAML/App.xaml.cs#L29-L38",
+        "https://github.com/microsoft/PowerToys/blob/d9ad5d74a570222e032cf8617936b6d833b14b3b/src/modules/ShortcutGuide/ShortcutGuide.Ui/ShortcutGuideXAML/App.xaml.cs#L276-L344",
+        "https://github.com/microsoft/PowerToys/blob/d9ad5d74a570222e032cf8617936b6d833b14b3b/src/settings-ui/Settings.UI.Library/SettingsRepository%601.cs#L79-L136"
+      ],
+      "needed": null
+    },
+    "completeness": {
+      "score": 4,
+      "rationale": "The core mapping, explicit System reset and application before each overlay display are implemented and integrated. Tests cover supported and invalid mapping values, and the existing test project references the UI assembly with InternalsVisibleTo enabled. The tests do not independently exercise repeated window openings or visual Light/Dark/System transitions; the author's manual verification and 147-test claim are not independently verified here. These are localized validation gaps, not evidence that core foundations or integration are missing.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/pull/53303",
+        "https://github.com/microsoft/PowerToys/blob/d9ad5d74a570222e032cf8617936b6d833b14b3b/src/modules/ShortcutGuide/ShortcutGuide.Ui/ShortcutGuideXAML/OverlayWindow.xaml.cs#L397-L409",
+        "https://github.com/microsoft/PowerToys/blob/d9ad5d74a570222e032cf8617936b6d833b14b3b/src/modules/ShortcutGuide/ShortcutGuide.UnitTests/DisplayTests/ThemePolicyTests.cs#L11-L31",
+        "https://github.com/microsoft/PowerToys/blob/d9ad5d74a570222e032cf8617936b6d833b14b3b/src/modules/ShortcutGuide/ShortcutGuide.UnitTests/ShortcutGuide.UnitTests.csproj#L21-L24",
+        "https://github.com/microsoft/PowerToys/blob/d9ad5d74a570222e032cf8617936b6d833b14b3b/src/modules/ShortcutGuide/ShortcutGuide.Ui/ShortcutGuide.Ui.csproj#L26-L28"
+      ],
+      "needed": null
+    },
+    "volume": {
+      "score": null,
+      "rationale": "Pending the independent reviewer's complete final current-head proposal bundle, its bound digest and deduplication against the complete automatic-root inventory. The current paginated upstream snapshot has no submitted reviews, inline comments or review threads, but that does not establish zero future proposals or a completed clean review.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/pull/53303"
+      ],
+      "needed": null
+    }
+  },
+  "agreements": [],
+  "volume": null,
+  "number": 53303,
+  "kind": "pr_assessment"
+}
