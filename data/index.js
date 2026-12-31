@@ -89,7 +89,7 @@ window.BOARD_INDEX = {
     "open_prs": 329,
     "open_issues": 11322,
     "community": 10463,
-    "artifacts": 500,
+    "artifacts": 502,
     "assessments": 145
   },
   "impact": {
@@ -599,7 +599,9 @@ window.BOARD_INDEX = {
     53197,
     53245,
     53288,
-    53301
+    53301,
+    53293,
+    53308
   ],
   "items": [
     {
@@ -388495,35 +388497,35 @@ window.BOARD_INDEX = {
       "kind": "pr",
       "number": 53308,
       "url": "https://github.com/microsoft/PowerToys/pull/53308",
-      "title": "[KBM] Fix numpad key recording issues and absence of text labels",
       "author": "daverayment",
       "state": "open",
-      "is_draft": false,
       "is_community": false,
       "mine": false,
       "is_cmdpal": false,
-      "track": null,
-      "stage": null,
-      "owes": "us",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": false,
-      "agent_status": "none",
       "issue_type": null,
-      "proposed_open": 0,
-      "primary_action": null,
-      "labels": [
-        "Product-Keyboard Manager",
-        "Ready for review"
-      ],
       "assignees": [],
       "created_at": "2026-12-30T23:12:02Z",
-      "updated_at": "2026-12-30T23:59:38Z",
       "comments": 0,
       "priority": null,
       "review_decision": null,
       "ci_state": null,
       "merge_state": null,
+      "track": "review",
+      "stage": "review_in_progress",
+      "owes": "us",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": true,
+      "agent_status": "review",
+      "title": "[KBM] Fix numpad key recording issues and absence of text labels",
+      "updated_at": "2026-12-30T23:59:38Z",
+      "is_draft": false,
+      "labels": [
+        "Product-Keyboard Manager",
+        "Ready for review"
+      ],
+      "proposed_open": 0,
+      "primary_action": null,
       "assessment": {
         "policy": "pr-readiness-v3",
         "phase": "preflight",
@@ -388538,7 +388540,8 @@ window.BOARD_INDEX = {
           "volume": null
         },
         "eligibility_scope": "standard"
-      }
+      },
+      "needs_revalidation": true
     },
     {
       "id": "pr-53303",
@@ -388647,35 +388650,35 @@ window.BOARD_INDEX = {
       "kind": "pr",
       "number": 53293,
       "url": "https://github.com/microsoft/PowerToys/pull/53293",
-      "title": "Add gated hosted Windows UI verification",
       "author": "yeelam-gordon",
       "state": "open",
-      "is_draft": false,
       "is_community": false,
       "mine": false,
       "is_cmdpal": false,
-      "track": null,
-      "stage": null,
-      "owes": "us",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": false,
-      "agent_status": "none",
       "issue_type": null,
-      "proposed_open": 0,
-      "primary_action": null,
-      "labels": [
-        "Product-Workspaces",
-        "Ready for review"
-      ],
       "assignees": [],
       "created_at": "2026-12-30T08:10:24Z",
-      "updated_at": "2026-12-30T08:19:26Z",
       "comments": 1,
       "priority": null,
       "review_decision": null,
       "ci_state": null,
-      "merge_state": null
+      "merge_state": null,
+      "track": "review",
+      "stage": "awaiting_author",
+      "owes": "author",
+      "pending_author": true,
+      "waiting_since": "2026-12-30T08:19:26Z",
+      "has_artifact": true,
+      "agent_status": "review",
+      "title": "Add gated hosted Windows UI verification",
+      "updated_at": "2026-12-30T08:19:26Z",
+      "is_draft": false,
+      "labels": [
+        "Product-Workspaces",
+        "Ready for review"
+      ],
+      "proposed_open": 0,
+      "primary_action": null
     },
     {
       "id": "pr-53291",
