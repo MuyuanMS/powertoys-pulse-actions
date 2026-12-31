@@ -86,11 +86,11 @@ window.BOARD_INDEX = {
   },
   "counts": {
     "investigations": 8,
-    "open_prs": 335,
+    "open_prs": 334,
     "open_issues": 11322,
-    "community": 10463,
-    "artifacts": 533,
-    "assessments": 178
+    "community": 10462,
+    "artifacts": 532,
+    "assessments": 177
   },
   "impact": {
     "as_of": "2026-12-21T12:31:50.9820146+08:00",
@@ -574,7 +574,6 @@ window.BOARD_INDEX = {
     53178,
     53185,
     53222,
-    53189,
     53190,
     53204,
     53218,
@@ -387173,57 +387172,6 @@ window.BOARD_INDEX = {
       }
     },
     {
-      "issue_type": null,
-      "priority": null,
-      "review_decision": null,
-      "ci_state": null,
-      "merge_state": null,
-      "track": "review",
-      "stage": "needs_validation",
-      "owes": "reviewer",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": true,
-      "agent_status": "review",
-      "proposed_open": 0,
-      "primary_action": null,
-      "needs_revalidation": true,
-      "id": "pr-53189",
-      "kind": "pr",
-      "number": 53189,
-      "url": "https://github.com/microsoft/PowerToys/pull/53189",
-      "title": "Return null when a settings get property cannot be located",
-      "author": "kevin9327",
-      "state": "open",
-      "is_draft": false,
-      "is_community": true,
-      "mine": false,
-      "is_cmdpal": false,
-      "labels": [
-        "Product-Settings",
-        "Ready for review"
-      ],
-      "assignees": [],
-      "created_at": "2026-12-28T06:41:55Z",
-      "updated_at": "2026-12-31T07:51:10Z",
-      "comments": 3,
-      "assessment": {
-        "policy": "pr-readiness-v3",
-        "phase": "preflight",
-        "decision": "awaiting_review",
-        "head_sha": "05252015eab9a2da826da4e87da90ac126efda80",
-        "assessed_at": "2026-12-31T08:43:25.3110515+00:00",
-        "source_updated_at": "2026-12-31T07:51:10Z",
-        "scores": {
-          "feature_behavior": 4,
-          "architecture": 5,
-          "completeness": 4,
-          "volume": null
-        },
-        "eligibility_scope": "standard"
-      }
-    },
-    {
       "track": null,
       "stage": null,
       "owes": "us",
@@ -387446,7 +387394,7 @@ window.BOARD_INDEX = {
       ],
       "assignees": [],
       "created_at": "2026-12-29T19:28:26Z",
-      "updated_at": "2026-12-31T13:00:55Z",
+      "updated_at": "2026-12-31T13:40:43Z",
       "comments": 0,
       "assessment": {
         "policy": "pr-readiness-v1",
@@ -389116,7 +389064,7 @@ window.BOARD_INDEX = {
       ],
       "assignees": [],
       "created_at": "2026-12-30T05:29:53Z",
-      "updated_at": "2026-12-31T12:52:38Z",
+      "updated_at": "2026-12-31T13:28:22Z",
       "comments": 3,
       "assessment": {
         "policy": "pr-readiness-v1",
@@ -389402,19 +389350,7 @@ window.BOARD_INDEX = {
       "comments": 0
     },
     {
-      "id": "pr-53320",
-      "kind": "pr",
-      "number": 53320,
-      "url": "https://github.com/microsoft/PowerToys/pull/53320",
-      "author": "dend",
-      "state": "open",
-      "is_community": false,
-      "mine": false,
-      "is_cmdpal": false,
       "issue_type": null,
-      "assignees": [],
-      "created_at": "2026-12-31T12:36:09Z",
-      "comments": 0,
       "priority": null,
       "review_decision": null,
       "ci_state": null,
@@ -389426,16 +389362,28 @@ window.BOARD_INDEX = {
       "waiting_since": null,
       "has_artifact": true,
       "agent_status": "review",
+      "proposed_open": 0,
+      "primary_action": null,
+      "needs_revalidation": true,
+      "id": "pr-53320",
+      "kind": "pr",
+      "number": 53320,
+      "url": "https://github.com/microsoft/PowerToys/pull/53320",
       "title": "[Awake] Show in the tray icon whether the screen stays on",
-      "updated_at": "2026-12-31T13:00:55Z",
+      "author": "dend",
+      "state": "open",
       "is_draft": false,
+      "is_community": false,
+      "mine": false,
+      "is_cmdpal": false,
       "labels": [
         "Product-Awake",
         "Ready for review"
       ],
-      "proposed_open": 0,
-      "primary_action": null,
-      "needs_revalidation": true,
+      "assignees": [],
+      "created_at": "2026-12-31T12:36:09Z",
+      "updated_at": "2026-12-31T13:00:55Z",
+      "comments": 0,
       "assessment": {
         "policy": "pr-readiness-v3",
         "phase": "post_review",
@@ -389463,7 +389411,6 @@ window.BOARD_INDEX = {
     53004,
     53007
   ],
-  "pr_inventory_updated_at": "2026-12-31T13:12:18.7255526+00:00",
   "assessment_numbers": [
     52951,
     52935,
@@ -389601,7 +389548,6 @@ window.BOARD_INDEX = {
     53204,
     53197,
     53190,
-    53189,
     53274,
     53273,
     53272,
@@ -389643,5 +389589,6 @@ window.BOARD_INDEX = {
     53314,
     53313,
     53320
-  ]
+  ],
+  "pr_inventory_updated_at": "2026-12-31T13:49:29.5022504+00:00"
 };
