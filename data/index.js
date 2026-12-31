@@ -389410,19 +389410,7 @@ window.BOARD_INDEX = {
       }
     },
     {
-      "id": "pr-53316",
-      "kind": "pr",
-      "number": 53316,
-      "url": "https://github.com/microsoft/PowerToys/pull/53316",
-      "author": "dend",
-      "state": "open",
-      "is_community": false,
-      "mine": false,
-      "is_cmdpal": false,
       "issue_type": null,
-      "assignees": [],
-      "created_at": "2026-12-31T07:37:21Z",
-      "comments": 1,
       "priority": null,
       "review_decision": null,
       "ci_state": null,
@@ -389434,18 +389422,44 @@ window.BOARD_INDEX = {
       "waiting_since": null,
       "has_artifact": true,
       "agent_status": "review",
+      "proposed_open": 0,
+      "primary_action": null,
+      "needs_revalidation": true,
+      "id": "pr-53316",
+      "kind": "pr",
+      "number": 53316,
+      "url": "https://github.com/microsoft/PowerToys/pull/53316",
       "title": "[Awake] Keep awake when the lid is closed",
-      "updated_at": "2026-12-31T08:00:36Z",
+      "author": "dend",
+      "state": "open",
       "is_draft": false,
+      "is_community": false,
+      "mine": false,
+      "is_cmdpal": false,
       "labels": [
         "Product-Awake",
         "Ready for review"
       ],
-      "proposed_open": 0,
-      "primary_action": null,
-      "needs_revalidation": true
+      "assignees": [],
+      "created_at": "2026-12-31T07:37:21Z",
+      "updated_at": "2026-12-31T08:00:36Z",
+      "comments": 1
     },
     {
+      "track": null,
+      "stage": null,
+      "owes": "us",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": false,
+      "agent_status": "none",
+      "issue_type": null,
+      "proposed_open": 0,
+      "primary_action": null,
+      "priority": null,
+      "review_decision": null,
+      "ci_state": null,
+      "merge_state": null,
       "id": "pr-53315",
       "kind": "pr",
       "number": 53315,
@@ -389457,6 +389471,17 @@ window.BOARD_INDEX = {
       "is_community": false,
       "mine": false,
       "is_cmdpal": true,
+      "labels": [
+        "Product-Awake",
+        "Product-Command Palette",
+        "Ready for review"
+      ],
+      "assignees": [],
+      "created_at": "2026-12-31T07:37:17Z",
+      "updated_at": "2026-12-31T08:00:35Z",
+      "comments": 0
+    },
+    {
       "track": null,
       "stage": null,
       "owes": "us",
@@ -389467,21 +389492,10 @@ window.BOARD_INDEX = {
       "issue_type": null,
       "proposed_open": 0,
       "primary_action": null,
-      "labels": [
-        "Product-Awake",
-        "Product-Command Palette",
-        "Ready for review"
-      ],
-      "assignees": [],
-      "created_at": "2026-12-31T07:37:17Z",
-      "updated_at": "2026-12-31T08:00:35Z",
-      "comments": 0,
       "priority": null,
       "review_decision": null,
       "ci_state": null,
-      "merge_state": null
-    },
-    {
+      "merge_state": null,
       "id": "pr-53314",
       "kind": "pr",
       "number": 53314,
@@ -389493,6 +389507,16 @@ window.BOARD_INDEX = {
       "is_community": false,
       "mine": false,
       "is_cmdpal": false,
+      "labels": [
+        "Product-Awake",
+        "Ready for review"
+      ],
+      "assignees": [],
+      "created_at": "2026-12-31T07:37:12Z",
+      "updated_at": "2026-12-31T08:31:01Z",
+      "comments": 1
+    },
+    {
       "track": null,
       "stage": null,
       "owes": "us",
@@ -389503,20 +389527,10 @@ window.BOARD_INDEX = {
       "issue_type": null,
       "proposed_open": 0,
       "primary_action": null,
-      "labels": [
-        "Product-Awake",
-        "Ready for review"
-      ],
-      "assignees": [],
-      "created_at": "2026-12-31T07:37:12Z",
-      "updated_at": "2026-12-31T08:00:33Z",
-      "comments": 1,
       "priority": null,
       "review_decision": null,
       "ci_state": null,
-      "merge_state": null
-    },
-    {
+      "merge_state": null,
       "id": "pr-53313",
       "kind": "pr",
       "number": 53313,
@@ -389528,16 +389542,6 @@ window.BOARD_INDEX = {
       "is_community": false,
       "mine": false,
       "is_cmdpal": false,
-      "track": null,
-      "stage": null,
-      "owes": "us",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": false,
-      "agent_status": "none",
-      "issue_type": null,
-      "proposed_open": 0,
-      "primary_action": null,
       "labels": [
         "Product-Awake",
         "Ready for review"
@@ -389545,11 +389549,7 @@ window.BOARD_INDEX = {
       "assignees": [],
       "created_at": "2026-12-31T07:37:07Z",
       "updated_at": "2026-12-31T08:00:34Z",
-      "comments": 0,
-      "priority": null,
-      "review_decision": null,
-      "ci_state": null,
-      "merge_state": null
+      "comments": 0
     }
   ],
   "investigation_numbers": [
@@ -389562,7 +389562,6 @@ window.BOARD_INDEX = {
     53004,
     53007
   ],
-  "pr_inventory_updated_at": "2026-12-31T08:29:30.4053843+00:00",
   "assessment_numbers": [
     52951,
     52935,
@@ -389737,5 +389736,6 @@ window.BOARD_INDEX = {
     53288,
     53309,
     53310
-  ]
+  ],
+  "pr_inventory_updated_at": "2026-12-31T08:36:47.7931542+00:00"
 };
