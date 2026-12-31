@@ -2,53 +2,56 @@
   "schema_version": 1,
   "policy": "pr-readiness-v3",
   "phase": "preflight",
-  "head_sha": "5eb52305ecc9ff3261d28f0f9a257dd06a2b6a61",
-  "assessed_at": "2026-12-31T10:57:44.0342072+00:00",
-  "source_updated_at": "2026-12-31T10:47:12Z",
+  "head_sha": "ada44b40a33830dd39a83ff6039d04162c82fed9",
+  "assessed_at": "2026-12-31T14:00:44.3853721+00:00",
+  "source_updated_at": "2026-12-31T13:02:09Z",
   "decision": "hold",
-  "maintainer_summary": "The current lid feature is implemented and integrated. It still introduces a material opt-in exception to Awake not modifying the power plan, and per-user recovery owns a shared Windows plan without an established cross-session/recovery contract. UI screenshots and corrected test documentation are useful new evidence but do not settle those decisions. Default false, heat warnings and restoration/user-edit preservation are counterevidence, not ignored. Final feedback volume awaits complete current-head review; this advisory hold never gates that independent lane.",
+  "maintainer_summary": "The current lid feature is integrated, and new tray/flyout/Settings heat-warning work strengthens its safeguards. It still materially extends Awake beyond its established no-power-plan-mutation behavior and leaves machine-shared ownership/recovery under a per-user record unsettled. Default false and restoration/user-edit preservation are acknowledged counterevidence, not agreement. Advisory scores remain 2/3/4; final volume is pending complete current-head public plus held scope and does not gate independent review.",
   "dimensions": {
     "feature_behavior": {
       "score": 2,
-      "rationale": "The fresh pinned base still explicitly says the power plan is never changed. This feature introduces an opt-in AC/DC lid-action override of a machine-shared Windows plan, with persisted state surviving process death until Awake runs again: a material behavioral extension, not an ordinary implementation detail. Default false, the heat warning and intended restoration meaningfully limit exposure but do not establish scoped acceptance of the changed contract. The updated description adds visible UI evidence; complete discussion remains automated intake only, not a maintainer product decision. The new documentation accurately acknowledges that its lid test mutates the plan, but does not remove or agree the behavioral extension. Score 2 is independently retained for the current source, not because the prior record held it.",
+      "rationale": "The freshly pinned parent still states that Awake never changes the power plan. This opt-in feature changes both AC and DC lid actions in a machine-shared Windows plan and persists them until restoration on pause/stop/session end or the next Awake run after a crash. That is a material extension to the established no-plan-mutation and nonpersistent behavior contract, not a local warning or rendering preference. Default false, preserving nonzero user edits, recovery state and clearer tray/flyout/Settings heat warnings are substantial counterevidence. The new source adds warning presentation, advice and a warning ViewModel test; it does not change Lid.cs or the restoration lifetime. The current complete discussion contains only automated intake, with no scoped product agreement. Independently retain 2; empty human prose, unchecked communication and missing broad tests are not the basis.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/blob/4b9ab0c8347f935a36504ee46f23ba99e19ef0a4/doc/devdocs/modules/awake.md#L11-L38",
-        "https://github.com/microsoft/PowerToys/blob/5eb52305ecc9ff3261d28f0f9a257dd06a2b6a61/src/modules/awake/Awake/Core/Lid.cs#L18-L81",
-        "https://github.com/microsoft/PowerToys/blob/5eb52305ecc9ff3261d28f0f9a257dd06a2b6a61/doc/devdocs/modules/awake.md#L36-L62",
-        "https://github.com/microsoft/PowerToys/blob/5eb52305ecc9ff3261d28f0f9a257dd06a2b6a61/src/settings-ui/Settings.UI/Strings/en-us/Resources.resw",
+        "https://github.com/microsoft/PowerToys/blob/d582039b27b4c4e8763c785f96d2e6ad0a7e729a/doc/devdocs/modules/awake.md#L11-L38",
+        "https://github.com/microsoft/PowerToys/blob/ada44b40a33830dd39a83ff6039d04162c82fed9/src/modules/awake/Awake/Core/Lid.cs#L18-L81",
+        "https://github.com/microsoft/PowerToys/blob/ada44b40a33830dd39a83ff6039d04162c82fed9/src/modules/awake/README.md#L27-L38",
+        "https://github.com/microsoft/PowerToys/blob/ada44b40a33830dd39a83ff6039d04162c82fed9/src/modules/awake/Awake/Core/FlyoutPages.cs#L106-L147",
+        "https://github.com/microsoft/PowerToys/blob/ada44b40a33830dd39a83ff6039d04162c82fed9/src/settings-ui/Settings.UI/Strings/en-us/Resources.resw",
         "https://github.com/microsoft/PowerToys/pull/53316"
       ],
-      "needed": "Establish scoped acceptance of the opt-in exception to the existing no-power-plan-mutation contract, including the observable period after an abnormal exit before Awake next runs and restores the lid actions."
+      "needed": "Establish scoped acceptance of the opt-in exception to the existing no-power-plan-mutation contract, including the observable period after an abnormal exit before Awake next runs and restores lid actions."
     },
     "architecture": {
       "score": 3,
-      "rationale": "The established Manager/message-loop/native layout, settings plumbing and local notification choices are bounded implementation details and do not independently justify score 3. The material unresolved contract is which session owns a machine-shared lid override when restoration state lives in per-user HKCU, and the supported restoration lifetime after abnormal exit or overlapping sessions. Lid.cs has the exact same Git blob as the earlier head: one original plan and AC/DC values, restore on stop/session end or the next call, preserve nonzero user edits. Those countermeasures remain significant, but neither arbitrate shared ownership nor define recovery while the owning user is absent. Current Manager changes narrow automatic-schedule reset to relevant mode/time edits; the ViewModel change comes from the refreshed parent. Neither changes the lid ownership boundary. Its answer could require a different ownership/recovery design rather than an optional refactor. Current source and complete discussion therefore support retaining 3.",
+      "rationale": "Native flyout warning painting, notification selection, warning visibility and settings binding stay within the established Manager/message-loop/settings architecture; these are bounded review details compatible with 4 in isolation. The actual material decision is ownership and recovery lifetime of machine-shared lid actions when the restore record is per-user HKCU. The new head preserves the exact Lid.cs Git blob: one recorded plan and AC/DC values, restore on stop/session end/next call, and preserve nonzero user edits. Current Manager still applies the override from IsWorking and restores on Stop; MessageLoop still handles session end. Neither the expanded warnings nor the refreshed parent introduces shared-session arbitration or recovery while the owning user is absent. Resolving that contract could change supported ownership and recovery design, not merely an optional local refactor. Complete current discussion supplies no scoped decision. Retain the genuine 3, without claiming an executed concurrency defect.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/blob/5eb52305ecc9ff3261d28f0f9a257dd06a2b6a61/src/modules/awake/Awake/Core/Lid.cs#L25-L95",
-        "https://github.com/microsoft/PowerToys/blob/5eb52305ecc9ff3261d28f0f9a257dd06a2b6a61/src/modules/awake/Awake/Core/Manager.cs#L388-L420",
-        "https://github.com/microsoft/PowerToys/blob/5eb52305ecc9ff3261d28f0f9a257dd06a2b6a61/src/modules/awake/Awake/Core/Manager.cs#L475-L491",
-        "https://github.com/microsoft/PowerToys/blob/5eb52305ecc9ff3261d28f0f9a257dd06a2b6a61/src/modules/awake/Awake/Core/MessageLoop.cs#L242-L246",
-        "https://github.com/microsoft/PowerToys/blob/4b9ab0c8347f935a36504ee46f23ba99e19ef0a4/doc/devdocs/modules/awake.md#L28-L38"
+        "https://github.com/microsoft/PowerToys/blob/ada44b40a33830dd39a83ff6039d04162c82fed9/src/modules/awake/Awake/Core/Lid.cs#L25-L95",
+        "https://github.com/microsoft/PowerToys/blob/ada44b40a33830dd39a83ff6039d04162c82fed9/src/modules/awake/Awake/Core/Manager.cs#L410-L435",
+        "https://github.com/microsoft/PowerToys/blob/ada44b40a33830dd39a83ff6039d04162c82fed9/src/modules/awake/Awake/Core/Manager.cs#L496-L511",
+        "https://github.com/microsoft/PowerToys/blob/ada44b40a33830dd39a83ff6039d04162c82fed9/src/modules/awake/Awake/Core/MessageLoop.cs#L242-L246",
+        "https://github.com/microsoft/PowerToys/blob/d582039b27b4c4e8763c785f96d2e6ad0a7e729a/doc/devdocs/modules/awake.md#L28-L38"
       ],
       "needed": "Specify the supported owner and restoration lifetime of a shared plan override across user sessions and abnormal process exit, and establish whether per-user HKCU recovery is sufficient for that contract."
     },
     "completeness": {
       "score": 4,
-      "rationale": "All 28 current changed-file patches were inspected against the refreshed parent. The lid core and essential integration are present: AC/DC read/write/restore, active-plan notification, Manager apply/pause/stop and session-end restoration, default-false persisted setting and clone, Settings/tray/flyout controls, localized warning, developer/DSC documentation, settings round-trip/default tests and a power-plan transition UI test. Updated docs now expressly disclose that the lid test changes the active plan. Failure-path and hardware-test details remain bounded review concerns, not proof of missing foundations. Source presence supports 4; no build, unit/UI execution, laptop behavior or concurrency recovery is certified.",
+      "rationale": "All 33 current PR patches were read against the refreshed parent. The core and essential integration are present: lid AC/DC read/write/restore, active-plan notification, Manager apply/pause/stop and session-end restoration, default-false persisted setting and clone, Settings/tray/flyout controls, localized heat warnings, documentation, settings/default tests and a power-plan transition UI test. This head strengthens flyout footer warnings and screen-reader naming, tray notification routing, Settings action/visibility, verification recipes and a ViewModel warning transition test. These are real source improvements, not evidence that the core was absent before. Failure-path, laptop/concurrency and rendering details remain reviewable; no source foundation is shown missing. Score 4 does not certify compiler, runtime, unit/UI execution or hardware outcomes.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/blob/5eb52305ecc9ff3261d28f0f9a257dd06a2b6a61/src/modules/awake/Awake/Core/Lid.cs",
-        "https://github.com/microsoft/PowerToys/blob/5eb52305ecc9ff3261d28f0f9a257dd06a2b6a61/src/modules/awake/Awake/Core/Manager.cs",
-        "https://github.com/microsoft/PowerToys/blob/5eb52305ecc9ff3261d28f0f9a257dd06a2b6a61/src/modules/awake/Awake/Core/MessageLoop.cs",
-        "https://github.com/microsoft/PowerToys/blob/5eb52305ecc9ff3261d28f0f9a257dd06a2b6a61/src/modules/awake/Awake.UITests/AwakeSettingsTests.cs#L224-L241",
-        "https://github.com/microsoft/PowerToys/blob/5eb52305ecc9ff3261d28f0f9a257dd06a2b6a61/src/modules/awake/Awake.UnitTests/SettingsTests.cs",
-        "https://github.com/microsoft/PowerToys/blob/5eb52305ecc9ff3261d28f0f9a257dd06a2b6a61/src/settings-ui/Settings.UI/SettingsXAML/Views/AwakePage.xaml",
-        "https://github.com/microsoft/PowerToys/blob/5eb52305ecc9ff3261d28f0f9a257dd06a2b6a61/doc/dsc/modules/Awake.md"
+        "https://github.com/microsoft/PowerToys/blob/ada44b40a33830dd39a83ff6039d04162c82fed9/src/modules/awake/Awake/Core/Lid.cs",
+        "https://github.com/microsoft/PowerToys/blob/ada44b40a33830dd39a83ff6039d04162c82fed9/src/modules/awake/Awake/Core/Manager.cs",
+        "https://github.com/microsoft/PowerToys/blob/ada44b40a33830dd39a83ff6039d04162c82fed9/src/modules/awake/Awake/Core/FlyoutPages.cs",
+        "https://github.com/microsoft/PowerToys/blob/ada44b40a33830dd39a83ff6039d04162c82fed9/src/modules/awake/Awake/Core/FlyoutPainter.cs",
+        "https://github.com/microsoft/PowerToys/blob/ada44b40a33830dd39a83ff6039d04162c82fed9/src/modules/awake/Awake.UITests/AwakeSettingsTests.cs#L224-L241",
+        "https://github.com/microsoft/PowerToys/blob/ada44b40a33830dd39a83ff6039d04162c82fed9/src/modules/awake/Awake.UnitTests/SettingsTests.cs",
+        "https://github.com/microsoft/PowerToys/blob/ada44b40a33830dd39a83ff6039d04162c82fed9/src/settings-ui/Settings.UI.UnitTests/ViewModelTests/Awake.cs#L212-L231",
+        "https://github.com/microsoft/PowerToys/blob/ada44b40a33830dd39a83ff6039d04162c82fed9/src/settings-ui/Settings.UI/SettingsXAML/Views/AwakePage.xaml",
+        "https://github.com/microsoft/PowerToys/blob/ada44b40a33830dd39a83ff6039d04162c82fed9/doc/dsc/modules/Awake.md"
       ],
       "needed": null
     },
     "volume": {
       "score": null,
-      "rationale": "Pending a completed current-head proposed plus held finding scope. Complete live reviews, inline comments and GraphQL threads contain zero roots; the single GitHub Actions intake comment is not a defect. The existing review result is an older-head operator exception without completed analysis, not a current clean review. No final scope, proposal digest or zero-volume certification can be derived from its empty proposal payload. Volume remains null.",
+      "rationale": "Pending a demonstrably complete current-head public proposal plus held/reference finding scope and exact payload binding. All live review/inline/thread inventories are empty; the single GitHub Actions intake root is not a defect. The available older-head review is an operator-exception artifact with four private references and explicitly incomplete final scope. Its empty public payload is neither a current clean review nor a complete scope; no final digest/count/score can be derived from it. Independent review can proceed without waiting on these advisory scores.",
       "evidence": [
         "https://github.com/microsoft/PowerToys/pull/53316",
         "https://github.com/microsoft/PowerToys/pull/53316#issuecomment-8248257505"
