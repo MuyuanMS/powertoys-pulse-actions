@@ -89,7 +89,7 @@ window.BOARD_INDEX = {
     "open_prs": 334,
     "open_issues": 11322,
     "community": 10463,
-    "artifacts": 528,
+    "artifacts": 529,
     "assessments": 173
   },
   "impact": {
@@ -627,7 +627,8 @@ window.BOARD_INDEX = {
     53272,
     53273,
     53260,
-    53269
+    53269,
+    53316
   ],
   "items": [
     {
@@ -389413,35 +389414,36 @@ window.BOARD_INDEX = {
       "kind": "pr",
       "number": 53316,
       "url": "https://github.com/microsoft/PowerToys/pull/53316",
-      "title": "[Awake] Keep awake when the lid is closed",
       "author": "dend",
       "state": "open",
-      "is_draft": false,
       "is_community": false,
       "mine": false,
       "is_cmdpal": false,
-      "track": null,
-      "stage": null,
-      "owes": "us",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": false,
-      "agent_status": "none",
       "issue_type": null,
-      "proposed_open": 0,
-      "primary_action": null,
-      "labels": [
-        "Product-Awake",
-        "Ready for review"
-      ],
       "assignees": [],
       "created_at": "2026-12-31T07:37:21Z",
-      "updated_at": "2026-12-31T08:00:36Z",
       "comments": 1,
       "priority": null,
       "review_decision": null,
       "ci_state": null,
-      "merge_state": null
+      "merge_state": null,
+      "track": "review",
+      "stage": "operator_exception",
+      "owes": "us",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": true,
+      "agent_status": "review",
+      "title": "[Awake] Keep awake when the lid is closed",
+      "updated_at": "2026-12-31T08:00:36Z",
+      "is_draft": false,
+      "labels": [
+        "Product-Awake",
+        "Ready for review"
+      ],
+      "proposed_open": 0,
+      "primary_action": null,
+      "needs_revalidation": true
     },
     {
       "id": "pr-53315",
