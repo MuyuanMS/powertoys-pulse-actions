@@ -90,7 +90,7 @@ window.BOARD_INDEX = {
     "open_issues": 11322,
     "community": 10463,
     "artifacts": 508,
-    "assessments": 151
+    "assessments": 154
   },
   "impact": {
     "as_of": "2026-12-21T12:31:50.9820146+08:00",
@@ -388488,7 +388488,22 @@ window.BOARD_INDEX = {
       "assignees": [],
       "created_at": "2026-12-30T01:24:43Z",
       "updated_at": "2026-12-31T05:05:30Z",
-      "comments": 1
+      "comments": 1,
+      "assessment": {
+        "policy": "pr-readiness-v3",
+        "phase": "preflight",
+        "decision": "awaiting_review",
+        "head_sha": "7f94476f5388191cd8373dbc3d78cc9f9c12066b",
+        "assessed_at": "2026-12-31T05:41:55.6419875+00:00",
+        "source_updated_at": "2026-12-31T05:05:30Z",
+        "scores": {
+          "feature_behavior": 4,
+          "architecture": 4,
+          "completeness": 4,
+          "volume": null
+        },
+        "eligibility_scope": "standard"
+      }
     },
     {
       "issue_type": null,
@@ -388523,7 +388538,22 @@ window.BOARD_INDEX = {
         "Ready for review"
       ],
       "proposed_open": 0,
-      "primary_action": null
+      "primary_action": null,
+      "assessment": {
+        "policy": "pr-readiness-v3",
+        "phase": "preflight",
+        "decision": "awaiting_review",
+        "head_sha": "94ce6e7e786153ca72ab5e5fcb24af885021e574",
+        "assessed_at": "2026-12-31T05:47:12.5369767+00:00",
+        "source_updated_at": "2026-12-31T05:05:26Z",
+        "scores": {
+          "feature_behavior": 4,
+          "architecture": 4,
+          "completeness": 4,
+          "volume": null
+        },
+        "eligibility_scope": "standard"
+      }
     },
     {
       "issue_type": null,
@@ -388559,7 +388589,22 @@ window.BOARD_INDEX = {
       ],
       "proposed_open": 0,
       "primary_action": null,
-      "needs_revalidation": true
+      "needs_revalidation": true,
+      "assessment": {
+        "policy": "pr-readiness-v3",
+        "phase": "preflight",
+        "decision": "awaiting_review",
+        "head_sha": "f520a08852884a0790aa54d5c883d2a9bb11e238",
+        "assessed_at": "2026-12-31T05:48:47.4057715+00:00",
+        "source_updated_at": "2026-12-31T05:08:35Z",
+        "scores": {
+          "feature_behavior": 4,
+          "architecture": 4,
+          "completeness": 4,
+          "volume": null
+        },
+        "eligibility_scope": "standard"
+      }
     },
     {
       "issue_type": null,
@@ -389145,6 +389190,9 @@ window.BOARD_INDEX = {
     53288,
     53310,
     53283,
-    53309
+    53309,
+    53280,
+    53281,
+    53282
   ]
 };
