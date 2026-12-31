@@ -389606,16 +389606,16 @@ window.BOARD_INDEX = {
       "comments": 0,
       "assessment": {
         "policy": "pr-readiness-v3",
-        "phase": "post_review",
-        "decision": "nothing_to_post",
-        "head_sha": "d73cf878ac6e54a7c65911e62eb8391e6643fe61",
-        "assessed_at": "2026-12-31T13:41:21.2211420Z",
-        "source_updated_at": "2026-12-31T13:00:55Z",
+        "phase": "preflight",
+        "decision": "awaiting_review",
+        "head_sha": "937e068965970b5eb8fb69734f8b1f79a151a5d9",
+        "assessed_at": "2026-12-31T16:18:27.0458133+00:00",
+        "source_updated_at": "2026-12-31T16:05:17Z",
         "scores": {
           "feature_behavior": 4,
           "architecture": 5,
           "completeness": 4,
-          "volume": 5
+          "volume": null
         },
         "eligibility_scope": "standard"
       }
