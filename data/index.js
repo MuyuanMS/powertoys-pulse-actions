@@ -388643,8 +388643,19 @@ window.BOARD_INDEX = {
         "label": "Post optional Start documentation clarification"
       },
       "assessment": {
-        "policy": "pr-readiness-v1",
-        "decision": "needs_revalidation"
+        "policy": "pr-readiness-v3",
+        "phase": "preflight",
+        "decision": "awaiting_review",
+        "head_sha": "2556999dad6a359503e550f4d69369148be15ee1",
+        "assessed_at": "2026-12-31T07:12:13.6301056+00:00",
+        "source_updated_at": "2026-12-31T06:36:12Z",
+        "scores": {
+          "feature_behavior": 4,
+          "architecture": 4,
+          "completeness": 4,
+          "volume": null
+        },
+        "eligibility_scope": "standard"
       }
     },
     {
@@ -388685,8 +388696,19 @@ window.BOARD_INDEX = {
         "label": "Post nonblocking checklist suggestion"
       },
       "assessment": {
-        "policy": "pr-readiness-v1",
-        "decision": "needs_revalidation"
+        "policy": "pr-readiness-v3",
+        "phase": "post_review",
+        "decision": "eligible",
+        "head_sha": "7f94476f5388191cd8373dbc3d78cc9f9c12066b",
+        "assessed_at": "2026-12-31T07:12:23.2172358+00:00",
+        "source_updated_at": "2026-12-31T06:38:35Z",
+        "scores": {
+          "feature_behavior": 4,
+          "architecture": 4,
+          "completeness": 4,
+          "volume": 5
+        },
+        "eligibility_scope": "standard"
       }
     },
     {
