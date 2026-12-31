@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "policy": "pr-readiness-v3",
+  "phase": "preflight",
+  "head_sha": "15d8a56dc6fac923594b7973e05360cdd81eff80",
+  "assessed_at": "2026-12-31T06:42:03.9167952+00:00",
+  "source_updated_at": "2026-12-31T06:35:55Z",
+  "decision": "awaiting_review",
+  "maintainer_summary": null,
+  "dimensions": {
+    "feature_behavior": {
+      "score": 5,
+      "rationale": "Maintainer dend explicitly supported battery-aware Awake after reconsidering earlier OS-duplication concerns. The opt-in false default preserves existing behavior; pausing power requests while retaining the selected mode and existing deadlines is within that scoped direction. Battery-status error handling is a bounded review detail, not an unresolved product decision.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/issues/15137#issuecomment-1437673240",
+        "https://github.com/microsoft/PowerToys/issues/15137#issuecomment-1072708924",
+        "https://github.com/microsoft/PowerToys/blob/15d8a56dc6fac923594b7973e05360cdd81eff80/src/modules/awake/Awake/Core/Manager.cs#L269-L304",
+        "https://github.com/microsoft/PowerToys/blob/15d8a56dc6fac923594b7973e05360cdd81eff80/src/settings-ui/Settings.UI.Library/AwakeProperties.cs#L17-L39"
+      ],
+      "needed": null
+    },
+    "architecture": {
+      "score": 4,
+      "rationale": "The incremental change stays within existing Manager, PowerRequest and message-loop ownership, adding a native power-status query and one shared persisted setting. Existing power broadcasts already reapply state, and Settings uses its existing clone, binding and generic IPC path. These bounded choices do not introduce an unresolved process, privilege or component-ownership decision; no new architectural sign-off is claimed.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/blob/15d8a56dc6fac923594b7973e05360cdd81eff80/src/modules/awake/Awake/Core/Manager.cs#L269-L304",
+        "https://github.com/microsoft/PowerToys/blob/15d8a56dc6fac923594b7973e05360cdd81eff80/src/modules/awake/Awake/Core/MessageLoop.cs#L177-L179",
+        "https://github.com/microsoft/PowerToys/blob/15d8a56dc6fac923594b7973e05360cdd81eff80/src/modules/awake/Awake/Core/PowerRequest.cs#L15-L48",
+        "https://github.com/microsoft/PowerToys/blob/15d8a56dc6fac923594b7973e05360cdd81eff80/src/settings-ui/Settings.UI/SettingsXAML/Views/AwakePage.xaml.cs#L76-L111"
+      ],
+      "needed": null
+    },
+    "completeness": {
+      "score": 4,
+      "rationale": "The core is integrated: persisted default and clone, Settings binding/notification, watched configuration, tray switch, power-request suspension/reapplication and paused presentation. Native layout and settings serialization tests, DSC documentation and a battery hardware checklist are present. Focused power-transition/paused-interval regression coverage remains a localized reviewable gap, not missing foundations. Source inspection does not certify unrun builds or hardware tests, or substitute for the empty human validation description.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/blob/15d8a56dc6fac923594b7973e05360cdd81eff80/src/settings-ui/Settings.UI.Library/AwakeSettings.cs#L27-L50",
+        "https://github.com/microsoft/PowerToys/blob/15d8a56dc6fac923594b7973e05360cdd81eff80/src/settings-ui/Settings.UI/SettingsXAML/Views/AwakePage.xaml#L110-L116",
+        "https://github.com/microsoft/PowerToys/blob/15d8a56dc6fac923594b7973e05360cdd81eff80/src/settings-ui/Settings.UI/ViewModels/AwakeViewModel.cs#L173-L185",
+        "https://github.com/microsoft/PowerToys/blob/15d8a56dc6fac923594b7973e05360cdd81eff80/src/modules/awake/Awake/Core/Manager.cs#L269-L304",
+        "https://github.com/microsoft/PowerToys/blob/15d8a56dc6fac923594b7973e05360cdd81eff80/src/modules/awake/Awake.UnitTests/SettingsTests.cs#L16-L67",
+        "https://github.com/microsoft/PowerToys/blob/15d8a56dc6fac923594b7973e05360cdd81eff80/src/modules/awake/Awake.UnitTests/NativeLayoutTests.cs#L16-L29",
+        "https://github.com/microsoft/PowerToys/blob/15d8a56dc6fac923594b7973e05360cdd81eff80/doc/dsc/modules/Awake.md#L53-L61"
+      ],
+      "needed": null
+    },
+    "volume": {
+      "score": null,
+      "rationale": "Pending a complete current-context proposed and held review scope. The current return is a review-policy exception with incomplete analysis, not a final empty review. Complete live discussion contains an automated intake notice but no automatic finding roots; zero known existing roots alone does not prove final feedback volume or approval.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/pull/53268",
+        "https://github.com/microsoft/PowerToys/pull/53268#issuecomment-8244869140"
+      ],
+      "needed": null
+    }
+  },
+  "agreements": [
+    {
+      "maintainer": "dend",
+      "url": "https://github.com/microsoft/PowerToys/issues/15137#issuecomment-1437673240",
+      "scope": [
+        "behavior"
+      ],
+      "evidence": "Maintainer dend reconsidered the earlier objection and explicitly called battery-aware functionality a reasonable addition to Awake, to be added in a future release. This records behavior scope only, not architectural or implementation approval."
+    }
+  ],
+  "volume": null,
+  "number": 53268,
+  "kind": "pr_assessment"
+}
