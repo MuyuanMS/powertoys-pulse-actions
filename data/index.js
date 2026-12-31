@@ -387766,11 +387766,22 @@ window.BOARD_INDEX = {
       ],
       "proposed_open": 0,
       "primary_action": null,
+      "needs_revalidation": true,
       "assessment": {
-        "policy": "pr-readiness-v1",
-        "decision": "needs_revalidation"
-      },
-      "needs_revalidation": true
+        "policy": "pr-readiness-v3",
+        "phase": "preflight",
+        "decision": "awaiting_review",
+        "head_sha": "19a7c4769c8edc93c47420b0cbed9de322b18a2c",
+        "assessed_at": "2026-12-31T12:12:32.4116124+00:00",
+        "source_updated_at": "2026-12-31T10:47:09Z",
+        "scores": {
+          "feature_behavior": 5,
+          "architecture": 5,
+          "completeness": 4,
+          "volume": null
+        },
+        "eligibility_scope": "standard"
+      }
     },
     {
       "issue_type": null,
