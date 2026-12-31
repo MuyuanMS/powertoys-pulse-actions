@@ -1,53 +1,52 @@
 {
   "schema_version": 1,
   "policy": "pr-readiness-v3",
-  "phase": "post_review",
-  "head_sha": "17e13dcc466122cd85933646cdfbf64b5660e831",
-  "assessed_at": "2026-12-31T05:59:58.7593328+00:00",
-  "source_updated_at": "2026-12-31T05:08:44Z",
-  "decision": "nothing_to_post",
-  "proposal_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+  "phase": "preflight",
+  "head_sha": "316938dde0f15e038c42aa5fbf3ae558065892a3",
+  "assessed_at": "2026-12-31T11:04:34.488510+00:00",
+  "source_updated_at": "2026-12-31T10:47:12Z",
+  "decision": "awaiting_review",
   "maintainer_summary": null,
   "dimensions": {
     "feature_behavior": {
       "score": 4,
-      "rationale": "The shortcut adds a keyboard entry to Awake's existing flyout and reuses the existing optional left-click toggle; it does not introduce a new power mode or change the default power policy. The default chord, focus restoration and icon-hidden fallback are bounded implementation choices within that existing interaction. Issue 35561 requests keyboard access; its earlier comment about considering implications is not explicit agreement on this implementation, and no fresh agreement is inferred from the author's identity or intake checks. The current source makes the bounded scope concrete rather than requiring a new direction decision.",
+      "rationale": "The shortcut adds a keyboard entry to Awake's existing flyout and reuses the existing optional left-click toggle; it does not introduce a new power mode or change the default power policy. The default chord, focus restoration and icon-hidden fallback are bounded implementation choices within that existing interaction. Issue 35561 requests keyboard access; its earlier comment about considering implications is not explicit agreement on this implementation, and no fresh agreement is inferred from the author's identity or intake checks. The current source makes the bounded scope concrete rather than requiring a new direction decision. Current-head delta preserves the existing flyout/toggle route; the minute-only time-picker comparison prevents an unchanged displayed time from stripping stored seconds, within the existing expiration contract.",
       "evidence": [
         "https://github.com/microsoft/PowerToys/issues/35561",
         "https://github.com/microsoft/PowerToys/issues/35561#issuecomment-2484582922",
-        "https://github.com/microsoft/PowerToys/blob/17e13dcc466122cd85933646cdfbf64b5660e831/src/modules/awake/Awake/Core/TrayIcon.cs",
-        "https://github.com/microsoft/PowerToys/blob/17e13dcc466122cd85933646cdfbf64b5660e831/src/modules/awake/Awake/Core/Flyout.cs"
+        "https://github.com/microsoft/PowerToys/blob/316938dde0f15e038c42aa5fbf3ae558065892a3/src/modules/awake/Awake/Core/TrayIcon.cs",
+        "https://github.com/microsoft/PowerToys/blob/316938dde0f15e038c42aa5fbf3ae558065892a3/src/modules/awake/Awake/Core/Flyout.cs"
       ],
       "needed": null
     },
     "architecture": {
       "score": 4,
-      "rationale": "The existing module interface owns hotkey registration through Runner, and Awake continues to own its native flyout and message loop. The implementation uses GetHotkeyEx/OnHotkeyEx and forwards an ordinary WM_COMMAND to the existing Awake window instead of adding a framework, service or new ownership boundary. Settings uses the existing hotkey accessor and PageViewModelBase conflict-management patterns. The shared properties partial and JsonExtensionData preserve Runner-only settings when Awake writes its own state. These are bounded integration details, not an unresolved architectural redesign.",
+      "rationale": "The existing module interface owns hotkey registration through Runner, and Awake continues to own its native flyout and message loop. The implementation uses GetHotkeyEx/OnHotkeyEx and forwards an ordinary WM_COMMAND to the existing Awake window instead of adding a framework, service or new ownership boundary. Settings uses the existing hotkey accessor and PageViewModelBase conflict-management patterns. The shared properties partial and JsonExtensionData preserve Runner-only settings when Awake writes its own state. These are bounded integration details, not an unresolved architectural redesign. Compared with the earlier head, removing WM_SETTINGCHANGE from the flyout close cases and refining the existing time-picker comparison introduce no process, privilege, dependency or ownership boundary. No new maintainer agreement is inferred.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/blob/17e13dcc466122cd85933646cdfbf64b5660e831/src/modules/interface/powertoy_module_interface.h",
-        "https://github.com/microsoft/PowerToys/blob/17e13dcc466122cd85933646cdfbf64b5660e831/src/modules/awake/AwakeModuleInterface/dllmain.cpp",
-        "https://github.com/microsoft/PowerToys/blob/17e13dcc466122cd85933646cdfbf64b5660e831/src/modules/awake/Awake/Core/MessageLoop.cs",
-        "https://github.com/microsoft/PowerToys/blob/17e13dcc466122cd85933646cdfbf64b5660e831/src/settings-ui/Settings.UI/ViewModels/PageViewModelBase.cs",
-        "https://github.com/microsoft/PowerToys/blob/17e13dcc466122cd85933646cdfbf64b5660e831/src/modules/awake/Awake/Core/Models/AwakeProperties.cs"
+        "https://github.com/microsoft/PowerToys/blob/316938dde0f15e038c42aa5fbf3ae558065892a3/src/modules/interface/powertoy_module_interface.h",
+        "https://github.com/microsoft/PowerToys/blob/316938dde0f15e038c42aa5fbf3ae558065892a3/src/modules/awake/AwakeModuleInterface/dllmain.cpp",
+        "https://github.com/microsoft/PowerToys/blob/316938dde0f15e038c42aa5fbf3ae558065892a3/src/modules/awake/Awake/Core/MessageLoop.cs",
+        "https://github.com/microsoft/PowerToys/blob/316938dde0f15e038c42aa5fbf3ae558065892a3/src/settings-ui/Settings.UI/ViewModels/PageViewModelBase.cs",
+        "https://github.com/microsoft/PowerToys/blob/316938dde0f15e038c42aa5fbf3ae558065892a3/src/modules/awake/Awake/Core/Models/AwakeProperties.cs"
       ],
       "needed": null
     },
     "completeness": {
       "score": 4,
-      "rationale": "The complete 32-file diff contains the core route from configured/default/cleared hotkey through Runner and Awake's command handler to flyout or existing toggle behavior. It includes Settings editing/reset and conflict integration, generated serialization registration, Dashboard and Shortcut Guide listing, onboarding/localizable strings, documentation and focused unit/UI test additions. Source inspection establishes implemented integration, not passing execution. Broad compiler and desktop/UI checks were not run and are not claimed; that alone does not demonstrate missing foundations or justify a direction downgrade. The sparse PR prose and unchecked communication box do not negate the concrete source scope.",
+      "rationale": "The complete 32-file diff contains the core route from configured/default/cleared hotkey through Runner and Awake's command handler to flyout or existing toggle behavior. It includes Settings editing/reset and conflict integration, generated serialization registration, Dashboard and Shortcut Guide listing, onboarding/localizable strings, documentation and focused unit/UI test additions. Source inspection establishes implemented integration, not passing execution. Broad compiler and desktop/UI checks were not run and are not claimed; that alone does not demonstrate missing foundations or justify a direction downgrade. The sparse PR prose and unchecked communication box do not negate the concrete source scope. All 32 current changed-file patches were inspected and all corresponding current immutable blobs captured. Twenty-nine blobs match the previous head exactly; the three changed blobs are Flyout.cs, AwakeViewModel.cs and its focused unit tests, including seconds-preservation coverage. These localized changes do not remove the shortcut integration. Execution remains unverified.",
       "evidence": [
         "https://github.com/microsoft/PowerToys/pull/53309/files",
-        "https://github.com/microsoft/PowerToys/blob/17e13dcc466122cd85933646cdfbf64b5660e831/src/settings-ui/Settings.UI.Library/AwakeSettings.cs",
-        "https://github.com/microsoft/PowerToys/blob/17e13dcc466122cd85933646cdfbf64b5660e831/src/settings-ui/Settings.UI/ViewModels/AwakeViewModel.cs",
-        "https://github.com/microsoft/PowerToys/blob/17e13dcc466122cd85933646cdfbf64b5660e831/src/settings-ui/Settings.UI/SerializationContext/SourceGenerationContextContext.cs",
-        "https://github.com/microsoft/PowerToys/blob/17e13dcc466122cd85933646cdfbf64b5660e831/src/modules/awake/Awake.UnitTests/SettingsTests.cs",
-        "https://github.com/microsoft/PowerToys/blob/17e13dcc466122cd85933646cdfbf64b5660e831/src/modules/awake/Awake.UITests/AwakeSettingsTests.cs"
+        "https://github.com/microsoft/PowerToys/blob/316938dde0f15e038c42aa5fbf3ae558065892a3/src/settings-ui/Settings.UI.Library/AwakeSettings.cs",
+        "https://github.com/microsoft/PowerToys/blob/316938dde0f15e038c42aa5fbf3ae558065892a3/src/settings-ui/Settings.UI/ViewModels/AwakeViewModel.cs",
+        "https://github.com/microsoft/PowerToys/blob/316938dde0f15e038c42aa5fbf3ae558065892a3/src/settings-ui/Settings.UI/SerializationContext/SourceGenerationContextContext.cs",
+        "https://github.com/microsoft/PowerToys/blob/316938dde0f15e038c42aa5fbf3ae558065892a3/src/modules/awake/Awake.UnitTests/SettingsTests.cs",
+        "https://github.com/microsoft/PowerToys/blob/316938dde0f15e038c42aa5fbf3ae558065892a3/src/modules/awake/Awake.UITests/AwakeSettingsTests.cs"
       ],
       "needed": null
     },
     "volume": {
-      "score": 5,
-      "rationale": "The complete matching-head final feedback scope explicitly contains zero proposed findings, zero held findings and zero unresolved automatic finding roots. The complete discussion inventory contains only the positively identified automated intake notice, excluded because it reports intake checks rather than a review finding. Scope completion and disposition evidence, not an empty proposal hash alone, establish the zero combined count. This is a feedback-volume assessment only: no substantive cloud analysis, compiler/UI pass or merge approval is inferred.",
+      "score": null,
+      "rationale": "Pending the independent reviewer's complete current-head proposed and held scope, source-grounded proposal bundle and digest. The saved complete review scope and final zero volume belong to head 17e13dcc466122cd85933646cdfbf64b5660e831, not this head, and cannot be transferred. All current upstream discussion pages and nested threads were audited: one updated automated intake notice, zero submitted reviews, zero inline comments and zero threads. The complete fork PR inventory contains no matching-head PR. These observations establish zero observed unresolved automatic finding roots only; they do not establish zero new or held proposals. Final volume and score remain null.",
       "evidence": [
         "https://github.com/microsoft/PowerToys/pull/53309#issuecomment-8244871658"
       ],
@@ -55,14 +54,7 @@
     }
   },
   "agreements": [],
-  "volume": {
-    "raw_proposed": 0,
-    "distinct_new": 0,
-    "existing_unresolved_automatic": 0,
-    "combined": 0,
-    "proposals": [],
-    "existing_comments": []
-  },
+  "volume": null,
   "number": 53309,
   "kind": "pr_assessment"
 }

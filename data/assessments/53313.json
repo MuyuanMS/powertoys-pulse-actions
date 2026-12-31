@@ -2,52 +2,53 @@
   "schema_version": 1,
   "policy": "pr-readiness-v3",
   "phase": "preflight",
-  "head_sha": "25c82bb0b3c1d8dd43eca0588e91dbd5df9a0a88",
-  "assessed_at": "2026-12-31T08:47:45.8322947+00:00",
-  "source_updated_at": "2026-12-31T08:00:34Z",
+  "head_sha": "85c4794c44f012b861751810ad2b2345774fd929",
+  "assessed_at": "2026-12-31T11:05:22.734001+00:00",
+  "source_updated_at": "2026-12-31T10:46:47Z",
   "decision": "awaiting_review",
   "maintainer_summary": null,
   "dimensions": {
     "feature_behavior": {
       "score": 4,
-      "rationale": "A local weekly keep-awake window implements the scheduling intent revisited by the Awake maintainer in issue 24846. The default-disabled option preserves existing modes; active windows use expiration mode, and explicit choices skip the current window. The earlier wont-fix was explicitly reopened. A separate-mode/equal-time-disabled design in a contributor proposal is not an accepted requirement; weekday selection and equal-time whole-day semantics are bounded scheduling details, not evidence of conflicting accepted direction.",
+      "rationale": "The optional weekly local-time keep-awake schedule follows the scheduling intent explicitly reopened by the Awake maintainer in issue 24846. It is disabled by default and preserves existing modes, with an explicit user choice overriding the current window. The new-head change limits manual-override detection to the fields relevant to the selected mode; this is bounded state reconciliation within that contract, not a new direction decision. Whole-day equal-time semantics and weekday selection differ from an earlier contributor proposal, but no accepted contrary requirement was found in the complete discussion. APP completion during a window remains a localized review question, not certified behavior.",
       "evidence": [
         "https://github.com/microsoft/PowerToys/issues/24846#issuecomment-2249119703",
         "https://github.com/microsoft/PowerToys/issues/24846#issuecomment-3325219692",
-        "https://github.com/microsoft/PowerToys/blob/25c82bb0b3c1d8dd43eca0588e91dbd5df9a0a88/src/modules/awake/Awake/Core/Schedule.cs#L20-L45",
-        "https://github.com/microsoft/PowerToys/blob/25c82bb0b3c1d8dd43eca0588e91dbd5df9a0a88/src/modules/awake/Awake/Core/Manager.cs#L405-L448",
-        "https://github.com/microsoft/PowerToys/blob/25c82bb0b3c1d8dd43eca0588e91dbd5df9a0a88/src/settings-ui/Settings.UI.Library/AwakeProperties.cs#L63-L90"
+        "https://github.com/microsoft/PowerToys/blob/85c4794c44f012b861751810ad2b2345774fd929/src/modules/awake/Awake/Core/Schedule.cs#L20-L45",
+        "https://github.com/microsoft/PowerToys/blob/85c4794c44f012b861751810ad2b2345774fd929/src/modules/awake/Awake/Core/Manager.cs#L584-L612",
+        "https://github.com/microsoft/PowerToys/blob/85c4794c44f012b861751810ad2b2345774fd929/src/settings-ui/Settings.UI.Library/AwakeProperties.cs#L63-L90"
       ],
       "needed": null
     },
     "architecture": {
       "score": 4,
-      "rationale": "The existing Awake Manager owns power requests, settings processing and the message-loop timer. A pure schedule evaluator feeds that same timer and existing PASSIVE/EXPIRABLE state transitions; settings fields are shared with Awake by the existing linked-source mechanism. No service, new dependency, privilege boundary or process ownership redesign is introduced. Manual-choice persistence, boundary timing and time-zone handling remain ordinary reviewable implementation decisions within this architecture.",
+      "rationale": "The current base already places power requests, settings reconciliation and timer ownership in Awake Manager. This PR adds a pure schedule evaluator to that same message-loop timer, uses existing PASSIVE/EXPIRABLE transitions, and links its days enum through the existing shared settings-source mechanism. No service, dependency, privilege or process-ownership redesign appears in the complete 24-file scope. The mode-specific reconciliation delta remains inside that established ownership. No material unresolved architectural decision was identified; this is not endorsement of every boundary or notification detail.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/blob/17e13dcc466122cd85933646cdfbf64b5660e831/src/modules/awake/Awake/Core/Manager.cs#L363-L397",
-        "https://github.com/microsoft/PowerToys/blob/25c82bb0b3c1d8dd43eca0588e91dbd5df9a0a88/src/modules/awake/Awake/Core/Manager.cs#L351-L448",
-        "https://github.com/microsoft/PowerToys/blob/25c82bb0b3c1d8dd43eca0588e91dbd5df9a0a88/src/modules/awake/Awake/Core/Manager.cs#L584-L658",
-        "https://github.com/microsoft/PowerToys/blob/25c82bb0b3c1d8dd43eca0588e91dbd5df9a0a88/src/modules/awake/Awake/Awake.csproj#L74-L82",
-        "https://github.com/microsoft/PowerToys/blob/25c82bb0b3c1d8dd43eca0588e91dbd5df9a0a88/src/modules/awake/Awake/Core/MessageLoop.cs#L213-L225"
+        "https://github.com/microsoft/PowerToys/blob/316938dde0f15e038c42aa5fbf3ae558065892a3/src/modules/awake/Awake/Core/Manager.cs#L366-L397",
+        "https://github.com/microsoft/PowerToys/blob/85c4794c44f012b861751810ad2b2345774fd929/src/modules/awake/Awake/Core/Manager.cs#L405-L448",
+        "https://github.com/microsoft/PowerToys/blob/85c4794c44f012b861751810ad2b2345774fd929/src/modules/awake/Awake/Core/Manager.cs#L584-L660",
+        "https://github.com/microsoft/PowerToys/blob/85c4794c44f012b861751810ad2b2345774fd929/src/modules/awake/Awake/Awake.csproj#L74-L82",
+        "https://github.com/microsoft/PowerToys/blob/85c4794c44f012b861751810ad2b2345774fd929/src/modules/awake/Awake/Core/MessageLoop.cs#L213-L225"
       ],
       "needed": null
     },
     "completeness": {
       "score": 4,
-      "rationale": "The core evaluator, runtime activation/end handling, settings persistence and cloning, editable time/day controls, localized strings, tray/flyout next-start display and documentation are all present in the 24-file exact-head diff. Added tests address normal and overnight boundaries, skipped windows, disabled/day selection, settings round trips and UI integration. Remaining boundary/state-transition and UI details are localized review work, not missing foundations. Source presence does not certify those tests, a build or desktop behavior; none was executed in this assessment.",
+      "rationale": "The current diff contains the schedule evaluator, runtime activation/end integration, persisted and cloned settings, editable time/day controls, localized strings, flyout/tray next-start presentation, documentation, and evaluator/settings/UI tests. The changed base already supplies the time-picker seconds preservation and its test; these are not new scheduling changes. All 24 current file patches were inspected, with the changed Manager condition and current callers rechecked against immutable source. Core outcome and integration are present; APP handoff and edge transitions are localized review work rather than missing foundations. No compiler, runtime, UI or product tests were executed, and the previous held APP reference remains unverified.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/blob/25c82bb0b3c1d8dd43eca0588e91dbd5df9a0a88/src/modules/awake/Awake/Core/Schedule.cs",
-        "https://github.com/microsoft/PowerToys/blob/25c82bb0b3c1d8dd43eca0588e91dbd5df9a0a88/src/modules/awake/Awake/Core/Manager.cs#L405-L448",
-        "https://github.com/microsoft/PowerToys/blob/25c82bb0b3c1d8dd43eca0588e91dbd5df9a0a88/src/settings-ui/Settings.UI/SettingsXAML/Views/AwakePage.xaml#L106-L148",
-        "https://github.com/microsoft/PowerToys/blob/25c82bb0b3c1d8dd43eca0588e91dbd5df9a0a88/src/modules/awake/Awake.UnitTests/ScheduleTests.cs",
-        "https://github.com/microsoft/PowerToys/blob/25c82bb0b3c1d8dd43eca0588e91dbd5df9a0a88/src/modules/awake/Awake.UITests/AwakeSettingsTests.cs#L157-L182",
-        "https://github.com/microsoft/PowerToys/blob/25c82bb0b3c1d8dd43eca0588e91dbd5df9a0a88/src/settings-ui/Settings.UI.Library/AwakeSettings.cs#L48-L60"
+        "https://github.com/microsoft/PowerToys/blob/85c4794c44f012b861751810ad2b2345774fd929/src/modules/awake/Awake/Core/Schedule.cs",
+        "https://github.com/microsoft/PowerToys/blob/85c4794c44f012b861751810ad2b2345774fd929/src/modules/awake/Awake/Core/Manager.cs#L405-L448",
+        "https://github.com/microsoft/PowerToys/blob/85c4794c44f012b861751810ad2b2345774fd929/src/modules/awake/Awake/Core/Manager.cs#L542-L660",
+        "https://github.com/microsoft/PowerToys/blob/85c4794c44f012b861751810ad2b2345774fd929/src/settings-ui/Settings.UI/SettingsXAML/Views/AwakePage.xaml#L106-L148",
+        "https://github.com/microsoft/PowerToys/blob/85c4794c44f012b861751810ad2b2345774fd929/src/modules/awake/Awake.UnitTests/ScheduleTests.cs",
+        "https://github.com/microsoft/PowerToys/blob/85c4794c44f012b861751810ad2b2345774fd929/src/modules/awake/Awake.UITests/AwakeSettingsTests.cs#L157-L182",
+        "https://github.com/microsoft/PowerToys/blob/316938dde0f15e038c42aa5fbf3ae558065892a3/src/settings-ui/Settings.UI/ViewModels/AwakeViewModel.cs#L252-L265"
       ],
       "needed": null
     },
     "volume": {
       "score": null,
-      "rationale": "Pending the independent reviewer complete current-head proposal bundle and its digest. Fully paginated upstream issue comments, submitted reviews, inline comments and review threads currently contain zero entries, but the saved pending review placeholder is not a complete proposal scope. Zero existing roots cannot establish zero final combined feedback.",
+      "rationale": "Pending the complete current-head proposed and held feedback scope and its exact proposal digest. The complete live upstream submitted-review, issue-comment, inline-comment and resolved-state thread inventories contain zero automatic finding roots. That does not establish zero combined feedback: the earlier review and empty proposal digest belong to another head, its APP handoff reference still lacks exact compiler and intercepted-power runtime proof, and the new-head independent review is not complete.",
       "evidence": [
         "https://github.com/microsoft/PowerToys/pull/53313"
       ],
