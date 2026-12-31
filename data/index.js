@@ -389435,22 +389435,22 @@ window.BOARD_INDEX = {
       ],
       "proposed_open": 0,
       "primary_action": null,
+      "needs_revalidation": true,
       "assessment": {
         "policy": "pr-readiness-v3",
-        "phase": "preflight",
-        "decision": "awaiting_review",
+        "phase": "post_review",
+        "decision": "nothing_to_post",
         "head_sha": "d73cf878ac6e54a7c65911e62eb8391e6643fe61",
-        "assessed_at": "2026-12-31T13:11:50.8958135Z",
+        "assessed_at": "2026-12-31T13:41:21.2211420Z",
         "source_updated_at": "2026-12-31T13:00:55Z",
         "scores": {
           "feature_behavior": 4,
           "architecture": 5,
           "completeness": 4,
-          "volume": null
+          "volume": 5
         },
         "eligibility_scope": "standard"
-      },
-      "needs_revalidation": true
+      }
     }
   ],
   "investigation_numbers": [
