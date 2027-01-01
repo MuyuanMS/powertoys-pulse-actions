@@ -1,75 +1,66 @@
 {
   "schema_version": 1,
   "policy": "pr-readiness-v3",
-  "phase": "post_review",
-  "head_sha": "55daf25870e01d22690b506d8e2cdfea556b5751",
-  "assessed_at": "2026-12-31T07:53:04.9940821+00:00",
-  "source_updated_at": "2026-12-31T06:06:31Z",
-  "decision": "nothing_to_post",
-  "proposal_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+  "phase": "preflight",
+  "head_sha": "7f3de6431109836a8b3add4ba8987f399ea78055",
+  "assessed_at": "2027-01-01T01:17:20.3840394+00:00",
+  "source_updated_at": "2026-12-31T20:57:16Z",
+  "decision": "awaiting_review",
   "maintainer_summary": null,
   "dimensions": {
     "feature_behavior": {
       "score": 4,
-      "rationale": "Restores distinguishable numpad recording within the existing bit-31 key-origin contract: the engine already encodes navigation, Enter and Divide variants, and LayoutMap already provides their numpad labels. Passing the hook's extended flag into that existing encoder and giving operators distinct names addresses the reported wrong-trigger and ambiguous-label behavior. Decimal labeling follows the current layout. The historical concern about hardcoded labels in issue 2197 is relevant counterevidence, but this extends the existing numpad-label pattern rather than introducing a new localization policy or removing a supported mapping path. The PR's broader text-round-trip redesign is explicitly deferred. Remaining key-label and compatibility details are normal review, not a material unresolved product decision. The updated PR summary now explicitly describes numpad Home being recorded as plain Home, replacing the earlier backslash example. This clarifies the navigation-key recording outcome already covered by the unchanged source and original assessment; it does not add a new behavior contract.",
+      "rationale": "Restores distinguishable numpad recording within the existing bit-31 key-origin contract: the engine already encodes navigation, Enter and Divide variants, and LayoutMap already provides their numpad labels. Passing the hook's extended flag into that existing encoder and giving operators distinct names addresses the reported wrong-trigger and ambiguous-label behavior. Decimal labeling follows the current layout. The historical concern about hardcoded labels in issue 2197 is relevant counterevidence, but this extends the existing numpad-label pattern rather than introducing a new localization policy or removing a supported mapping path. The PR's broader text-round-trip redesign is explicitly deferred. Remaining key-label and compatibility details are normal review, not a material unresolved product decision. Current-head follow-up preserves the friendly labels and restores multiply/add command-line round trips using stable hexadecimal tokens, retaining the legacy asterisk alias. This is a bounded repair of an established Settings representation contract rather than a new behavior policy; the broader localization/grammar redesign remains deferred.",
       "evidence": [
         "https://github.com/microsoft/PowerToys/issues/53247",
         "https://github.com/microsoft/PowerToys/issues/21375#issuecomment-1286306030",
         "https://github.com/microsoft/PowerToys/issues/2197#issuecomment-615538759",
-        "https://github.com/microsoft/PowerToys/blob/55daf25870e01d22690b506d8e2cdfea556b5751/src/modules/keyboardmanager/common/Helpers.cpp#L13-L40",
-        "https://github.com/microsoft/PowerToys/blob/55daf25870e01d22690b506d8e2cdfea556b5751/src/common/interop/keyboard_layout.cpp#L144-L164"
+        "https://github.com/microsoft/PowerToys/blob/7f3de6431109836a8b3add4ba8987f399ea78055/src/modules/keyboardmanager/common/Helpers.cpp#L13-L40",
+        "https://github.com/microsoft/PowerToys/blob/7f3de6431109836a8b3add4ba8987f399ea78055/src/common/interop/keyboard_layout.cpp#L144-L164",
+        "https://github.com/microsoft/PowerToys/blob/7f3de6431109836a8b3add4ba8987f399ea78055/src/settings-ui/Settings.UI.Library/HotkeySettings.cs#L304-L352",
+        "https://github.com/microsoft/PowerToys/pull/53308#discussion_r5112692809"
       ],
       "needed": null
     },
     "architecture": {
       "score": 4,
-      "rationale": "Uses the established native keyboard hook, managed hook adapter, editor P/Invoke wrapper, existing Helpers encoder and LayoutMap name round trip. The additional event flags field and exported encoder bridge this existing boundary without replacing engine ownership, introducing dependencies or changing the supported privilege boundary. Signed/unsigned normalization preserves the same key bits in the managed representation and existing settings reconciliation. The related AdvancedPaste clone change copies the existing HotkeySettings fields instead of translating through command text, keeping existing model ownership. ABI/caller compatibility, marshalling and label round-trip details still require review, but no material new architecture decision is evidenced. No fresh maintainer agreement is inferred from silence or labels.",
+      "rationale": "Uses the established native keyboard hook, managed hook adapter, editor P/Invoke wrapper, existing Helpers encoder and LayoutMap name round trip. The additional event flags field and exported encoder bridge this existing boundary without replacing engine ownership, introducing dependencies or changing the supported privilege boundary. Signed/unsigned normalization preserves the same key bits in the managed representation and existing settings reconciliation. The related AdvancedPaste clone change copies the existing HotkeySettings fields instead of translating through command text, keeping existing model ownership. ABI/caller compatibility, marshalling and label round-trip details still require review, but no material new architecture decision is evidenced. No fresh maintainer agreement is inferred from silence or labels. The only new source delta adds two explicit serialization exceptions and one legacy parser alias inside the existing HotkeySettings abstraction. KeyboardKeysProperty delegates unchanged; there is no new owner, dependency, privilege boundary or settings schema. The author discussion about a future canonical format is a follow-up preference, not a material unresolved decision for this narrow repair.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/blob/55daf25870e01d22690b506d8e2cdfea556b5751/src/common/interop/KeyboardHook.idl#L3-L13",
-        "https://github.com/microsoft/PowerToys/blob/55daf25870e01d22690b506d8e2cdfea556b5751/src/modules/keyboardmanager/KeyboardManagerEditorUI/Helpers/KeyboardHookHelper.cs#L186-L281",
-        "https://github.com/microsoft/PowerToys/blob/55daf25870e01d22690b506d8e2cdfea556b5751/src/modules/keyboardmanager/KeyboardManagerEditorLibraryWrapper/KeyboardManagerEditorLibraryWrapper.cpp#L694-L723",
-        "https://github.com/microsoft/PowerToys/blob/55daf25870e01d22690b506d8e2cdfea556b5751/src/settings-ui/Settings.UI.Library/AdvancedPasteCustomAction.cs#L136-L161"
+        "https://github.com/microsoft/PowerToys/blob/7f3de6431109836a8b3add4ba8987f399ea78055/src/common/interop/KeyboardHook.idl#L3-L13",
+        "https://github.com/microsoft/PowerToys/blob/7f3de6431109836a8b3add4ba8987f399ea78055/src/modules/keyboardmanager/KeyboardManagerEditorUI/Helpers/KeyboardHookHelper.cs#L186-L281",
+        "https://github.com/microsoft/PowerToys/blob/7f3de6431109836a8b3add4ba8987f399ea78055/src/modules/keyboardmanager/KeyboardManagerEditorLibraryWrapper/KeyboardManagerEditorLibraryWrapper.cpp#L694-L723",
+        "https://github.com/microsoft/PowerToys/blob/7f3de6431109836a8b3add4ba8987f399ea78055/src/settings-ui/Settings.UI.Library/AdvancedPasteCustomAction.cs#L136-L161",
+        "https://github.com/microsoft/PowerToys/blob/7f3de6431109836a8b3add4ba8987f399ea78055/src/settings-ui/Settings.UI.Library/HotkeySettings.cs#L17-L32",
+        "https://github.com/microsoft/PowerToys/blob/7f3de6431109836a8b3add4ba8987f399ea78055/src/settings-ui/Settings.UI.Library/KeyBoardKeysProperty.cs#L24-L41"
       ],
       "needed": null
     },
     "completeness": {
       "score": 4,
-      "rationale": "The core implementation is present across native event capture, managed key-down/key-up recording, native encoding export, distinct display names, numeric normalization and persisted shortcut reconciliation. Tests cover name uniqueness and round trips, opposite extended-flag semantics, trigger separation, unsigned/signed reconciliation, bare Divide targets and AdvancedPaste shortcut cloning. This is integrated code rather than scaffolding. The author's manual-test claims were not independently executed; the PR explicitly describes the missing physical-key UI integration test and the environment-dependent decimal-layout test skip. Those validation limits do not establish missing core foundations or require a direction hold, and this assessment does not certify runtime correctness. The same-head activity changes only the summary wording; the detailed implementation, testing notes and stated scope are unchanged. Original source inspection is preserved, not repeated or retimed.",
+      "rationale": "The core implementation is present across native event capture, managed key-down/key-up recording, native encoding export, distinct display names, numeric normalization and persisted shortcut reconciliation. Tests cover name uniqueness and round trips, opposite extended-flag semantics, trigger separation, unsigned/signed reconciliation, bare Divide targets and AdvancedPaste shortcut cloning. This is integrated code rather than scaffolding. The author's manual-test claims were not independently executed; the PR explicitly describes the missing physical-key UI integration test and the environment-dependent decimal-layout test skip. Those validation limits do not establish missing core foundations or require a direction hold, and this assessment does not certify runtime correctness. The actual new delta includes multiply/add stable-code export, the legacy multiply parser alias and three integrated regression tests. Current source addresses public root 5106585051, but that thread remains unresolved and no compiled test execution is claimed. The core remains present; unrun validation and bounded residual review questions do not establish a missing foundation. Fifteen original affected source files are independently compared and unchanged; their original inspection proof time is retained.",
       "evidence": [
         "https://github.com/microsoft/PowerToys/pull/53308",
-        "https://github.com/microsoft/PowerToys/blob/55daf25870e01d22690b506d8e2cdfea556b5751/src/modules/keyboardmanager/KeyboardManagerEditorUI/Settings/SettingsManager.cs#L783-L814",
-        "https://github.com/microsoft/PowerToys/blob/55daf25870e01d22690b506d8e2cdfea556b5751/src/modules/keyboardmanager/KeyboardManagerEditorTest/KeyboardLayoutTests.cpp#L106-L203",
-        "https://github.com/microsoft/PowerToys/blob/55daf25870e01d22690b506d8e2cdfea556b5751/src/modules/keyboardmanager/KeyboardManagerEditorUI.UnitTests/RemappingHelperTests.cs#L392-L454",
-        "https://github.com/microsoft/PowerToys/blob/55daf25870e01d22690b506d8e2cdfea556b5751/src/modules/keyboardmanager/KeyboardManagerEngineTest/SingleKeyRemappingTests.cpp#L932-L995",
-        "https://github.com/microsoft/PowerToys/blob/55daf25870e01d22690b506d8e2cdfea556b5751/src/settings-ui/Settings.UI.UnitTests/ModelsTests/AdvancedPasteCustomActionTests.cs#L12-L50"
+        "https://github.com/microsoft/PowerToys/blob/7f3de6431109836a8b3add4ba8987f399ea78055/src/modules/keyboardmanager/KeyboardManagerEditorUI/Settings/SettingsManager.cs#L783-L814",
+        "https://github.com/microsoft/PowerToys/blob/7f3de6431109836a8b3add4ba8987f399ea78055/src/modules/keyboardmanager/KeyboardManagerEditorTest/KeyboardLayoutTests.cpp#L106-L203",
+        "https://github.com/microsoft/PowerToys/blob/7f3de6431109836a8b3add4ba8987f399ea78055/src/modules/keyboardmanager/KeyboardManagerEditorUI.UnitTests/RemappingHelperTests.cs#L392-L454",
+        "https://github.com/microsoft/PowerToys/blob/7f3de6431109836a8b3add4ba8987f399ea78055/src/modules/keyboardmanager/KeyboardManagerEngineTest/SingleKeyRemappingTests.cpp#L932-L995",
+        "https://github.com/microsoft/PowerToys/blob/7f3de6431109836a8b3add4ba8987f399ea78055/src/settings-ui/Settings.UI.UnitTests/ModelsTests/AdvancedPasteCustomActionTests.cs#L12-L50",
+        "https://github.com/microsoft/PowerToys/blob/7f3de6431109836a8b3add4ba8987f399ea78055/src/settings-ui/Settings.UI.UnitTests/Cmd/ICmdReprParsableTests.cs#L38-L72"
       ],
       "needed": null
     },
     "volume": {
-      "score": 5,
-      "rationale": "The complete current discussion contains one unresolved automatic inline root, 5106585051. The submitted native Copilot review repeats and links that same issue, with no separate general finding; issue comments are empty. The completed current-head awaiting-author review has zero new proposals and retains the already-public Settings hotkey round-trip concern as a reference. Combined feedback volume is one, not zero; no duplicate posting or clean-review approval is inferred.",
+      "score": null,
+      "rationale": "Pending the concurrent reviewer's demonstrated complete current-head public proposal plus private/held atomic scope and final dispositions. Complete live discussion establishes one unresolved automatic root, 5106585051, with an author fix reply; it remains an existing public obligation, not new feedback. The old-head empty proposal digest cannot establish the new-head final scope. Final counts and volume score remain null.",
       "evidence": [
         "https://github.com/microsoft/PowerToys/pull/53308#discussion_r5106585051",
-        "https://github.com/microsoft/PowerToys/pull/53308#pullrequestreview-6570934676"
+        "https://github.com/microsoft/PowerToys/pull/53308#discussion_r5112692809"
       ],
       "needed": null
     }
   },
   "agreements": [],
-  "volume": {
-    "raw_proposed": 0,
-    "distinct_new": 0,
-    "existing_unresolved_automatic": 1,
-    "combined": 1,
-    "proposals": [],
-    "existing_comments": [
-      {
-        "url": "https://github.com/microsoft/PowerToys/pull/53308#discussion_r5106585051",
-        "is_resolved": false,
-        "automation_evidence": "REST inline author has type Bot; associated submitted review is authored by copilot-pull-request-reviewer[bot] and matches the pinned head; GraphQL connects the root to review 6570934676."
-      }
-    ]
-  },
+  "volume": null,
   "number": 53308,
   "kind": "pr_assessment"
 }
