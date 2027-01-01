@@ -89,7 +89,7 @@ window.BOARD_INDEX = {
     "open_prs": 337,
     "open_issues": 11322,
     "community": 10463,
-    "artifacts": 533,
+    "artifacts": 534,
     "assessments": 179
   },
   "impact": {
@@ -632,7 +632,8 @@ window.BOARD_INDEX = {
     53320,
     53328,
     53329,
-    53331
+    53331,
+    53334
   ],
   "items": [
     {
@@ -389738,35 +389739,38 @@ window.BOARD_INDEX = {
       "kind": "pr",
       "number": 53334,
       "url": "https://github.com/microsoft/PowerToys/pull/53334",
-      "title": "[DO NOT MERGE] Smoke test hosted UI verification with Workspaces Save button spacing",
       "author": "yeelam-gordon",
       "state": "open",
-      "is_draft": false,
       "is_community": false,
       "mine": false,
       "is_cmdpal": false,
-      "track": null,
-      "stage": null,
-      "owes": "us",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": false,
-      "agent_status": "none",
       "issue_type": null,
-      "proposed_open": 0,
-      "primary_action": null,
-      "labels": [
-        "Needs-Author-Feedback",
-        "Product-Workspaces"
-      ],
       "assignees": [],
       "created_at": "2027-01-01T03:28:41Z",
-      "updated_at": "2027-01-01T03:29:59Z",
       "comments": 1,
       "priority": null,
       "review_decision": null,
       "ci_state": null,
       "merge_state": null,
+      "track": "review",
+      "stage": "review_ready",
+      "owes": "us",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": true,
+      "agent_status": "review",
+      "title": "[DO NOT MERGE] Smoke test hosted UI verification with Workspaces Save button spacing",
+      "updated_at": "2027-01-01T03:29:59Z",
+      "is_draft": false,
+      "labels": [
+        "Needs-Author-Feedback",
+        "Product-Workspaces"
+      ],
+      "proposed_open": 0,
+      "primary_action": {
+        "type": "approve",
+        "label": "Approve source review"
+      },
       "assessment": {
         "policy": "pr-readiness-v3",
         "phase": "preflight",
@@ -389781,7 +389785,8 @@ window.BOARD_INDEX = {
           "volume": null
         },
         "eligibility_scope": "standard"
-      }
+      },
+      "needs_revalidation": false
     }
   ],
   "investigation_numbers": [
