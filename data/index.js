@@ -89,7 +89,7 @@ window.BOARD_INDEX = {
     "open_prs": 336,
     "open_issues": 11322,
     "community": 10462,
-    "artifacts": 531,
+    "artifacts": 533,
     "assessments": 178
   },
   "impact": {
@@ -630,7 +630,9 @@ window.BOARD_INDEX = {
     53314,
     53289,
     53291,
-    53320
+    53320,
+    53328,
+    53329
   ],
   "items": [
     {
@@ -389596,35 +389598,35 @@ window.BOARD_INDEX = {
       "kind": "pr",
       "number": 53329,
       "url": "https://github.com/microsoft/PowerToys/pull/53329",
-      "title": "[Awake] Turn the screen off right away",
       "author": "dend",
       "state": "open",
-      "is_draft": false,
       "is_community": false,
       "mine": false,
       "is_cmdpal": false,
-      "track": null,
-      "stage": null,
-      "owes": "us",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": false,
-      "agent_status": "none",
       "issue_type": null,
-      "proposed_open": 0,
-      "primary_action": null,
-      "labels": [
-        "Product-Awake",
-        "Ready for review"
-      ],
       "assignees": [],
       "created_at": "2027-01-01T00:09:05Z",
-      "updated_at": "2027-01-01T00:10:17Z",
       "comments": 0,
       "priority": null,
       "review_decision": null,
       "ci_state": null,
       "merge_state": null,
+      "track": "review",
+      "stage": "review_in_progress",
+      "owes": "us",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": true,
+      "agent_status": "review",
+      "title": "[Awake] Turn the screen off right away",
+      "updated_at": "2027-01-01T00:10:17Z",
+      "is_draft": false,
+      "labels": [
+        "Product-Awake",
+        "Ready for review"
+      ],
+      "proposed_open": 0,
+      "primary_action": null,
       "assessment": {
         "policy": "pr-readiness-v3",
         "phase": "preflight",
@@ -389639,42 +389641,43 @@ window.BOARD_INDEX = {
           "volume": null
         },
         "eligibility_scope": "standard"
-      }
+      },
+      "needs_revalidation": true
     },
     {
       "id": "pr-53328",
       "kind": "pr",
       "number": 53328,
       "url": "https://github.com/microsoft/PowerToys/pull/53328",
-      "title": "[UI Tests] Go on after a recording that never finishes",
       "author": "dend",
       "state": "open",
-      "is_draft": false,
       "is_community": false,
       "mine": false,
       "is_cmdpal": false,
-      "track": null,
-      "stage": null,
-      "owes": "us",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": false,
-      "agent_status": "none",
       "issue_type": null,
-      "proposed_open": 0,
-      "primary_action": null,
-      "labels": [
-        "Product-General",
-        "Ready for review"
-      ],
       "assignees": [],
       "created_at": "2026-12-31T23:29:05Z",
-      "updated_at": "2026-12-31T23:29:26Z",
       "comments": 1,
       "priority": null,
       "review_decision": null,
       "ci_state": null,
       "merge_state": null,
+      "track": "review",
+      "stage": "review_in_progress",
+      "owes": "reviewer",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": true,
+      "agent_status": "review",
+      "title": "[UI Tests] Go on after a recording that never finishes",
+      "updated_at": "2026-12-31T23:29:26Z",
+      "is_draft": false,
+      "labels": [
+        "Product-General",
+        "Ready for review"
+      ],
+      "proposed_open": 0,
+      "primary_action": null,
       "assessment": {
         "policy": "pr-readiness-v3",
         "phase": "preflight",
@@ -389689,7 +389692,8 @@ window.BOARD_INDEX = {
           "volume": null
         },
         "eligibility_scope": "standard"
-      }
+      },
+      "needs_revalidation": true
     }
   ],
   "investigation_numbers": [
