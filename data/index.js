@@ -90,7 +90,7 @@ window.BOARD_INDEX = {
     "open_issues": 11322,
     "community": 10462,
     "artifacts": 531,
-    "assessments": 176
+    "assessments": 178
   },
   "impact": {
     "as_of": "2026-12-21T12:31:50.9820146+08:00",
@@ -389602,7 +389602,22 @@ window.BOARD_INDEX = {
       "priority": null,
       "review_decision": null,
       "ci_state": null,
-      "merge_state": null
+      "merge_state": null,
+      "assessment": {
+        "policy": "pr-readiness-v3",
+        "phase": "preflight",
+        "decision": "awaiting_review",
+        "head_sha": "72eab1c8961304885990f496f39c3649ce2de896",
+        "assessed_at": "2027-01-01T01:11:59.1903250+00:00",
+        "source_updated_at": "2027-01-01T00:10:17Z",
+        "scores": {
+          "feature_behavior": 4,
+          "architecture": 4,
+          "completeness": 4,
+          "volume": null
+        },
+        "eligibility_scope": "standard"
+      }
     },
     {
       "id": "pr-53328",
@@ -389637,7 +389652,22 @@ window.BOARD_INDEX = {
       "priority": null,
       "review_decision": null,
       "ci_state": null,
-      "merge_state": null
+      "merge_state": null,
+      "assessment": {
+        "policy": "pr-readiness-v3",
+        "phase": "preflight",
+        "decision": "awaiting_review",
+        "head_sha": "4771872d42942ccd4cea38d1ad7425ce2be76c2a",
+        "assessed_at": "2027-01-01T01:11:07.0155310+00:00",
+        "source_updated_at": "2026-12-31T23:29:26Z",
+        "scores": {
+          "feature_behavior": 5,
+          "architecture": 4,
+          "completeness": 4,
+          "volume": null
+        },
+        "eligibility_scope": "standard"
+      }
     }
   ],
   "investigation_numbers": [
@@ -389650,6 +389680,7 @@ window.BOARD_INDEX = {
     53004,
     53007
   ],
+  "pr_inventory_updated_at": "2027-01-01T01:17:56.9223954+00:00",
   "assessment_numbers": [
     52951,
     52935,
@@ -389826,7 +389857,8 @@ window.BOARD_INDEX = {
     53316,
     53314,
     53313,
-    53320
-  ],
-  "pr_inventory_updated_at": "2027-01-01T01:17:56.9223954+00:00"
+    53320,
+    53328,
+    53329
+  ]
 };
