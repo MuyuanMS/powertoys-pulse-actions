@@ -1,59 +1,81 @@
 {
   "schema_version": 1,
   "policy": "pr-readiness-v3",
-  "phase": "preflight",
-  "head_sha": "4bd84c235aa704b0a4477333219033074cbc0316",
-  "assessed_at": "2026-12-31T08:16:54.6895533+00:00",
-  "source_updated_at": "2026-12-31T05:04:49Z",
-  "decision": "awaiting_review",
+  "phase": "post_review",
+  "head_sha": "529c0248733df00fc765a1302f2033c3ca0276fb",
+  "assessed_at": "2027-01-02T09:12:12.4334640+00:00",
+  "source_updated_at": "2027-01-01T11:11:23Z",
+  "decision": "eligible",
+  "proposal_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
   "maintainer_summary": null,
   "dimensions": {
     "feature_behavior": {
       "score": 4,
-      "rationale": "Awake retains configuration, PID/parent binding and timed, expirable and indefinite modes. The current four-file change applies keep-awake before optional system logging/log deletion, enables NLS within the Windows executable and gates ETW by existing diagnostic consent. These are bounded startup/diagnostic choices within established intent, not a material new behavior policy. The conditional best-effort registry regression remains localized review feedback; it is not proof of an unsettled direction. Author benchmarks and unchecked communication boxes are not maintainer agreement.",
+      "rationale": "The current four-file change applies the selected Awake mode before optional system diagnostics and log cleanup, gates ETW using established diagnostic consent, and uses Windows NLS in this Windows executable. Existing config, PID/parent binding, timed, expirable and indefinite behavior remain integrated. Startup/diagnostic implementation choices and a conditional registry-read robustness concern are bounded normal-review details, not a material unsupported behavior policy. The collaborator description and umbrella tracking benchmarks are author intent, not maintainer agreement.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/blob/2d592818e65ef50bdea9383fa464310269c2458a/src/modules/awake/Awake/Program.cs#L90-L153",
-        "https://github.com/microsoft/PowerToys/blob/4bd84c235aa704b0a4477333219033074cbc0316/src/modules/awake/Awake/Program.cs#L90-L193",
-        "https://github.com/microsoft/PowerToys/blob/4bd84c235aa704b0a4477333219033074cbc0316/src/modules/awake/Awake/Awake.csproj#L26-L35"
+        "https://github.com/microsoft/PowerToys/blob/262a5c010d52de4e3d57f4aba50d6d451c105faf/src/modules/awake/Awake/Program.cs#L97-L163",
+        "https://github.com/microsoft/PowerToys/blob/529c0248733df00fc765a1302f2033c3ca0276fb/src/modules/awake/Awake/Program.cs#L34-L152",
+        "https://github.com/microsoft/PowerToys/blob/529c0248733df00fc765a1302f2033c3ca0276fb/src/modules/awake/Awake/Awake.csproj#L26-L35",
+        "https://github.com/microsoft/PowerToys/pull/53222",
+        "https://github.com/microsoft/PowerToys/issues/53344"
       ],
       "needed": null
     },
     "architecture": {
       "score": 4,
-      "rationale": "The current base already owns Awake power state through Manager and uses a single native-message loop. The PR retains that ownership, lifecycle, configuration boundary and common telemetry contract; it only relocates optional diagnostics and removes the old OS-build helper. Its current diff does not introduce the inherited console-handle changes or the earlier umbrella redesign. Registry exception containment is an ordinary local robustness detail, not a material ownership/privilege/host decision. No new architectural agreement is inferred.",
+      "rationale": "The pinned base already uses Manager for power-state ownership and a single native message loop. The actual diff retains those boundaries, config ownership and shared telemetry contract; it relocates startup diagnostics and removes the old OS-build helper. The larger umbrella redesign and inherited console handling are not introduced by this PR. Local registry exception containment does not require a new architectural ownership or privilege decision; no new architectural agreement is inferred.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/blob/2d592818e65ef50bdea9383fa464310269c2458a/src/modules/awake/Awake/Program.cs#L90-L153",
-        "https://github.com/microsoft/PowerToys/blob/4bd84c235aa704b0a4477333219033074cbc0316/src/modules/awake/Awake/Program.cs#L104-L149",
-        "https://github.com/microsoft/PowerToys/blob/4bd84c235aa704b0a4477333219033074cbc0316/src/modules/awake/Awake/Program.cs#L273-L286",
-        "https://github.com/microsoft/PowerToys/blob/4bd84c235aa704b0a4477333219033074cbc0316/src/common/ManagedTelemetry/Telemetry/DataDiagnosticsSettings.cs#L10-L32"
+        "https://github.com/microsoft/PowerToys/blob/262a5c010d52de4e3d57f4aba50d6d451c105faf/src/modules/awake/Awake/Program.cs#L97-L163",
+        "https://github.com/microsoft/PowerToys/blob/529c0248733df00fc765a1302f2033c3ca0276fb/src/modules/awake/Awake/Program.cs#L97-L152",
+        "https://github.com/microsoft/PowerToys/blob/529c0248733df00fc765a1302f2033c3ca0276fb/src/modules/awake/Awake/Core/Manager.cs#L178-L260",
+        "https://github.com/microsoft/PowerToys/blob/529c0248733df00fc765a1302f2033c3ca0276fb/src/modules/awake/Awake/Core/MessageLoop.cs#L61-L87",
+        "https://github.com/microsoft/PowerToys/blob/529c0248733df00fc765a1302f2033c3ca0276fb/src/common/ManagedTelemetry/Telemetry/DataDiagnosticsSettings.cs#L17-L34"
       ],
       "needed": null
     },
     "completeness": {
       "score": 4,
-      "rationale": "The core result is integrated: policy and arguments are checked, exit/process waits established, the message window created, requested power mode applied and the message loop entered with Manager.Stop in finally. Existing Manager/CLI test scope and shared telemetry inputs are retained. No core foundations or replacement integration are missing in this four-file PR. Missing startup-specific tests and the held registry-diagnostic native compiler/runtime proof are localized validation gaps; neither is a material core-outcome decision or a claimed passing check.",
+      "rationale": "The core outcome is implemented and integrated: instance/policy checks and exit/process waits precede window creation, requested power mode application, diagnostics and MessageLoop.Run, with Manager.Stop in finally. Existing configuration and mode paths and Manager/CLI test sources remain present. Missing startup-specific verification and the retained conditional diagnostic-read correction are localized gaps, not missing core foundations or replacement integration. No compilation, runtime or UI-test pass is asserted.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/blob/4bd84c235aa704b0a4477333219033074cbc0316/src/modules/awake/Awake/Program.cs#L90-L193",
-        "https://github.com/microsoft/PowerToys/blob/4bd84c235aa704b0a4477333219033074cbc0316/src/modules/awake/Awake/Core/Manager.cs",
-        "https://github.com/microsoft/PowerToys/blob/4bd84c235aa704b0a4477333219033074cbc0316/src/modules/awake/Awake.UnitTests/ManagerTests.cs",
-        "https://github.com/microsoft/PowerToys/blob/4bd84c235aa704b0a4477333219033074cbc0316/src/modules/awake/Awake.UITests/AwakeCliTests.cs"
+        "https://github.com/microsoft/PowerToys/blob/529c0248733df00fc765a1302f2033c3ca0276fb/src/modules/awake/Awake/Program.cs#L97-L198",
+        "https://github.com/microsoft/PowerToys/blob/529c0248733df00fc765a1302f2033c3ca0276fb/src/modules/awake/Awake/Core/Manager.cs#L112-L147",
+        "https://github.com/microsoft/PowerToys/blob/529c0248733df00fc765a1302f2033c3ca0276fb/src/modules/awake/Awake.UnitTests/ManagerTests.cs",
+        "https://github.com/microsoft/PowerToys/blob/529c0248733df00fc765a1302f2033c3ca0276fb/src/modules/awake/Awake.UITests/AwakeCliTests.cs"
       ],
       "needed": null
     },
     "volume": {
-      "score": null,
-      "rationale": "Full scope audited: zero executable public proposals, one retained UNVERIFIED native finding, two administrative automation notices and zero unresolved automatic defect roots/reviews/threads. The public-only empty proposal digest excludes the held finding and cannot bind a complete final bundle. Native compilation/runtime proof is still held; no synthetic public payload, prose substitute or final zero-count inference is made. Final volume remains pending independently of the completed source review.",
+      "score": 5,
+      "rationale": "Complete matching-head scope contains zero active canonical public proposals and one distinct concrete author-change draft retained in the assessed held scope. All submitted reviews, inline comments, nested threads and issue comments were read; the two bot roots are telemetry/intake process notices, not independent defect roots. Combined assessed volume is one, including the held draft rather than inferring zero from the public-only digest. This budget assessment does not make held feedback executable or authorize posting or approval.",
       "evidence": [
         "https://github.com/microsoft/PowerToys/pull/53222",
         "https://github.com/microsoft/PowerToys/pull/53222#issuecomment-8169769318",
         "https://github.com/microsoft/PowerToys/pull/53222#issuecomment-8169769650",
-        "https://github.com/microsoft/PowerToys/blob/4bd84c235aa704b0a4477333219033074cbc0316/src/modules/awake/Awake/Program.cs#L277-L285"
+        "https://github.com/microsoft/PowerToys/blob/529c0248733df00fc765a1302f2033c3ca0276fb/src/modules/awake/Awake/Program.cs#L282-L292"
       ],
       "needed": null
     }
   },
   "agreements": [],
-  "volume": null,
+  "volume": {
+    "raw_proposed": 0,
+    "distinct_new": 0,
+    "existing_unresolved_automatic": 0,
+    "combined": 1,
+    "proposals": [],
+    "existing_comments": [],
+    "held_proposals": [
+      {
+        "id": "awake-best-effort-os-diagnostics",
+        "body_sha256": "a08ea3e4da653dad9ced44e8ff7ed9e02d7b77e1ae8516704105ec20e83e6e37",
+        "decision": "new",
+        "reason": "concrete_author_change",
+        "duplicate_of": null
+      }
+    ],
+    "held_distinct_new": 1,
+    "held_scope_digest": "bab42843d1f8e48b0686181cb994afa3a097355baac0bfbb733ed358e29d554d"
+  },
   "number": 53222,
   "kind": "pr_assessment"
 }
