@@ -386640,8 +386640,19 @@ window.BOARD_INDEX = {
       "updated_at": "2027-01-01T11:10:48Z",
       "comments": 2,
       "assessment": {
-        "policy": "pr-readiness-v1",
-        "decision": "needs_revalidation"
+        "policy": "pr-readiness-v3",
+        "phase": "post_review",
+        "decision": "eligible",
+        "head_sha": "d2b2d4ded3add8187e5224875854f09b46ad2332",
+        "assessed_at": "2027-01-02T10:31:42.9302262+00:00",
+        "source_updated_at": "2027-01-01T11:10:48Z",
+        "scores": {
+          "feature_behavior": 4,
+          "architecture": 4,
+          "completeness": 4,
+          "volume": 5
+        },
+        "eligibility_scope": "standard"
       }
     },
     {
@@ -386683,8 +386694,19 @@ window.BOARD_INDEX = {
       "updated_at": "2027-01-01T11:10:48Z",
       "comments": 1,
       "assessment": {
-        "policy": "pr-readiness-v1",
-        "decision": "needs_revalidation"
+        "policy": "pr-readiness-v3",
+        "phase": "post_review",
+        "decision": "eligible",
+        "head_sha": "70dd081c45c1393b2b609b47d38b04b2c9a5163a",
+        "assessed_at": "2027-01-02T10:32:22.9011463+00:00",
+        "source_updated_at": "2027-01-01T11:10:48Z",
+        "scores": {
+          "feature_behavior": 4,
+          "architecture": 4,
+          "completeness": 4,
+          "volume": 5
+        },
+        "eligibility_scope": "standard"
       }
     },
     {
