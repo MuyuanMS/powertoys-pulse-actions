@@ -39,13 +39,27 @@
         "score": 94,
         "rationale": "Exact PowerShell signature and closed forwarding tests substantiate this nonblocking argument-contract clarification."
       }
+    },
+    {
+      "id": "private-parent-acl",
+      "kind": "inline",
+      "severity": "medium",
+      "path": ".github/skills/powertoys-verification/scripts/pt-powertoys-run.ps1",
+      "line": 587,
+      "side": "RIGHT",
+      "in_diff": true,
+      "body": "### Validate existing private-parent permissions\r\n\r\n**Severity:** `medium`\r\n\r\nAn existing private-store parent skips the ACL restriction applied to a newly created directory. A LocalAppData path and a no-link check do not establish its access rules, so a parent with an additional reader can pass this branch and give new backups unintended inherited read grants. Reject unexpected or unprotected rules and require inheritable caller FullControl rather than changing the permissions of an existing directory. Read only its DACL; no audit/SACL access is needed.\r\n\r\n```suggestion\n    } else {\r\n        $acl = [IO.FileSystemAclExtensions]::GetAccessControl([IO.DirectoryInfo]::new($privateParentDir), [Security.AccessControl.AccessControlSections]::Access)\r\n        $callerSid = [Security.Principal.WindowsIdentity]::GetCurrent().User.Value\r\n        $allowedSids = @($callerSid, 'S-1-5-18')\r\n        $hasCallerControl = $false\r\n        $fullControl = [Security.AccessControl.FileSystemRights]::FullControl\r\n        $childInheritance = [Security.AccessControl.InheritanceFlags]'ContainerInherit,ObjectInherit'\r\n        foreach ($rule in $acl.GetAccessRules($true, $true, [Security.Principal.SecurityIdentifier])) {\r\n            $sid = $rule.IdentityReference.Translate([Security.Principal.SecurityIdentifier]).Value\r\n            if ($rule.AccessControlType -ne 'Allow' -or $sid -notin $allowedSids) {\r\n                throw \"Private snapshot directory has unexpected access rules: $privateParentDir\"\r\n            }\r\n            if ($sid -eq $callerSid -and ($rule.FileSystemRights -band $fullControl) -eq $fullControl -and\r\n                ($rule.InheritanceFlags -band $childInheritance) -eq $childInheritance -and\r\n                $rule.PropagationFlags -eq 'None') {\r\n                $hasCallerControl = $true\r\n            }\r\n        }\r\n        if (-not $acl.AreAccessRulesProtected -or -not $hasCallerControl) {\r\n            throw \"Private snapshot directory requires protected, inheritable caller FullControl: $privateParentDir\"\r\n        }\r\n    }\n```",
+      "confidence": {
+        "score": 95,
+        "rationale": "Exact existing-parent branch and actual owned NTFS DACL/inheritance fixtures demonstrate the missing validation and the bounded rejection variant."
+      }
     }
   ],
   "actions": [
     {
       "id": "review-optional-contract-feedback",
       "type": "post_review",
-      "label": "Review optional contract clarifications",
+      "label": "Review supported contract feedback",
       "review": {
         "event": "COMMENT",
         "head_sha": "34a669b742a961eea0384125ae5b38bcc1cf482f",
@@ -53,7 +67,8 @@
         "pr": 53318,
         "comment_ids": [
           "result-delimiter-ambiguity",
-          "third-party-store-inventory"
+          "third-party-store-inventory",
+          "private-parent-acl"
         ]
       }
     }
@@ -69,7 +84,8 @@
       "minimal_ranges_reviewed": true,
       "applied_comment_ids": [
         "result-delimiter-ambiguity",
-        "third-party-store-inventory"
+        "third-party-store-inventory",
+        "private-parent-acl"
       ]
     },
     "line_ending_safety": {
@@ -77,7 +93,8 @@
       "result": "passed",
       "checked_comment_ids": [
         "result-delimiter-ambiguity",
-        "third-party-store-inventory"
+        "third-party-store-inventory",
+        "private-parent-acl"
       ],
       "files": [
         {
