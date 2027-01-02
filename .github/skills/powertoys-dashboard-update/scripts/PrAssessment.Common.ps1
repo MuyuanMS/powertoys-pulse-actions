@@ -1,6 +1,102 @@
 . (Join-Path $PSScriptRoot '..\..\powertoys-pr-review\scripts\PrReadiness.Common.ps1')
 . (Join-Path $PSScriptRoot 'ArtifactValidationReceipt.ps1')
 
+function Assert-PrAssessmentHeldScopeEvidence {
+    param([Parameter(Mandatory)]$Assessment, [Parameter(Mandatory)]$ReviewArtifact,
+        [string]$HeldScopeEvidencePath)
+    if (-not (Test-PrReadinessHeldScope $Assessment)) { return }
+    $r = $Assessment
+    if ($ReviewArtifact.kind -cne 'pr' -or $ReviewArtifact.number -ne $r.number -or
+        $ReviewArtifact.head_sha -cne $r.head_sha -or $ReviewArtifact.proposed_comments -isnot [Array]) {
+        throw 'Held companion verification requires the actual matching-head canonical review payload.'
+    }
+    if (-not $HeldScopeEvidencePath -or -not (Test-Path -LiteralPath $HeldScopeEvidencePath -PathType Leaf)) {
+        throw 'Held scope requires a retained private companion manifest.'
+    }
+    $manifestPath = (Resolve-Path -LiteralPath $HeldScopeEvidencePath).Path
+    $bytes = [IO.File]::ReadAllBytes($manifestPath)
+    $digest = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($bytes)).ToLowerInvariant()
+    if ($digest -cne $r.volume.held_scope_digest) { throw 'Held companion file SHA256 mismatch.' }
+    $utf8 = [Text.UTF8Encoding]::new($false, $true)
+    $m = $utf8.GetString($bytes).TrimStart([char]0xfeff) | ConvertFrom-Json -DateKind String
+    if (($m.schema_version -isnot [int] -and $m.schema_version -isnot [long]) -or $m.schema_version -ne 1 -or
+        $m.kind -cne 'pr_assessment_held_scope' -or
+        ($m.number -isnot [int] -and $m.number -isnot [long]) -or $m.number -ne $r.number -or $m.head_sha -cne $r.head_sha -or
+        $m.source_updated_at -cne $r.source_updated_at -or
+        $m.proposal_digest -cne $r.proposal_digest -or
+        $m.proposal_digest -cne (Get-PrReadinessProposalDigest $ReviewArtifact)) {
+        throw 'Held companion identity/head/context/canonical proposal digest mismatch.'
+    }
+    $shapeErrors = @(Get-PrReadinessHeldScopeErrors $r $ReviewArtifact)
+    if ($shapeErrors.Count) { throw ($shapeErrors -join '; ') }
+    $public = @($ReviewArtifact.proposed_comments | Where-Object {
+        $_ -and [string]$_.disposition -notin @('posted', 'withdrawn')
+    })
+    $held = @($r.volume.held_proposals)
+    $ids = @($public | ForEach-Object id) + @($held | ForEach-Object id)
+    if ($m.scope_complete -isnot [bool] -or -not $m.scope_complete -or
+        $m.scope_member_ids -isnot [Array] -or
+        @($m.scope_member_ids | Where-Object { $_ -isnot [string] -or [string]::IsNullOrWhiteSpace($_) }).Count -or
+        (($m.scope_member_ids | Sort-Object) -join "`n") -cne (($ids | Sort-Object) -join "`n") -or
+        $m.held_members -isnot [Array] -or $m.held_members.Count -ne $held.Count -or
+        ((@($m.held_members.id) | Sort-Object) -join "`n") -cne ((@($held.id) | Sort-Object) -join "`n")) {
+        throw 'Held companion requires a complete exact scope and unique held member count.'
+    }
+    $verifyEvidence = {
+        param($Evidence)
+        if ($Evidence -isnot [Array] -or -not $Evidence.Count) {
+            throw 'Held companion requires nonempty actual private evidence.'
+        }
+        foreach ($proof in $Evidence) {
+            if ($proof.path -isnot [string] -or [string]::IsNullOrWhiteSpace($proof.path) -or
+                $proof.sha256 -isnot [string] -or $proof.sha256 -cnotmatch '^[a-f0-9]{64}$') {
+                throw 'Held private evidence requires path and SHA256.'
+            }
+            $path = if ([IO.Path]::IsPathFullyQualified($proof.path)) { $proof.path } else {
+                Join-Path (Split-Path -Parent $manifestPath) $proof.path
+            }
+            if (-not (Test-Path -LiteralPath $path -PathType Leaf) -or
+                (Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash.ToLowerInvariant() -cne $proof.sha256) {
+                throw 'Held private evidence is missing or changed.'
+            }
+            if ((Resolve-Path -LiteralPath $path).Path -ieq $manifestPath) {
+                throw 'Held companion cannot be its own scope audit evidence.'
+            }
+        }
+    }
+    & $verifyEvidence $m.scope_audit_evidence
+    foreach ($p in $held) {
+        $member = @($m.held_members | Where-Object id -CEQ $p.id)[0]
+        if ($member.body -isnot [string] -or [string]::IsNullOrWhiteSpace($member.body) -or
+            $member.concrete_author_change -isnot [bool] -or -not $member.concrete_author_change) {
+            throw 'Held members must be concrete author changes, not operational-only diagnostics.'
+        }
+        $bodyDigest = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData(
+            $utf8.GetBytes($member.body))).ToLowerInvariant()
+        if ($member.body_sha256 -cne $p.body_sha256 -or $bodyDigest -cne $p.body_sha256) {
+            throw 'Held member raw UTF8 decoded body SHA256 mismatch.'
+        }
+        & $verifyEvidence $member.evidence
+    }
+    if ($m.atomic_groups -isnot [Array]) { throw 'Held companion requires explicit full atomic groups.' }
+    $scope = @($public) + @($held)
+    $groups = @($scope | Where-Object { $_.selection_group.atomic } | Group-Object { $_.selection_group.id })
+    if ($m.atomic_groups.Count -ne $groups.Count -or
+        @($m.atomic_groups.id | Sort-Object -Unique).Count -ne $m.atomic_groups.Count) {
+        throw 'Held companion atomic group count/identity mismatch.'
+    }
+    foreach ($g in $groups) {
+        $matches = @($m.atomic_groups | Where-Object id -CEQ $g.Name)
+        if ($matches.Count -ne 1 -or $matches[0].atomic -isnot [bool] -or -not $matches[0].atomic -or
+            $matches[0].member_ids -isnot [Array] -or
+            @($matches[0].member_ids | Where-Object { $_ -isnot [string] -or [string]::IsNullOrWhiteSpace($_) }).Count -or
+            (($matches[0].member_ids | Sort-Object) -join "`n") -cne (($g.Group.id | Sort-Object) -join "`n")) {
+            throw 'Held companion cannot omit or partially select a full atomic group.'
+        }
+    }
+    return $digest
+}
+
 function ConvertTo-PublicPrAssessment {
     param([Parameter(Mandatory)]$Assessment, [Parameter(Mandatory)][int]$Number)
     $result = ConvertTo-PublicPrReadiness $Assessment

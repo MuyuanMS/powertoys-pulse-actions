@@ -98,6 +98,115 @@ changed proposals invalidate final volume without erasing the other record.
 Keep worker/request history, review bodies/actions and review evidence timestamps
 untouched.
 
+### Private held author changes in final volume
+
+When an independently assessed, complete scope includes concrete author changes
+not present in the canonical review, retain them privately. Do not synthesize
+public proposed comments, posted automatic roots, review actions or review
+metadata. Canonical `raw_proposed`, `proposals` and `proposal_digest` still bind
+only actual unposted/unwithdrawn `proposed_comments`. Operator diagnostics do not
+consume volume.
+
+The optional **public-safe volume-only** extension is all-or-nothing:
+
+```json
+{
+  "held_proposals": [
+    {
+      "id": "held-1",
+      "body_sha256": "<lowercase SHA256 of the exact decoded body encoded as UTF8>",
+      "decision": "new",
+      "reason": "concrete_author_change",
+      "duplicate_of": null,
+      "selection_group": { "id": "whole-group", "atomic": true }
+    }
+  ],
+  "held_distinct_new": 1,
+  "held_scope_digest": "<lowercase SHA256 of immutable private manifest file bytes>"
+}
+```
+
+IDs and group IDs are 1–128 characters from `A-Z a-z 0-9 . _ : -`.
+`selection_group` is optional and contains only `id` and boolean `atomic`.
+For `new`, `reason` is exactly `concrete_author_change` and `duplicate_of` is
+null. For `duplicate`, `reason` is exactly `same_finding`; `duplicate_of` names
+a retained new public/held member or an existing upstream comment URL. No
+private body, path, request count, operational blocker or credential belongs in
+these records. Hash decoded bodies without trimming, newline conversion or
+Unicode normalization. The extension survives public projection; absent fields
+retain the old public shape and v1/v2/v3 semantics.
+
+`combined = distinct_new + held_distinct_new + existing_unresolved_automatic`.
+Four actual held author changes consume the full four-comment v3 budget, even
+with no public proposals. Actual public3+held4 is combined7, score3 and `hold`;
+public0+held4 is score4; public0+held1 and public1+held2 are score5. Count and
+preserve full atomic groups across the public/held boundary. These are advisory
+volume assessments, not review-quality certification or approval/native-posting
+authority. Held scopes do not authorize the localized public-feedback exception.
+
+Retain this complete **private** immutable companion schema:
+
+```json
+{
+  "schema_version": 1,
+  "kind": "pr_assessment_held_scope",
+  "number": 123,
+  "head_sha": "<exact assessed head>",
+  "source_updated_at": "<exact assessed live context>",
+  "proposal_digest": "<actual canonical proposal digest>",
+  "scope_complete": true,
+  "scope_member_ids": ["public-1", "held-1"],
+  "scope_audit_evidence": [
+    { "path": "<retained original full-scope audit input>", "sha256": "<actual file SHA256>" }
+  ],
+  "held_members": [
+    {
+      "id": "held-1",
+      "body": "<exact private concrete-author-change body>",
+      "body_sha256": "<same decoded-body SHA256 as public held row>",
+      "concrete_author_change": true,
+      "evidence": [
+        { "path": "<actual retained private handoff/evidence>", "sha256": "<actual file SHA256>" }
+      ]
+    }
+  ],
+  "atomic_groups": [
+    { "id": "whole-group", "atomic": true, "member_ids": ["public-1", "held-1"] }
+  ]
+}
+```
+
+`scope_member_ids` lists each actual canonical public and held member exactly
+once, including duplicate decisions. `held_members` lists each held member
+exactly once; `atomic_groups` lists every full atomic group, including its
+public members, or is an explicit empty array. Scope audit and per-member
+evidence arrays must be nonempty and bind existing files with current hashes.
+Evidence paths may be absolute or relative to the companion manifest directory.
+The manifest cannot be its own audit input. Extra private audit information may
+remain in the manifest; none is projected into public data.
+
+Build manifests from the retained original complete handoffs, not from the
+public projection or an incomplete member list. If a member, original scope
+audit, full atomic group, concrete-change determination or current evidence
+file is unavailable, retain pending volume; do not fabricate completeness.
+Serialize the manifest once outside public data, hash its actual bytes, then
+set `held_scope_digest`. Never rewrite that manifest under its existing digest;
+a changed head, context, body or evidence needs a new audit and manifest.
+
+`Set-PrAssessment.ps1` takes `-HeldScopeEvidencePath <private-manifest>`.
+`Test-PrAssessment.ps1`, root `Publish-ScopedAssessmentData.ps1`, and
+`Invoke-ScopedAssessmentDataGeneration` in root `Emit.Assessments.ps1` take
+`-HeldScopeEvidencePaths @{ '123' = '<private-manifest>' }` (string number keys).
+Use the normal explicit numbers, live metadata and actual review dashboard.
+The strict receipt adds only each held record's actually verified
+`held_scope_digest`; legacy receipt records are unchanged. The public schema
+validators and site summaries are shape-only and claim no private verification.
+Constructors, strict receipts and scoped publication require companion proof,
+including `-ValidateOnly` and publication without a receipt. The publisher
+independently rereads the manifest and evidence before writing; a passed receipt
+or caller flag cannot replace proof. Missing/mutated evidence, identity,
+canonical digest, count, body hash or atomic-group mismatches fail before writes.
+
 Pre-review scores can publish immediately with pending volume. After cloud
 drafting/reuse, queue final volume against its actual proposals and all live
 unresolved automatic roots. A cloud-review result can publish first with absent

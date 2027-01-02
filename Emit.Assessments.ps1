@@ -9,6 +9,7 @@ function Invoke-ScopedAssessmentDataGeneration {
         [Parameter(Mandatory)][string]$LiveMetadataPath,
         [string]$ValidationReceiptPath,
         [string]$FinalityWithdrawalReceiptPath,
+        [hashtable]$HeldScopeEvidencePaths = @{},
         [switch]$IncludeCmdPal,
         [switch]$ValidateOnly
     )
@@ -41,6 +42,7 @@ function Invoke-ScopedAssessmentDataGeneration {
     }
     $originals = [ordered]@{}
     $outputs = [ordered]@{}
+    $heldChecks = @{}
     $written = [Collections.Generic.List[string]]::new()
     $readOriginal = {
         param([string]$Path)
@@ -98,12 +100,21 @@ function Invoke-ScopedAssessmentDataGeneration {
         }
         $errors = @(Get-PrAssessmentErrors $r -ReviewArtifact $review -LiveMetadata $metadata[0])
         if ($errors.Count) { throw "Assessment $number invalid: $($errors -join '; ')" }
+        if (Test-PrReadinessHeldScope $r) {
+            $heldDigest = Assert-PrAssessmentHeldScopeEvidence $r $review `
+                -HeldScopeEvidencePath $HeldScopeEvidencePaths[[string]$number]
+            $heldChecks[[string]$number] = @{ Assessment = $r; ReviewArtifact = $review
+                HeldScopeEvidencePath = $HeldScopeEvidencePaths[[string]$number] }
+        }
         if ($ValidationReceiptPath) {
             $records = @($receipt.assessments | Where-Object number -EQ $number)
             if ($records.Count -ne 1 -or $records[0].kind -cne 'pr_assessment' -or
                 $records[0].head_sha -cne $r.head_sha -or $records[0].source_updated_at -cne $r.source_updated_at -or
                 $records[0].content_sha256 -cne (Get-ArtifactContentDigest $r)) {
                 throw "Assessment $number does not match its validation receipt."
+            }
+            if ((Test-PrReadinessHeldScope $r) -and $records[0].held_scope_digest -cne $heldDigest) {
+                throw "Assessment $number does not match its verified held receipt digest."
             }
         }
         $target = Join-Path $data "assessments\$number.json"
@@ -150,6 +161,9 @@ function Invoke-ScopedAssessmentDataGeneration {
             if ([Convert]::ToBase64String(@($current)) -cne [Convert]::ToBase64String(@($originals[$path]))) {
                 throw 'Publication baseline changed; retry with fresh validation.'
             }
+        }
+        foreach ($check in $heldChecks.Values) {
+            Assert-PrAssessmentHeldScopeEvidence @check | Out-Null
         }
         if ($ValidateOnly) {
             return [pscustomobject]@{ numbers = $Numbers; validated_only = $true; changed_files = @() }

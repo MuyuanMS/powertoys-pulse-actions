@@ -59,6 +59,17 @@ review introductions, not a way to disguise a substantive finding. Completion:
 `adjudicated`, `converged`, `request_cap`, `cloud_unavailable`. Local method is
 `local_single_pass` and needs `coverage_evidence` and `cloud_unavailable`.
 These are reviewed judgments, not proof merely because fields are filled.
+An independently source-supported author change may honestly use
+`method: focused_source` with `completion_reason: adjudicated`; do not invent
+a cloud review or technical refusal. It requires nonempty final findings,
+`coverage_evidence`, and a private `coverage_evidence_path` with its actual
+`coverage_evidence_sha256`. That immutable JSON has `schema_version: 1`,
+`kind: focused_author_changes`, the pinned `head_sha`, a `findings` array of
+exact IDs and `Get-FindingBodyHash` values, and nonempty retained
+`evidence: [{path, sha256}]`. All files and final bodies are reverified.
+This method never authorizes an empty/clean approval, convergence, another cloud
+request, or replacing missing compiler/runtime proof with prose. Existing
+literal, atomic-group, command-receipt and claim-appropriate checks still apply.
 Every execution claim must cite observed results; remove false claims, not
 required validation. A prose rewrite needs renewed adjudication/body hash,
 but unchanged literal code can reuse its valid receipt.

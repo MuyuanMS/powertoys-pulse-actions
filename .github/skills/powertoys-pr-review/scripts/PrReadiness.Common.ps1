@@ -8,6 +8,70 @@ function Get-PrReadinessProposalDigest {
     return [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($bytes)).ToLowerInvariant()
 }
 
+function Test-PrReadinessHeldScope {
+    param($Readiness)
+    return @('held_proposals', 'held_distinct_new', 'held_scope_digest' | Where-Object {
+        $null -ne $Readiness.volume -and
+        $(if ($Readiness.volume -is [Collections.IDictionary]) { $Readiness.volume.Contains($_) }
+            else { $null -ne $Readiness.volume.PSObject.Properties[$_] })
+    }).Count -gt 0
+}
+
+function Get-PrReadinessHeldScopeErrors {
+    param([Parameter(Mandatory)]$Readiness, [Parameter(Mandatory)]$Artifact)
+    if (-not (Test-PrReadinessHeldScope $Readiness)) { return }
+    $v = $Readiness.volume
+    if ($Readiness.phase -cne 'post_review' -or $v.held_proposals -isnot [Array] -or
+        -not $v.held_proposals.Count -or
+        ($v.held_distinct_new -isnot [int] -and $v.held_distinct_new -isnot [long]) -or
+        $v.held_distinct_new -ne @($v.held_proposals | Where-Object decision -CEQ 'new').Count -or
+        $v.held_scope_digest -isnot [string] -or $v.held_scope_digest -cnotmatch '^[a-f0-9]{64}$') {
+        'Held scope requires final explicit members, derived distinct count and immutable SHA256 digest.'
+    }
+    $public = @($Artifact.proposed_comments | Where-Object { $_ -and [string]$_.disposition -notin @('posted', 'withdrawn') })
+    $allIds = @($public | ForEach-Object id) + @($v.held_proposals | ForEach-Object id)
+    if (@($allIds | Sort-Object -Unique).Count -ne $allIds.Count) {
+        'Held and canonical proposal IDs must be globally unique.'
+    }
+    foreach ($p in @($v.held_proposals)) {
+        if ($p.id -isnot [string] -or $p.id -cnotmatch '^[a-zA-Z0-9._:-]{1,128}$' -or
+            $p.body_sha256 -isnot [string] -or $p.body_sha256 -cnotmatch '^[a-f0-9]{64}$' -or
+            $p.decision -cnotin @('new', 'duplicate') -or
+            ($p.decision -ceq 'new' -and ($p.reason -cne 'concrete_author_change' -or $null -ne $p.duplicate_of)) -or
+            ($p.decision -ceq 'duplicate' -and $p.reason -cne 'same_finding')) {
+            'Held members require safe IDs, body hashes and concrete_author_change/same_finding decisions.'
+        }
+        if (@($p.PSObject.Properties.Name | Where-Object {
+            $_ -cnotin @('id', 'body_sha256', 'decision', 'reason', 'duplicate_of', 'selection_group')
+        }).Count) { 'Held members must contain only public-safe scope fields.' }
+        if ($p.decision -ceq 'duplicate' -and
+            @(@($v.proposals) + @($v.held_proposals) | Where-Object {
+                $_.id -ceq $p.duplicate_of -and $_.decision -ceq 'new'
+            }).Count -ne 1 -and
+            [string]$p.duplicate_of -notmatch '^https://github\.com/microsoft/PowerToys/pull/\d+#(?:discussion_r|pullrequestreview-|issuecomment-)\d+$') {
+            'Held duplicate must identify a retained new member or existing public comment.'
+        }
+        if ($null -ne $p.selection_group -and
+            ($p.selection_group.id -isnot [string] -or $p.selection_group.id -cnotmatch '^[a-zA-Z0-9._:-]{1,128}$' -or
+            $p.selection_group.atomic -isnot [bool] -or
+            @($p.selection_group.PSObject.Properties.Name | Where-Object { $_ -cnotin @('id', 'atomic') }).Count)) {
+            'Held selection_group requires only a safe ID and boolean atomic.'
+        }
+    }
+    foreach ($group in @(@($public) + @($v.held_proposals) | Where-Object { $_.selection_group.atomic } |
+        Group-Object { $_.selection_group.id })) {
+        if (@(@($public) + @($v.held_proposals) | Where-Object {
+            $_.selection_group.id -ceq $group.Name -and $_.selection_group.atomic -ne $true
+        }).Count) { 'Held scope cannot mix atomic and non-atomic members in the same group.' }
+        $decisions = @(@($v.proposals) + @($v.held_proposals) | Where-Object { $_.id -in $group.Group.id } |
+            Select-Object -ExpandProperty decision -Unique)
+        if ($decisions.Count -ne 1) { "Readiness cannot partially select atomic group $($group.Name)." }
+    }
+    if ($null -ne $Readiness.feedback_scope) {
+        'Held scope does not authorize the localized public feedback exception.'
+    }
+}
+
 function Get-PrReadinessFeedbackScopeErrors {
     param([Parameter(Mandatory)]$Readiness)
     $r = $Readiness
@@ -67,7 +131,7 @@ function Get-PrReadinessDecision {
     if ($Readiness.phase -eq 'preflight') { return 'awaiting_review' }
     $volumeMinimum = if ($Readiness.policy -ceq 'pr-readiness-v2') { 3 } else { 4 }
     if ($Readiness.dimensions.volume.score -lt $volumeMinimum) { return 'hold' }
-    if ($Readiness.volume.distinct_new -eq 0) { return 'nothing_to_post' }
+    if (($Readiness.volume.distinct_new + $Readiness.volume.held_distinct_new) -eq 0) { return 'nothing_to_post' }
     return 'eligible'
 }
 
@@ -131,6 +195,7 @@ function Get-PrReadinessErrors {
     if ($r.phase -eq 'preflight') {
         if ($null -ne $v -or $r.proposal_digest) { 'Preflight cannot claim final volume or a validated proposal bundle.' }
     } elseif ($r.phase -eq 'post_review') {
+        Get-PrReadinessHeldScopeErrors $r $Artifact
         $proposals = @($Artifact.proposed_comments | Where-Object { $_ -and [string]$_.disposition -notin @('posted', 'withdrawn') })
         if (@($proposals.id | Select-Object -Unique).Count -ne $proposals.Count) { 'Readiness proposal IDs must be unique.' }
         foreach ($name in @('raw_proposed', 'distinct_new', 'existing_unresolved_automatic', 'combined')) {
@@ -160,7 +225,8 @@ function Get-PrReadinessErrors {
         }
         if ($v.distinct_new -ne @($v.proposals | Where-Object decision -eq 'new').Count -or
             $v.existing_unresolved_automatic -ne @($v.existing_comments).Count -or
-            $v.combined -ne ($v.distinct_new + $v.existing_unresolved_automatic)) {
+            $v.combined -ne ($v.distinct_new + $v.existing_unresolved_automatic +
+                $(if (Test-PrReadinessHeldScope $r) { $v.held_distinct_new } else { 0 }))) {
             'Readiness volume counts do not match decisions and existing comments.'
         }
         $identities = @{}
@@ -251,7 +317,7 @@ function ConvertTo-PublicPrReadiness {
     }
     $result.volume = if ($null -eq $Readiness.volume) { $null } else {
         $v = $Readiness.volume
-        [ordered]@{
+        $volume = [ordered]@{
             raw_proposed = $v.raw_proposed; distinct_new = $v.distinct_new
             existing_unresolved_automatic = $v.existing_unresolved_automatic; combined = $v.combined
             proposals = @($v.proposals | ForEach-Object {
@@ -263,6 +329,19 @@ function ConvertTo-PublicPrReadiness {
                 [pscustomobject]$entry
             })
         }
+        if (Test-PrReadinessHeldScope $Readiness) {
+            $volume.held_proposals = @($v.held_proposals | ForEach-Object {
+                $entry = [ordered]@{ id = $_.id; body_sha256 = $_.body_sha256; decision = $_.decision
+                    reason = $_.reason; duplicate_of = $_.duplicate_of }
+                if ($null -ne $_.selection_group) {
+                    $entry.selection_group = [pscustomobject]@{ id = $_.selection_group.id; atomic = $_.selection_group.atomic }
+                }
+                [pscustomobject]$entry
+            })
+            $volume.held_distinct_new = $v.held_distinct_new
+            $volume.held_scope_digest = $v.held_scope_digest
+        }
+        $volume
     }
     return [pscustomobject]$result
 }
