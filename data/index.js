@@ -390385,6 +390385,20 @@ window.BOARD_INDEX = {
       "comments": 0
     },
     {
+      "track": null,
+      "stage": null,
+      "owes": "us",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": false,
+      "agent_status": "none",
+      "issue_type": null,
+      "proposed_open": 0,
+      "primary_action": null,
+      "priority": null,
+      "review_decision": null,
+      "ci_state": null,
+      "merge_state": null,
       "id": "pr-53378",
       "kind": "pr",
       "number": 53378,
@@ -390396,27 +390410,13 @@ window.BOARD_INDEX = {
       "is_community": false,
       "mine": false,
       "is_cmdpal": false,
-      "track": null,
-      "stage": null,
-      "owes": "us",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": false,
-      "agent_status": "none",
-      "issue_type": null,
-      "proposed_open": 0,
-      "primary_action": null,
       "labels": [
         "Ready for review"
       ],
       "assignees": [],
       "created_at": "2027-01-02T11:59:06Z",
-      "updated_at": "2027-01-02T11:59:29Z",
-      "comments": 1,
-      "priority": null,
-      "review_decision": null,
-      "ci_state": null,
-      "merge_state": null
+      "updated_at": "2027-01-02T13:12:09Z",
+      "comments": 1
     }
   ],
   "investigation_numbers": [
@@ -390615,5 +390615,5 @@ window.BOARD_INDEX = {
     53371,
     53370
   ],
-  "pr_inventory_updated_at": "2027-01-02T12:09:28.4832590+00:00"
+  "pr_inventory_updated_at": "2027-01-02T13:14:21.3576595+00:00"
 };
