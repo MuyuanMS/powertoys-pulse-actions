@@ -1,0 +1,96 @@
+{
+  "number": 53318,
+  "kind": "pr",
+  "title": "docs(skills): add PowerToys Run verification profile, checklist, and helper",
+  "url": "https://github.com/microsoft/PowerToys/pull/53318",
+  "track": "review",
+  "stage": "review_drafted",
+  "owes": "us",
+  "pending_author": false,
+  "generated_at": "2027-01-02T02:53:09.7716747+00:00",
+  "evaluated_at": "2027-01-02T02:40:04.0695347Z",
+  "source_updated_at": "2027-01-01T10:17:43Z",
+  "head_sha": "34a669b742a961eea0384125ae5b38bcc1cf482f",
+  "proposed_comments": [
+    {
+      "id": "result-delimiter-ambiguity",
+      "kind": "inline",
+      "severity": "low",
+      "path": ".github/skills/powertoys-verification/scripts/pt-powertoys-run.ps1",
+      "line": 238,
+      "side": "RIGHT",
+      "in_diff": true,
+      "body": "### Preserve ambiguous result text\r\n\r\n**Severity:** `low`\r\n\r\nNonblocking: a supplied result name such as `echo \"a : b\" : Run command` is split at the first ` : `, so `Title` and `SubTitle` cannot distinguish a delimiter inside the title. Although `Name` preserves the original accessibility text, exposing the already suffix-stripped text and an ambiguity flag lets callers avoid treating partial fields as definitive without duplicating suffix removal. This changes only PowerShell observation fields.\r\n\r\n```suggestion\r\n            RawText  = $withoutSuffix\r\n            HasMultipleDelimiters = ([regex]::Matches($withoutSuffix, ' : ').Count -gt 1)\r\n            Title    = $title\r\n```",
+      "confidence": {
+        "score": 94,
+        "rationale": "Closed exact-function JSON fixture demonstrates ambiguous splitting; added metadata is independently exercised."
+      }
+    },
+    {
+      "id": "third-party-store-inventory",
+      "kind": "inline",
+      "severity": "low",
+      "path": ".github/skills/powertoys-verification/references/modules/powertoys-run.md",
+      "line": 127,
+      "side": "RIGHT",
+      "in_diff": true,
+      "body": "### Document explicit ownership overrides\r\n\r\n**Severity:** `low`\r\n\r\nNonblocking: the default rollback ownership list names built-in stores, while the helper already accepts and forwards explicit ownership arrays. Document that callers can supply additional attributable paths and directories, and that these arrays replace the defaults. This clarifies the PowerShell argument contract; it does not assume any installed plugin writes a particular store or certify actual file restoration.\r\n\r\n```suggestion\r\n- For stores outside the default ownership allow-list, pass explicitly attributable `-OwnedRelativePaths` and `-OwnedRelativeDirectories` to `Restore-PtPowerToysRunFileSnapshots`; these replace the defaults and are forwarded to `Restore-PtDirectorySnapshot`. Snapshot capture alone does not authorize ownership of additional paths.\r\n- `Wait-PtPowerToysRunReady` polls for the current-PID WPF `HwndWrapper[PowerToys.PowerLauncher;;*` HWND and the latest `Set HotKey()` completion line (`Registered global hotkey` or `Using the Centralized Keyboard Hook for the HotKey.`) after `Starting PowerToys Run with PID=<pid>(?!\\d)` in launcher logs from `StartTime.Date` onward; non-transient probe/runner errors propagate.\r\n```",
+      "confidence": {
+        "score": 94,
+        "rationale": "Exact PowerShell signature and closed forwarding tests substantiate this nonblocking argument-contract clarification."
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "review-optional-contract-feedback",
+      "type": "post_review",
+      "label": "Review optional contract clarifications",
+      "review": {
+        "event": "COMMENT",
+        "head_sha": "34a669b742a961eea0384125ae5b38bcc1cf482f",
+        "repository": "microsoft/PowerToys",
+        "pr": 53318,
+        "comment_ids": [
+          "result-delimiter-ambiguity",
+          "third-party-store-inventory"
+        ]
+      }
+    }
+  ],
+  "freshness": {
+    "queued_at": "2027-01-02T02:40:04.0695347Z",
+    "checkpoint_at": "2027-01-02T02:40:04.0695347Z"
+  },
+  "validation": {
+    "suggestion_patch": {
+      "head_sha": "34a669b742a961eea0384125ae5b38bcc1cf482f",
+      "result": "passed",
+      "minimal_ranges_reviewed": true,
+      "applied_comment_ids": [
+        "result-delimiter-ambiguity",
+        "third-party-store-inventory"
+      ]
+    },
+    "line_ending_safety": {
+      "head_sha": "34a669b742a961eea0384125ae5b38bcc1cf482f",
+      "result": "passed",
+      "checked_comment_ids": [
+        "result-delimiter-ambiguity",
+        "third-party-store-inventory"
+      ],
+      "files": [
+        {
+          "path": ".github/skills/powertoys-verification/references/modules/powertoys-run.md",
+          "result": "passed",
+          "line_endings": "lf"
+        },
+        {
+          "path": ".github/skills/powertoys-verification/scripts/pt-powertoys-run.ps1",
+          "result": "passed",
+          "line_endings": "lf"
+        }
+      ]
+    }
+  }
+}

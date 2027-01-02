@@ -89,7 +89,7 @@ window.BOARD_INDEX = {
     "open_prs": 349,
     "open_issues": 11322,
     "community": 10464,
-    "artifacts": 532,
+    "artifacts": 534,
     "assessments": 182
   },
   "impact": {
@@ -631,7 +631,9 @@ window.BOARD_INDEX = {
     53328,
     53329,
     53331,
-    53366
+    53366,
+    53318,
+    53337
   ],
   "items": [
     {
@@ -388899,16 +388901,7 @@ window.BOARD_INDEX = {
       }
     },
     {
-      "track": null,
-      "stage": null,
-      "owes": "us",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": false,
-      "agent_status": "none",
       "issue_type": null,
-      "proposed_open": 0,
-      "primary_action": null,
       "priority": null,
       "review_decision": null,
       "ci_state": null,
@@ -388917,20 +388910,32 @@ window.BOARD_INDEX = {
       "kind": "pr",
       "number": 53318,
       "url": "https://github.com/microsoft/PowerToys/pull/53318",
-      "title": "docs(skills): add PowerToys Run verification profile, checklist, and helper",
       "author": "LegendaryBlair",
       "state": "open",
-      "is_draft": false,
       "is_community": false,
       "mine": false,
       "is_cmdpal": false,
+      "assignees": [],
+      "created_at": "2026-12-31T08:57:51Z",
+      "comments": 1,
+      "track": "review",
+      "stage": "review_drafted",
+      "owes": "us",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": true,
+      "agent_status": "review",
+      "title": "docs(skills): add PowerToys Run verification profile, checklist, and helper",
+      "updated_at": "2027-01-01T10:17:43Z",
+      "is_draft": false,
       "labels": [
         "Ready for review"
       ],
-      "assignees": [],
-      "created_at": "2026-12-31T08:57:51Z",
-      "updated_at": "2027-01-01T10:17:43Z",
-      "comments": 1,
+      "proposed_open": 2,
+      "primary_action": {
+        "type": "post_review",
+        "label": "Review optional contract clarifications"
+      },
       "assessment": {
         "policy": "pr-readiness-v3",
         "phase": "preflight",
@@ -389711,16 +389716,7 @@ window.BOARD_INDEX = {
       }
     },
     {
-      "track": null,
-      "stage": null,
-      "owes": "us",
-      "pending_author": false,
-      "waiting_since": null,
-      "has_artifact": false,
-      "agent_status": "none",
       "issue_type": null,
-      "proposed_open": 0,
-      "primary_action": null,
       "priority": null,
       "review_decision": null,
       "ci_state": null,
@@ -389729,22 +389725,34 @@ window.BOARD_INDEX = {
       "kind": "pr",
       "number": 53337,
       "url": "https://github.com/microsoft/PowerToys/pull/53337",
-      "title": "Build(deps): Bump actions/checkout from 4.2.2 to 7.0.1",
       "author": "dependabot",
       "state": "open",
-      "is_draft": false,
       "is_community": true,
       "mine": false,
       "is_cmdpal": false,
+      "assignees": [],
+      "created_at": "2027-01-01T09:09:43Z",
+      "comments": 4,
+      "track": "review",
+      "stage": "review_drafted",
+      "owes": "us",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": true,
+      "agent_status": "review",
+      "title": "Build(deps): Bump actions/checkout from 4.2.2 to 7.0.1",
+      "updated_at": "2027-01-01T23:24:02Z",
+      "is_draft": false,
       "labels": [
         "dependencies",
         "github_actions",
         "Ready for review"
       ],
-      "assignees": [],
-      "created_at": "2027-01-01T09:09:43Z",
-      "updated_at": "2027-01-01T23:24:02Z",
-      "comments": 4,
+      "proposed_open": 1,
+      "primary_action": {
+        "type": "post_review",
+        "label": "Post optional source-consistency comment"
+      },
       "assessment": {
         "policy": "pr-readiness-v3",
         "phase": "preflight",
