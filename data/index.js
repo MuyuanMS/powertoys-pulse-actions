@@ -388089,8 +388089,19 @@ window.BOARD_INDEX = {
         "label": "Post optional CLI diagnostic feedback"
       },
       "assessment": {
-        "policy": "pr-readiness-v1",
-        "decision": "needs_revalidation"
+        "policy": "pr-readiness-v3",
+        "phase": "post_review",
+        "decision": "eligible",
+        "head_sha": "77eba2a7ec99208cf7279aa4ba8532d7c9dc69f2",
+        "assessed_at": "2027-01-02T02:39:13.2165528+00:00",
+        "source_updated_at": "2027-01-01T11:10:48Z",
+        "scores": {
+          "feature_behavior": 4,
+          "architecture": 4,
+          "completeness": 4,
+          "volume": 5
+        },
+        "eligibility_scope": "standard"
       }
     },
     {
