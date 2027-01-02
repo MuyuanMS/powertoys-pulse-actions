@@ -86,7 +86,7 @@ window.BOARD_INDEX = {
   },
   "counts": {
     "investigations": 8,
-    "open_prs": 352,
+    "open_prs": 353,
     "open_issues": 11322,
     "community": 10464,
     "artifacts": 539,
@@ -390348,6 +390348,20 @@ window.BOARD_INDEX = {
       }
     },
     {
+      "track": null,
+      "stage": null,
+      "owes": "us",
+      "pending_author": false,
+      "waiting_since": null,
+      "has_artifact": false,
+      "agent_status": "none",
+      "issue_type": null,
+      "proposed_open": 0,
+      "primary_action": null,
+      "priority": null,
+      "review_decision": null,
+      "ci_state": null,
+      "merge_state": null,
       "id": "pr-53377",
       "kind": "pr",
       "number": 53377,
@@ -390359,6 +390373,29 @@ window.BOARD_INDEX = {
       "is_community": false,
       "mine": false,
       "is_cmdpal": true,
+      "labels": [
+        "Product-Shortcut Guide",
+        "Product-Mouse Utilities",
+        "Product-Command Palette",
+        "Product-Mouse Highlighter"
+      ],
+      "assignees": [],
+      "created_at": "2027-01-02T09:32:47Z",
+      "updated_at": "2027-01-02T09:33:04Z",
+      "comments": 0
+    },
+    {
+      "id": "pr-53378",
+      "kind": "pr",
+      "number": 53378,
+      "url": "https://github.com/microsoft/PowerToys/pull/53378",
+      "title": "docs(skills): add Mouse Without Borders verification profile, checklist, and helper",
+      "author": "LegendaryBlair",
+      "state": "open",
+      "is_draft": false,
+      "is_community": false,
+      "mine": false,
+      "is_cmdpal": false,
       "track": null,
       "stage": null,
       "owes": "us",
@@ -390370,15 +390407,12 @@ window.BOARD_INDEX = {
       "proposed_open": 0,
       "primary_action": null,
       "labels": [
-        "Product-Shortcut Guide",
-        "Product-Mouse Utilities",
-        "Product-Command Palette",
-        "Product-Mouse Highlighter"
+        "Ready for review"
       ],
       "assignees": [],
-      "created_at": "2027-01-02T09:32:47Z",
-      "updated_at": "2027-01-02T09:33:04Z",
-      "comments": 0,
+      "created_at": "2027-01-02T11:59:06Z",
+      "updated_at": "2027-01-02T11:59:29Z",
+      "comments": 1,
       "priority": null,
       "review_decision": null,
       "ci_state": null,
@@ -390395,7 +390429,6 @@ window.BOARD_INDEX = {
     53004,
     53007
   ],
-  "pr_inventory_updated_at": "2027-01-02T10:00:36.5920818+00:00",
   "assessment_numbers": [
     52951,
     52935,
@@ -390581,5 +390614,6 @@ window.BOARD_INDEX = {
     53337,
     53371,
     53370
-  ]
+  ],
+  "pr_inventory_updated_at": "2027-01-02T12:09:28.4832590+00:00"
 };
