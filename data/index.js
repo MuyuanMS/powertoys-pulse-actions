@@ -387866,8 +387866,19 @@ window.BOARD_INDEX = {
       "updated_at": "2027-01-01T11:11:12Z",
       "comments": 0,
       "assessment": {
-        "policy": "pr-readiness-v1",
-        "decision": "needs_revalidation"
+        "policy": "pr-readiness-v3",
+        "phase": "post_review",
+        "decision": "eligible",
+        "head_sha": "91589dfeea9513b417877de037fd6091b6380898",
+        "assessed_at": "2027-01-02T08:47:17.0277508+00:00",
+        "source_updated_at": "2027-01-01T11:11:12Z",
+        "scores": {
+          "feature_behavior": 4,
+          "architecture": 5,
+          "completeness": 4,
+          "volume": 5
+        },
+        "eligibility_scope": "standard"
       }
     },
     {
