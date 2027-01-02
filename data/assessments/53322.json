@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "policy": "pr-readiness-v3",
+  "phase": "preflight",
+  "head_sha": "8463a024a87f446b85bb31efb3ab6cacf830b25d",
+  "assessed_at": "2027-01-02T01:49:33.0853890+00:00",
+  "source_updated_at": "2027-01-01T15:02:25Z",
+  "decision": "awaiting_review",
+  "maintainer_summary": null,
+  "dimensions": {
+    "feature_behavior": {
+      "score": 4,
+      "rationale": "Optimizes the established fuzzy-search behavior rather than adding a new product policy. The parent already defines query trimming, case/accent comparison, word-boundary and contiguous bonuses, precision filtering and first-winner ties. The implementation retains that scoring contract and the existing highlight API; Settings uses only the prepared filtered score with the unchanged description weight and cancellation path. Exact equivalence, culture edge cases and timing claims remain normal claim-specific review details, not an unresolved direction decision.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/blob/997649d1a9a3b01f0bad83d4f06e0de38f2cd53b/src/common/Common.Search/FuzzSearch/StringMatcher.cs#L27-L176",
+        "https://github.com/microsoft/PowerToys/blob/8463a024a87f446b85bb31efb3ab6cacf830b25d/src/common/Common.Search/FuzzSearch/StringMatcher.cs#L16-L94",
+        "https://github.com/microsoft/PowerToys/blob/8463a024a87f446b85bb31efb3ab6cacf830b25d/src/settings-ui/Settings.UI/Services/SearchIndexService.cs#L205-L267",
+        "https://github.com/microsoft/PowerToys/pull/53322"
+      ],
+      "needed": null
+    },
+    "architecture": {
+      "score": 4,
+      "rationale": "Keeps fuzzy matching in Common.Search and Settings index normalization, parallel evaluation, caching and result ordering in the existing service. Prepared immutable query data and per-call scan state provide a score-only convenience API; existing Shortcut Guide and PowerToys fallback callers retain FuzzyMatch and its result/precision contract. This is a bounded shared-library optimization, not a new process, ownership, dependency or persistence boundary requiring architectural direction approval.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/blob/8463a024a87f446b85bb31efb3ab6cacf830b25d/src/common/Common.Search/FuzzSearch/StringMatcher.cs#L30-L45",
+        "https://github.com/microsoft/PowerToys/blob/8463a024a87f446b85bb31efb3ab6cacf830b25d/src/common/Common.Search/FuzzSearch/StringMatcher.cs#L186-L218",
+        "https://github.com/microsoft/PowerToys/blob/8463a024a87f446b85bb31efb3ab6cacf830b25d/src/modules/ShortcutGuide/ShortcutGuide.Ui/Helpers/ShortcutSearchMatcher.cs#L161-L176",
+        "https://github.com/microsoft/PowerToys/blob/8463a024a87f446b85bb31efb3ab6cacf830b25d/src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.PowerToys/Helpers/PowerToysFallbackResultSource.cs#L32-L71",
+        "https://github.com/microsoft/PowerToys/blob/8463a024a87f446b85bb31efb3ab6cacf830b25d/src/common/Common.Search/Common.Search.csproj"
+      ],
+      "needed": null
+    },
+    "completeness": {
+      "score": 4,
+      "rationale": "The core optimization and consumer integration are implemented, not scaffold: query preparation, redundant-start skipping, winning-highlight replay, shared score filtering and Settings scorer reuse are present. Existing tests remain and focused tests cover zero-score completion, ties, highlight relocation, accent comparison, scorer reuse/concurrency, captured options, weighted ranking and pre-cancellation. The author reports performance/differential checks and acknowledges pre-existing parallel tie nondeterminism; those reports are not independent validation. Remaining correctness/performance checks are localized review work; absence of worker build/UI execution does not establish missing foundations.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/blob/8463a024a87f446b85bb31efb3ab6cacf830b25d/src/common/Common.Search/FuzzSearch/StringMatcher.cs#L45-L218",
+        "https://github.com/microsoft/PowerToys/blob/8463a024a87f446b85bb31efb3ab6cacf830b25d/src/common/Common.Search/FuzzSearch/MatchResult.cs#L34-L70",
+        "https://github.com/microsoft/PowerToys/blob/8463a024a87f446b85bb31efb3ab6cacf830b25d/src/settings-ui/Settings.UI/Services/SearchIndexService.cs#L231-L267",
+        "https://github.com/microsoft/PowerToys/blob/8463a024a87f446b85bb31efb3ab6cacf830b25d/src/settings-ui/Settings.UI.UnitTests/Search/StringMatcherTests.cs#L106-L170",
+        "https://github.com/microsoft/PowerToys/blob/8463a024a87f446b85bb31efb3ab6cacf830b25d/src/settings-ui/Settings.UI.UnitTests/Search/SearchIndexServiceTests.cs#L37-L60",
+        "https://github.com/microsoft/PowerToys/pull/53322"
+      ],
+      "needed": null
+    },
+    "volume": {
+      "score": null,
+      "rationale": "Pending the complete matching-head final public and private/held atomic proposal bundle and root dispositions. The live inventory has no submitted reviews, inline comments or review threads; its sole automated issue comment is intake guidance, not an independent finding. That observed inventory does not prove zero final feedback, and no final proposal digest or combined comment count is asserted.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/pull/53322",
+        "https://github.com/microsoft/PowerToys/pull/53322#issuecomment-8283665357"
+      ],
+      "needed": null
+    }
+  },
+  "agreements": [],
+  "volume": null,
+  "number": 53322,
+  "kind": "pr_assessment"
+}
