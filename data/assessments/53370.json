@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "policy": "pr-readiness-v3",
+  "phase": "preflight",
+  "head_sha": "25ac13bbd3c7b119e2b686d68e5a187b7e3f1204",
+  "assessed_at": "2027-01-02T04:09:58.5969352+00:00",
+  "source_updated_at": "2027-01-02T03:16:00Z",
+  "decision": "awaiting_review",
+  "maintainer_summary": null,
+  "dimensions": {
+    "feature_behavior": {
+      "score": 5,
+      "rationale": "Preserves existing Awake CLI assertions and product behavior. The changes address test-harness flakiness: wait longer for the existing STA clipboard operation and close the test-owned terminal window before stopping its shell. The linked tracking issue explicitly lists this PR outside the redesign stack. Neither a new user-facing feature nor a removed supported path is introduced.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/blob/25ac13bbd3c7b119e2b686d68e5a187b7e3f1204/src/common/UITestAutomation/ClipboardHelper.cs#L56-L101",
+        "https://github.com/microsoft/PowerToys/blob/25ac13bbd3c7b119e2b686d68e5a187b7e3f1204/src/modules/awake/Awake.UITests/AwakeTerminal.cs#L161-L227",
+        "https://github.com/microsoft/PowerToys/blob/25ac13bbd3c7b119e2b686d68e5a187b7e3f1204/src/modules/awake/Awake.UITests/AwakeCliTests.cs#L67-L79",
+        "https://github.com/microsoft/PowerToys/issues/53344"
+      ],
+      "needed": null
+    },
+    "architecture": {
+      "score": 5,
+      "rationale": "Uses the established ClipboardHelper STA thread/retry implementation, AwakeTerminal IDisposable fixture, exact-HWND WindowControl.TryCloseWindow, and existing cleanup-failure aggregation. No new dependency, public signature, product process-ownership boundary, IPC contract, or renderer is introduced. The 30-second join and 15-second close timeout are bounded harness implementation choices, not unresolved architectural direction.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/blob/25ac13bbd3c7b119e2b686d68e5a187b7e3f1204/src/common/UITestAutomation/ClipboardHelper.cs#L56-L101",
+        "https://github.com/microsoft/PowerToys/blob/25ac13bbd3c7b119e2b686d68e5a187b7e3f1204/src/common/UITestAutomation/WindowControl.cs#L365-L395",
+        "https://github.com/microsoft/PowerToys/blob/25ac13bbd3c7b119e2b686d68e5a187b7e3f1204/src/modules/awake/Awake.UITests/AwakeTerminal.cs#L64-L84",
+        "https://github.com/microsoft/PowerToys/blob/25ac13bbd3c7b119e2b686d68e5a187b7e3f1204/src/modules/awake/Awake.UITests/AwakeTerminal.cs#L174-L237"
+      ],
+      "needed": null
+    },
+    "completeness": {
+      "score": 4,
+      "rationale": "Both stated reliability corrections are implemented in the integrated existing test paths. Constructor-failure and normal disposal close the window before the shell, retain fallback process stopping and aggregated failures, and retain transcript attachment. Existing Help data rows use the clipboard submission path and the test project references UITestAutomation. The PR reports blocked-clipboard and repeated-terminal measurements; these are author evidence, not independently rerun tests. Timeout/retry edge cases and runtime reproduction remain normal focused review/QA details, not absent core foundations.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/pull/53370",
+        "https://github.com/microsoft/PowerToys/blob/25ac13bbd3c7b119e2b686d68e5a187b7e3f1204/src/modules/awake/Awake.UITests/AwakeTerminal.cs#L64-L84",
+        "https://github.com/microsoft/PowerToys/blob/25ac13bbd3c7b119e2b686d68e5a187b7e3f1204/src/modules/awake/Awake.UITests/AwakeTerminal.cs#L174-L237",
+        "https://github.com/microsoft/PowerToys/blob/25ac13bbd3c7b119e2b686d68e5a187b7e3f1204/src/modules/awake/Awake.UITests/AwakeCliTests.cs#L47-L79",
+        "https://github.com/microsoft/PowerToys/blob/25ac13bbd3c7b119e2b686d68e5a187b7e3f1204/src/modules/awake/Awake.UITests/Awake.UITests.csproj#L23-L26"
+      ],
+      "needed": null
+    },
+    "volume": {
+      "score": null,
+      "rationale": "Complete current public discussion contains no submitted reviews, inline roots or review threads; the single automated intake notice is not a finding. The actual matching-head complete public-plus-private/held atomic proposal bundle and root-disposition handoff are not available in this assessment. Final deduplicated new-proposal count and volume therefore remain pending; absence of a saved review or an empty digest does not establish zero.",
+      "evidence": [
+        "https://github.com/microsoft/PowerToys/pull/53370",
+        "https://github.com/microsoft/PowerToys/pull/53370#issuecomment-8297623348"
+      ],
+      "needed": null
+    }
+  },
+  "agreements": [],
+  "volume": null,
+  "number": 53370,
+  "kind": "pr_assessment"
+}
