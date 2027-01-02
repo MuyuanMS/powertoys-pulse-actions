@@ -3,47 +3,47 @@
   "number": 53219,
   "kind": "pr",
   "repository": "microsoft/PowerToys",
-  "title": "[Awake] Write the log without the shared logger",
+  "title": "[Awake] Write one log, without the shared logger",
   "url": "https://github.com/microsoft/PowerToys/pull/53219",
   "track": "review",
   "stage": "review_in_progress",
   "owes": "maintainer",
   "pending_author": false,
-  "generated_at": "2026-12-31T01:33:55.1964608+00:00",
-  "evaluated_at": "2026-12-31T01:33:55.1964608+00:00",
-  "source_updated_at": "2026-12-30T18:48:05Z",
-  "head_sha": "18de354250a59d379e82a437b6e57c2ac3a2d52e",
+  "generated_at": "2027-01-02T01:50:37.5485923+00:00",
+  "evaluated_at": "2027-01-02T01:50:37.5485923+00:00",
+  "source_updated_at": "2027-01-01T11:11:11Z",
+  "head_sha": "907c0d45924cec2561cc5d0dc227f37c100680c6",
   "needs_revalidation": false,
   "proposed_comments": [
     {
-      "id": "keep-cleanup-enumeration-nonfatal",
+      "id": "continue-cleanup-after-entry-failure",
       "kind": "inline",
-      "title": "Keep old-log enumeration nonfatal",
-      "severity": "medium",
+      "title": "Continue cleanup after one entry fails",
+      "severity": "low",
       "path": "src/modules/awake/Awake/Core/Logger.cs",
-      "line": 35,
+      "line": 58,
       "side": "RIGHT",
       "in_diff": true,
-      "body": "Please keep log-directory enumeration nonfatal too. `Folder.Parent!.GetDirectories()` runs outside the per-folder `try`, and an `IOException` or `UnauthorizedAccessException` there escapes `DeleteOldLogs`. `Main` now calls this synchronously before `MessageLoop.CreateWindow()` and before applying the requested keep-awake mode, so a cleanup enumeration failure can prevent Awake from starting. The previous shared logger caught failures around enumeration as well as deletion. Please catch those failures around the enumeration/iteration and continue startup; add a focused check that an enumeration failure does not stop mode setup.",
+      "body": "Optional: please make deletion best-effort per entry while retaining the outer catch for enumeration. The current catch wraps the whole `foreach`, so an `IOException` or `UnauthorizedAccessException` from one expired file or legacy directory exits the loop before later expired entries are attempted. A repeatedly undeletable entry can therefore keep other removable logs beyond the 30-day retention period. Catch deletion failures inside the loop and continue with the next entry; extend `OldLogs_AreDeletedAfterThirtyDays` with a case where one deletion fails but another old log is still removed.",
       "confidence": {
-        "score": 91,
-        "rationale": "Current synchronous call and missing enumeration catch are source-proven; condition is explicit, not a claimed observed crash."
+        "score": 88,
+        "rationale": "Optional resilience change; outer catch exits all remaining loop iterations. Conditional impact, not an observed runtime failure."
       }
     }
   ],
   "actions": [
     {
-      "id": "review-53219-18de3542",
+      "id": "review-53219-907c0d45",
       "type": "post_review",
-      "label": "Review cleanup failure handling",
+      "label": "Review best-effort log retention",
       "primary": true,
       "review": {
         "event": "COMMENT",
-        "head_sha": "18de354250a59d379e82a437b6e57c2ac3a2d52e",
+        "head_sha": "907c0d45924cec2561cc5d0dc227f37c100680c6",
         "repository": "microsoft/PowerToys",
         "pr": 53219,
         "comment_ids": [
-          "keep-cleanup-enumeration-nonfatal"
+          "continue-cleanup-after-entry-failure"
         ]
       }
     }
