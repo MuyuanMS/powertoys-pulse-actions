@@ -389185,16 +389185,16 @@ window.BOARD_INDEX = {
       },
       "assessment": {
         "policy": "pr-readiness-v3",
-        "phase": "preflight",
-        "decision": "awaiting_review",
+        "phase": "post_review",
+        "decision": "hold",
         "head_sha": "f6cb843618bc09b447953db003e8a53c8848c78e",
-        "assessed_at": "2027-01-02T08:05:08.0299994+00:00",
+        "assessed_at": "2027-01-02T08:23:22.4586762+00:00",
         "source_updated_at": "2027-01-02T06:40:15Z",
         "scores": {
           "feature_behavior": 5,
           "architecture": 4,
           "completeness": 4,
-          "volume": null
+          "volume": 3
         },
         "eligibility_scope": "standard"
       }
