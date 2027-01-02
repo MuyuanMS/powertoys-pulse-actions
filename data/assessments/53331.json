@@ -3,50 +3,56 @@
   "policy": "pr-readiness-v3",
   "phase": "preflight",
   "head_sha": "9c3d815b30766d5ed1e23129cfc40ace4a5f706a",
-  "assessed_at": "2027-01-01T03:14:51.119241+00:00",
-  "source_updated_at": "2027-01-01T02:54:40Z",
+  "assessed_at": "2027-01-02T02:00:26.246039+00:00",
+  "source_updated_at": "2027-01-01T21:20:29Z",
   "decision": "awaiting_review",
   "maintainer_summary": null,
   "dimensions": {
     "feature_behavior": {
       "score": 4,
-      "rationale": "Focus dimming and separate module enable/disable versus overlay activation follow the scoped maintainer direction in #13035. Current code provides click-through per-monitor overlays, a configurable toggle and Game Mode suppression. The earlier Alt+Tab/dismissal ideas were expressly exploratory, not a settled conflicting requirement. Changing Mouse Jump's default shortcut and handling taskbar/desktop modes are bounded review details within this intent, not evidence that the focus-dimming direction is unsettled; persisted shortcut coexistence still needs ordinary review. This does not certify runtime behavior.",
+      "rationale": "The scoped #13035 maintainer direction establishes focus dimming with separate module enable/disable and overlay activation. The identical pinned source implements this outcome and retains configurable shortcuts. Current ordinary human feedback demonstrates the persisted Mouse Jump Win+Shift+D conflict and challenges the new J default's one-handed usability; the author acknowledges it and offers alternative Dimmer chords without changing the head. Choosing a nonconflicting default and preserving existing user configurations are concrete normal-review corrections within established shortcut/activation contracts, not a new material product-direction decision requiring fresh approval. The original single-hand chord remains configurable and persisted; it is not removed as a supported user path. The concern remains unresolved and this score does not adjudicate or certify the private held finding or independently reproduce the reported runtime behavior.",
       "evidence": [
         "https://github.com/microsoft/PowerToys/issues/13035#issuecomment-1012333231",
         "https://github.com/microsoft/PowerToys/issues/13035#issuecomment-973238852",
         "https://github.com/microsoft/PowerToys/blob/9c3d815b30766d5ed1e23129cfc40ace4a5f706a/src/modules/Dimmer/dllmain.cpp#L147-L187",
-        "https://github.com/microsoft/PowerToys/blob/9c3d815b30766d5ed1e23129cfc40ace4a5f706a/src/modules/MouseUtils/MouseJump/dllmain.cpp#L110-L127"
+        "https://github.com/microsoft/PowerToys/blob/9c3d815b30766d5ed1e23129cfc40ace4a5f706a/src/modules/MouseUtils/MouseJump/dllmain.cpp#L110-L127",
+        "https://github.com/microsoft/PowerToys/pull/53331#issuecomment-8290275848",
+        "https://github.com/microsoft/PowerToys/pull/53331#issuecomment-8291203241",
+        "https://github.com/microsoft/PowerToys/blob/9c3d815b30766d5ed1e23129cfc40ace4a5f706a/src/settings-ui/Settings.UI.Library/MouseJumpProperties.cs#L13-L21"
       ],
       "needed": null
     },
     "architecture": {
       "score": 4,
-      "rationale": "The established simple-module architecture permits runner-hosted DLL utilities with overlay work on another thread, as in Mouse Highlighter. Dimmer implements the existing module interface, uses one dedicated message-loop thread, posts configuration/toggle messages and destroys overlays/hooks before unloading. GPO, settings IPC and telemetry remain within existing module contracts. Cross-process taskbar HWND ownership, undocumented GetWindowBand fallback and shutdown responsiveness require concrete normal review and runtime evidence, but no specific unresolved redesign or shared-host ownership decision was established by current discussion. Historical standalone-POC advice and optional Always On Top consolidation are not architectural approval or a prohibition on this pattern.",
+      "rationale": "The same pinned simple-module architecture supports runner-hosted utilities with a dedicated overlay/message-loop thread, as in Mouse Highlighter. Dimmer uses the existing module, settings IPC, GPO and telemetry contracts, and owns and joins its overlay thread before unload. Current niels9001 feedback asks whether this could be merged into Always On Top and invites thoughts; the author explains the system-wide focus-following versus per-window opt-in distinction, independent settings and self-contained implementation. This is a product-consolidation preference, not an explicit rejection of runner hosting, a changed shared-host ownership contract or a mandated redesign. No new architectural approval is invented. Taskbar ownership, GetWindowBand and shutdown details remain bounded review/runtime work, not a demonstrated material unresolved architectural decision. None of their correctness or runtime coverage is certified here.",
       "evidence": [
         "https://github.com/microsoft/PowerToys/blob/9c3d815b30766d5ed1e23129cfc40ace4a5f706a/doc/devdocs/core/architecture.md#L3-L21",
         "https://github.com/microsoft/PowerToys/blob/9c3d815b30766d5ed1e23129cfc40ace4a5f706a/src/modules/MouseUtils/MouseHighlighter/dllmain.cpp#L141-L163",
         "https://github.com/microsoft/PowerToys/blob/9c3d815b30766d5ed1e23129cfc40ace4a5f706a/src/modules/Dimmer/Dimmer.cpp#L358-L445",
         "https://github.com/microsoft/PowerToys/blob/9c3d815b30766d5ed1e23129cfc40ace4a5f706a/doc/devdocs/modules/dimmer.md#L33-L74",
-        "https://github.com/microsoft/PowerToys/issues/13035#issuecomment-3833871669"
+        "https://github.com/microsoft/PowerToys/issues/13035#issuecomment-3833871669",
+        "https://github.com/microsoft/PowerToys/pull/53331#issuecomment-8277146785",
+        "https://github.com/microsoft/PowerToys/pull/53331#issuecomment-8283961931"
       ],
       "needed": null
     },
     "completeness": {
       "score": 4,
-      "rationale": "The core implementation is present rather than scaffold: event hooks, per-monitor click-through overlays, active-window/owner selection, opacity, taskbar/desktop handling and teardown. Runner registration, disabled-by-default settings, serializers, navigation, OOBE, Dashboard/Shortcut Guide, GPO/DSC, solution projects, signing metadata and developer documentation are implemented. Four pure-logic tests plus DSC and navigation integration cases are supplied. Current VNext installer and v2 pipeline contracts were examined, not the obsolete checklist paths. Integration correctness, generated installer output, failure paths and interactive/multi-monitor behavior remain ordinary validation work; unrun builds/UI do not establish missing core foundations or a completed test pass.",
+      "rationale": "The core implementation is present rather than scaffold: event hooks, per-monitor click-through overlays, active-window/owner selection, opacity, taskbar/desktop handling and teardown. Runner registration, disabled-by-default settings, serializers, navigation, OOBE, Dashboard/Shortcut Guide, GPO/DSC, solution projects, signing metadata and developer documentation are implemented. Four pure-logic tests plus DSC and navigation integration cases are supplied. Current VNext installer and v2 pipeline contracts were examined, not the obsolete checklist paths. Integration correctness, generated installer output, failure paths and interactive/multi-monitor behavior remain ordinary validation work; unrun builds/UI do not establish missing core foundations or a completed test pass. The current complete discussion adds no missing core implementation or essential integration foundation: the hotkey collision and Always On Top consolidation question are scoped implementation/product-organization review work. The reported human repro is retained as discussion evidence, not retimed or relabeled as this assessor's executed runtime validation.",
       "evidence": [
         "https://github.com/microsoft/PowerToys/blob/9c3d815b30766d5ed1e23129cfc40ace4a5f706a/src/modules/Dimmer/Dimmer.cpp#L520-L862",
         "https://github.com/microsoft/PowerToys/blob/9c3d815b30766d5ed1e23129cfc40ace4a5f706a/src/modules/Dimmer/UnitTests/DimmerLogicTests.cpp#L10-L45",
         "https://github.com/microsoft/PowerToys/blob/9c3d815b30766d5ed1e23129cfc40ace4a5f706a/src/runner/main.cpp#L90-L108",
         "https://github.com/microsoft/PowerToys/blob/9c3d815b30766d5ed1e23129cfc40ace4a5f706a/src/settings-ui/Settings.UI/ViewModels/DimmerViewModel.cs#L29-L228",
         "https://github.com/microsoft/PowerToys/blob/9c3d815b30766d5ed1e23129cfc40ace4a5f706a/PowerToys.slnx#L516-L525",
-        "https://github.com/microsoft/PowerToys/blob/9c3d815b30766d5ed1e23129cfc40ace4a5f706a/installer/PowerToysSetupVNext/BaseApplications.wxs#L5-L28"
+        "https://github.com/microsoft/PowerToys/blob/9c3d815b30766d5ed1e23129cfc40ace4a5f706a/installer/PowerToysSetupVNext/BaseApplications.wxs#L5-L28",
+        "https://github.com/microsoft/PowerToys/pull/53331#issuecomment-8290275848"
       ],
       "needed": null
     },
     "volume": {
       "score": null,
-      "rationale": "Pending the complete matching-head public and private/held atomic proposal bundle and proposal dispositions. All live discussion pages were inspected: four issue comments (three automation notices and one CLA reply), zero submitted reviews, zero inline comments and zero review threads; there are zero existing unresolved automatic finding roots. That observed root count is not a final new-proposal count or an empty review. No final volume score or proposal digest is asserted.",
+      "rationale": "Final volume remains pending: a complete CURRENT matching-head public plus private/held atomic proposal bundle and per-proposal/root dispositions has not been handed off. The current exhaustive discussion has eight issue comments, zero submitted reviews, zero inline comments and zero review threads; the three machine notices and CLA response are not findings, and the new substantive exchange is ordinary human feedback, not automatic finding roots. Existing unresolved automatic roots are therefore zero, but the retained private review ledger contains two meaningful non-executable/mandatory-proof-held concerns, including a hotkey concern now overlapping public human feedback. Those concerns are not zero scope and no duplicate disposition is silently decided here. No final proposal count, empty-bundle digest or volume score is asserted.",
       "evidence": [
         "https://github.com/microsoft/PowerToys/pull/53331"
       ],
