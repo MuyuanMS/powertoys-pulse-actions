@@ -3,7 +3,8 @@ param(
     [Parameter(Mandatory)][ValidateRange(1, [int]::MaxValue)][int]$Number,
     [Parameter(Mandatory)][string]$AssessmentPath,
     [Parameter(Mandatory)][string]$OutputPath,
-    [string]$ReviewArtifactPath
+    [string]$ReviewArtifactPath,
+    [string]$HeldScopeEvidencePath
 )
 $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot 'PrAssessment.Common.ps1')
@@ -18,5 +19,8 @@ $r | Add-Member -NotePropertyName decision -NotePropertyValue (Get-PrReadinessDe
 $public = ConvertTo-PublicPrAssessment $r -Number $Number
 $errors = @(Get-PrAssessmentErrors $public -ReviewArtifact $review)
 if ($errors.Count) { throw ($errors -join "`n") }
+if (Test-PrReadinessHeldScope $public) {
+    Assert-PrAssessmentHeldScopeEvidence $public $review -HeldScopeEvidencePath $HeldScopeEvidencePath | Out-Null
+}
 $public | ConvertTo-Json -Depth 60 | Set-Content -LiteralPath $OutputPath -Encoding utf8
 Write-Host "Saved independent assessment: $OutputPath. No review artifact or publication changed."

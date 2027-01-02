@@ -170,7 +170,7 @@ function Test-ReviewQuality {
     param([object[]]$Items, $Quality, [string]$HeadSha, [switch]$CheckSources, [string]$SourceRepository,
         [hashtable]$ReceiptItemIdMap = @{})
     if ($Quality.version -ne 1 -or $Quality.head_sha -cne $HeadSha -or
-        $Quality.method -notin @('cloud', 'local_single_pass') -or
+        $Quality.method -notin @('cloud', 'local_single_pass', 'focused_source') -or
         $Quality.completion_reason -notin @('adjudicated', 'converged', 'request_cap', 'cloud_unavailable')) {
         'Review quality requires a pinned method and honest completion reason.'; return
     }
@@ -184,6 +184,48 @@ function Test-ReviewQuality {
         ($Quality.completion_reason -ne 'cloud_unavailable' -or
             [string]::IsNullOrWhiteSpace([string]$Quality.coverage_evidence))) {
         'Local review requires coverage evidence and cannot claim cloud convergence.'
+    }
+    if ($Quality.method -eq 'focused_source') {
+        if ($Quality.completion_reason -cne 'adjudicated' -or -not @($Items).Count -or
+            [string]::IsNullOrWhiteSpace([string]$Quality.coverage_evidence)) {
+            'Focused source review requires supported author changes and cannot claim clean approval or cloud convergence.'
+        }
+        try {
+            if ($Quality.coverage_evidence_path -isnot [string] -or
+                [string]::IsNullOrWhiteSpace($Quality.coverage_evidence_path) -or
+                [string]$Quality.coverage_evidence_sha256 -cnotmatch '^[a-f0-9]{64}$' -or
+                -not (Test-Path -LiteralPath $Quality.coverage_evidence_path -PathType Leaf) -or
+                (Get-FileHash -LiteralPath $Quality.coverage_evidence_path -Algorithm SHA256).Hash.ToLowerInvariant() -cne
+                    $Quality.coverage_evidence_sha256) {
+                throw 'Missing or changed SHA-bound focused source coverage.'
+            }
+            $coverage = Read-JsonFile $Quality.coverage_evidence_path
+            if ($coverage.schema_version -ne 1 -or $coverage.kind -cne 'focused_author_changes' -or
+                $coverage.head_sha -cne $HeadSha -or $coverage.findings -isnot [Array] -or
+                $coverage.findings.Count -ne @($Items).Count -or
+                @($coverage.findings.id | Sort-Object -Unique).Count -ne $coverage.findings.Count -or
+                $coverage.evidence -isnot [Array] -or -not $coverage.evidence.Count) {
+                throw 'Focused source coverage must bind the pinned head and every final author-change body.'
+            }
+            foreach ($item in $Items) {
+                $id = if ($ReceiptItemIdMap.ContainsKey([string]$item.id)) {
+                    $ReceiptItemIdMap[[string]$item.id]
+                } else { $item.id }
+                $matches = @($coverage.findings | Where-Object id -CEQ $id)
+                if ($matches.Count -ne 1 -or
+                    $matches[0].body_sha256 -cne (Get-FindingBodyHash ([string]$item.body))) {
+                    throw 'Focused source coverage differs from a final finding body or identity.'
+                }
+            }
+            foreach ($proof in $coverage.evidence) {
+                if ($proof.path -isnot [string] -or [string]::IsNullOrWhiteSpace($proof.path) -or
+                    [string]$proof.sha256 -cnotmatch '^[a-f0-9]{64}$' -or
+                    -not (Test-Path -LiteralPath $proof.path -PathType Leaf) -or
+                    (Get-FileHash -LiteralPath $proof.path -Algorithm SHA256).Hash.ToLowerInvariant() -cne $proof.sha256) {
+                    throw 'Focused source coverage input is missing or changed.'
+                }
+            }
+        } catch { "Cannot verify focused source coverage: $($_.Exception.Message)" }
     }
     foreach ($id in $ReceiptItemIdMap.Keys) {
         $mappedItems = @($Items | Where-Object id -CEQ $id)

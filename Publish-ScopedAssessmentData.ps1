@@ -6,6 +6,7 @@ param(
     [Parameter(Mandatory)][string]$LiveMetadataPath,
     [string]$ValidationReceiptPath,
     [string]$FinalityWithdrawalReceiptPath,
+    [hashtable]$HeldScopeEvidencePaths = @{},
     [switch]$IncludeCmdPal,
     [switch]$ValidateOnly
 )

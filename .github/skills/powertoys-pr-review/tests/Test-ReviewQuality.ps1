@@ -98,6 +98,46 @@ Write-Output 'Exact candidate parsed.'
         })
     }
     Assert (@(Test-ReviewQuality @($item) $quality $head -CheckSources -SourceRepository $repo).Count -eq 0) 'Exact body, source candidate and retained logs pass.'
+    $focused = Copy-Value $quality
+    $focused.method = 'focused_source'
+    $focused.completion_reason = 'adjudicated'
+    $coveragePath = Join-Path $root 'focused-coverage.json'
+    $coverage = @{
+        schema_version = 1; kind = 'focused_author_changes'; head_sha = $head
+        findings = @(@{ id = $item.id; body_sha256 = Get-FindingBodyHash $item.body })
+        evidence = @(@{ path = $receiptPath; sha256 = (Get-FileHash $receiptPath).Hash.ToLowerInvariant() })
+    }
+    $coverage | ConvertTo-Json -Depth 20 | Set-Content -LiteralPath $coveragePath
+    $focused | Add-Member coverage_evidence 'Pinned source, counterevidence and exact candidate audit.'
+    $focused | Add-Member coverage_evidence_path $coveragePath
+    $focused | Add-Member coverage_evidence_sha256 (Get-FileHash $coveragePath).Hash.ToLowerInvariant()
+    Assert (@(Test-ReviewQuality @($item) $focused $head -CheckSources -SourceRepository $repo).Count -eq 0) `
+        'Honest independent source findings retain the same exact literal and claim receipts.'
+    $badFocused = Copy-Value $focused
+    $badFocused.completion_reason = 'converged'
+    Assert (@(Test-ReviewQuality @($item) $badFocused $head) -match 'cannot claim clean approval') `
+        'Focused source evidence cannot masquerade as cloud convergence.'
+    $badFocused.findings = @()
+    Assert (@(Test-ReviewQuality @() $badFocused $head) -match 'cannot claim clean approval') `
+        'An empty focused source review never authorizes approval.'
+    $badFocused = Copy-Value $focused
+    $badFocused.coverage_evidence_sha256 = '0' * 64
+    Assert (@(Test-ReviewQuality @($item) $badFocused $head) -match 'SHA-bound') 'Changed coverage fails closed.'
+    $coverage.findings[0].body_sha256 = '0' * 64
+    $coverage | ConvertTo-Json -Depth 20 | Set-Content -LiteralPath $coveragePath
+    $badFocused.coverage_evidence_sha256 = (Get-FileHash $coveragePath).Hash.ToLowerInvariant()
+    Assert (@(Test-ReviewQuality @($item) $badFocused $head) -match 'final finding body') `
+        'A genuine file hash cannot certify coverage for another literal body.'
+    $coverage.findings[0].body_sha256 = Get-FindingBodyHash $item.body
+    $coverage.evidence[0].sha256 = '0' * 64
+    $coverage | ConvertTo-Json -Depth 20 | Set-Content -LiteralPath $coveragePath
+    $badFocused.coverage_evidence_sha256 = (Get-FileHash $coveragePath).Hash.ToLowerInvariant()
+    Assert (@(Test-ReviewQuality @($item) $badFocused $head) -match 'input is missing or changed') `
+        'Focused coverage retains actual input evidence rather than passed flags.'
+    $nativeFocused = Copy-Value $item
+    $nativeFocused.path = 'sample.cpp'
+    Assert (@(Test-ReviewQuality @($nativeFocused) $focused $head) -match 'actual compiler build evidence') `
+        'Independent source provenance never bypasses native literal compiler proof.'
     $withContext = Copy-Value $data
     $withContext.prs[0].publicPayload.contextBody = 'Add coverage for the failing boundary case.'
     $withContext | ConvertTo-Json -Depth 30 | Set-Content $dataPath

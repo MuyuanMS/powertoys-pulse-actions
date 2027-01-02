@@ -432,6 +432,181 @@ try {
     Assert ($fullIndex.items[1].assessment.decision -eq 'needs_revalidation' -and
         1001 -in $fullIndex.assessment_numbers) 'full/index refresh preserves missing declaration as unavailable, not legacy green'
     [IO.File]::Move($savedSidecarPath, $declaredPath)
+    $savedHeldFiles = @{}
+    foreach ($path in @($indexPath, $jsPath, $candidatePath, $currentAssessmentPath,
+        (Join-Path $dashboard 'data\items\1000.json'))) {
+        $savedHeldFiles[$path] = [IO.File]::ReadAllBytes($path)
+    }
+    $heldManifestPath = Join-Path $root 'held-manifest.json'
+    $heldEvidencePath = Join-Path $root 'held-evidence.json'
+    $heldReceiptPath = Join-Path $root 'held-receipt.json'
+    Write-Json @{ complete_scope_audit = 'Synthetic test-only complete author-change handoff' } $heldEvidencePath
+    $heldProof = @{ path = $heldEvidencePath
+        sha256 = (Get-FileHash $heldEvidencePath -Algorithm SHA256).Hash.ToLowerInvariant() }
+    function Seal-HeldManifest($Bundle) {
+        Write-Json $Bundle.manifest $heldManifestPath
+        $Bundle.assessment.volume.held_scope_digest = (Get-FileHash $heldManifestPath -Algorithm SHA256).Hash.ToLowerInvariant()
+        Write-Json $Bundle.assessment $candidatePath
+    }
+    function New-HeldCase([int]$PublicCount, [int]$HeldCount) {
+        $actual = Copy-Value $review
+        $actual.source_updated_at = $final.source_updated_at
+        $actual.proposed_comments = @(for ($i = 1; $i -le $PublicCount; $i++) {
+            [pscustomobject]@{ id = "public-$i"; body = "Public concrete change $i"; disposition = 'proposed' }
+        })
+        $r = Copy-Value $final
+        $r.assessed_at = '2026-12-10T04:00:00Z'
+        $r.dimensions.architecture.score = 4; $r.dimensions.architecture.needed = $null
+        $r.proposal_digest = Get-PrReadinessProposalDigest $actual
+        $members = @(for ($i = 1; $i -le $HeldCount; $i++) {
+            $body = "Private concrete change $i — exact decoded body`r`n"
+            [pscustomobject]@{ id = "held-$i"; body = $body; concrete_author_change = $true
+                body_sha256 = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData(
+                    [Text.Encoding]::UTF8.GetBytes($body))).ToLowerInvariant()
+                evidence = @($heldProof) }
+        })
+        $r.volume = [pscustomobject]@{
+            raw_proposed = $PublicCount; distinct_new = $PublicCount; existing_unresolved_automatic = 0
+            combined = $PublicCount + $HeldCount; existing_comments = @()
+            proposals = @($actual.proposed_comments | ForEach-Object {
+                [pscustomobject]@{ id = $_.id; decision = 'new'; reason = 'Independent public correction'; duplicate_of = $null }
+            })
+            held_proposals = @($members | ForEach-Object {
+                [pscustomobject]@{ id = $_.id; body_sha256 = $_.body_sha256; decision = 'new'
+                    reason = 'concrete_author_change'; duplicate_of = $null }
+            })
+            held_distinct_new = $HeldCount; held_scope_digest = '0' * 64
+        }
+        $r.dimensions.volume.score = if ($r.volume.combined -le 3) { 5 } elseif ($r.volume.combined -eq 4) { 4 } else { 3 }
+        $r.dimensions.volume.needed = if ($r.volume.combined -gt 4) { 'Reduce the complete author-change scope.' } else { $null }
+        $r.maintainer_summary = if ($r.volume.combined -gt 4) { 'Complete feedback scope exceeds four author changes.' } else { $null }
+        $r.decision = Get-PrReadinessDecision $r
+        $manifest = [pscustomobject]@{
+            schema_version = 1; kind = 'pr_assessment_held_scope'; number = 1000; head_sha = $r.head_sha
+            source_updated_at = $r.source_updated_at; proposal_digest = $r.proposal_digest
+            scope_complete = $true; scope_member_ids = @($actual.proposed_comments | ForEach-Object id) + @($members | ForEach-Object id)
+            scope_audit_evidence = @($heldProof); held_members = $members; atomic_groups = @()
+        }
+        $bundle = [pscustomobject]@{ assessment = $r; review = $actual; manifest = $manifest }
+        Write-Json $actual (Join-Path $dashboard 'data\items\1000.json')
+        Seal-HeldManifest $bundle
+        $bundle
+    }
+    function Invoke-HeldPublish([switch]$ValidateOnly, [switch]$Receipt, [switch]$NoEvidence) {
+        $args = @{ Dashboard = $dashboard; Numbers = @(1000); CandidateDataPath = $candidateData
+            LiveMetadataPath = $metadataPath; ValidateOnly = $ValidateOnly }
+        if (-not $NoEvidence) { $args.HeldScopeEvidencePaths = @{ '1000' = $heldManifestPath } }
+        if ($Receipt) { $args.ValidationReceiptPath = $heldReceiptPath }
+        Invoke-ScopedAssessmentDataGeneration @args
+    }
+    try {
+        foreach ($counts in @(@(3, 4), @(0, 1), @(0, 4), @(1, 2))) {
+            $bundle = New-HeldCase $counts[0] $counts[1]
+            $r = $bundle.assessment
+            $heldErrors = @(Get-PrAssessmentErrors $r -ReviewArtifact $bundle.review)
+            Assert ($heldErrors.Count -eq 0) "held shape validates without certifying private evidence: $($heldErrors -join '; ')"
+            Assert ($r.volume.raw_proposed -eq $counts[0] -and $r.volume.proposals.Count -eq $counts[0] -and
+                $r.proposal_digest -ceq (Get-PrReadinessProposalDigest $bundle.review)) 'held scope never synthesizes canonical public proposals or changes their digest'
+            Assert ((Invoke-HeldPublish -ValidateOnly).validated_only) "verified held scope $($counts -join '+') validates"
+            $constructedHeldPath = Join-Path $root "constructed-held-$($counts -join '-').json"
+            & (Join-Path $scripts 'Set-PrAssessment.ps1') -Number 1000 -AssessmentPath $candidatePath `
+                -ReviewArtifactPath (Join-Path $dashboard 'data\items\1000.json') `
+                -HeldScopeEvidencePath $heldManifestPath -OutputPath $constructedHeldPath
+            $projection = Get-Content $constructedHeldPath -Raw | ConvertFrom-Json -DateKind String
+            Assert ((Get-ArtifactContentDigest $r) -ceq (Get-ArtifactContentDigest $projection)) 'public-safe held volume survives constructor unchanged'
+            $strict = & (Join-Path $scripts 'Test-PrAssessment.ps1') -Dashboard (Join-Path $root 'candidate') `
+                -ReviewDashboard $dashboard -Numbers 1000 -HeldScopeEvidencePaths @{ '1000' = $heldManifestPath } `
+                -OutputReceiptPath $heldReceiptPath
+            Assert ($strict.assessments[0].held_scope_digest -ceq $r.volume.held_scope_digest) 'strict receipt records actually verified file digest'
+            Assert ($r.dimensions.volume.score -eq $(if ($counts[0] + $counts[1] -le 3) { 5 } elseif ($counts[0] + $counts[1] -eq 4) { 4 } else { 3 })) 'held count consumes v3 volume budget'
+            Assert ($r.decision -ceq $(if ($counts[0] + $counts[1] -gt 4) { 'hold' } else { 'eligible' })) 'nonzero held author-change scope is not misreported as nothing_to_post'
+        }
+        $bundle = New-HeldCase 3 4
+        Assert ($bundle.assessment.volume.combined -eq 7 -and $bundle.assessment.decision -ceq 'hold') 'actual public3 plus held4 is seven, score3 and hold'
+        $actualHash = (Get-FileHash (Join-Path $dashboard 'data\items\1000.json')).Hash
+        Assert-Fails { Invoke-HeldPublish -ValidateOnly -NoEvidence } 'private companion'
+        Assert-Fails { Invoke-HeldPublish -NoEvidence } 'private companion'
+        Assert-Fails { & (Join-Path $scripts 'Set-PrAssessment.ps1') -Number 1000 -AssessmentPath $candidatePath `
+            -ReviewArtifactPath (Join-Path $dashboard 'data\items\1000.json') -OutputPath (Join-Path $root 'missing-held.json') } 'private companion'
+        Assert (-not (Test-Path (Join-Path $root 'missing-held.json'))) 'missing evidence fails before constructor writes'
+        Remove-Item $heldReceiptPath
+        Assert-Fails { & (Join-Path $scripts 'Test-PrAssessment.ps1') -Dashboard (Join-Path $root 'candidate') `
+            -ReviewDashboard $dashboard -Numbers 1000 -OutputReceiptPath $heldReceiptPath } 'private companion'
+        Assert (-not (Test-Path $heldReceiptPath)) 'missing companion cannot emit strict receipt'
+        foreach ($mutation in @('head', 'context', 'digest', 'count', 'duplicate', 'ops', 'body', 'audit', 'incomplete')) {
+            $badBundle = Copy-Value $bundle
+            switch ($mutation) {
+                'head' { $badBundle.manifest.head_sha = 'f' * 40 }
+                'context' { $badBundle.manifest.source_updated_at = '2026-12-11T00:00:00Z' }
+                'digest' { $badBundle.manifest.proposal_digest = '0' * 64 }
+                'count' { $badBundle.manifest.held_members = @($badBundle.manifest.held_members[0..2]) }
+                'duplicate' { $badBundle.manifest.held_members[1].id = 'held-1' }
+                'ops' { $badBundle.manifest.held_members[0].concrete_author_change = $false }
+                'body' { $badBundle.manifest.held_members[0].body += 'mutated' }
+                'audit' { $badBundle.manifest.scope_audit_evidence = @() }
+                'incomplete' { $badBundle.manifest.scope_complete = $false }
+            }
+            Seal-HeldManifest $badBundle
+            Assert-Fails { Invoke-HeldPublish -ValidateOnly } 'Held'
+        }
+        Seal-HeldManifest $bundle
+        $badPublic = Copy-Value $bundle.assessment
+        $badPublic.volume.held_distinct_new = 3
+        Write-Json $badPublic $candidatePath
+        Assert-Fails { Invoke-HeldPublish -ValidateOnly } 'derived distinct|counts'
+        $badPublic = Copy-Value $bundle.assessment
+        $badPublic.volume.held_proposals[0].id = 'public-1'
+        Write-Json $badPublic $candidatePath
+        Assert-Fails { Invoke-HeldPublish -ValidateOnly } 'globally unique'
+        Seal-HeldManifest $bundle
+        & (Join-Path $scripts 'Test-PrAssessment.ps1') -Dashboard (Join-Path $root 'candidate') `
+            -ReviewDashboard $dashboard -Numbers 1000 -HeldScopeEvidencePaths @{ '1000' = $heldManifestPath } `
+            -OutputReceiptPath $heldReceiptPath | Out-Null
+        $verifiedReceiptHash = (Get-FileHash $heldReceiptPath).Hash
+        $beforeProofFailure = @{}
+        foreach ($path in @($indexPath, $jsPath, $currentAssessmentPath)) {
+            $beforeProofFailure[$path] = (Get-FileHash $path).Hash
+        }
+        Write-Json @{ changed = 'Retained input was mutated after validation' } $heldEvidencePath
+        Assert-Fails { Invoke-HeldPublish -Receipt } 'evidence is missing or changed'
+        Assert-Fails { Invoke-HeldPublish -ValidateOnly } 'evidence is missing or changed'
+        Assert-Fails { & (Join-Path $scripts 'Test-PrAssessment.ps1') -Dashboard (Join-Path $root 'candidate') `
+            -ReviewDashboard $dashboard -Numbers 1000 -HeldScopeEvidencePaths @{ '1000' = $heldManifestPath } `
+            -OutputReceiptPath $heldReceiptPath } 'evidence is missing or changed'
+        Assert ((Get-FileHash $heldReceiptPath).Hash -ceq $verifiedReceiptHash) 'mutated evidence never rewrites the prior strict receipt'
+        foreach ($path in $beforeProofFailure.Keys) {
+            Assert ((Get-FileHash $path).Hash -ceq $beforeProofFailure[$path]) 'proof failure occurs before publication writes'
+        }
+        Write-Json @{ complete_scope_audit = 'Synthetic test-only complete author-change handoff' } $heldEvidencePath
+        Add-Content -LiteralPath $heldManifestPath -Value ' '
+        Assert-Fails { Invoke-HeldPublish -ValidateOnly } 'file SHA256'
+        Seal-HeldManifest $bundle
+        $bundle.review.proposed_comments[0] | Add-Member selection_group @{ id = 'cross-boundary'; atomic = $true }
+        $bundle.assessment.volume.held_proposals[0] | Add-Member selection_group @{ id = 'cross-boundary'; atomic = $true }
+        $bundle.manifest.atomic_groups = @(@{ id = 'cross-boundary'; atomic = $true; member_ids = @('public-1', 'held-1') })
+        $bundle.assessment.proposal_digest = Get-PrReadinessProposalDigest $bundle.review
+        $bundle.manifest.proposal_digest = $bundle.assessment.proposal_digest
+        Write-Json $bundle.review (Join-Path $dashboard 'data\items\1000.json')
+        Seal-HeldManifest $bundle
+        Assert ((Invoke-HeldPublish -ValidateOnly).validated_only) 'complete atomic public+held group verifies'
+        $bundle.manifest.atomic_groups[0].member_ids = @('held-1')
+        Seal-HeldManifest $bundle
+        Assert-Fails { Invoke-HeldPublish -ValidateOnly } 'full atomic group'
+        $bundle.manifest.atomic_groups[0].member_ids = @('public-1', 'held-1')
+        $bundle.assessment.volume.held_proposals[0].decision = 'duplicate'
+        $bundle.assessment.volume.held_proposals[0].reason = 'same_finding'
+        $bundle.assessment.volume.held_proposals[0].duplicate_of = 'public-1'
+        $bundle.assessment.volume.held_distinct_new = 3; $bundle.assessment.volume.combined = 6
+        Seal-HeldManifest $bundle
+        Assert-Fails { Invoke-HeldPublish -ValidateOnly } 'partially select atomic group'
+        $bundle = New-HeldCase 3 4
+        Assert ((Invoke-HeldPublish).changed_files.Count -eq 3) 'verified held record publishes without trusting receipt flags'
+        Assert ((Get-FileHash (Join-Path $dashboard 'data\items\1000.json')).Hash -ceq $actualHash) 'held publication never rewrites canonical review bytes'
+        $publishedHeld = Get-Content $currentAssessmentPath -Raw
+        Assert ($publishedHeld -notmatch 'Private concrete|scope_audit|concrete_author_change"\s*:\s*true|held-evidence|held-manifest') 'no private bodies, paths or audit evidence enter public data'
+    } finally {
+        foreach ($path in $savedHeldFiles.Keys) { [IO.File]::WriteAllBytes($path, $savedHeldFiles[$path]) }
+    }
     Write-Host "Independent assessment tests passed ($script:assertions assertions)."
 } finally {
     if (Test-Path -LiteralPath $root) { Remove-Item -LiteralPath $root -Recurse -Force }

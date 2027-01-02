@@ -4,7 +4,8 @@ param(
     [Parameter(Mandatory)][int[]]$Numbers,
     [string]$LiveMetadataPath,
     [string]$ReviewDashboard = $Dashboard,
-    [string]$OutputReceiptPath
+    [string]$OutputReceiptPath,
+    [hashtable]$HeldScopeEvidencePaths = @{}
 )
 $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot 'PrAssessment.Common.ps1')
@@ -30,10 +31,15 @@ $records = @(
         }
         $errors = @(Get-PrAssessmentErrors $r -ReviewArtifact $review -LiveMetadata $metadata)
         if ($errors.Count) { throw "Assessment $number invalid: $($errors -join '; ')" }
-        [pscustomobject]@{
+        $record = [ordered]@{
             number = $number; kind = 'pr_assessment'; head_sha = $r.head_sha
             source_updated_at = $r.source_updated_at; content_sha256 = Get-ArtifactContentDigest $r
         }
+        if (Test-PrReadinessHeldScope $r) {
+            $record.held_scope_digest = Assert-PrAssessmentHeldScopeEvidence $r $review `
+                -HeldScopeEvidencePath $HeldScopeEvidencePaths[[string]$number]
+        }
+        [pscustomobject]$record
     }
 )
 $receipt = [pscustomobject]@{
