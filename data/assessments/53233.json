@@ -1,59 +1,83 @@
 {
   "schema_version": 1,
   "policy": "pr-readiness-v3",
-  "phase": "preflight",
-  "head_sha": "936ea00a68f5f49bc93a802c798e296b2acfe3ae",
-  "assessed_at": "2026-12-30T01:34:09.2389748+00:00",
-  "source_updated_at": "2026-12-29T14:17:18Z",
-  "decision": "awaiting_review",
+  "phase": "post_review",
+  "head_sha": "7e11db949b9d3c3a5c46fd321227e87322a3268f",
+  "assessed_at": "2027-01-02T08:59:47.7688250+00:00",
+  "source_updated_at": "2027-01-01T11:10:45Z",
+  "decision": "eligible",
+  "proposal_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
   "maintainer_summary": null,
   "dimensions": {
     "feature_behavior": {
       "score": 4,
-      "rationale": "The pinned baseline already implements Awake console attachment, keep-awake execution state, tray/window callbacks and session-lock detection. This PR migrates those native calls to build-time LibraryImport with explicit wide entry points and unmanaged callbacks; it does not add a new Awake mode or remove the existing power API. Native signature, fixed-buffer and error-handling details are bounded implementation review within that established behavior, not an unresolved product direction. The broader closed vNext proposal is context, not maintainer approval of this PR.",
+      "rationale": "The current 13-file change preserves Awake console attachment, keep-awake execution state, tray callbacks and session-lock detection while generating the existing Windows native calls at build time. The broader vNext tracker describes later stack changes, not changes introduced here. Signature, callback and tooltip-layout corrections are bounded implementation review within the established behavior; no new behavior agreement or runtime success is inferred.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/blob/936ea00a68f5f49bc93a802c798e296b2acfe3ae/src/modules/awake/Awake/Core/Native/Bridge.cs",
-        "https://github.com/microsoft/PowerToys/blob/936ea00a68f5f49bc93a802c798e296b2acfe3ae/src/modules/awake/Awake/Core/Manager.cs",
-        "https://github.com/microsoft/PowerToys/blob/936ea00a68f5f49bc93a802c798e296b2acfe3ae/src/modules/awake/Awake/Program.cs",
-        "https://github.com/microsoft/PowerToys/pull/53205"
+        "https://github.com/microsoft/PowerToys/blob/7e11db949b9d3c3a5c46fd321227e87322a3268f/src/modules/awake/Awake/Core/Native/Bridge.cs",
+        "https://github.com/microsoft/PowerToys/blob/7e11db949b9d3c3a5c46fd321227e87322a3268f/src/modules/awake/Awake/Core/Manager.cs",
+        "https://github.com/microsoft/PowerToys/blob/7e11db949b9d3c3a5c46fd321227e87322a3268f/src/modules/awake/Awake/Program.cs",
+        "https://github.com/microsoft/PowerToys/issues/53344"
       ],
       "needed": null
     },
     "architecture": {
       "score": 4,
-      "rationale": "Interop remains owned by Awake.Core.Native.Bridge and the existing Manager/TrayHelper callers. Session-state imports are consolidated into that bridge, and unmanaged callbacks plus blittable/native-layout fields replace runtime delegate/struct marshalling without moving process, threading or credential ownership. DisableRuntimeMarshalling and System32 DLL lookup affect the existing Windows-only interop boundary; their correctness and layout details are bounded review matters, not a new renderer, shared host or unsupported dependency redesign. No substantive maintainer objection or scoped approval is present in the complete discussion.",
+      "rationale": "Bridge retains the existing module-owned interop boundary and its Manager/TrayHelper callers. Session imports move into that bridge; LibraryImport, unmanaged callbacks, fixed buffers and System32 lookup replace marshalling mechanisms without introducing a new shared process, privilege boundary or ownership model. The complete actual discussion contains no material architectural objection; that absence is not approval of the broader vNext redesign. ABI layout remains a concrete local review obligation.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/blob/936ea00a68f5f49bc93a802c798e296b2acfe3ae/src/modules/awake/Awake/Core/Native/Bridge.cs",
-        "https://github.com/microsoft/PowerToys/blob/936ea00a68f5f49bc93a802c798e296b2acfe3ae/src/modules/awake/Awake/Core/Native/SessionStateDetector.cs",
-        "https://github.com/microsoft/PowerToys/blob/936ea00a68f5f49bc93a802c798e296b2acfe3ae/src/modules/awake/Awake/Core/Native/User32/WndClassEx.cs",
-        "https://github.com/microsoft/PowerToys/blob/936ea00a68f5f49bc93a802c798e296b2acfe3ae/src/modules/awake/Awake/Core/TrayHelper.cs"
+        "https://github.com/microsoft/PowerToys/blob/7e11db949b9d3c3a5c46fd321227e87322a3268f/src/modules/awake/Awake/Core/Native/Bridge.cs",
+        "https://github.com/microsoft/PowerToys/blob/7e11db949b9d3c3a5c46fd321227e87322a3268f/src/modules/awake/Awake/Core/Native/SessionStateDetector.cs",
+        "https://github.com/microsoft/PowerToys/blob/7e11db949b9d3c3a5c46fd321227e87322a3268f/src/modules/awake/Awake/Core/Native/User32/WndClassEx.cs",
+        "https://github.com/microsoft/PowerToys/blob/7e11db949b9d3c3a5c46fd321227e87322a3268f/src/modules/awake/Awake/Core/TrayHelper.cs"
       ],
       "needed": null
     },
     "completeness": {
       "score": 4,
-      "rationale": "The complete 13-file diff supplies the generated import declarations, adapts console/tray/message-loop callers, converts native data layouts, and adds discovered MSTest native-size assertions in the existing Awake.UnitTests project. Awake already allows unsafe code; the test project is updated accordingly and retains its existing Awake project reference and x64/ARM64 runtime integration. The core migration and integration are present rather than scaffold. Callback/error-path/layout coverage remains localized validation work; no build or runtime verification is claimed, and those missing receipts alone do not establish a missing foundation.",
+      "rationale": "The generated imports, adjusted callers and native structures implement the migration rather than scaffold it. NativeLayoutTests is a discovered MSTest class in the existing referenced Awake test project, with unsafe support and existing x64/ARM64 integration. The notification-icon declaration/test gap is localized and reviewable, not absent core integration. Source examination does not certify compilation, native layout tests or runtime behavior.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/blob/936ea00a68f5f49bc93a802c798e296b2acfe3ae/src/modules/awake/Awake/Core/Native/Bridge.cs",
-        "https://github.com/microsoft/PowerToys/blob/936ea00a68f5f49bc93a802c798e296b2acfe3ae/src/modules/awake/Awake/Core/TrayHelper.cs",
-        "https://github.com/microsoft/PowerToys/blob/936ea00a68f5f49bc93a802c798e296b2acfe3ae/src/modules/awake/Awake.UnitTests/NativeLayoutTests.cs",
-        "https://github.com/microsoft/PowerToys/blob/936ea00a68f5f49bc93a802c798e296b2acfe3ae/src/modules/awake/Awake.UnitTests/Awake.UnitTests.csproj",
-        "https://github.com/microsoft/PowerToys/blob/936ea00a68f5f49bc93a802c798e296b2acfe3ae/src/modules/awake/Awake/Awake.csproj"
+        "https://github.com/microsoft/PowerToys/blob/7e11db949b9d3c3a5c46fd321227e87322a3268f/src/modules/awake/Awake/Core/Native/Bridge.cs",
+        "https://github.com/microsoft/PowerToys/blob/7e11db949b9d3c3a5c46fd321227e87322a3268f/src/modules/awake/Awake/Core/TrayHelper.cs",
+        "https://github.com/microsoft/PowerToys/blob/7e11db949b9d3c3a5c46fd321227e87322a3268f/src/modules/awake/Awake/Core/Native/Shell32/NotifyIconData.cs",
+        "https://github.com/microsoft/PowerToys/blob/7e11db949b9d3c3a5c46fd321227e87322a3268f/src/modules/awake/Awake.UnitTests/NativeLayoutTests.cs",
+        "https://github.com/microsoft/PowerToys/blob/7e11db949b9d3c3a5c46fd321227e87322a3268f/src/modules/awake/Awake.UnitTests/Awake.UnitTests.csproj"
       ],
       "needed": null
     },
     "volume": {
-      "score": null,
-      "rationale": "Pending an actual matching-head finalized review/proposal bundle. Complete live pagination found no submitted reviews, inline roots or review threads, and one GitHub Actions intake notice with no independent code finding. That establishes the observed existing automated-root count, not a finalized new-proposal count; an absent or empty pending proposal signature cannot establish zero final feedback.",
+      "score": 5,
+      "rationale": "The actual canonical public bundle has zero active proposals. Complete matching-head private scope retains one concrete author-change member in its complete atomic group. Fully paginated current reviews, inline comments and threads contain zero roots; the single issue comment is an identified automated intake notice, not a finding. The combined budget is one, including the held member. This advisory count does not make that unverified member executable or authorize posting or approval.",
       "evidence": [
+        "https://github.com/microsoft/PowerToys/pull/53233",
         "https://github.com/microsoft/PowerToys/pull/53233#issuecomment-8179661766",
-        "https://github.com/microsoft/PowerToys/pull/53233"
+        "https://github.com/microsoft/PowerToys/blob/7e11db949b9d3c3a5c46fd321227e87322a3268f/src/modules/awake/Awake/Core/Native/Shell32/NotifyIconData.cs#L12-L23"
       ],
       "needed": null
     }
   },
   "agreements": [],
-  "volume": null,
+  "volume": {
+    "raw_proposed": 0,
+    "distinct_new": 0,
+    "existing_unresolved_automatic": 0,
+    "combined": 1,
+    "proposals": [],
+    "existing_comments": [],
+    "held_proposals": [
+      {
+        "id": "complete-notifyicon-layout",
+        "body_sha256": "b400b6e1b1501cc49f9a221ef8b945b31227c3eea2cddfdf1ef27b0f70128dbb",
+        "decision": "new",
+        "reason": "concrete_author_change",
+        "duplicate_of": null,
+        "selection_group": {
+          "id": "complete-notifyicon-layout",
+          "atomic": true
+        }
+      }
+    ],
+    "held_distinct_new": 1,
+    "held_scope_digest": "0750fbbc1e954f27047ed6eb36077ecf64269093547b968cfeb64c5f0088119c"
+  },
   "number": 53233,
   "kind": "pr_assessment"
 }
