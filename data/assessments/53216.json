@@ -2,53 +2,52 @@
   "schema_version": 1,
   "policy": "pr-readiness-v3",
   "phase": "preflight",
-  "head_sha": "b66623e30473356f8e47f90a34cb894795d4159c",
-  "assessed_at": "2026-12-31T08:23:00.2036968+00:00",
-  "source_updated_at": "2026-12-31T05:07:49Z",
+  "head_sha": "20ddb39452ef229484285b7995557314b1a6891a",
+  "assessed_at": "2027-01-02T10:04:25.3980813+00:00",
+  "source_updated_at": "2027-01-01T11:11:00Z",
   "decision": "awaiting_review",
   "proposal_digest": null,
   "maintainer_summary": null,
   "dimensions": {
     "feature_behavior": {
       "score": 4,
-      "rationale": "The new exact stacked base 3fd675f5d3a5417a7fced265ada7ebacea0ad00a already provides Awake's native tray icon, mode/menu commands and remaining-time expiry in Manager.Tick. Current head preserves those supported paths while modernizing notification-area pictures, version-4 hover/keyboard input, DPI sizing and tooltip refresh cadence. Manager still checks time expiry before rendering state; tooltip visibility changes refresh frequency, not the supported keep-awake policy. Keyboard focus, retry timing and native delivery remain bounded implementation details. The umbrella author's benchmarks, unchecked communication box and automated screenshot request are not maintainer agreement or independent runtime proof.",
+      "rationale": "Within the established native-tray and keep-awake behavior of this exact stacked base: current Manager checks expiry before updating state and keeps mode/display commands, while TrayIcon modernizes pictures, version-4 hover/keyboard input, DPI sizing and tooltip cadence. Retry timing and keyboard focus are bounded implementation details, not a new keep-awake policy. The current umbrella tracker supplies author-described scope, not maintainer agreement or independently verified benchmarks. No material unresolved behavior decision was found in complete current discussion.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/blob/3fd675f5d3a5417a7fced265ada7ebacea0ad00a/src/modules/awake/Awake/Core/Manager.cs#L200-L225",
-        "https://github.com/microsoft/PowerToys/blob/b66623e30473356f8e47f90a34cb894795d4159c/src/modules/awake/Awake/Core/Manager.cs#L203-L227",
-        "https://github.com/microsoft/PowerToys/blob/b66623e30473356f8e47f90a34cb894795d4159c/src/modules/awake/Awake/Core/TrayIcon.cs#L130-L153",
-        "https://github.com/microsoft/PowerToys/pull/53216",
-        "https://github.com/microsoft/PowerToys/pull/53205"
+        "https://github.com/microsoft/PowerToys/blob/e53fffe5f5666ae8eb1473305707309c5707a5fd/src/modules/awake/Awake/Core/Manager.cs#L200-L225",
+        "https://github.com/microsoft/PowerToys/blob/20ddb39452ef229484285b7995557314b1a6891a/src/modules/awake/Awake/Core/Manager.cs#L203-L227",
+        "https://github.com/microsoft/PowerToys/blob/20ddb39452ef229484285b7995557314b1a6891a/src/modules/awake/Awake/Core/TrayIcon.cs#L130-L153",
+        "https://github.com/microsoft/PowerToys/issues/53344"
       ],
       "needed": null
     },
     "architecture": {
       "score": 4,
-      "rationale": "The current base already owns tray and power events on the hidden Win32 window's single message loop. Current head extracts shell-icon responsibilities from TrayHelper into a 172-line TrayIcon helper, leaving popup-menu construction in TrayHelper and power/settings state in Manager. MessageLoop routes existing callbacks, timers and taskbar recreation to those owners, with display/work-area refresh added inside the same process/thread boundary. Expanded NOTIFYICONDATAW and direct icon/DPI imports support that established native architecture; no new renderer, shared service, privilege or credential ownership contract is introduced. Menu reentrancy, focus-return and handle/error paths are ordinary review details, not a material unanswered redesign decision.",
+      "rationale": "Within the exact base single-thread hidden-window architecture: TrayIcon owns shell-icon delivery and native image handles, TrayHelper retains popup-menu construction, Manager retains power/settings state, and MessageLoop wires notifications, timers, display changes and taskbar recreation. Direct Win32 imports and the complete notification structure fit this existing process/thread boundary. Reentrancy, native error paths and focus-return choices are bounded review matters, not a material process, credential, privilege or renderer ownership redesign.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/blob/3fd675f5d3a5417a7fced265ada7ebacea0ad00a/src/modules/awake/Awake/Core/TrayHelper.cs#L20-L157",
-        "https://github.com/microsoft/PowerToys/blob/b66623e30473356f8e47f90a34cb894795d4159c/src/modules/awake/Awake/Core/TrayIcon.cs#L19-L172",
-        "https://github.com/microsoft/PowerToys/blob/b66623e30473356f8e47f90a34cb894795d4159c/src/modules/awake/Awake/Core/TrayHelper.cs#L23-L79",
-        "https://github.com/microsoft/PowerToys/blob/b66623e30473356f8e47f90a34cb894795d4159c/src/modules/awake/Awake/Core/MessageLoop.cs#L143-L205"
+        "https://github.com/microsoft/PowerToys/blob/e53fffe5f5666ae8eb1473305707309c5707a5fd/src/modules/awake/Awake/Core/TrayHelper.cs#L20-L157",
+        "https://github.com/microsoft/PowerToys/blob/20ddb39452ef229484285b7995557314b1a6891a/src/modules/awake/Awake/Core/TrayIcon.cs#L19-L172",
+        "https://github.com/microsoft/PowerToys/blob/20ddb39452ef229484285b7995557314b1a6891a/src/modules/awake/Awake/Core/MessageLoop.cs#L143-L205",
+        "https://github.com/microsoft/PowerToys/blob/20ddb39452ef229484285b7995557314b1a6891a/src/modules/awake/Awake/Core/Native/Shell32/NotifyIconData.cs"
       ],
       "needed": null
     },
     "completeness": {
       "score": 4,
-      "rationale": "The current core is implemented and integrated rather than scaffold: Manager maps each mode to a picture and localized tooltip, TrayIcon loads/adds/modifies/removes it and handles retry/hover/keyboard notifications, and MessageLoop wires its callbacks and refresh timers. Program retains window creation and Manager shutdown; icon wildcard content includes the retained mode assets. New time-format and native-layout cases plus the keyboard release-checklist item cover directly related source contracts. README now names TrayIcon separately and no longer contains the obsolete sender guarantee. The prior-head README proposal and removed helper symbols are not current gaps. Source integration is established, but no build, unit-test execution, screenshot, DPI/Explorer or desktop validation is claimed; those gaps alone do not prove missing foundations.",
+      "rationale": "Core source outcome and integration are present: Manager maps each mode to a localized tooltip and picture; TrayIcon loads, adds, updates and removes the icon and handles notification callbacks; MessageLoop routes its timers and taskbar/display events. Program retains window creation and shutdown, icon wildcard content includes the mode assets, and focused time-format/native-layout cases and the keyboard checklist are integrated. README reflects the extracted ownership. The inherited checklist index count change does not remove regression coverage. No substantial missing foundation was found; compilation, unit execution, screenshots, Explorer/DPI and desktop behavior were not independently executed or certified.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/blob/b66623e30473356f8e47f90a34cb894795d4159c/src/modules/awake/Awake/Core/Manager.cs#L340-L365",
-        "https://github.com/microsoft/PowerToys/blob/b66623e30473356f8e47f90a34cb894795d4159c/src/modules/awake/Awake/Core/TrayIcon.cs#L59-L172",
-        "https://github.com/microsoft/PowerToys/blob/b66623e30473356f8e47f90a34cb894795d4159c/src/modules/awake/Awake/Program.cs#L110-L127",
-        "https://github.com/microsoft/PowerToys/blob/b66623e30473356f8e47f90a34cb894795d4159c/src/modules/awake/Awake/Awake.csproj#L32-L39",
-        "https://github.com/microsoft/PowerToys/blob/b66623e30473356f8e47f90a34cb894795d4159c/src/modules/awake/Awake.UnitTests/ManagerTests.cs#L24-L36",
-        "https://github.com/microsoft/PowerToys/blob/b66623e30473356f8e47f90a34cb894795d4159c/src/modules/awake/Awake.UnitTests/NativeLayoutTests.cs#L18-L29",
-        "https://github.com/microsoft/PowerToys/blob/b66623e30473356f8e47f90a34cb894795d4159c/src/modules/awake/README.md#L83-L106"
+        "https://github.com/microsoft/PowerToys/blob/20ddb39452ef229484285b7995557314b1a6891a/src/modules/awake/Awake/Core/Manager.cs#L340-L365",
+        "https://github.com/microsoft/PowerToys/blob/20ddb39452ef229484285b7995557314b1a6891a/src/modules/awake/Awake/Core/TrayIcon.cs#L59-L172",
+        "https://github.com/microsoft/PowerToys/blob/20ddb39452ef229484285b7995557314b1a6891a/src/modules/awake/Awake/Program.cs#L110-L127",
+        "https://github.com/microsoft/PowerToys/blob/20ddb39452ef229484285b7995557314b1a6891a/src/modules/awake/Awake/Awake.csproj#L32-L39",
+        "https://github.com/microsoft/PowerToys/blob/20ddb39452ef229484285b7995557314b1a6891a/src/modules/awake/Awake.UnitTests/ManagerTests.cs#L24-L36",
+        "https://github.com/microsoft/PowerToys/blob/20ddb39452ef229484285b7995557314b1a6891a/src/modules/awake/Awake.UnitTests/NativeLayoutTests.cs#L18-L29",
+        "https://github.com/microsoft/PowerToys/blob/20ddb39452ef229484285b7995557314b1a6891a/src/modules/awake/README.md#L83-L106"
       ],
       "needed": null
     },
     "volume": {
       "score": null,
-      "rationale": "Pending a completed substantive current-head review and its final proposal scope. Current complete discussion and published metadata show no supported proposals, no held native group, and no unresolved automatic finding root; the screenshot intake is resolved. These observed zero counts are not final volume or clean-review proof. Missing substantive analysis remains an independent review obligation, not a behavior/architecture/completeness hold.",
+      "rationale": "Pending a completed independently assessed matching-head proposal scope with complete concrete author members, atomic groups and root dispositions. The actual current canonical public payload and private review result contain no proposed or held members, and complete current discussion has no unresolved automatic finding roots. Those observed zero inventories do not establish final zero: the private review output explicitly retains missing substantive current-head proposal coverage. The screenshot intake is resolved; predecessor fork startup and linked CI/triage notices are not upstream defects. The current proposal-context attempt was completed without inventing final volume or approval.",
       "evidence": [
         "https://github.com/microsoft/PowerToys/pull/53216",
         "https://github.com/microsoft/PowerToys/pull/53216#issuecomment-8169763133"
