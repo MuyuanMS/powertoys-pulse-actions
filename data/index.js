@@ -387010,13 +387010,16 @@ window.BOARD_INDEX = {
         "Product-Awake",
         "Ready for review"
       ],
-      "proposed_open": 0,
-      "primary_action": null,
+      "proposed_open": 1,
+      "primary_action": {
+        "type": "post_review",
+        "label": "Post optional documentation clarification"
+      },
       "assessment": {
         "policy": "pr-readiness-v1",
         "decision": "needs_revalidation"
       },
-      "needs_revalidation": true
+      "needs_revalidation": false
     },
     {
       "issue_type": null,
