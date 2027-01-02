@@ -7,10 +7,10 @@
   "stage": "review_drafted",
   "owes": "us",
   "pending_author": false,
-  "generated_at": "2027-01-02T02:53:09.7716747+00:00",
-  "evaluated_at": "2027-01-02T02:40:04.0695347Z",
-  "source_updated_at": "2027-01-01T10:17:43Z",
-  "head_sha": "34a669b742a961eea0384125ae5b38bcc1cf482f",
+  "generated_at": "2027-01-02T08:07:59.0534062+00:00",
+  "evaluated_at": "2027-01-02T08:07:59.0534062+00:00",
+  "source_updated_at": "2027-01-02T06:40:15Z",
+  "head_sha": "f6cb843618bc09b447953db003e8a53c8848c78e",
   "proposed_comments": [
     {
       "id": "result-delimiter-ambiguity",
@@ -45,7 +45,7 @@
       "kind": "inline",
       "severity": "medium",
       "path": ".github/skills/powertoys-verification/scripts/pt-powertoys-run.ps1",
-      "line": 587,
+      "line": 593,
       "side": "RIGHT",
       "in_diff": true,
       "body": "### Validate existing private-parent permissions\r\n\r\n**Severity:** `medium`\r\n\r\nAn existing private-store parent skips the ACL restriction applied to a newly created directory. A LocalAppData path and a no-link check do not establish its access rules, so a parent with an additional reader can pass this branch and give new backups unintended inherited read grants. Reject unexpected or unprotected rules and require inheritable caller FullControl rather than changing the permissions of an existing directory. Read only its DACL; no audit/SACL access is needed.\r\n\r\n```suggestion\n    } else {\r\n        $acl = [IO.FileSystemAclExtensions]::GetAccessControl([IO.DirectoryInfo]::new($privateParentDir), [Security.AccessControl.AccessControlSections]::Access)\r\n        $callerSid = [Security.Principal.WindowsIdentity]::GetCurrent().User.Value\r\n        $allowedSids = @($callerSid, 'S-1-5-18')\r\n        $hasCallerControl = $false\r\n        $fullControl = [Security.AccessControl.FileSystemRights]::FullControl\r\n        $childInheritance = [Security.AccessControl.InheritanceFlags]'ContainerInherit,ObjectInherit'\r\n        foreach ($rule in $acl.GetAccessRules($true, $true, [Security.Principal.SecurityIdentifier])) {\r\n            $sid = $rule.IdentityReference.Translate([Security.Principal.SecurityIdentifier]).Value\r\n            if ($rule.AccessControlType -ne 'Allow' -or $sid -notin $allowedSids) {\r\n                throw \"Private snapshot directory has unexpected access rules: $privateParentDir\"\r\n            }\r\n            if ($sid -eq $callerSid -and ($rule.FileSystemRights -band $fullControl) -eq $fullControl -and\r\n                ($rule.InheritanceFlags -band $childInheritance) -eq $childInheritance -and\r\n                $rule.PropagationFlags -eq 'None') {\r\n                $hasCallerControl = $true\r\n            }\r\n        }\r\n        if (-not $acl.AreAccessRulesProtected -or -not $hasCallerControl) {\r\n            throw \"Private snapshot directory requires protected, inheritable caller FullControl: $privateParentDir\"\r\n        }\r\n    }\n```",
@@ -62,7 +62,7 @@
       "label": "Review supported contract feedback",
       "review": {
         "event": "COMMENT",
-        "head_sha": "34a669b742a961eea0384125ae5b38bcc1cf482f",
+        "head_sha": "f6cb843618bc09b447953db003e8a53c8848c78e",
         "repository": "microsoft/PowerToys",
         "pr": 53318,
         "comment_ids": [
@@ -79,7 +79,7 @@
   },
   "validation": {
     "suggestion_patch": {
-      "head_sha": "34a669b742a961eea0384125ae5b38bcc1cf482f",
+      "head_sha": "f6cb843618bc09b447953db003e8a53c8848c78e",
       "result": "passed",
       "minimal_ranges_reviewed": true,
       "applied_comment_ids": [
@@ -89,7 +89,7 @@
       ]
     },
     "line_ending_safety": {
-      "head_sha": "34a669b742a961eea0384125ae5b38bcc1cf482f",
+      "head_sha": "f6cb843618bc09b447953db003e8a53c8848c78e",
       "result": "passed",
       "checked_comment_ids": [
         "result-delimiter-ambiguity",
@@ -98,12 +98,12 @@
       ],
       "files": [
         {
-          "path": ".github/skills/powertoys-verification/references/modules/powertoys-run.md",
+          "path": ".github/skills/powertoys-verification/scripts/pt-powertoys-run.ps1",
           "result": "passed",
           "line_endings": "lf"
         },
         {
-          "path": ".github/skills/powertoys-verification/scripts/pt-powertoys-run.ps1",
+          "path": ".github/skills/powertoys-verification/references/modules/powertoys-run.md",
           "result": "passed",
           "line_endings": "lf"
         }
