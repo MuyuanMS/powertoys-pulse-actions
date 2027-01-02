@@ -2,55 +2,48 @@
   "schema_version": 1,
   "policy": "pr-readiness-v3",
   "phase": "preflight",
-  "head_sha": "d25eb121801bd4e1edf7be04172413c826d378b7",
-  "assessed_at": "2026-12-31T15:13:07.7039771+00:00",
-  "source_updated_at": "2026-12-31T13:01:13Z",
+  "head_sha": "91367d88e7966a9f763233f92d1af42441314097",
+  "assessed_at": "2027-01-02T07:16:44.2621332+00:00",
+  "source_updated_at": "2027-01-01T11:11:55Z",
   "decision": "awaiting_review",
   "maintainer_summary": null,
   "dimensions": {
     "feature_behavior": {
       "score": 4,
-      "rationale": "Opt-in Off-after-restart matches the collaborator-recorded Off-versus-last-mode intent in issues23944/29460. The original 16 feature files are byte-identical to the prior assessed head, preserving false default and same-session behavior. The new code-behind change suppresses unchanged serialized settings IPC within the existing behavior contract; lifecycle correctness remains independently unverified, not an unresolved direction decision.",
+      "rationale": "The scoped Off-versus-last-mode choice follows issue23944 and the existing persisted mode contract. turnOffAtRestart defaults false; opt-in selects PASSIVE and saves only at the first configured start in a session. Sign-out is an explicit extension discussed in that issue. These remain bounded implementation/lifecycle questions, not an identified material direction conflict. No new maintainer agreement or successful lifecycle proof is inferred.",
       "evidence": [
         "https://github.com/microsoft/PowerToys/issues/23944#issuecomment-8171023662",
-        "https://github.com/microsoft/PowerToys/issues/29460#issuecomment-8171032609",
-        "https://github.com/microsoft/PowerToys/blob/d25eb121801bd4e1edf7be04172413c826d378b7/src/modules/awake/Awake/Core/Manager.cs#L139-L159",
-        "https://github.com/microsoft/PowerToys/blob/d25eb121801bd4e1edf7be04172413c826d378b7/src/settings-ui/Settings.UI.Library/AwakeProperties.cs#L17-L38"
+        "https://github.com/microsoft/PowerToys/blob/91367d88e7966a9f763233f92d1af42441314097/src/modules/awake/Awake/Core/Manager.cs#L139-L159",
+        "https://github.com/microsoft/PowerToys/blob/91367d88e7966a9f763233f92d1af42441314097/src/settings-ui/Settings.UI.Library/AwakeProperties.cs#L17-L38"
       ],
       "needed": null
     },
     "architecture": {
       "score": 4,
-      "rationale": "The feature extends established Manager startup, settings/power requests, persisted properties/clone, tray commands and ViewModel binding. New AwakePage code-behind caches the same serialized module IPC payload and seeds it before cloned-settings notifications; dispatcher-driven reload and existing ownership are retained. These are bounded local synchronization/session-marker choices, not a shared architectural replacement. No fresh architectural agreement or runtime correctness is inferred.",
+      "rationale": "Current base already supplies the Awake Manager, settings watcher, tray choice/command and cloned Settings ViewModel ownership. This feature extends those paths with a local volatile-session marker and serialized IPC deduplication seeded before cloned-settings notifications. The 17 feature deltas match the prior head against its own base; changed Program/project/test/documentation context is inherited. No shared ownership boundary or substantial replacement is introduced by this feature. Marker lifetime and local synchronization correctness remain independent review details.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/blob/d25eb121801bd4e1edf7be04172413c826d378b7/src/modules/awake/Awake/Core/Manager.cs#L139-L159",
-        "https://github.com/microsoft/PowerToys/blob/d25eb121801bd4e1edf7be04172413c826d378b7/src/modules/awake/Awake/Core/Manager.cs#L330-L345",
-        "https://github.com/microsoft/PowerToys/blob/d25eb121801bd4e1edf7be04172413c826d378b7/src/modules/awake/Awake/Core/Models/Choice.cs#L9-L15",
-        "https://github.com/microsoft/PowerToys/blob/d25eb121801bd4e1edf7be04172413c826d378b7/src/settings-ui/Settings.UI/ViewModels/AwakeViewModel.cs#L173-L188",
-        "https://github.com/microsoft/PowerToys/blob/d25eb121801bd4e1edf7be04172413c826d378b7/src/settings-ui/Settings.UI/SettingsXAML/Views/AwakePage.xaml.cs#L93-L113",
-        "https://github.com/microsoft/PowerToys/blob/d25eb121801bd4e1edf7be04172413c826d378b7/src/settings-ui/Settings.UI/SettingsXAML/Views/AwakePage.xaml.cs#L130-L143"
+        "https://github.com/microsoft/PowerToys/blob/91367d88e7966a9f763233f92d1af42441314097/src/modules/awake/Awake/Core/Manager.cs#L330-L345",
+        "https://github.com/microsoft/PowerToys/blob/91367d88e7966a9f763233f92d1af42441314097/src/settings-ui/Settings.UI/SettingsXAML/Views/AwakePage.xaml.cs#L93-L143",
+        "https://github.com/microsoft/PowerToys/blob/91367d88e7966a9f763233f92d1af42441314097/src/settings-ui/Settings.UI/ViewModels/AwakeViewModel.cs#L173-L188"
       ],
       "needed": null
     },
     "completeness": {
       "score": 4,
-      "rationale": "Core reset/default preservation, persisted cloneable setting, UI/tray toggles, refresh notifications, resources, unit/UI tests and docs remain present in 16 identical feature files. The added code-behind integrates duplicate-message suppression with settings load/refresh; no material missing core foundation was identified. Synthetic marker deletion is not actual restart/sign-out proof, and no build/runtime checks ran here; these verification limits and missing native analysis remain separate from core completeness.",
+      "rationale": "The core opt-in reset path, false default, persisted cloneable property, UI/tray toggles, refresh notification, localized resources, serialization/default assertions, UI test and user/developer documentation are integrated. The UI test simulates first start by deleting the marker and is not actual restart/sign-out proof. That validation gap and absent focused compiler evidence do not establish a missing core foundation or justify a direction hold; completeness4 does not certify runtime or CI success.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/blob/d25eb121801bd4e1edf7be04172413c826d378b7/src/modules/awake/Awake/Core/Manager.cs#L139-L159",
-        "https://github.com/microsoft/PowerToys/blob/d25eb121801bd4e1edf7be04172413c826d378b7/src/settings-ui/Settings.UI/SettingsXAML/Views/AwakePage.xaml#L109-L118",
-        "https://github.com/microsoft/PowerToys/blob/d25eb121801bd4e1edf7be04172413c826d378b7/src/modules/awake/Awake.UnitTests/SettingsTests.cs#L20-L59",
-        "https://github.com/microsoft/PowerToys/blob/d25eb121801bd4e1edf7be04172413c826d378b7/src/modules/awake/Awake.UITests/AwakeSettingsTests.cs#L157-L178",
-        "https://github.com/microsoft/PowerToys/blob/d25eb121801bd4e1edf7be04172413c826d378b7/doc/dsc/modules/Awake.md#L53-L62",
-        "https://github.com/microsoft/PowerToys/blob/d25eb121801bd4e1edf7be04172413c826d378b7/src/settings-ui/Settings.UI/SettingsXAML/Views/AwakePage.xaml.cs#L130-L182"
+        "https://github.com/microsoft/PowerToys/blob/91367d88e7966a9f763233f92d1af42441314097/src/modules/awake/Awake.UnitTests/SettingsTests.cs#L20-L60",
+        "https://github.com/microsoft/PowerToys/blob/91367d88e7966a9f763233f92d1af42441314097/src/modules/awake/Awake.UITests/AwakeSettingsTests.cs#L157-L178",
+        "https://github.com/microsoft/PowerToys/blob/91367d88e7966a9f763233f92d1af42441314097/src/settings-ui/Settings.UI/SettingsXAML/Views/AwakePage.xaml#L109-L118",
+        "https://github.com/microsoft/PowerToys/blob/91367d88e7966a9f763233f92d1af42441314097/doc/dsc/modules/Awake.md#L53-L62"
       ],
       "needed": null
     },
     "volume": {
       "score": null,
-      "rationale": "All live submitted reviews, inline roots, nested threads and issue comments were paginated: zero unresolved automatic finding roots; the sole GitHub Actions intake notice is not a finding. The exact current public review has zero proposals/actions/overall findings, and its held/public reference scope is empty, but two full private unverified validation references and unknown lifetime native-analysis history remain. Its empty proposal digest cannot certify complete final review scope; volume stays null pending substantive matching-head analysis and a demonstrably complete final public-plus-held bundle. Missing broad build/UI coverage or disabled fork Actions alone is not a refusal or score hold.",
+      "rationale": "Final volume is pending: the actual current canonical review has zero public proposals, but complete lifetime/native analysis and concrete private/held atomic author-member scope are not established. Two retained non-executable validation references are preserved, not converted into findings or posted roots. Complete retained paginated discussion shows zero unresolved automatic finding roots; the sole GitHub Actions intake notice is excluded. The actual empty public digest alone does not prove finality. No broad build/UI requirement is added to this advisory assessment.",
       "evidence": [
-        "https://github.com/microsoft/PowerToys/pull/53265",
-        "https://github.com/microsoft/PowerToys/pull/53265#issuecomment-8244867717"
+        "https://github.com/microsoft/PowerToys/pull/53265"
       ],
       "needed": null
     }
